@@ -1,5 +1,7 @@
 # First cyber armor set for the layered hero
 
+**Review update — November 29:** hold integration pending helmet registration/edge cleanup, glove fitting and stronger coverage checks. See [the review findings and reproductions](review/README.md). The findings supersede the finished-art assessment below; the delivered overlays have not yet been corrected.
+
 Finished six-slot art handoff, fitted to the new bald/barefoot, accessory-free hero in PR #364. This is a separate refit, not certification of the old runtime overlays. Codex owns this art; Claude owns adapting equipment integration and testing the game. No runtime game code, assets or rounds are changed here.
 
 The base is `../layered-master/assembled-base/hero-underlayer.png`, SHA-256 `ce4669535fb2ac50cf56bb59fdde34181ff94accebf35f846aa67d9b5b8f2280`. Every overlay is 2304×1024 RGBA: down, left, right, up; idle plus eight walk frames in nine 256px cells per row. Opposite profiles are independent views. This set needs that exact base, not `protagonist-walk9-base.png` or the old actor.
