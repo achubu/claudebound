@@ -1,0 +1,12 @@
+{
+  "look": "cyber-set-v2-belt",
+  "slot": "belt",
+  "items": [
+    "scarabBelt",
+    "stormglassBelt",
+    "hourglassBelt"
+  ],
+  "base_sha256": "ce4669535fb2ac50cf56bb59fdde34181ff94accebf35f846aa67d9b5b8f2280",
+  "cleaned": false,
+  "integration": "layered-base-v2; do not import against legacy actor"
+}

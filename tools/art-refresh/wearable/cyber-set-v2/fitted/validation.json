@@ -1,0 +1,32 @@
+{
+  "base_sha256": "ce4669535fb2ac50cf56bb59fdde34181ff94accebf35f846aa67d9b5b8f2280",
+  "frames": 36,
+  "slots": 6,
+  "equipment_combinations_checked": 64,
+  "joint_anchor_samples": 504,
+  "covered_cloth_pixels": {
+    "pants": 121501,
+    "boots": 37666,
+    "shirt": 86290
+  },
+  "non_helmet_face_neck_changes": 0,
+  "uncovered_underlayer_pixels": 0,
+  "unpainted_finger_changes": 0,
+  "visual_review_matches_art": true,
+  "visual_review": [
+    "All 36 poses full set at 256 and 84",
+    "All six slots on their own, every pose",
+    "Waist/hand crops and covered clothing seams",
+    "Helm outline corrected to ignore near-transparent scalp outliers",
+    "No legacy device/belt/pouch patches applied"
+  ],
+  "game_tested": false,
+  "overlay_sha256": {
+    "pants": "9cd63bc96ef8e5a7d3c9c04dc3e6d6c5edfaec0ee067f20e255a6c1dec9818b4",
+    "boots": "4d77c92c8f2dd907dc2cad40b81c9278083ff0e1cfcea967252f3617c3c759b9",
+    "shirt": "87d1c59108edbf72ae0b05fa55bf8f4e1a0b56e47499411c4e5b6a1f54ea7449",
+    "belt": "ee32394a7b5979cd6c30a4135ceeb559db2919a450cc12e87564abe06cba9a33",
+    "gloves": "0b6e3be5a73690b5eac2f67bfde65682856522b4a45c18b37da09da685b511cd",
+    "helmet": "b9197e1f4c79f1c55f4d497626b4ba29b88db19843f6f64a2b462f64ddf4566d"
+  }
+}

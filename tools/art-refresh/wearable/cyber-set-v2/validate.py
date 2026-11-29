@@ -52,11 +52,15 @@ def validate(fitted, write=True):
             x=int(round(x))+c*256;y=int(round(y))+r*256
             assert full[y,x,3]>100,f'Joint gap at {r},{c}: {x%256},{y%256}'
             samples+=1
+    hashes={s:hashlib.sha256((fitted/s/'overlay.png').read_bytes()).hexdigest() for s in ORDER}
+    reviewed=json.loads((HERE/'VISUAL-REVIEW.json').read_text())
+    visual_matches=reviewed['base_sha256']==BASE_HASH and reviewed['overlay_sha256']==hashes
     report={'base_sha256':BASE_HASH,'frames':36,'slots':6,'equipment_combinations_checked':combos,
             'joint_anchor_samples':samples,'covered_cloth_pixels':{s:int((np.array(Image.open(fitted/f'{s}-coverage.png'))>0).sum()) for s in ['pants','boots','shirt']},
             'non_helmet_face_neck_changes':0,'uncovered_underlayer_pixels':0,'unpainted_finger_changes':0,
-            'visual_review':'All 36 full-set poses at 256 and 84; all six slots separately at 256/84; waist/hand closeups. Local art fixtures, not a live-game test.',
-            'overlay_sha256':{s:hashlib.sha256((fitted/s/'overlay.png').read_bytes()).hexdigest() for s in ORDER}}
+            'visual_review_matches_art':visual_matches,
+            'visual_review':reviewed['checks'] if visual_matches else 'PENDING: changed art must be looked at; numeric validation is not visual approval.',
+            'game_tested':False,'overlay_sha256':hashes}
     if write:(fitted/'validation.json').write_text(json.dumps(report,indent=2)+'\n')
     return report
 
