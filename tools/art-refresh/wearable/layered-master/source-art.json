@@ -20,6 +20,14 @@
     "bare-arms-turnaround.png": {
       "sha256": "3f52e6a907fb59a7e5f1ea3ba3a0aa6f5f94dcfeb0799f906507e11c81df193c",
       "bytes": 485022
+    },
+    "torso-turnaround.png": {
+      "sha256": "f4b6f7a62ac901a616805b2313f9626c78ccff19f0aea691fd349c551d9e8648",
+      "bytes": 574733
+    },
+    "trouser-parts.png": {
+      "sha256": "610acc8160b957d0ec78a3c9adb7c5c7916ef00f79c8dc7fa3e3fdbae50bef8c",
+      "bytes": 795499
     }
   }
 }
