@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Art-only compiler for the pinned layered hero. Never writes runtime assets."""
 from pathlib import Path
-import argparse, hashlib, importlib.util, itertools, json
+import argparse, hashlib, importlib.util, json
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy.ndimage import binary_dilation, distance_transform_edt, label, map_coordinates
+import contract
 
 HERE = Path(__file__).resolve().parent
 MASTER = HERE.parent / 'layered-master'
@@ -63,6 +64,27 @@ def parts(name, rows, cols):
         return actor.cells(path,rows,cols)
     return [actor.cells(HERE/'sources'/f'{name}-row-{r}.png',1,cols)[0] for r in range(rows)]
 
+def clean_outline(im):
+    """Keep one connected item, with a one-pixel antialiased outline."""
+    a=np.array(im);core=contract.largest(a[:,:,3]>32)
+    a[~binary_dilation(core,iterations=1)]=0
+    # Remove detached solid pixels, including diagonal fragments.
+    a[(a[:,:,3]>32)&~core]=0
+    return Image.fromarray(a)
+
+def glove_texture(source,mask,wrist,elbow):
+    """Register the shell in wrist-local coordinates before the original-palm cut."""
+    wrist=np.array(wrist,float);axis=wrist-np.array(elbow,float);axis/=np.linalg.norm(axis)
+    normal=np.array([axis[1],-axis[0]])
+    y,x=np.where(mask);points=np.column_stack([x,y])-wrist
+    along=points@axis;across=points@normal
+    lo,hi=along.min(),along.max();left,right=across.min(),across.max()
+    sx=(right-left+1)/source.width;sy=(hi-lo+1)/source.height
+    matrix=np.column_stack([normal*sx,axis*sy]);origin=wrist+normal*left+axis*lo
+    inv=np.linalg.inv(matrix);off=-inv@origin
+    part=source.transform((256,256),Image.Transform.AFFINE,tuple([*inv[0],off[0],*inv[1],off[1]]),Image.Resampling.BICUBIC)
+    return clip(covered(part,mask),~mask)
+
 def render(output):
     output = Path(output).resolve()
     root = HERE.parents[3]
@@ -88,10 +110,20 @@ def render(output):
     helmets = [helmets2[0][0],helmets2[0][1],helmets2[1][0],helmets2[1][1]]
     gloves2 = parts('gloves',2,2)
     gloves = [gloves2[0][0],gloves2[0][1],gloves2[1][0],gloves2[1][1]]
-    palm_template = HERE/'palm-template.png'
-    oldgloves = Image.open(palm_template if palm_template.exists() else HERE.parent/'cyber-gloves/overlay.png').convert('RGBA')
+    anatomy={(p['row'],p['frame']):(req,palms) for p,_,req,palms in contract.frames()}
+    # Build each directional helmet once, on a head-motion-normalized coverage union.
+    helmet_parts=[]
+    for r in range(4):
+        required_head=np.zeros((256,256),bool)
+        for c in range(9):
+            pose=rig['frames'][r*9+c];m=Image.fromarray((anatomy[r,c][0]['helmet']*255).astype('uint8'))
+            shift=Image.new('L',(256,256));shift.paste(m,tuple(-round(x) for x in pose['head_delta']))
+            required_head|=np.array(shift)>0
+        x0,y0,x1,y1=contract.HELM_BOXES[r];part=blank()
+        part.alpha_composite(helmets[r].resize((x1-x0,y1-y0),Image.Resampling.LANCZOS),(x0,y0))
+        helmet_parts.append(clean_outline(covered(part,contract.largest(required_head))))
     sheets = {s:Image.new('RGBA',SIZE) for s in SLOTS}
-    target_sheets = {s:Image.new('L',SIZE) for s in ['pants','boots','shirt']}
+    target_sheets = {s:Image.new('L',SIZE) for s in SLOTS}
     hand_masks = Image.new('L',SIZE)
     for pose in rig['frames']:
         r,c = pose['row'],pose['frame']
@@ -109,7 +141,6 @@ def render(output):
         hip = pants[r][0]
         pw,ph=P['pelvis_size'][r]; centre=np.array(P['pelvis_waist_centres'][r])+wd
         trouser.alpha_composite(hip.resize((pw+2,ph),Image.Resampling.LANCZOS),(round(centre[0]-(pw+2)/2),round(centre[1]-2)))
-        pants_target=(opaque['legs']|opaque['hips']) & ~(arms|hand|opaque['torso']|head)
         trouser=covered(trouser,opaque['legs']|opaque['hips'])
         trouser=clip(trouser,arms|hand|opaque['torso']|head)
         sheets['pants'].alpha_composite(trouser,(c*256,r*256))
@@ -140,47 +171,27 @@ def render(output):
         # Bare forearms must remain in front of the body when crossing its silhouette.
         near_skin=opaque['near-arms'] & ~binary_dilation(sleeve_target,iterations=2)
         shirt=clip(shirt,near_skin)
+        shirt=covered(shirt,anatomy[r,c][0]['shirt'])
         sheets['shirt'].alpha_composite(shirt,(c*256,r*256))
-        shirt_target=(opaque['torso']|sleeve_target)&~(head|hand|near_skin)
         # Belt sits on the waistband, with independent front/profile/rear artwork.
         belt=blank();bw=[62,44,42,64][r];bh=[15,15,15,15][r]
         belt.alpha_composite(belts[r].resize((bw,bh),Image.Resampling.LANCZOS),(round(centre[0]-bw/2),round(centre[1]-5)))
         belt=clip(belt,arms|hand|head)
+        belt=covered(belt,anatomy[r,c][0]['belt'])
         sheets['belt'].alpha_composite(belt,(c*256,r*256))
         # Existing original-palm regions provide the exact fingerless glove boundaries.
-        ga=np.array(oldgloves.crop(box)); mask=(ga[:,:,3]>80)&hand
-        # The original left device obscured one hand in the legacy glove mask.
-        # Derive any missing palm from this actor's wrist direction; leave distal fingers bare.
-        visible_arms=[a for a in pose['arms'].values() if not a.get('occluded_hand')]
-        distances=np.stack([(XX-a['wrist'][0])**2+(YY-a['wrist'][1])**2 for a in visible_arms])
-        for ai,arm in enumerate(visible_arms):
-            region=hand & (distances.argmin(0)==ai)
-            if (mask & region).sum()>=8:continue
-            wrist=np.array(arm['wrist']);axis=wrist-np.array(arm['elbow']);axis/=max(.1,np.linalg.norm(axis))
-            along=(XX-wrist[0])*axis[0]+(YY-wrist[1])*axis[1]
-            length=np.percentile(along[region],90)
-            mask|=region & (along<=max(4,length*.58))
-        labs,n=label(mask);glove=blank();protected=np.zeros((256,256),bool)
-        for k in range(1,n+1):
-            gy,gx=np.where(labs==k)
-            if len(gx)<5:continue
-            x0,y0,x1,y1=gx.min(),gy.min(),gx.max()+1,gy.max()+1
-            idx=0 if r in (0,3) else 2 if r==1 else 3
-            part=gloves[idx].resize((x1-x0,y1-y0),Image.Resampling.LANCZOS)
-            q=blank();q.alpha_composite(part,(x0,y0));q=covered(q,labs==k);q=clip(q,labs!=k)
-            glove.alpha_composite(q);protected|=labs==k
+        glove=blank();protected=np.zeros((256,256),bool)
+        for role,arm,domain in anatomy[r,c][1]:
+            # Profile views remain independent; front/back shell faces are distinct.
+            idx=0 if r==0 else 1 if r==3 else 2 if r==1 else 3
+            glove.alpha_composite(glove_texture(gloves[idx],domain,arm['wrist'],arm['elbow']))
+            protected|=domain
         sheets['gloves'].alpha_composite(glove,(c*256,r*256))
         hand_masks.paste(Image.fromarray((protected*255).astype('uint8')),(c*256,r*256))
         # Helm is fitted to the bald head only; its own chin guard outline is retained.
-        head_core=layers['head'][:,:,3]>16
-        hs=helmets[r];hb=np.where(head_core & (YY<70+hd[1]))
-        x0,x1=hb[1].min(),hb[1].max()+1;y0,y1=hb[0].min(),hb[0].max()+1
-        hw=x1-x0+10;hh=y1-y0+12
-        helm=blank();helm.alpha_composite(hs.resize((hw,hh),Image.Resampling.LANCZOS),(x0-5,y0-3))
-        headtarget=head_core & (YY<68+hd[1])
-        helm=covered(helm,headtarget)
+        helm=translated(helmet_parts[r],hd)
         sheets['helmet'].alpha_composite(helm,(c*256,r*256))
-        for slot,t in [('pants',pants_target),('boots',opaque['feet']),('shirt',shirt_target)]:
+        for slot,t in anatomy[r,c][0].items():
             target_sheets[slot].paste(Image.fromarray((t*255).astype('uint8')),(c*256,r*256))
     for slot,im in sheets.items():
         p=output/slot;p.mkdir(exist_ok=True);im.save(p/'overlay.png',optimize=True)
@@ -207,6 +218,11 @@ def render(output):
         if slot!='base':im.alpha_composite(sheets[slot])
         for r in range(4):proof.alpha_composite(im.crop((0,r*256,256,(r+1)*256)),(i*256,r*256));draw.text((i*256+6,r*256+6),slot,fill='white')
     proof.save(output/'individual-slots-256.png',optimize=True)
+    preview=Image.new('RGBA',(1024,280),(55,59,70,255));draw=ImageDraw.Draw(preview)
+    for r,name in enumerate(['Front','Left','Right','Back']):
+        preview.alpha_composite(full.crop((0,r*256,256,(r+1)*256)),(r*256,20))
+        draw.text((r*256+104,8),name,fill='white')
+    preview.save(output/'first-set-preview.png',optimize=True)
     return sheets
 
 if __name__=='__main__':

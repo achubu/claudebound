@@ -1,5 +1,7 @@
 # Review of the first cyber set — November 29, 2026
 
+**Resolved in the correction pass:** the findings below describe the earlier commit. Current artwork and checks are covered by [CORRECTIONS.md](CORRECTIONS.md), with new [helmet](after/helmet-motion.png) and [wrist](after/wrist-closeups.png) proofs. `audit.py` now verifies the corrections and rejects the historical missing-helmet reproduction.
+
 Reviewed commit `bc1a43c9f56b5e305ab823e2a6ca9d67e950ca6d`, PR #365. **Hold integration pending art corrections.** The earlier finished-art statement was too strong. This review changes documentation and adds evidence only; it does not fix the overlays or change runtime files.
 
 ## Findings, in priority order

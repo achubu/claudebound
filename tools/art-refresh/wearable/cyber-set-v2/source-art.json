@@ -104,6 +104,10 @@
     "../layered-master/assembled-base/layers/hands.png": {
       "sha256": "a39fca1c7f7a4ce4374b80e25172f4faf8da0104fdeefc711d5088aa40588776",
       "bytes": 76796
+    },
+    "contract.py": {
+      "sha256": "d9d8997b2fd08ca4e31ac76e1df3125c69f1425b976b6066d19d2414ec17c93b",
+      "bytes": 3928
     }
   }
 }

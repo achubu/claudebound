@@ -4,6 +4,7 @@ import shutil,tempfile,unittest
 from PIL import Image
 import numpy as np
 from validate import validate,HERE
+import contract
 
 class Regressions(unittest.TestCase):
     def fixture(self):
@@ -24,8 +25,37 @@ class Regressions(unittest.TestCase):
     def test_numeric_pass_does_not_approve_changed_art(self):
         p=self.fixture();im=Image.open(p/'belt/overlay.png').convert('RGBA');a=np.array(im)
         y,x=np.argwhere(a[:,:,3]==255)[100];im.putpixel((int(x),int(y)),(230,0,230,255));im.save(p/'belt/overlay.png')
-        report=validate(p,write=False)
+        with self.assertRaisesRegex(AssertionError,'Visual review pending'):validate(p,write=False)
+        report=validate(p,write=False,allow_unreviewed=True)
         self.assertFalse(report['visual_review_matches_art'])
         self.assertIn('PENDING',report['visual_review'])
+    def test_rejects_one_pixel_per_frame_helmet(self):
+        p=self.fixture();a=np.array(Image.open(p/'helmet/overlay.png'));sparse=np.zeros_like(a)
+        for r in range(4):
+            for c in range(9):
+                y,x=np.argwhere(a[r*256:(r+1)*256,c*256:(c+1)*256,3]>200)[0];sparse[r*256+y,c*256+x]=a[r*256+y,c*256+x]
+        Image.fromarray(sparse).save(p/'helmet/overlay.png')
+        with self.assertRaisesRegex(AssertionError,'helmet: underlayer leak'):validate(p,write=False)
+    def test_output_mask_cannot_hide_hole(self):
+        p=self.fixture();pose,_,req,_=next(contract.frames());y,x=np.argwhere(req['boots'])[100]
+        im=Image.open(p/'boots/overlay.png').convert('RGBA');im.putpixel((int(x),int(y)),(0,0,0,0));im.save(p/'boots/overlay.png')
+        Image.new('L',(2304,1024)).save(p/'boots-coverage.png')
+        with self.assertRaisesRegex(AssertionError,'boots: underlayer leak'):validate(p,write=False)
+    def test_rejects_helmet_texture_drift(self):
+        p=self.fixture();im=Image.open(p/'helmet/overlay.png').convert('RGBA');x,y=4*256+128,45
+        im.putpixel((x,y),(230,0,230,255));im.save(p/'helmet/overlay.png')
+        with self.assertRaisesRegex(AssertionError,'helmet: size/registration drift'):validate(p,write=False)
+    def test_rejects_detached_helmet_pixel(self):
+        p=self.fixture();im=Image.open(p/'helmet/overlay.png').convert('RGBA');im.putpixel((80,18),(100,100,100,255));im.save(p/'helmet/overlay.png')
+        with self.assertRaisesRegex(AssertionError,'detached outline'):validate(p,write=False)
+    def test_glove_texture_follows_rotated_wrist(self):
+        from build_set import glove_texture
+        source=Image.new('RGBA',(24,40),(50,50,50,255))
+        a=np.array(source);a[3:12,:,:3]=(255,0,0);a[28:37,:,:3]=(0,0,255);source=Image.fromarray(a)
+        yy,xx=np.indices((256,256));theta=np.radians(155);axis=np.array([np.cos(theta),np.sin(theta)]);normal=np.array([axis[1],-axis[0]])
+        along=(xx-128)*axis[0]+(yy-128)*axis[1];across=(xx-128)*normal[0]+(yy-128)*normal[1];mask=(along>=0)&(along<40)&(abs(across)<12)
+        im=np.array(glove_texture(source,mask,[128,128],np.array([128,128])-axis*20));red=(im[:,:,0]>200)&(im[:,:,2]<40);blue=(im[:,:,2]>200)&(im[:,:,0]<40)
+        delta=np.array([xx[blue].mean()-xx[red].mean(),yy[blue].mean()-yy[red].mean()]);delta/=np.linalg.norm(delta)
+        self.assertGreater(float(delta@axis),.99)
 
 if __name__=='__main__':unittest.main()
