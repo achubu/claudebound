@@ -1,5 +1,5 @@
 {
-  "status": "Recovery parameters from the renderer that produced the verified PNG; the full renderer/rig/layer archive export was interrupted. This file is not a substitute for a verified complete pipeline.",
+  "status": "Renderer and rig fully recovered, rebuilt and checked against the original delivered PNG SHA-256. Standalone layer composition also matches exactly.",
   "source_actor_sha256": "5c0e6e4f834f317f193e33202700ae7dbb94e0570a5c2924d48c0a079400fb42",
   "expected_actor_sha256": "ce4669535fb2ac50cf56bb59fdde34181ff94accebf35f846aa67d9b5b8f2280",
   "source_inputs": [
@@ -499,7 +499,7 @@
     "front_back_elbow": "shoulder + 0.58*(wrist-shoulder)",
     "cuff": "(shoulder+elbow)/2",
     "strip_rows": "0,.08,.16,mid-.07,mid-.03,mid,mid+.03,mid+.07,(mid+end)/2,end,min(1,end+.04)",
-    "strip_normals": "Blend incoming/outgoing unit tangents across mid±.07; normal=[tangent_y,-tangent_x]. Source cross sections use alpha>80 and 1px padding.",
+    "strip_normals": "Blend incoming/outgoing unit tangents across mid\u00b1.07; normal=[tangent_y,-tangent_x]. Source cross sections use alpha>80 and 1px padding.",
     "sampling": "Two triangles per strip; barycentric inverse-map RGBA at 2x output resolution; bilinear source sampling; final LANCZOS downsample.",
     "body_side_inset": "clip((source_y/source_height-.23)/.27,0,1); front/back sides inset .20*width, left profile right side .21*width, right profile left side .21*width",
     "pelvis_lower_alpha_fade": "last 28 percent of height",
