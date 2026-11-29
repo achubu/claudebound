@@ -1,0 +1,109 @@
+{
+  "base_sha256": "ce4669535fb2ac50cf56bb59fdde34181ff94accebf35f846aa67d9b5b8f2280",
+  "files": {
+    "foot-calibration.json": {
+      "sha256": "908ad0caf1c4d531fa7eff48b174d29c4c60a44e8fb51823cca1b2a23b6692ee",
+      "bytes": 13518
+    },
+    "palm-template.png": {
+      "sha256": "004f90b48d5fff68455aacdbce690f8350f75d61680575d02ee0a08fce07732a",
+      "bytes": 12780
+    },
+    "sources/belt-atlas.png": {
+      "sha256": "f2169955d9d3655c5d10fd8c381207ce959d3eb3e36b92cbc80ed016856e6b44",
+      "bytes": 118429
+    },
+    "sources/boots-row-0.png": {
+      "sha256": "e56f21dde8246aca7c248cb90c349a1c8dd402d7feaf73671beacfdfd6942328",
+      "bytes": 171884
+    },
+    "sources/boots-row-1.png": {
+      "sha256": "4158d5d0f02a03fd3cfed8dc0c906c0e55cbc9d69a1c7a85d7932279bda6465f",
+      "bytes": 210065
+    },
+    "sources/boots-row-2.png": {
+      "sha256": "9f3eb20d0eac224f282a07cf33a6fe0c2acd49292849e2b0aa23b6cad77fd65c",
+      "bytes": 215496
+    },
+    "sources/boots-row-3.png": {
+      "sha256": "e0d732671c77379e6ee5dee1f0bb3b32086a2c33b5d67fe8c5991538eac99ea9",
+      "bytes": 177824
+    },
+    "sources/chest-atlas.png": {
+      "sha256": "6b13667655f8ce04ba406aaa6eada24cc8ef54c120d6c24972880303b0ae8d5d",
+      "bytes": 287884
+    },
+    "sources/gloves-atlas.png": {
+      "sha256": "eba090b316719e286ae3624c89ca5998bea4aa274907918c559d071322505419",
+      "bytes": 292242
+    },
+    "sources/helmet-atlas.png": {
+      "sha256": "8e676fd1c450f73ba3e6cd6466f6a1e24f957bbb8ba0d2fb22513a20748c5f15",
+      "bytes": 354222
+    },
+    "sources/pants-row-0.png": {
+      "sha256": "ef6234ee7a67766eaeafbb523879364896e4094dfb73dd0534c4642823b08bb7",
+      "bytes": 131066
+    },
+    "sources/pants-row-1.png": {
+      "sha256": "3d754701a438925d4d1f376dcca431977cf5727e04c8e0fcad6993d8f512a24a",
+      "bytes": 126199
+    },
+    "sources/pants-row-2.png": {
+      "sha256": "8ab09e9905b1701365719cefc9ab44429f9940795fe951c029b3246d5ce56b6c",
+      "bytes": 129231
+    },
+    "sources/pants-row-3.png": {
+      "sha256": "d30d40b568d3e996b2ba16faa658a0fbc829a125babc7a67bf7106610ce6678f",
+      "bytes": 133843
+    },
+    "../layered-master/assemble_actor.py": {
+      "sha256": "b879930edc2bbe9a89a50f30d2c4227c6f9d8592cdab163be326c0c86e444d7d",
+      "bytes": 14400
+    },
+    "../layered-master/assembled-base/RENDERER-RECOVERY.json": {
+      "sha256": "4fbb786399ae1473dc7b1b789f7ee4af3ba60fc34769874bc0394625546f7ed3",
+      "bytes": 8440
+    },
+    "../layered-master/assembled-base/rig.json": {
+      "sha256": "f6dd44d0fc5f8d050c7c967f0060d6023b41495e6f0641470e97a7ef2de28994",
+      "bytes": 52261
+    },
+    "../layered-master/sources/torso-turnaround.png": {
+      "sha256": "f4b6f7a62ac901a616805b2313f9626c78ccff19f0aea691fd349c551d9e8648",
+      "bytes": 574733
+    },
+    "../layered-master/assembled-base/layers/feet.png": {
+      "sha256": "28f21a793018f751587c1dafaef08a265b8e230977e7f41f3cff0183436d92a9",
+      "bytes": 143093
+    },
+    "../layered-master/assembled-base/layers/legs.png": {
+      "sha256": "172af1cdeb1ec5fade9d1e9e6fc9db9e91dfee34086ad7c10bb9ab46019b71e3",
+      "bytes": 308202
+    },
+    "../layered-master/assembled-base/layers/hips.png": {
+      "sha256": "6757ebada6e902dd68a00e5612f935ddf45749c47fdbfad9bd2719753d6c266a",
+      "bytes": 40674
+    },
+    "../layered-master/assembled-base/layers/far-arms.png": {
+      "sha256": "5cb7b80ab7291668cdb0acded49c901f4dc2301661e1d6503552a68dcf29592a",
+      "bytes": 78263
+    },
+    "../layered-master/assembled-base/layers/torso.png": {
+      "sha256": "0f1a8dc2d32c8ceb50b9649970c95a89de9fc21586d45b3aaf67ea2fec7e9cb5",
+      "bytes": 248975
+    },
+    "../layered-master/assembled-base/layers/near-arms.png": {
+      "sha256": "af45216daa8485ab9d6c49b38fe19764a61e0df1c920b14e4868795d954b9496",
+      "bytes": 213111
+    },
+    "../layered-master/assembled-base/layers/head.png": {
+      "sha256": "619a543b48cb801b84ccdaa5740cd226f2f291242ddb26bf8b353899f5c9eefb",
+      "bytes": 139925
+    },
+    "../layered-master/assembled-base/layers/hands.png": {
+      "sha256": "a39fca1c7f7a4ce4374b80e25172f4faf8da0104fdeefc711d5088aa40588776",
+      "bytes": 76796
+    }
+  }
+}
