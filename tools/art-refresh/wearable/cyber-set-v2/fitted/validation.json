@@ -1,8 +1,18 @@
 {
-  "base_sha256": "ce4669535fb2ac50cf56bb59fdde34181ff94accebf35f846aa67d9b5b8f2280",
+  "base_sha256": "c1b1dbc025480b4b4c4c5d16be8739f8e65657d9b65557fdc69c9d778ac1f813",
+  "source_base_sha256": "ce4669535fb2ac50cf56bb59fdde34181ff94accebf35f846aa67d9b5b8f2280",
+  "base_cleanup": {
+    "detached_core_pixels_removed": 48,
+    "head_fringe_pixels_removed": 14663,
+    "protected_pixel_changes": 0,
+    "source_base_sha256": "ce4669535fb2ac50cf56bb59fdde34181ff94accebf35f846aa67d9b5b8f2280",
+    "base_sha256": "c1b1dbc025480b4b4c4c5d16be8739f8e65657d9b65557fdc69c9d778ac1f813"
+  },
   "frames": 36,
   "slots": 6,
   "equipment_combinations_checked": 64,
+  "composite_frame_checks": 2304,
+  "unprotected_composite_stray_pixels": 0,
   "coverage_source": "Pinned base planes, palm matte and rig; no fitted masks trusted",
   "required_pixels": {
     "pants": 121501,
@@ -180,7 +190,10 @@
     "Fixed per-view helmet size and position; zero detached helmet components",
     "Wrist-local glove fitting preserves original exposed fingers",
     "Coverage from pinned anatomy; gear contact checks inspect overlays",
-    "No runtime integration or live publication"
+    "No runtime integration or live publication",
+    "Unprotected source head fringe removed in prepared render base; all protected identity and opaque body pixels unchanged",
+    "Complete-character checks cover 2304 equipment/frame combinations",
+    "Neck joins reviewed on pale background; original protected facial antialiasing retained"
   ],
   "handoff_ready": true,
   "game_tested": false,

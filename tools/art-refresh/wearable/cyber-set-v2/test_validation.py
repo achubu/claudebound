@@ -57,5 +57,27 @@ class Regressions(unittest.TestCase):
         im=np.array(glove_texture(source,mask,[128,128],np.array([128,128])-axis*20));red=(im[:,:,0]>200)&(im[:,:,2]<40);blue=(im[:,:,2]>200)&(im[:,:,0]<40)
         delta=np.array([xx[blue].mean()-xx[red].mean(),yy[blue].mean()-yy[red].mean()]);delta/=np.linalg.norm(delta)
         self.assertGreater(float(delta@axis),.99)
+    def test_render_base_cleanup_preserves_identity_and_body(self):
+        from base_cleanup import prepared,load_base,SOURCE,MASTER,BASE_HASH
+        import hashlib
+        source=np.array(Image.open(SOURCE).convert('RGBA'));clean=np.array(load_base())
+        identity=np.array(Image.open(MASTER/'identity-lock-mask.png'))>128
+        self.assertTrue(np.array_equal(source[identity],clean[identity]))
+        body=np.zeros(source.shape[:2],bool)
+        for n in ['feet','legs','hips','torso','near-arms','far-arms','hands']:
+            body|=np.array(Image.open(MASTER/'layers'/f'{n}.png'))[:,:,3]>128
+        self.assertTrue(np.array_equal(source[body],clean[body]))
+        data,mask,report=prepared();self.assertFalse((mask&identity).any());self.assertEqual(report['detached_core_pixels_removed'],48)
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/'clean.png';p.write_bytes(data)
+            self.assertEqual(hashlib.sha256(data).hexdigest(),BASE_HASH)
+            self.assertTrue(np.array_equal(np.array(load_base(p)),clean))
+    def test_rejects_faint_stray_in_whole_character(self):
+        p=self.fixture();im=Image.open(p/'shirt/overlay.png').convert('RGBA');im.putpixel((85,30),(80,80,80,64));im.save(p/'shirt/overlay.png')
+        with self.assertRaisesRegex(AssertionError,'Composite: unprotected detached pixels'):validate(p,write=False)
+    def test_rejects_changed_render_base(self):
+        from base_cleanup import prepared
+        p=self.fixture();(p/'hero-base.png').write_bytes(prepared()[0]);im=Image.open(p/'hero-base.png').convert('RGBA');im.putpixel((128,55),(255,0,0,255));im.save(p/'hero-base.png')
+        with self.assertRaisesRegex(AssertionError,'Generated runtime base mismatch'):validate(p,write=False)
 
 if __name__=='__main__':unittest.main()

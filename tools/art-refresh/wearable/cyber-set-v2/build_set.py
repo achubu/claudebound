@@ -6,6 +6,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy.ndimage import binary_dilation, distance_transform_edt, label, map_coordinates
 import contract
+from base_cleanup import load_base,write_base,BASE_HASH as RENDER_BASE_HASH
 
 HERE = Path(__file__).resolve().parent
 MASTER = HERE.parent / 'layered-master'
@@ -99,7 +100,8 @@ def render(output):
     output.mkdir(parents=True,exist_ok=True)
     rig = json.loads((BASE/'rig.json').read_text())
     fm = json.loads((HERE/'foot-calibration.json').read_text())
-    base = Image.open(BASE/'hero-underlayer.png').convert('RGBA')
+    base = load_base()
+    write_base(output)
     planes = {n:Image.open(BASE/'layers'/f'{n}.png').convert('RGBA') for n in ['feet','legs','hips','far-arms','torso','near-arms','head','hands']}
     chest = [[p] for p in parts('chest',1,4)[0]]
     oldshirt = [[p] for p in actor.cells(MASTER/'sources/torso-turnaround.png',1,4)[0]]
@@ -195,7 +197,7 @@ def render(output):
             target_sheets[slot].paste(Image.fromarray((t*255).astype('uint8')),(c*256,r*256))
     for slot,im in sheets.items():
         p=output/slot;p.mkdir(exist_ok=True);im.save(p/'overlay.png',optimize=True)
-        (p/'manifest.json').write_text(json.dumps({'look':'cyber-set-v2-'+slot,'slot':slot,'items':ITEMS[slot],'base_sha256':BASE_HASH,'cleaned':False,'integration':'layered-base-v2; do not import against legacy actor'},indent=2)+'\n')
+        (p/'manifest.json').write_text(json.dumps({'look':'cyber-set-v2-'+slot,'slot':slot,'items':ITEMS[slot],'base_sha256':RENDER_BASE_HASH,'source_base_sha256':BASE_HASH,'cleaned':False,'integration':'layered-base-v2; use generated hero-base.png, no legacy patches'},indent=2)+'\n')
         Image.alpha_composite(base,im).resize((756,336),Image.Resampling.LANCZOS).save(p/'review-84.png',optimize=True)
     for slot,im in target_sheets.items():im.save(output/f'{slot}-coverage.png',optimize=True)
     hand_masks.save(output/'glove-domain.png',optimize=True)

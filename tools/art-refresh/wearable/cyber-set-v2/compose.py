@@ -3,19 +3,16 @@
 from pathlib import Path
 import argparse, hashlib
 from PIL import Image
+from base_cleanup import BASE_HASH,load_base
 
 HERE=Path(__file__).resolve().parent
 BASE=HERE.parent/'layered-master/assembled-base/hero-underlayer.png'
-BASE_HASH='ce4669535fb2ac50cf56bb59fdde34181ff94accebf35f846aa67d9b5b8f2280'
 ORDER=['pants','boots','shirt','belt','gloves','helmet']
 
 def compose(fitted, slots, base=BASE):
-    base=Path(base)
-    if hashlib.sha256(base.read_bytes()).hexdigest()!=BASE_HASH:
-        raise ValueError('Wrong hero base: legacy equipment patches are incompatible')
     unknown=set(slots)-set(ORDER)
     if unknown:raise ValueError(f'Unknown slots: {sorted(unknown)}')
-    im=Image.open(base).convert('RGBA')
+    im=load_base(base)
     for slot in ORDER:
         if slot in slots:
             overlay=Image.open(Path(fitted)/slot/'overlay.png').convert('RGBA')

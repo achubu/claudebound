@@ -1,5 +1,7 @@
 # Corrected gear handoff — November 29, 2026
 
+**Follow-up recheck:** the armor corrections below still pass. Inherited source-base fringe was subsequently cleaned in the render base, with protected identity unchanged. Use [RECHECK.md](RECHECK.md) for the current base hash and final integration instructions; do not load the unprepared source PNG directly in-game.
+
 All four findings in the earlier review have been addressed. The six overlays are ready for Claude's isolated integration test against the exact new base specified in the parent README. This is local art approval; no runtime integration or live publication occurred.
 
 | Finding | Correction | Evidence |

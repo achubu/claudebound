@@ -1,6 +1,6 @@
 {
   "status": "approved-for-integration-fixture",
-  "base_sha256": "ce4669535fb2ac50cf56bb59fdde34181ff94accebf35f846aa67d9b5b8f2280",
+  "base_sha256": "c1b1dbc025480b4b4c4c5d16be8739f8e65657d9b65557fdc69c9d778ac1f813",
   "overlay_sha256": {
     "pants": "9cd63bc96ef8e5a7d3c9c04dc3e6d6c5edfaec0ee067f20e255a6c1dec9818b4",
     "boots": "4d77c92c8f2dd907dc2cad40b81c9278083ff0e1cfcea967252f3617c3c759b9",
@@ -16,7 +16,11 @@
     "Fixed per-view helmet size and position; zero detached helmet components",
     "Wrist-local glove fitting preserves original exposed fingers",
     "Coverage from pinned anatomy; gear contact checks inspect overlays",
-    "No runtime integration or live publication"
+    "No runtime integration or live publication",
+    "Unprotected source head fringe removed in prepared render base; all protected identity and opaque body pixels unchanged",
+    "Complete-character checks cover 2304 equipment/frame combinations",
+    "Neck joins reviewed on pale background; original protected facial antialiasing retained"
   ],
-  "game_tested": false
+  "game_tested": false,
+  "source_base_sha256": "ce4669535fb2ac50cf56bb59fdde34181ff94accebf35f846aa67d9b5b8f2280"
 }
