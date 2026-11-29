@@ -1,0 +1,23 @@
+# New assembled hero underlayer
+
+Finished 36-frame artwork: [hero-underlayer.png](hero-underlayer.png). Four rows (down, left, right, up), nine 256px cells each (idle then eight walking frames), 2304×1024 RGBA. The new body is bald and barefoot, with no belt, pouch, watch or Aetherlink. Original facial features, retained finger pixels and neck attachments stay at their original coordinates.
+
+## Validation completed before handoff
+
+All 36 frames reviewed at 256px and 84px. The independent validator checked 1,827 centreline samples across sleeve, elbow, wrist and ankle joins, with zero missing samples. Separate eye/nose/mouth rectangles and the raw identity/neck/finger matte had zero original-RGBA differences. No cyan device-core pixels remained in the bare-arm region. Details: [validation.json](validation.json).
+
+Precision scope: protected original features and positions are exact. The scalp/forehead/temples exposed by removing hair, accessory-covered wrist areas and body clothing are new art. This is not a claim every original face-skin pixel or every body silhouette is unchanged.
+
+## Claude integration
+
+This is a base replacement for an isolated integration fixture, not a wearable overlay. Runtime files, source actor assets, movement code and round numbers have not changed. Claude owns integration and live testing; Codex owns further art and gear refitting.
+
+Legacy clear/default-cloth patches target the previous base and can bring old belt/pouch/device pixels back. They require deliberate refitting/calibration for this new actor. Existing armor is not certified to fit the changed body until reviewed. The Aetherlink remains an optional future layer on anatomical LEFT arm only. The original actor stays available in assets for fallback/comparison.
+
+New torso and modular trouser source art are saved in ../sources/. The five earlier source atlases remain there too. They were generated with the built-in image tool and assembled on the original actor grid; generated faces/hands were not accepted as substitutes for protected original features.
+
+The workspace disconnected during the larger authoring-layer archive upload. That archive, the generated joint-data export and animated proof files have NOT been confirmed saved in this handoff. The flattened finished PNG and its two new source images are confirmed Git objects and are preserved here. Do not treat the source-archive/pipeline packaging as complete until recovered. No failed prototype is supplied as a replacement.
+
+Original hero SHA-256: 5c0e6e4f834f317f193e33202700ae7dbb94e0570a5c2924d48c0a079400fb42
+
+Finished PNG SHA-256: ce4669535fb2ac50cf56bb59fdde34181ff94accebf35f846aa67d9b5b8f2280

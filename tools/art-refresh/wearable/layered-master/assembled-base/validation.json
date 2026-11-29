@@ -1,0 +1,15 @@
+{
+  "grid": [
+    2304,
+    1024
+  ],
+  "frames": 36,
+  "locked_identity_rgba_changed_pixels": 0,
+  "independent_eye_nose_mouth_patch_failures": [],
+  "joint_centreline_samples": 1827,
+  "joint_gap_samples": [],
+  "old_cyan_device_core_pixels": 0,
+  "actor_sha256": "ce4669535fb2ac50cf56bb59fdde34181ff94accebf35f846aa67d9b5b8f2280",
+  "art_review": "36 frames reviewed at 256 and 84; integration testing remains Claude-owned",
+  "scope": "Eyes/nose/mouth patches and identity matte are exact original RGBA. New scalp/forehead/temples and body art are not pixel-identical to the old flattened actor."
+}
