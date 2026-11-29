@@ -66,6 +66,9 @@ class Regressions(unittest.TestCase):
         body=np.zeros(source.shape[:2],bool)
         for n in ['feet','legs','hips','torso','near-arms','far-arms','hands']:
             body|=np.array(Image.open(MASTER/'layers'/f'{n}.png'))[:,:,3]>128
+        from ground import REFERENCE
+        for f in REFERENCE['frames']:
+            r,c=f['row'],f['frame'];body[r*256+int(f['ankle_hinge_y'])+1:(r+1)*256,c*256:(c+1)*256]=False
         self.assertTrue(np.array_equal(source[body],clean[body]))
         data,mask,report=prepared();self.assertFalse((mask&identity).any());self.assertEqual(report['detached_core_pixels_removed'],48)
         with tempfile.TemporaryDirectory() as t:
@@ -79,5 +82,12 @@ class Regressions(unittest.TestCase):
         from base_cleanup import prepared
         p=self.fixture();(p/'hero-base.png').write_bytes(prepared()[0]);im=Image.open(p/'hero-base.png').convert('RGBA');im.putpixel((128,55),(255,0,0,255));im.save(p/'hero-base.png')
         with self.assertRaisesRegex(AssertionError,'Generated runtime base mismatch'):validate(p,write=False)
+    def test_original_ground_contacts_and_ankle_hinges(self):
+        from ground import REFERENCE,warp_cell
+        from base_cleanup import load_base
+        im=load_base()
+        for f in REFERENCE['frames']:
+            r,c=f['row'],f['frame'];a=np.array(im.crop((c*256,r*256,(c+1)*256,(r+1)*256)));self.assertEqual(int(np.where(a[:,:,3]>128)[0].max()),f['original_ground_y'])
+        sample=Image.new('RGBA',(256,256),(10,20,30,255));a=np.array(warp_cell(sample,0,2));hinge=int(REFERENCE['frames'][2]['ankle_hinge_y']);self.assertTrue(np.array_equal(a[:hinge+1],np.array(sample)[:hinge+1]))
 
 if __name__=='__main__':unittest.main()

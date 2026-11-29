@@ -1,28 +1,30 @@
 {
-  "base_sha256": "c1b1dbc025480b4b4c4c5d16be8739f8e65657d9b65557fdc69c9d778ac1f813",
+  "base_sha256": "ce827c98945cea40762e4d17863ba8c8f936e471d78a60d8bf59ffeb487a0480",
   "source_base_sha256": "ce4669535fb2ac50cf56bb59fdde34181ff94accebf35f846aa67d9b5b8f2280",
   "base_cleanup": {
     "detached_core_pixels_removed": 48,
     "head_fringe_pixels_removed": 14663,
     "protected_pixel_changes": 0,
+    "ground_adjusted_frames": 17,
     "source_base_sha256": "ce4669535fb2ac50cf56bb59fdde34181ff94accebf35f846aa67d9b5b8f2280",
-    "base_sha256": "c1b1dbc025480b4b4c4c5d16be8739f8e65657d9b65557fdc69c9d778ac1f813"
+    "base_sha256": "ce827c98945cea40762e4d17863ba8c8f936e471d78a60d8bf59ffeb487a0480"
   },
   "frames": 36,
   "slots": 6,
   "equipment_combinations_checked": 64,
   "composite_frame_checks": 2304,
   "unprotected_composite_stray_pixels": 0,
+  "maximum_ground_difference_px": 0,
   "coverage_source": "Pinned base planes, palm matte and rig; no fitted masks trusted",
   "required_pixels": {
-    "pants": 121501,
-    "boots": 37666,
+    "pants": 121503,
+    "boots": 38121,
     "shirt": 83796,
     "belt": 7845,
     "gloves": 9177,
     "helmet": 53578
   },
-  "gear_joint_contact_pixels_checked": 9922,
+  "gear_joint_contact_pixels_checked": 9923,
   "helmet_dimensions_by_row": {
     "0": [
       [
@@ -191,15 +193,19 @@
     "Wrist-local glove fitting preserves original exposed fingers",
     "Coverage from pinned anatomy; gear contact checks inspect overlays",
     "No runtime integration or live publication",
-    "Unprotected source head fringe removed in prepared render base; all protected identity and opaque body pixels unchanged",
+    "Unprotected source head fringe removed in prepared render base; all protected identity and body pixels above ankle hinges unchanged; foot contact corrected",
     "Complete-character checks cover 2304 equipment/frame combinations",
-    "Neck joins reviewed on pale background; original protected facial antialiasing retained"
+    "Neck joins reviewed on pale background; original protected facial antialiasing retained",
+    "Original sprite comparison: exact protected features/hands, corrected per-frame foot contacts",
+    "Shirt garment-volume difference recorded explicitly; no full anatomical-proportion certification"
   ],
   "handoff_ready": true,
+  "release_scope": "isolated integration fixture; garment-volume differences are recorded in proportions.json",
+  "anatomical_proportions_certified": false,
   "game_tested": false,
   "overlay_sha256": {
-    "pants": "9cd63bc96ef8e5a7d3c9c04dc3e6d6c5edfaec0ee067f20e255a6c1dec9818b4",
-    "boots": "4d77c92c8f2dd907dc2cad40b81c9278083ff0e1cfcea967252f3617c3c759b9",
+    "pants": "dfe466009da9414952fb488499731b9955774e6feaf1b7c194ddbc7821ad4561",
+    "boots": "412d90ab4dd4766bcbe9024d39b775337df70bb6a8406ef20c9e4e264bab8038",
     "shirt": "44396c17a4f14cc4275f08f1c14b01769437ed2d2bfa8bd4aaf03d61f9619e81",
     "belt": "a0824d3b08f18a0f4248fe954d5877d842b9d899f7c6e53784b29462884d5dfa",
     "gloves": "4666f384b55ff5a60a2a8749cd0c369744d82b9c89a507fe6e6739cba22e86c3",

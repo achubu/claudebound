@@ -9,16 +9,19 @@ HERE=Path(__file__).resolve().parent
 BASE=HERE.parent/'layered-master/assembled-base/hero-underlayer.png'
 ORDER=['pants','boots','shirt','belt','gloves','helmet']
 
-def compose(fitted, slots, base=BASE):
+def compose_loaded(base_image,overlay_images,slots):
     unknown=set(slots)-set(ORDER)
     if unknown:raise ValueError(f'Unknown slots: {sorted(unknown)}')
-    im=load_base(base)
+    im=base_image.copy()
     for slot in ORDER:
         if slot in slots:
-            overlay=Image.open(Path(fitted)/slot/'overlay.png').convert('RGBA')
+            overlay=overlay_images[slot]
             if overlay.size!=im.size:raise ValueError('Overlay grid differs from base')
             im.alpha_composite(overlay)
     return im
+
+def compose(fitted,slots,base=BASE):
+    return compose_loaded(load_base(base),{s:Image.open(Path(fitted)/s/'overlay.png').convert('RGBA')for s in ORDER if s in slots},slots)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)

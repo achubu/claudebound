@@ -4,6 +4,7 @@ import json
 import numpy as np
 from PIL import Image
 from scipy.ndimage import label
+from ground import warp_cell,REFERENCE
 
 HERE=Path(__file__).resolve().parent
 BASE=HERE.parent/'layered-master/assembled-base'
@@ -60,7 +61,8 @@ def required(pose,layers,template):
     palms=palm_regions(pose,hand,template)
     gloves=np.zeros((256,256),bool)
     for _,_,m in palms:gloves|=m
-    return {'pants':pants,'boots':a['feet'],'shirt':shirt,'belt':belt,'gloves':gloves,'helmet':helm},palms
+    feet=a['feet']&(YY<=REFERENCE['frames'][r*9+pose['frame']]['original_ground_y'])
+    return {'pants':pants,'boots':feet,'shirt':shirt,'belt':belt,'gloves':gloves,'helmet':helm},palms
 
 def frames():
     rig=json.loads((BASE/'rig.json').read_text())['frames']
@@ -68,6 +70,6 @@ def frames():
     template=Image.open(HERE/'palm-template.png').convert('RGBA')
     for pose in rig:
         r,c=pose['row'],pose['frame'];box=(c*256,r*256,(c+1)*256,(r+1)*256)
-        layers={n:np.array(im.crop(box)) for n,im in planes.items()}
+        layers={n:np.array(warp_cell(im.crop(box),r,c)) for n,im in planes.items()}
         req,palms=required(pose,layers,np.array(template.crop(box)))
         yield pose,layers,req,palms

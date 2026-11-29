@@ -10,7 +10,7 @@ HERE=Path(__file__).resolve().parent
 MASTER=HERE.parent/'layered-master/assembled-base'
 SOURCE=MASTER/'hero-underlayer.png'
 SOURCE_HASH='ce4669535fb2ac50cf56bb59fdde34181ff94accebf35f846aa67d9b5b8f2280'
-BASE_HASH='c1b1dbc025480b4b4c4c5d16be8739f8e65657d9b65557fdc69c9d778ac1f813'
+BASE_HASH='ce827c98945cea40762e4d17863ba8c8f936e471d78a60d8bf59ffeb487a0480'
 
 def clean_pixels(source,head,identity):
     result=source.copy();mask=np.zeros(source.shape[:2],bool);cores=0
@@ -37,6 +37,10 @@ def prepared():
     head=np.array(Image.open(MASTER/'layers/head.png').convert('RGBA'))
     identity=np.array(Image.open(MASTER/'identity-lock-mask.png'))>128
     cleaned,mask,report=clean_pixels(source,head,identity)
+    from ground import warp_sheet,REFERENCE
+    cleaned=np.array(warp_sheet(Image.fromarray(cleaned)))
+    if not np.array_equal(cleaned[identity],source[identity]):raise AssertionError('Ground preparation changed identity')
+    report['ground_adjusted_frames']=sum(f['original_ground_y']!=f['source_ground_y']for f in REFERENCE['frames'])
     f=io.BytesIO();Image.fromarray(cleaned).save(f,format='PNG',optimize=True)
     report.update({'source_base_sha256':SOURCE_HASH,'base_sha256':hashlib.sha256(f.getvalue()).hexdigest()})
     return f.getvalue(),mask,report

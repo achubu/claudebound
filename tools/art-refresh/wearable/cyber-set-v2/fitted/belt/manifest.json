@@ -6,7 +6,7 @@
     "stormglassBelt",
     "hourglassBelt"
   ],
-  "base_sha256": "c1b1dbc025480b4b4c4c5d16be8739f8e65657d9b65557fdc69c9d778ac1f813",
+  "base_sha256": "ce827c98945cea40762e4d17863ba8c8f936e471d78a60d8bf59ffeb487a0480",
   "source_base_sha256": "ce4669535fb2ac50cf56bb59fdde34181ff94accebf35f846aa67d9b5b8f2280",
   "cleaned": false,
   "integration": "layered-base-v2; use generated hero-base.png, no legacy patches"

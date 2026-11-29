@@ -1,0 +1,3855 @@
+{
+  "reference_sha256": "5c0e6e4f834f317f193e33202700ae7dbb94e0570a5c2924d48c0a079400fb42",
+  "base_sha256": "ce827c98945cea40762e4d17863ba8c8f936e471d78a60d8bf59ffeb487a0480",
+  "overlay_sha256": {
+    "pants": "dfe466009da9414952fb488499731b9955774e6feaf1b7c194ddbc7821ad4561",
+    "boots": "412d90ab4dd4766bcbe9024d39b775337df70bb6a8406ef20c9e4e264bab8038",
+    "shirt": "44396c17a4f14cc4275f08f1c14b01769437ed2d2bfa8bd4aaf03d61f9619e81",
+    "belt": "a0824d3b08f18a0f4248fe954d5877d842b9d899f7c6e53784b29462884d5dfa",
+    "gloves": "4666f384b55ff5a60a2a8749cd0c369744d82b9c89a507fe6e6739cba22e86c3",
+    "helmet": "c064eeb7759fef4eab37dfb17aeae0ea8a1866441310f5d1532fbf2cada73e20"
+  },
+  "frames": [
+    {
+      "row": 0,
+      "frame": 0,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 80,
+          "base_px": 65,
+          "change_percent": -18.8
+        },
+        "upper_chest": {
+          "original_px": 87,
+          "base_px": 63,
+          "change_percent": -27.6
+        },
+        "lower_chest": {
+          "original_px": 67,
+          "base_px": 33,
+          "change_percent": -50.7
+        },
+        "waist": {
+          "original_px": 48,
+          "base_px": 37,
+          "change_percent": -22.9
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                114.432,
+                160.89600000000002
+              ],
+              "original_cloth_width": 22,
+              "base_cloth_width": 18
+            },
+            "calf": {
+              "position": [
+                109.75999999999999,
+                205.28
+              ],
+              "original_cloth_width": 16,
+              "base_cloth_width": 13
+            }
+          }
+        },
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                142.392,
+                161.09199999999998
+              ],
+              "original_cloth_width": 10,
+              "base_cloth_width": 18
+            },
+            "calf": {
+              "position": [
+                143.56,
+                206.06
+              ],
+              "original_cloth_width": 17,
+              "base_cloth_width": 12
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            94.15393381739187,
+            135.71480236215626
+          ],
+          "original_visible_skin_width": 12,
+          "base_visible_skin_width": 12,
+          "occluded_hand": false
+        },
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            159.85242259655172,
+            137.28755845463098
+          ],
+          "original_visible_skin_width": 1,
+          "base_visible_skin_width": 12,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        80,
+        17,
+        179,
+        248
+      ],
+      "opaque_bounds_base": [
+        81,
+        23,
+        175,
+        248
+      ]
+    },
+    {
+      "row": 0,
+      "frame": 1,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 246,
+      "ground_y_base": 246,
+      "ground_y_equipped": 246,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 85,
+          "base_px": 66,
+          "change_percent": -22.4
+        },
+        "upper_chest": {
+          "original_px": 85,
+          "base_px": 60,
+          "change_percent": -29.4
+        },
+        "lower_chest": {
+          "original_px": 51,
+          "base_px": 38,
+          "change_percent": -25.5
+        },
+        "waist": {
+          "original_px": 49,
+          "base_px": 43,
+          "change_percent": -12.2
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                114.36667534389215,
+                153.368
+              ],
+              "original_cloth_width": 15,
+              "base_cloth_width": 21
+            },
+            "calf": {
+              "position": [
+                115.55307036773168,
+                187.24
+              ],
+              "original_cloth_width": 10,
+              "base_cloth_width": 10
+            }
+          }
+        },
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                138.99467534389214,
+                158.268
+              ],
+              "original_cloth_width": 21,
+              "base_cloth_width": 20
+            },
+            "calf": {
+              "position": [
+                136.09307036773168,
+                206.74
+              ],
+              "original_cloth_width": 19,
+              "base_cloth_width": 13
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            95.36950941662107,
+            125.2457083785323
+          ],
+          "original_visible_skin_width": 15,
+          "base_visible_skin_width": 9,
+          "occluded_hand": false
+        },
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            160.5326821757526,
+            127.14153508001023
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 11,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        79,
+        18,
+        179,
+        247
+      ],
+      "opaque_bounds_base": [
+        82,
+        23,
+        177,
+        247
+      ]
+    },
+    {
+      "row": 0,
+      "frame": 2,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 246,
+      "ground_y_base": 246,
+      "ground_y_equipped": 246,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 85,
+          "base_px": 66,
+          "change_percent": -22.4
+        },
+        "upper_chest": {
+          "original_px": 88,
+          "base_px": 61,
+          "change_percent": -30.7
+        },
+        "lower_chest": {
+          "original_px": 49,
+          "base_px": 37,
+          "change_percent": -24.5
+        },
+        "waist": {
+          "original_px": 49,
+          "base_px": 41,
+          "change_percent": -16.3
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                116.2943309859155,
+                152.78
+              ],
+              "original_cloth_width": 17,
+              "base_cloth_width": 21
+            },
+            "calf": {
+              "position": [
+                117.53327464788732,
+                184.9
+              ],
+              "original_cloth_width": 11,
+              "base_cloth_width": 9
+            }
+          }
+        },
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                140.5303309859155,
+                158.072
+              ],
+              "original_cloth_width": 19,
+              "base_cloth_width": 20
+            },
+            "calf": {
+              "position": [
+                136.51327464788733,
+                205.96
+              ],
+              "original_cloth_width": 19,
+              "base_cloth_width": 12
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            94.85155374352931,
+            128.87808964395396
+          ],
+          "original_visible_skin_width": 14,
+          "base_visible_skin_width": 10,
+          "occluded_hand": false
+        },
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            162.21939052617495,
+            126.65859100711293
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 11,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        78,
+        16,
+        180,
+        247
+      ],
+      "opaque_bounds_base": [
+        80,
+        21,
+        178,
+        247
+      ]
+    },
+    {
+      "row": 0,
+      "frame": 3,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 246,
+      "ground_y_base": 246,
+      "ground_y_equipped": 246,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 82,
+          "base_px": 66,
+          "change_percent": -19.5
+        },
+        "upper_chest": {
+          "original_px": 87,
+          "base_px": 56,
+          "change_percent": -35.6
+        },
+        "lower_chest": {
+          "original_px": 47,
+          "base_px": 31,
+          "change_percent": -34.0
+        },
+        "waist": {
+          "original_px": 46,
+          "base_px": 34,
+          "change_percent": -26.1
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                139.85749252437702,
+                147.78
+              ],
+              "original_cloth_width": 12,
+              "base_cloth_width": 22
+            },
+            "calf": {
+              "position": [
+                139.9610054171181,
+                179.9
+              ],
+              "original_cloth_width": 13,
+              "base_cloth_width": 8
+            }
+          }
+        },
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                114.64149252437703,
+                153.66
+              ],
+              "original_cloth_width": 20,
+              "base_cloth_width": 19
+            },
+            "calf": {
+              "position": [
+                117.08100541711809,
+                203.3
+              ],
+              "original_cloth_width": 18,
+              "base_cloth_width": 14
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            100.89281555678107,
+            123.04839338974539
+          ],
+          "original_visible_skin_width": 11,
+          "base_visible_skin_width": 8,
+          "occluded_hand": false
+        },
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            156.52313040907205,
+            128.81345505617224
+          ],
+          "original_visible_skin_width": 1,
+          "base_visible_skin_width": 11,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        80,
+        18,
+        176,
+        247
+      ],
+      "opaque_bounds_base": [
+        88,
+        23,
+        171,
+        247
+      ]
+    },
+    {
+      "row": 0,
+      "frame": 4,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 85,
+          "base_px": 66,
+          "change_percent": -22.4
+        },
+        "upper_chest": {
+          "original_px": 83,
+          "base_px": 57,
+          "change_percent": -31.3
+        },
+        "lower_chest": {
+          "original_px": 52,
+          "base_px": 37,
+          "change_percent": -28.8
+        },
+        "waist": {
+          "original_px": 49,
+          "base_px": 39,
+          "change_percent": -20.4
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                138.09131987480438,
+                151.132
+              ],
+              "original_cloth_width": 22,
+              "base_cloth_width": 17
+            },
+            "calf": {
+              "position": [
+                135.11951538862806,
+                190.26
+              ],
+              "original_cloth_width": 23,
+              "base_cloth_width": 11
+            }
+          }
+        },
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                114.05131987480438,
+                151.72
+              ],
+              "original_cloth_width": 16,
+              "base_cloth_width": 17
+            },
+            "calf": {
+              "position": [
+                116.91951538862807,
+                192.6
+              ],
+              "original_cloth_width": 13,
+              "base_cloth_width": 11
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            99.41762492252532,
+            119.38165876104358
+          ],
+          "original_visible_skin_width": 12,
+          "base_visible_skin_width": 7,
+          "occluded_hand": false
+        },
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            161.82761850787983,
+            122.79324485662005
+          ],
+          "original_visible_skin_width": 1,
+          "base_visible_skin_width": 10,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        77,
+        19,
+        180,
+        248
+      ],
+      "opaque_bounds_base": [
+        85,
+        24,
+        179,
+        248
+      ]
+    },
+    {
+      "row": 0,
+      "frame": 5,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 83,
+          "base_px": 66,
+          "change_percent": -20.5
+        },
+        "upper_chest": {
+          "original_px": 81,
+          "base_px": 55,
+          "change_percent": -32.1
+        },
+        "lower_chest": {
+          "original_px": 50,
+          "base_px": 37,
+          "change_percent": -26.0
+        },
+        "waist": {
+          "original_px": 47,
+          "base_px": 38,
+          "change_percent": -19.1
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                139.336760947005,
+                149.388
+              ],
+              "original_cloth_width": 5,
+              "base_cloth_width": 19
+            },
+            "calf": {
+              "position": [
+                135.4603077218173,
+                180.34
+              ],
+              "original_cloth_width": 5,
+              "base_cloth_width": 8
+            }
+          }
+        },
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                114.70876094700498,
+                155.26800000000003
+              ],
+              "original_cloth_width": 23,
+              "base_cloth_width": 19
+            },
+            "calf": {
+              "position": [
+                114.92030772181728,
+                203.74
+              ],
+              "original_cloth_width": 19,
+              "base_cloth_width": 13
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            91.64235741197739,
+            118.38324992961674
+          ],
+          "original_visible_skin_width": 9,
+          "base_visible_skin_width": 9,
+          "occluded_hand": false
+        },
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            156.90278155714253,
+            129.38940350903266
+          ],
+          "original_visible_skin_width": 1,
+          "base_visible_skin_width": 10,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        78,
+        19,
+        178,
+        248
+      ],
+      "opaque_bounds_base": [
+        79,
+        24,
+        173,
+        248
+      ]
+    },
+    {
+      "row": 0,
+      "frame": 6,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 246,
+      "ground_y_base": 246,
+      "ground_y_equipped": 246,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 84,
+          "base_px": 66,
+          "change_percent": -21.4
+        },
+        "upper_chest": {
+          "original_px": 82,
+          "base_px": 57,
+          "change_percent": -30.5
+        },
+        "lower_chest": {
+          "original_px": 49,
+          "base_px": 38,
+          "change_percent": -22.4
+        },
+        "waist": {
+          "original_px": 48,
+          "base_px": 40,
+          "change_percent": -16.7
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                115.10001317215031,
+                150.56400000000002
+              ],
+              "original_cloth_width": 16,
+              "base_cloth_width": 15
+            },
+            "calf": {
+              "position": [
+                117.93283942521526,
+                185.02
+              ],
+              "original_cloth_width": 11,
+              "base_cloth_width": 10
+            }
+          }
+        },
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                139.9240131721503,
+                155.26800000000003
+              ],
+              "original_cloth_width": 23,
+              "base_cloth_width": 20
+            },
+            "calf": {
+              "position": [
+                139.25283942521526,
+                203.74
+              ],
+              "original_cloth_width": 19,
+              "base_cloth_width": 13
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            98.14671327635534,
+            122.5791028613093
+          ],
+          "original_visible_skin_width": 14,
+          "base_visible_skin_width": 9,
+          "occluded_hand": false
+        },
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            160.5564679199567,
+            122.47623532073507
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 10,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        79,
+        19,
+        178,
+        247
+      ],
+      "opaque_bounds_base": [
+        83,
+        24,
+        176,
+        247
+      ]
+    },
+    {
+      "row": 0,
+      "frame": 7,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 77,
+          "base_px": 66,
+          "change_percent": -14.3
+        },
+        "upper_chest": {
+          "original_px": 81,
+          "base_px": 58,
+          "change_percent": -28.4
+        },
+        "lower_chest": {
+          "original_px": 54,
+          "base_px": 35,
+          "change_percent": -35.2
+        },
+        "waist": {
+          "original_px": 47,
+          "base_px": 39,
+          "change_percent": -17.0
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                116.39543656360473,
+                150.348
+              ],
+              "original_cloth_width": 23,
+              "base_cloth_width": 16
+            },
+            "calf": {
+              "position": [
+                118.28730851242915,
+                187.14
+              ],
+              "original_cloth_width": 18,
+              "base_cloth_width": 11
+            }
+          }
+        },
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                140.63143656360472,
+                154.072
+              ],
+              "original_cloth_width": 12,
+              "base_cloth_width": 20
+            },
+            "calf": {
+              "position": [
+                137.26730851242917,
+                201.96
+              ],
+              "original_cloth_width": 11,
+              "base_cloth_width": 12
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            94.60568828012904,
+            122.22374270707215
+          ],
+          "original_visible_skin_width": 14,
+          "base_visible_skin_width": 9,
+          "occluded_hand": false
+        },
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            158.19255559697848,
+            129.68217744264035
+          ],
+          "original_visible_skin_width": 1,
+          "base_visible_skin_width": 11,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        81,
+        20,
+        176,
+        248
+      ],
+      "opaque_bounds_base": [
+        81,
+        25,
+        173,
+        248
+      ]
+    },
+    {
+      "row": 0,
+      "frame": 8,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 81,
+          "base_px": 66,
+          "change_percent": -18.5
+        },
+        "upper_chest": {
+          "original_px": 84,
+          "base_px": 56,
+          "change_percent": -33.3
+        },
+        "lower_chest": {
+          "original_px": 46,
+          "base_px": 35,
+          "change_percent": -23.9
+        },
+        "waist": {
+          "original_px": 49,
+          "base_px": 36,
+          "change_percent": -26.5
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                140.8728473793581,
+                150.348
+              ],
+              "original_cloth_width": 7,
+              "base_cloth_width": 27
+            },
+            "calf": {
+              "position": [
+                138.7861025167398,
+                187.14
+              ],
+              "original_cloth_width": 5,
+              "base_cloth_width": 10
+            }
+          }
+        },
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                116.2448473793581,
+                151.524
+              ],
+              "original_cloth_width": 25,
+              "base_cloth_width": 16
+            },
+            "calf": {
+              "position": [
+                118.24610251673978,
+                191.82
+              ],
+              "original_cloth_width": 19,
+              "base_cloth_width": 11
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            91.35838349311858,
+            120.87088272403258
+          ],
+          "original_visible_skin_width": 10,
+          "base_visible_skin_width": 9,
+          "occluded_hand": false
+        },
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            152.0101285918689,
+            124.62237530855738
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 9,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        79,
+        20,
+        176,
+        248
+      ],
+      "opaque_bounds_base": [
+        79,
+        25,
+        169,
+        248
+      ]
+    },
+    {
+      "row": 1,
+      "frame": 0,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 57,
+          "base_px": 51,
+          "change_percent": -10.5
+        },
+        "upper_chest": {
+          "original_px": 57,
+          "base_px": 47,
+          "change_percent": -17.5
+        },
+        "lower_chest": {
+          "original_px": 33,
+          "base_px": 28,
+          "change_percent": -15.2
+        },
+        "waist": {
+          "original_px": 36,
+          "base_px": 28,
+          "change_percent": -22.2
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                125.02000000000001,
+                160.89600000000002
+              ],
+              "original_cloth_width": 13,
+              "base_cloth_width": 11
+            },
+            "calf": {
+              "position": [
+                122.1,
+                205.28
+              ],
+              "original_cloth_width": 14,
+              "base_cloth_width": 12
+            }
+          }
+        },
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                137.588,
+                161.484
+              ],
+              "original_cloth_width": 1,
+              "base_cloth_width": 1
+            },
+            "calf": {
+              "position": [
+                139.34,
+                207.62
+              ],
+              "original_cloth_width": 18,
+              "base_cloth_width": 12
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            102.42399587204835,
+            135.08899496730504
+          ],
+          "original_visible_skin_width": 4,
+          "base_visible_skin_width": 16,
+          "occluded_hand": false
+        },
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            145.96490093635612,
+            135.0636640446089
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 13,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        86,
+        12,
+        162,
+        248
+      ],
+      "opaque_bounds_base": [
+        90,
+        18,
+        160,
+        248
+      ]
+    },
+    {
+      "row": 1,
+      "frame": 1,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 62,
+          "base_px": 51,
+          "change_percent": -17.7
+        },
+        "upper_chest": {
+          "original_px": 47,
+          "base_px": 40,
+          "change_percent": -14.9
+        },
+        "lower_chest": {
+          "original_px": 37,
+          "base_px": 38,
+          "change_percent": 2.7
+        },
+        "waist": {
+          "original_px": 38,
+          "base_px": 39,
+          "change_percent": 2.6
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                140.84113788098693,
+                159.308
+              ],
+              "original_cloth_width": 3,
+              "base_cloth_width": 15
+            },
+            "calf": {
+              "position": [
+                156.61200290275764,
+                201.94
+              ],
+              "original_cloth_width": 16,
+              "base_cloth_width": 13
+            }
+          }
+        },
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                121.14713788098692,
+                160.68
+              ],
+              "original_cloth_width": 27,
+              "base_cloth_width": 18
+            },
+            "calf": {
+              "position": [
+                108.69200290275762,
+                207.4
+              ],
+              "original_cloth_width": 23,
+              "base_cloth_width": 14
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            91.95007115975528,
+            123.12505299846315
+          ],
+          "original_visible_skin_width": 17,
+          "base_visible_skin_width": 26,
+          "occluded_hand": false
+        },
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            159.06848235692843,
+            126.85256366306619
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 12,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        57,
+        14,
+        181,
+        248
+      ],
+      "opaque_bounds_base": [
+        67,
+        19,
+        179,
+        248
+      ]
+    },
+    {
+      "row": 1,
+      "frame": 2,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 59,
+          "base_px": 51,
+          "change_percent": -13.6
+        },
+        "upper_chest": {
+          "original_px": 47,
+          "base_px": 48,
+          "change_percent": 2.1
+        },
+        "lower_chest": {
+          "original_px": 36,
+          "base_px": 32,
+          "change_percent": -11.1
+        },
+        "waist": {
+          "original_px": 37,
+          "base_px": 34,
+          "change_percent": -8.1
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                139.8303076923077,
+                159.328
+              ],
+              "original_cloth_width": 1,
+              "base_cloth_width": 12
+            },
+            "calf": {
+              "position": [
+                155.28441255262152,
+                199.04000000000002
+              ],
+              "original_cloth_width": 21,
+              "base_cloth_width": 13
+            }
+          }
+        },
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                123.20230769230768,
+                161.288
+              ],
+              "original_cloth_width": 24,
+              "base_cloth_width": 17
+            },
+            "calf": {
+              "position": [
+                117.2444125526215,
+                206.84
+              ],
+              "original_cloth_width": 18,
+              "base_cloth_width": 12
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            95.73022585752251,
+            127.28235877902503
+          ],
+          "original_visible_skin_width": 13,
+          "base_visible_skin_width": 27,
+          "occluded_hand": false
+        },
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            155.3251823353038,
+            132.87269948052403
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 13,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        72,
+        15,
+        181,
+        248
+      ],
+      "opaque_bounds_base": [
+        72,
+        21,
+        179,
+        248
+      ]
+    },
+    {
+      "row": 1,
+      "frame": 3,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 49,
+          "base_px": 50,
+          "change_percent": 2.0
+        },
+        "upper_chest": {
+          "original_px": 46,
+          "base_px": 47,
+          "change_percent": 2.2
+        },
+        "lower_chest": {
+          "original_px": 42,
+          "base_px": 20,
+          "change_percent": -52.4
+        },
+        "waist": {
+          "original_px": 42,
+          "base_px": 14,
+          "change_percent": -66.7
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                141.83054682274246,
+                157.916
+              ],
+              "original_cloth_width": 18,
+              "base_cloth_width": 7
+            },
+            "calf": {
+              "position": [
+                150.28354515050165,
+                199.38
+              ],
+              "original_cloth_width": 23,
+              "base_cloth_width": 12
+            }
+          }
+        },
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                131.05104682274248,
+                159.876
+              ],
+              "original_cloth_width": 24,
+              "base_cloth_width": 17
+            },
+            "calf": {
+              "position": [
+                136.09854515050168,
+                207.18
+              ],
+              "original_cloth_width": 7,
+              "base_cloth_width": 13
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            126.12648025619978,
+            130.011615678081
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 21,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        97,
+        21,
+        173,
+        248
+      ],
+      "opaque_bounds_base": [
+        97,
+        27,
+        167,
+        248
+      ]
+    },
+    {
+      "row": 1,
+      "frame": 4,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 60,
+          "base_px": 50,
+          "change_percent": -16.7
+        },
+        "upper_chest": {
+          "original_px": 43,
+          "base_px": 49,
+          "change_percent": 14.0
+        },
+        "lower_chest": {
+          "original_px": 38,
+          "base_px": 35,
+          "change_percent": -7.9
+        },
+        "waist": {
+          "original_px": 39,
+          "base_px": 40,
+          "change_percent": 2.6
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                155.64932164579605,
+                161.7
+              ],
+              "original_cloth_width": 3,
+              "base_cloth_width": 17
+            },
+            "calf": {
+              "position": [
+                178.42145617173526,
+                205.5
+              ],
+              "original_cloth_width": 18,
+              "base_cloth_width": 14
+            }
+          }
+        },
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                129.16532164579604,
+                162.288
+              ],
+              "original_cloth_width": 29,
+              "base_cloth_width": 23
+            },
+            "calf": {
+              "position": [
+                105.80145617173524,
+                207.84
+              ],
+              "original_cloth_width": 24,
+              "base_cloth_width": 15
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            98.80433570006537,
+            120.49346770914258
+          ],
+          "original_visible_skin_width": 18,
+          "base_visible_skin_width": 29,
+          "occluded_hand": false
+        },
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            174.51545766601828,
+            131.67761675091955
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 12,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        58,
+        22,
+        202,
+        248
+      ],
+      "opaque_bounds_base": [
+        60,
+        28,
+        198,
+        248
+      ]
+    },
+    {
+      "row": 1,
+      "frame": 5,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 246,
+      "ground_y_base": 246,
+      "ground_y_equipped": 246,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 51,
+          "base_px": 50,
+          "change_percent": -2.0
+        },
+        "upper_chest": {
+          "original_px": 45,
+          "base_px": 47,
+          "change_percent": 4.4
+        },
+        "lower_chest": {
+          "original_px": 41,
+          "base_px": 23,
+          "change_percent": -43.9
+        },
+        "waist": {
+          "original_px": 16,
+          "base_px": 32,
+          "change_percent": 100.0
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                156.63497435897435,
+                161.09199999999998
+              ],
+              "original_cloth_width": 1,
+              "base_cloth_width": 17
+            },
+            "calf": {
+              "position": [
+                169.24837606837605,
+                206.06
+              ],
+              "original_cloth_width": 19,
+              "base_cloth_width": 12
+            }
+          }
+        },
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                133.28697435897433,
+                161.484
+              ],
+              "original_cloth_width": 21,
+              "base_cloth_width": 23
+            },
+            "calf": {
+              "position": [
+                109.10837606837606,
+                207.62
+              ],
+              "original_cloth_width": 19,
+              "base_cloth_width": 15
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            105.40721375457777,
+            129.77938319707022
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 27,
+          "occluded_hand": false
+        },
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            163.26759608439005,
+            128.91022165240778
+          ],
+          "original_visible_skin_width": 9,
+          "base_visible_skin_width": 5,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        56,
+        21,
+        190,
+        247
+      ],
+      "opaque_bounds_base": [
+        63,
+        26,
+        185,
+        247
+      ]
+    },
+    {
+      "row": 1,
+      "frame": 6,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 60,
+          "base_px": 53,
+          "change_percent": -11.7
+        },
+        "upper_chest": {
+          "original_px": 43,
+          "base_px": 46,
+          "change_percent": 7.0
+        },
+        "lower_chest": {
+          "original_px": 39,
+          "base_px": 37,
+          "change_percent": -5.1
+        },
+        "waist": {
+          "original_px": 39,
+          "base_px": 39,
+          "change_percent": 0.0
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                138.03234915572233,
+                153.544
+              ],
+              "original_cloth_width": 15,
+              "base_cloth_width": 11
+            },
+            "calf": {
+              "position": [
+                150.97495872420262,
+                190.92000000000002
+              ],
+              "original_cloth_width": 18,
+              "base_cloth_width": 15
+            }
+          }
+        },
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                123.45184915572233,
+                157.26800000000003
+              ],
+              "original_cloth_width": 27,
+              "base_cloth_width": 19
+            },
+            "calf": {
+              "position": [
+                115.85995872420263,
+                205.74
+              ],
+              "original_cloth_width": 20,
+              "base_cloth_width": 13
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            96.09530766467199,
+            119.67722204756689
+          ],
+          "original_visible_skin_width": 14,
+          "base_visible_skin_width": 24,
+          "occluded_hand": false
+        },
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            167.26265903671398,
+            124.64634367018995
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 11,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        69,
+        15,
+        184,
+        248
+      ],
+      "opaque_bounds_base": [
+        69,
+        20,
+        181,
+        248
+      ]
+    },
+    {
+      "row": 1,
+      "frame": 7,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 53,
+          "base_px": 51,
+          "change_percent": -3.8
+        },
+        "upper_chest": {
+          "original_px": 51,
+          "base_px": 47,
+          "change_percent": -7.8
+        },
+        "lower_chest": {
+          "original_px": 30,
+          "base_px": 28,
+          "change_percent": -6.7
+        },
+        "waist": {
+          "original_px": 25,
+          "base_px": 28,
+          "change_percent": 12.0
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                135.46704077501445,
+                153.132
+              ],
+              "original_cloth_width": 20,
+              "base_cloth_width": 7
+            },
+            "calf": {
+              "position": [
+                147.89303354540198,
+                192.26
+              ],
+              "original_cloth_width": 13,
+              "base_cloth_width": 14
+            }
+          }
+        },
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                123.76354077501446,
+                156.464
+              ],
+              "original_cloth_width": 18,
+              "base_cloth_width": 17
+            },
+            "calf": {
+              "position": [
+                125.38803354540197,
+                205.52
+              ],
+              "original_cloth_width": 18,
+              "base_cloth_width": 14
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            133.59471286608778,
+            126.05082429965483
+          ],
+          "original_visible_skin_width": 4,
+          "base_visible_skin_width": 28,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        94,
+        17,
+        170,
+        248
+      ],
+      "opaque_bounds_base": [
+        96,
+        22,
+        171,
+        248
+      ]
+    },
+    {
+      "row": 1,
+      "frame": 8,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 53,
+          "base_px": 50,
+          "change_percent": -5.7
+        },
+        "upper_chest": {
+          "original_px": 47,
+          "base_px": 47,
+          "change_percent": 0.0
+        },
+        "lower_chest": {
+          "original_px": 41,
+          "base_px": 40,
+          "change_percent": -2.4
+        },
+        "waist": {
+          "original_px": 41,
+          "base_px": 20,
+          "change_percent": -51.2
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                159.10698565840937,
+                157.072
+              ],
+              "original_cloth_width": 3,
+              "base_cloth_width": 17
+            },
+            "calf": {
+              "position": [
+                175.0093741851369,
+                204.96
+              ],
+              "original_cloth_width": 20,
+              "base_cloth_width": 13
+            }
+          }
+        },
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                132.2309856584094,
+                157.464
+              ],
+              "original_cloth_width": 21,
+              "base_cloth_width": 28
+            },
+            "calf": {
+              "position": [
+                100.8293741851369,
+                206.52
+              ],
+              "original_cloth_width": 21,
+              "base_cloth_width": 19
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            113.80588139960535,
+            126.8371975053028
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 29,
+          "occluded_hand": false
+        },
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            165.46873110147305,
+            126.73097861715293
+          ],
+          "original_visible_skin_width": 9,
+          "base_visible_skin_width": 3,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        44,
+        20,
+        195,
+        248
+      ],
+      "opaque_bounds_base": [
+        50,
+        25,
+        192,
+        248
+      ]
+    },
+    {
+      "row": 2,
+      "frame": 0,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 45,
+          "base_px": 44,
+          "change_percent": -2.2
+        },
+        "upper_chest": {
+          "original_px": 45,
+          "base_px": 45,
+          "change_percent": 0.0
+        },
+        "lower_chest": {
+          "original_px": 28,
+          "base_px": 22,
+          "change_percent": -21.4
+        },
+        "waist": {
+          "original_px": 28,
+          "base_px": 22,
+          "change_percent": -21.4
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                131.784,
+                161.484
+              ],
+              "original_cloth_width": 15,
+              "base_cloth_width": 12
+            },
+            "calf": {
+              "position": [
+                134.12,
+                207.62
+              ],
+              "original_cloth_width": 9,
+              "base_cloth_width": 12
+            }
+          }
+        },
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                118.608,
+                161.876
+              ],
+              "original_cloth_width": 19,
+              "base_cloth_width": 18
+            },
+            "calf": {
+              "position": [
+                117.44,
+                209.18
+              ],
+              "original_cloth_width": 20,
+              "base_cloth_width": 13
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            116.72315754382967,
+            133.40126743938305
+          ],
+          "original_visible_skin_width": 12,
+          "base_visible_skin_width": 11,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        100,
+        19,
+        161,
+        248
+      ],
+      "opaque_bounds_base": [
+        102,
+        23,
+        156,
+        248
+      ]
+    },
+    {
+      "row": 2,
+      "frame": 1,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 52,
+          "base_px": 45,
+          "change_percent": -13.5
+        },
+        "upper_chest": {
+          "original_px": 40,
+          "base_px": 45,
+          "change_percent": 12.5
+        },
+        "lower_chest": {
+          "original_px": 35,
+          "base_px": 24,
+          "change_percent": -31.4
+        },
+        "waist": {
+          "original_px": 35,
+          "base_px": 28,
+          "change_percent": -20.0
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                110.85193535116073,
+                161.72
+              ],
+              "original_cloth_width": 3,
+              "base_cloth_width": 21
+            },
+            "calf": {
+              "position": [
+                92.39853952394945,
+                202.6
+              ],
+              "original_cloth_width": 20,
+              "base_cloth_width": 15
+            }
+          }
+        },
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                136.83793535116075,
+                162.89600000000002
+              ],
+              "original_cloth_width": 27,
+              "base_cloth_width": 25
+            },
+            "calf": {
+              "position": [
+                162.37853952394946,
+                207.28
+              ],
+              "original_cloth_width": 21,
+              "base_cloth_width": 16
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            104.95901985217066,
+            133.96125949693834
+          ],
+          "original_visible_skin_width": 11,
+          "base_visible_skin_width": 13,
+          "occluded_hand": false
+        },
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            159.72143590633684,
+            124.49952948234808
+          ],
+          "original_visible_skin_width": 1,
+          "base_visible_skin_width": 17,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        66,
+        20,
+        202,
+        248
+      ],
+      "opaque_bounds_base": [
+        67,
+        24,
+        209,
+        248
+      ]
+    },
+    {
+      "row": 2,
+      "frame": 2,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 246,
+      "ground_y_base": 246,
+      "ground_y_equipped": 246,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 42,
+          "base_px": 42,
+          "change_percent": 0.0
+        },
+        "upper_chest": {
+          "original_px": 39,
+          "base_px": 30,
+          "change_percent": -23.1
+        },
+        "lower_chest": {
+          "original_px": 35,
+          "base_px": 33,
+          "change_percent": -5.7
+        },
+        "waist": {
+          "original_px": 29,
+          "base_px": 37,
+          "change_percent": 27.6
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                95.02067723787714,
+                162.72
+              ],
+              "original_cloth_width": 5,
+              "base_cloth_width": 16
+            },
+            "calf": {
+              "position": [
+                87.07748630887185,
+                203.6
+              ],
+              "original_cloth_width": 23,
+              "base_cloth_width": 12
+            }
+          }
+        },
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                118.88217723787713,
+                164.288
+              ],
+              "original_cloth_width": 24,
+              "base_cloth_width": 27
+            },
+            "calf": {
+              "position": [
+                148.02248630887186,
+                209.84
+              ],
+              "original_cloth_width": 19,
+              "base_cloth_width": 18
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            147.50815520465028,
+            125.80762047013783
+          ],
+          "original_visible_skin_width": 16,
+          "base_visible_skin_width": 18,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        65,
+        19,
+        190,
+        247
+      ],
+      "opaque_bounds_base": [
+        62,
+        24,
+        191,
+        247
+      ]
+    },
+    {
+      "row": 2,
+      "frame": 3,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 45,
+          "base_px": 43,
+          "change_percent": -4.4
+        },
+        "upper_chest": {
+          "original_px": 42,
+          "base_px": 39,
+          "change_percent": -7.1
+        },
+        "lower_chest": {
+          "original_px": 13,
+          "base_px": 36,
+          "change_percent": 176.9
+        },
+        "waist": {
+          "original_px": 9,
+          "base_px": 36,
+          "change_percent": 300.0
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                121.15353649893694,
+                162.54399999999998
+              ],
+              "original_cloth_width": 23,
+              "base_cloth_width": 9
+            },
+            "calf": {
+              "position": [
+                111.52211197732106,
+                199.92000000000002
+              ],
+              "original_cloth_width": 20,
+              "base_cloth_width": 13
+            }
+          }
+        },
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                133.48953649893693,
+                164.89600000000002
+              ],
+              "original_cloth_width": 19,
+              "base_cloth_width": 17
+            },
+            "calf": {
+              "position": [
+                129.50211197732105,
+                209.28
+              ],
+              "original_cloth_width": 17,
+              "base_cloth_width": 12
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            138.61372257642753,
+            121.61994956706259
+          ],
+          "original_visible_skin_width": 10,
+          "base_visible_skin_width": 11,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        87,
+        18,
+        157,
+        248
+      ],
+      "opaque_bounds_base": [
+        96,
+        23,
+        158,
+        248
+      ]
+    },
+    {
+      "row": 2,
+      "frame": 4,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 52,
+          "base_px": 43,
+          "change_percent": -17.3
+        },
+        "upper_chest": {
+          "original_px": 32,
+          "base_px": 32,
+          "change_percent": 0.0
+        },
+        "lower_chest": {
+          "original_px": 36,
+          "base_px": 26,
+          "change_percent": -27.8
+        },
+        "waist": {
+          "original_px": 35,
+          "base_px": 32,
+          "change_percent": -8.6
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                136.17072834049767,
+                157.78
+              ],
+              "original_cloth_width": 13,
+              "base_cloth_width": 19
+            },
+            "calf": {
+              "position": [
+                147.83900526730037,
+                189.9
+              ],
+              "original_cloth_width": 20,
+              "base_cloth_width": 10
+            }
+          }
+        },
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                115.30872834049767,
+                162.87599999999998
+              ],
+              "original_cloth_width": 7,
+              "base_cloth_width": 18
+            },
+            "calf": {
+              "position": [
+                112.17900526730035,
+                210.18
+              ],
+              "original_cloth_width": 19,
+              "base_cloth_width": 13
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            101.6074982319723,
+            128.97254869888138
+          ],
+          "original_visible_skin_width": 10,
+          "base_visible_skin_width": 14,
+          "occluded_hand": false
+        },
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            160.762891648218,
+            123.51347512968636
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 15,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        82,
+        25,
+        177,
+        248
+      ],
+      "opaque_bounds_base": [
+        82,
+        30,
+        175,
+        248
+      ]
+    },
+    {
+      "row": 2,
+      "frame": 5,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 246,
+      "ground_y_base": 246,
+      "ground_y_equipped": 246,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 55,
+          "base_px": 43,
+          "change_percent": -21.8
+        },
+        "upper_chest": {
+          "original_px": 36,
+          "base_px": 43,
+          "change_percent": 19.4
+        },
+        "lower_chest": {
+          "original_px": 36,
+          "base_px": 24,
+          "change_percent": -33.3
+        },
+        "waist": {
+          "original_px": 36,
+          "base_px": 29,
+          "change_percent": -19.4
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                105.69865331749534,
+                161.72
+              ],
+              "original_cloth_width": 3,
+              "base_cloth_width": 21
+            },
+            "calf": {
+              "position": [
+                86.63022851971265,
+                202.6
+              ],
+              "original_cloth_width": 20,
+              "base_cloth_width": 15
+            }
+          }
+        },
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                132.46865331749535,
+                163.09199999999998
+              ],
+              "original_cloth_width": 28,
+              "base_cloth_width": 26
+            },
+            "calf": {
+              "position": [
+                159.73022851971265,
+                208.06
+              ],
+              "original_cloth_width": 23,
+              "base_cloth_width": 17
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            97.92642068763587,
+            132.8084321522498
+          ],
+          "original_visible_skin_width": 8,
+          "base_visible_skin_width": 14,
+          "occluded_hand": false
+        },
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            161.9566191580209,
+            123.48261614280591
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 23,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        58,
+        24,
+        202,
+        247
+      ],
+      "opaque_bounds_base": [
+        61,
+        29,
+        209,
+        247
+      ]
+    },
+    {
+      "row": 2,
+      "frame": 6,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 53,
+          "base_px": 42,
+          "change_percent": -20.8
+        },
+        "upper_chest": {
+          "original_px": 32,
+          "base_px": 31,
+          "change_percent": -3.1
+        },
+        "lower_chest": {
+          "original_px": 36,
+          "base_px": 27,
+          "change_percent": -25.0
+        },
+        "waist": {
+          "original_px": 35,
+          "base_px": 33,
+          "change_percent": -5.7
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                108.01741658943466,
+                162.74
+              ],
+              "original_cloth_width": 6,
+              "base_cloth_width": 18
+            },
+            "calf": {
+              "position": [
+                90.23206672845227,
+                200.7
+              ],
+              "original_cloth_width": 26,
+              "base_cloth_width": 16
+            }
+          }
+        },
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                131.16491658943465,
+                165.09199999999998
+              ],
+              "original_cloth_width": 25,
+              "base_cloth_width": 22
+            },
+            "calf": {
+              "position": [
+                150.65706672845226,
+                210.06
+              ],
+              "original_cloth_width": 22,
+              "base_cloth_width": 14
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            98.06374394501762,
+            129.17244162190215
+          ],
+          "original_visible_skin_width": 11,
+          "base_visible_skin_width": 14,
+          "occluded_hand": false
+        },
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            160.90750707286335,
+            121.93362185138508
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 20,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        59,
+        26,
+        193,
+        248
+      ],
+      "opaque_bounds_base": [
+        61,
+        31,
+        192,
+        248
+      ]
+    },
+    {
+      "row": 2,
+      "frame": 7,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 45,
+          "base_px": 44,
+          "change_percent": -2.2
+        },
+        "upper_chest": {
+          "original_px": 44,
+          "base_px": 42,
+          "change_percent": -4.5
+        },
+        "lower_chest": {
+          "original_px": 47,
+          "base_px": 36,
+          "change_percent": -23.4
+        },
+        "waist": {
+          "original_px": 50,
+          "base_px": 37,
+          "change_percent": -26.0
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                123.92796077928736,
+                158.132
+              ],
+              "original_cloth_width": 24,
+              "base_cloth_width": 9
+            },
+            "calf": {
+              "position": [
+                112.80678031274033,
+                197.26
+              ],
+              "original_cloth_width": 18,
+              "base_cloth_width": 14
+            }
+          }
+        },
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                137.37696077928734,
+                160.876
+              ],
+              "original_cloth_width": 8,
+              "base_cloth_width": 19
+            },
+            "calf": {
+              "position": [
+                136.37678031274032,
+                208.18
+              ],
+              "original_cloth_width": 18,
+              "base_cloth_width": 12
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            138.4163897331097,
+            122.94974663087856
+          ],
+          "original_visible_skin_width": 8,
+          "base_visible_skin_width": 9,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        85,
+        20,
+        163,
+        248
+      ],
+      "opaque_bounds_base": [
+        89,
+        25,
+        167,
+        248
+      ]
+    },
+    {
+      "row": 2,
+      "frame": 8,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 53,
+          "base_px": 42,
+          "change_percent": -20.8
+        },
+        "upper_chest": {
+          "original_px": 35,
+          "base_px": 39,
+          "change_percent": 11.4
+        },
+        "lower_chest": {
+          "original_px": 35,
+          "base_px": 17,
+          "change_percent": -51.4
+        },
+        "waist": {
+          "original_px": 36,
+          "base_px": 15,
+          "change_percent": -58.3
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                126.8998084511961,
+                153.388
+              ],
+              "original_cloth_width": 1,
+              "base_cloth_width": 31
+            },
+            "calf": {
+              "position": [
+                145.4259426110238,
+                184.34
+              ],
+              "original_cloth_width": 20,
+              "base_cloth_width": 10
+            }
+          }
+        },
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                101.92880845119609,
+                159.66
+              ],
+              "original_cloth_width": 17,
+              "base_cloth_width": 19
+            },
+            "calf": {
+              "position": [
+                96.8959426110238,
+                209.3
+              ],
+              "original_cloth_width": 19,
+              "base_cloth_width": 14
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            99.35479951859986,
+            129.76387690666095
+          ],
+          "original_visible_skin_width": 6,
+          "base_visible_skin_width": 22,
+          "occluded_hand": false
+        },
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            162.67864066661195,
+            113.29333311735294
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 22,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        72,
+        20,
+        178,
+        248
+      ],
+      "opaque_bounds_base": [
+        72,
+        24,
+        178,
+        248
+      ]
+    },
+    {
+      "row": 3,
+      "frame": 0,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 85,
+          "base_px": 77,
+          "change_percent": -9.4
+        },
+        "upper_chest": {
+          "original_px": 91,
+          "base_px": 73,
+          "change_percent": -19.8
+        },
+        "lower_chest": {
+          "original_px": 68,
+          "base_px": 43,
+          "change_percent": -36.8
+        },
+        "waist": {
+          "original_px": 50,
+          "base_px": 47,
+          "change_percent": -6.0
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                112.21600000000001,
+                163.464
+              ],
+              "original_cloth_width": 19,
+              "base_cloth_width": 20
+            },
+            "calf": {
+              "position": [
+                109.88,
+                212.52
+              ],
+              "original_cloth_width": 15,
+              "base_cloth_width": 16
+            }
+          }
+        },
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                144.784,
+                163.464
+              ],
+              "original_cloth_width": 21,
+              "base_cloth_width": 20
+            },
+            "calf": {
+              "position": [
+                147.12,
+                212.52
+              ],
+              "original_cloth_width": 17,
+              "base_cloth_width": 14
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            89.57475161660119,
+            136.77776609434292
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 12,
+          "occluded_hand": false
+        },
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            166.8681350146201,
+            136.10678512733224
+          ],
+          "original_visible_skin_width": 13,
+          "base_visible_skin_width": 13,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        74,
+        18,
+        179,
+        248
+      ],
+      "opaque_bounds_base": [
+        78,
+        24,
+        179,
+        248
+      ]
+    },
+    {
+      "row": 3,
+      "frame": 1,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 246,
+      "ground_y_base": 246,
+      "ground_y_equipped": 246,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 86,
+          "base_px": 77,
+          "change_percent": -10.5
+        },
+        "upper_chest": {
+          "original_px": 91,
+          "base_px": 67,
+          "change_percent": -26.4
+        },
+        "lower_chest": {
+          "original_px": 51,
+          "base_px": 47,
+          "change_percent": -7.8
+        },
+        "waist": {
+          "original_px": 51,
+          "base_px": 47,
+          "change_percent": -7.8
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                114.47763447079237,
+                154.368
+              ],
+              "original_cloth_width": 1,
+              "base_cloth_width": 15
+            },
+            "calf": {
+              "position": [
+                118.48890495469442,
+                188.24
+              ],
+              "original_cloth_width": 6,
+              "base_cloth_width": 10
+            }
+          }
+        },
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                143.51763447079236,
+                157.50400000000002
+              ],
+              "original_cloth_width": 22,
+              "base_cloth_width": 16
+            },
+            "calf": {
+              "position": [
+                141.6889049546944,
+                200.72
+              ],
+              "original_cloth_width": 20,
+              "base_cloth_width": 12
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            90.99361916720454,
+            133.46789794474796
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 12,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        74,
+        14,
+        179,
+        247
+      ],
+      "opaque_bounds_base": [
+        78,
+        20,
+        168,
+        247
+      ]
+    },
+    {
+      "row": 3,
+      "frame": 2,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 246,
+      "ground_y_base": 246,
+      "ground_y_equipped": 246,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 84,
+          "base_px": 77,
+          "change_percent": -8.3
+        },
+        "upper_chest": {
+          "original_px": 91,
+          "base_px": 68,
+          "change_percent": -25.3
+        },
+        "lower_chest": {
+          "original_px": 51,
+          "base_px": 46,
+          "change_percent": -9.8
+        },
+        "waist": {
+          "original_px": 51,
+          "base_px": 49,
+          "change_percent": -3.9
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                114.38386375248368,
+                156.132
+              ],
+              "original_cloth_width": 6,
+              "base_cloth_width": 17
+            },
+            "calf": {
+              "position": [
+                117.0105099820229,
+                195.26
+              ],
+              "original_cloth_width": 13,
+              "base_cloth_width": 11
+            }
+          }
+        },
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                143.8158637524837,
+                157.89600000000002
+              ],
+              "original_cloth_width": 23,
+              "base_cloth_width": 17
+            },
+            "calf": {
+              "position": [
+                141.7705099820229,
+                202.28
+              ],
+              "original_cloth_width": 19,
+              "base_cloth_width": 12
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            88.6239260748273,
+            133.02918214601684
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 12,
+          "occluded_hand": false
+        },
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            166.9238354612166,
+            123.19559662123737
+          ],
+          "original_visible_skin_width": 12,
+          "base_visible_skin_width": 12,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        74,
+        14,
+        179,
+        247
+      ],
+      "opaque_bounds_base": [
+        76,
+        20,
+        179,
+        247
+      ]
+    },
+    {
+      "row": 3,
+      "frame": 3,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 85,
+          "base_px": 77,
+          "change_percent": -9.4
+        },
+        "upper_chest": {
+          "original_px": 90,
+          "base_px": 71,
+          "change_percent": -21.1
+        },
+        "lower_chest": {
+          "original_px": 49,
+          "base_px": 45,
+          "change_percent": -8.2
+        },
+        "waist": {
+          "original_px": 51,
+          "base_px": 48,
+          "change_percent": -5.9
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                144.58010859728506,
+                156.328
+              ],
+              "original_cloth_width": 13,
+              "base_cloth_width": 16
+            },
+            "calf": {
+              "position": [
+                143.43236802413273,
+                196.04000000000002
+              ],
+              "original_cloth_width": 5,
+              "base_cloth_width": 11
+            }
+          }
+        },
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                116.71610859728506,
+                159.66
+              ],
+              "original_cloth_width": 19,
+              "base_cloth_width": 21
+            },
+            "calf": {
+              "position": [
+                124.91236802413273,
+                209.3
+              ],
+              "original_cloth_width": 17,
+              "base_cloth_width": 15
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            91.24256466938328,
+            128.41611448252587
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 11,
+          "occluded_hand": false
+        },
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            168.00296503789087,
+            131.99020791170219
+          ],
+          "original_visible_skin_width": 12,
+          "base_visible_skin_width": 12,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        76,
+        19,
+        183,
+        248
+      ],
+      "opaque_bounds_base": [
+        80,
+        25,
+        183,
+        248
+      ]
+    },
+    {
+      "row": 3,
+      "frame": 4,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 84,
+          "base_px": 77,
+          "change_percent": -8.3
+        },
+        "upper_chest": {
+          "original_px": 89,
+          "base_px": 66,
+          "change_percent": -25.8
+        },
+        "lower_chest": {
+          "original_px": 50,
+          "base_px": 47,
+          "change_percent": -6.0
+        },
+        "waist": {
+          "original_px": 49,
+          "base_px": 48,
+          "change_percent": -2.0
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                145.6471888111888,
+                147.468
+              ],
+              "original_cloth_width": 9,
+              "base_cloth_width": 23
+            },
+            "calf": {
+              "position": [
+                148.0825641025641,
+                166.74
+              ],
+              "original_cloth_width": 9,
+              "base_cloth_width": 5
+            }
+          }
+        },
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                116.80318881118882,
+                157.464
+              ],
+              "original_cloth_width": 20,
+              "base_cloth_width": 21
+            },
+            "calf": {
+              "position": [
+                125.6625641025641,
+                206.52
+              ],
+              "original_cloth_width": 19,
+              "base_cloth_width": 14
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            92.18773829229917,
+            132.26140741447546
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 11,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        77,
+        18,
+        179,
+        248
+      ],
+      "opaque_bounds_base": [
+        81,
+        24,
+        169,
+        248
+      ]
+    },
+    {
+      "row": 3,
+      "frame": 5,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 246,
+      "ground_y_base": 246,
+      "ground_y_equipped": 246,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 88,
+          "base_px": 79,
+          "change_percent": -10.2
+        },
+        "upper_chest": {
+          "original_px": 92,
+          "base_px": 66,
+          "change_percent": -28.3
+        },
+        "lower_chest": {
+          "original_px": 50,
+          "base_px": 49,
+          "change_percent": -2.0
+        },
+        "waist": {
+          "original_px": 51,
+          "base_px": 49,
+          "change_percent": -3.9
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                117.33805866076369,
+                152.78
+              ],
+              "original_cloth_width": 4,
+              "base_cloth_width": 14
+            },
+            "calf": {
+              "position": [
+                124.35618520568161,
+                184.9
+              ],
+              "original_cloth_width": 8,
+              "base_cloth_width": 9
+            }
+          }
+        },
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                145.5940586607637,
+                159.052
+              ],
+              "original_cloth_width": 23,
+              "base_cloth_width": 20
+            },
+            "calf": {
+              "position": [
+                144.43618520568162,
+                209.86
+              ],
+              "original_cloth_width": 17,
+              "base_cloth_width": 15
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            89.61586493081103,
+            130.17864266648127
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 12,
+          "occluded_hand": false
+        },
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            169.00512384757144,
+            118.90653565156109
+          ],
+          "original_visible_skin_width": 11,
+          "base_visible_skin_width": 10,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        75,
+        17,
+        183,
+        247
+      ],
+      "opaque_bounds_base": [
+        77,
+        23,
+        182,
+        247
+      ]
+    },
+    {
+      "row": 3,
+      "frame": 6,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 84,
+          "base_px": 78,
+          "change_percent": -7.1
+        },
+        "upper_chest": {
+          "original_px": 89,
+          "base_px": 69,
+          "change_percent": -22.5
+        },
+        "lower_chest": {
+          "original_px": 58,
+          "base_px": 47,
+          "change_percent": -19.0
+        },
+        "waist": {
+          "original_px": 51,
+          "base_px": 49,
+          "change_percent": -3.9
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                117.536332260895,
+                156.132
+              ],
+              "original_cloth_width": 5,
+              "base_cloth_width": 17
+            },
+            "calf": {
+              "position": [
+                122.23133469825484,
+                195.26
+              ],
+              "original_cloth_width": 7,
+              "base_cloth_width": 11
+            }
+          }
+        },
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                146.576332260895,
+                157.7
+              ],
+              "original_cloth_width": 22,
+              "base_cloth_width": 18
+            },
+            "calf": {
+              "position": [
+                145.43133469825483,
+                201.5
+              ],
+              "original_cloth_width": 19,
+              "base_cloth_width": 13
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            91.59235963908225,
+            134.5644558142439
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 11,
+          "occluded_hand": false
+        },
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            167.93109076548387,
+            121.64584153357727
+          ],
+          "original_visible_skin_width": 11,
+          "base_visible_skin_width": 10,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        76,
+        21,
+        181,
+        248
+      ],
+      "opaque_bounds_base": [
+        79,
+        27,
+        179,
+        248
+      ]
+    },
+    {
+      "row": 3,
+      "frame": 7,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 82,
+          "base_px": 78,
+          "change_percent": -4.9
+        },
+        "upper_chest": {
+          "original_px": 87,
+          "base_px": 70,
+          "change_percent": -19.5
+        },
+        "lower_chest": {
+          "original_px": 61,
+          "base_px": 45,
+          "change_percent": -26.2
+        },
+        "waist": {
+          "original_px": 49,
+          "base_px": 48,
+          "change_percent": -2.0
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                144.9078,
+                156.524
+              ],
+              "original_cloth_width": 18,
+              "base_cloth_width": 15
+            },
+            "calf": {
+              "position": [
+                142.79566666666665,
+                196.82
+              ],
+              "original_cloth_width": 18,
+              "base_cloth_width": 12
+            }
+          }
+        },
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                117.43580000000001,
+                157.50400000000002
+              ],
+              "original_cloth_width": null,
+              "base_cloth_width": 18
+            },
+            "calf": {
+              "position": [
+                125.83566666666667,
+                200.72
+              ],
+              "original_cloth_width": 14,
+              "base_cloth_width": 13
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            91.75547944269218,
+            135.86826803517008
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 11,
+          "occluded_hand": false
+        },
+        {
+          "role": "R",
+          "forearm_midpoint": [
+            167.12308520194694,
+            127.71833096796419
+          ],
+          "original_visible_skin_width": 11,
+          "base_visible_skin_width": 11,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        78,
+        22,
+        179,
+        248
+      ],
+      "opaque_bounds_base": [
+        81,
+        27,
+        179,
+        248
+      ]
+    },
+    {
+      "row": 3,
+      "frame": 8,
+      "protected_rgba_changes": 0,
+      "hand_rgba_changes": 0,
+      "ground_y_original": 247,
+      "ground_y_base": 247,
+      "ground_y_equipped": 247,
+      "garment_cross_sections": {
+        "shoulder_line": {
+          "original_px": 85,
+          "base_px": 78,
+          "change_percent": -8.2
+        },
+        "upper_chest": {
+          "original_px": 83,
+          "base_px": 66,
+          "change_percent": -20.5
+        },
+        "lower_chest": {
+          "original_px": 56,
+          "base_px": 47,
+          "change_percent": -16.1
+        },
+        "waist": {
+          "original_px": 50,
+          "base_px": 48,
+          "change_percent": -4.0
+        }
+      },
+      "leg_garment_sections": [
+        {
+          "track": 1,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                143.8897076923077,
+                149.644
+              ],
+              "original_cloth_width": 19,
+              "base_cloth_width": 22
+            },
+            "calf": {
+              "position": [
+                143.96982051282052,
+                172.42000000000002
+              ],
+              "original_cloth_width": 18,
+              "base_cloth_width": 7
+            }
+          }
+        },
+        {
+          "track": 0,
+          "sections": {
+            "upper_thigh": {
+              "position": [
+                115.6337076923077,
+                158.464
+              ],
+              "original_cloth_width": 7,
+              "base_cloth_width": 20
+            },
+            "calf": {
+              "position": [
+                123.8898205128205,
+                207.52
+              ],
+              "original_cloth_width": 17,
+              "base_cloth_width": 15
+            }
+          }
+        }
+      ],
+      "visible_arm_sections": [
+        {
+          "role": "L",
+          "forearm_midpoint": [
+            90.525743018676,
+            135.97159506024502
+          ],
+          "original_visible_skin_width": null,
+          "base_visible_skin_width": 11,
+          "occluded_hand": false
+        }
+      ],
+      "opaque_bounds_original": [
+        76,
+        21,
+        178,
+        248
+      ],
+      "opaque_bounds_base": [
+        80,
+        27,
+        167,
+        248
+      ]
+    }
+  ],
+  "protected_feature_changes": 0,
+  "hand_pixel_changes": 0,
+  "maximum_ground_difference_px": 0,
+  "maximum_equipped_ground_difference_px": 0,
+  "scope": "Protected face/neck features and hands are exact. Hair, belt/pouch, wrist devices and shoes were intentionally removed. Shirt, trouser and visible-skin cross-sections are image-space proxies; clothing, shading, devices and limb overlap prevent certification of hidden bone lengths or anatomy. Visible bounds include intentional accessory/hair changes.",
+  "appearance_finding": "The new underlayer shirt is slimmer than the original loose polo, especially front and left views. It is not an exact original clothing-silhouette replacement; review the comparisons before treating body-volume matching as complete.",
+  "anatomical_proportions_certified": false
+}

@@ -1,5 +1,5 @@
 {
-  "base_sha256": "c1b1dbc025480b4b4c4c5d16be8739f8e65657d9b65557fdc69c9d778ac1f813",
+  "base_sha256": "ce827c98945cea40762e4d17863ba8c8f936e471d78a60d8bf59ffeb487a0480",
   "files": {
     "foot-calibration.json": {
       "sha256": "908ad0caf1c4d531fa7eff48b174d29c4c60a44e8fb51823cca1b2a23b6692ee",
@@ -106,12 +106,12 @@
       "bytes": 76796
     },
     "contract.py": {
-      "sha256": "d9d8997b2fd08ca4e31ac76e1df3125c69f1425b976b6066d19d2414ec17c93b",
-      "bytes": 3928
+      "sha256": "e858a92f4559b9f986654140a55c285798ac56db46ffd8d3b576c2219e38003f",
+      "bytes": 4062
     },
     "base_cleanup.py": {
-      "sha256": "76ecdc554399cabaff6fbd993e02a3abc26694fbd195a7704bec5a29af95978e",
-      "bytes": 3939
+      "sha256": "b537f874053dc1833da690d0ced807253ca70ddce7af0b8339982455f98a9388",
+      "bytes": 4279
     },
     "../layered-master/assembled-base/identity-lock-mask.png": {
       "sha256": "1aa0fb190475dbecddae1eb4156900606b1187a53faf0d44ea7f6fccb3ca0d23",
@@ -120,6 +120,14 @@
     "../layered-master/assembled-base/identity-lock.png": {
       "sha256": "66d721a7b31a7da029dd7279e89c998f7ed87226ee96013b8eaf029cc4e2d14b",
       "bytes": 159284
+    },
+    "ground.py": {
+      "sha256": "07aa30dab0517ed983e29aa36e2a63c19f586605c887c8f34f881544c717d783",
+      "bytes": 1427
+    },
+    "ground-reference.json": {
+      "sha256": "e46d794371d812cef6ae14af13d8cb685fe670e247a6402f3dad9d56ed628b6d",
+      "bytes": 5205
     }
   },
   "source_base_sha256": "ce4669535fb2ac50cf56bb59fdde34181ff94accebf35f846aa67d9b5b8f2280"

@@ -7,6 +7,7 @@ from PIL import Image, ImageDraw
 from scipy.ndimage import binary_dilation, distance_transform_edt, label, map_coordinates
 import contract
 from base_cleanup import load_base,write_base,BASE_HASH as RENDER_BASE_HASH
+from ground import warp_cell,limit_floor
 
 HERE = Path(__file__).resolve().parent
 MASTER = HERE.parent / 'layered-master'
@@ -86,7 +87,7 @@ def glove_texture(source,mask,wrist,elbow):
     part=source.transform((256,256),Image.Transform.AFFINE,tuple([*inv[0],off[0],*inv[1],off[1]]),Image.Resampling.BICUBIC)
     return clip(covered(part,mask),~mask)
 
-def render(output):
+def render(output,source_overrides=None):
     output = Path(output).resolve()
     root = HERE.parents[3]
     if output == root/'assets' or root/'assets' in output.parents:
@@ -102,15 +103,20 @@ def render(output):
     fm = json.loads((HERE/'foot-calibration.json').read_text())
     base = load_base()
     write_base(output)
+    def gear_parts(name,rows,cols):
+        if source_overrides and name in source_overrides:
+            from atlas import inspect
+            return inspect(source_overrides[name],rows,cols)[0]
+        return parts(name,rows,cols)
     planes = {n:Image.open(BASE/'layers'/f'{n}.png').convert('RGBA') for n in ['feet','legs','hips','far-arms','torso','near-arms','head','hands']}
-    chest = [[p] for p in parts('chest',1,4)[0]]
+    chest = [[p] for p in gear_parts('chest',1,4)[0]]
     oldshirt = [[p] for p in actor.cells(MASTER/'sources/torso-turnaround.png',1,4)[0]]
-    pants = parts('pants',4,3)
-    boots = parts('boots',4,4)
-    belts = parts('belt',1,4)[0]
-    helmets2 = parts('helmet',2,2)
+    pants = gear_parts('pants',4,3)
+    boots = gear_parts('boots',4,4)
+    belts = gear_parts('belt',1,4)[0]
+    helmets2 = gear_parts('helmet',2,2)
     helmets = [helmets2[0][0],helmets2[0][1],helmets2[1][0],helmets2[1][1]]
-    gloves2 = parts('gloves',2,2)
+    gloves2 = gear_parts('gloves',2,2)
     gloves = [gloves2[0][0],gloves2[0][1],gloves2[1][0],gloves2[1][1]]
     anatomy={(p['row'],p['frame']):(req,palms) for p,_,req,palms in contract.frames()}
     # Build each directional helmet once, on a head-motion-normalized coverage union.
@@ -130,7 +136,7 @@ def render(output):
     for pose in rig['frames']:
         r,c = pose['row'],pose['frame']
         box=(c*256,r*256,(c+1)*256,(r+1)*256)
-        layers = {n:np.array(im.crop(box)) for n,im in planes.items()}
+        layers = {n:np.array(warp_cell(im.crop(box),r,c)) for n,im in planes.items()}
         hd = np.array(pose['head_delta']); wd = np.array(pose['waist_delta'])
         opaque = {n:a[:,:,3]>32 for n,a in layers.items()}
         hand = layers['hands'][:,:,3]>0; head = layers['head'][:,:,3]>0
@@ -143,14 +149,15 @@ def render(output):
         hip = pants[r][0]
         pw,ph=P['pelvis_size'][r]; centre=np.array(P['pelvis_waist_centres'][r])+wd
         trouser.alpha_composite(hip.resize((pw+2,ph),Image.Resampling.LANCZOS),(round(centre[0]-(pw+2)/2),round(centre[1]-2)))
-        trouser=covered(trouser,opaque['legs']|opaque['hips'])
+        trouser=covered(warp_cell(trouser,r,c),opaque['legs']|opaque['hips'])
         trouser=clip(trouser,arms|hand|opaque['torso']|head)
         sheets['pants'].alpha_composite(trouser,(c*256,r*256))
         # Short boots share the pinned sole/ankle poses, never a mirrored walk strip.
         shoe=blank()
         for i in sorted(range(2), key=lambda i:fm['ankles'][r][c][i][1]):
             shoe.alpha_composite(actor.foot_part(boots,fm,r,c,i))
-        shoe=covered(shoe,opaque['feet'])
+        shoe=covered(warp_cell(shoe,r,c),opaque['feet'])
+        shoe=limit_floor(shoe,r,c)
         sheets['boots'].alpha_composite(shoe,(c*256,r*256))
         # Torso, far sleeve caps, near sleeve caps are individually attached.
         body,caps=actor.shirt_sources(chest,r)
