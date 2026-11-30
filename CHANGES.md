@@ -3496,6 +3496,24 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 593: the layered hero (gear as one overlay per slot; never the bare base)
+
+Owner: "i want to implement a technique that allows us to integrate new gear easily by overlaying parts, i asked it to create a clean
+base to do that with but that looks monstrous, is there a way for us to fix this?", then "lets try it". ChatGPT's PRs #364/#365 made
+a bald, barefoot, slimmer hero to fit gear to. It is now used only underneath:
+- `tools/wearable_add.py` (`layered_parts`, `write_layered`, run by `--rebuild`) makes `assets/characters/protagonist-walk9-layered.png`:
+  today's hero everywhere except inside the gear slots' areas (the fit templates; the Aetherlink excluded), where ChatGPT's
+  underlayer is (`tools/art-refresh/wearable/underlayer/hero-underlayer.png`), and a default layer per slot
+  (`assets/characters/wearable/default-layers/<slot>.png`): today's hero's own pixels there. Overlaps go to the earlier slot in
+  drawing order (later gear covers them anyway; a cuff stays when only boots are worn); the belt's are exactly the brown belt.
+  Today's hero is drawn at alpha 252-253: nearly solid (248+) counts as solid, or the underlayer showed through.
+- The game (`assets/hero-wear.js`) and the Gear Studio's wardrobe draw on the layered base, with each empty slot's default layer;
+  wearing a piece removes only its slot's default. `HERO_WEAR_LAYER_V` versions the files.
+- `--check`: with nothing worn the layered hero looks like today's (largest difference 5.9/255 on the game's background); the files
+  must match what the templates and underlayer give. `tests/hero-wear.test.cjs`'s boots-alone check now follows the layered drawing.
+- The current cyber set and the Neon Helm look as before or better on it; a little of the underlayer's khaki shows at the waist in
+  some side frames (where the cyber trousers don't reach). ChatGPT asked (CHATGPT-NOTES.md) to fit gear to today's hero's outline.
+
 ## Round 592: ChatGPT's belt fix (#361) sent back
 
 Owner: "Check gpt notes", then "Looks bad" about the new belt. PR #361 (the belt drawn behind the hands and the Aetherlink) passed every
