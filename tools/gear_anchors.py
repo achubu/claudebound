@@ -24,7 +24,9 @@ CELL, ROWS, COLS, VIEWS = 256, 4, 9, ('down', 'left', 'right', 'up')
 SEARCH = 24
 TORSO_REACH = 5
 FRONT_DIFF = 70
-PLATE_MARGIN = 3
+CLEAN_SIGMA = 2.0   # how much an outline is smoothed (px)
+ARM_SIGMA = 1.5
+MIN_PIECE = 40      # pieces smaller than this (px) are specks
 
 
 def rgba(p):
@@ -97,21 +99,46 @@ def still_from_look(look, r, shifts):
     return still
 
 
+def clean_alpha(mask, sigma=CLEAN_SIGMA):
+    """A clean cut: holes filled, specks dropped, the outline smoothed into straight runs and soft curves, a 1px
+    anti-aliased edge. Never a pixel-by-pixel cut."""
+    from scipy.ndimage import binary_fill_holes, gaussian_filter, label
+    m = binary_fill_holes(mask)
+    lab, n = label(m)
+    if n > 1:  # (only the pieces that matter: specks go)
+        sizes = np.bincount(lab.ravel())[1:]; m = np.isin(lab, 1 + np.where(sizes >= max(MIN_PIECE, sizes.max() * .15))[0])
+    f = gaussian_filter(m.astype(np.float32), sigma)
+    return binary_fill_holes(f > .5), np.clip((f - .5) * 4 + .5, 0, 1)
+
+
+def solid_still(still):
+    """A still as one clean opaque piece: its outline cleaned, the colour inside filled from the nearest drawn pixel (no
+    see-through spots), the edge anti-aliased once, and a crisp dark outline."""
+    from scipy.ndimage import distance_transform_edt, binary_erosion
+    drawn = still[:, :, 3] > 128
+    inside, soft = clean_alpha(drawn)
+    _, (iy, ix) = distance_transform_edt(~drawn, return_indices=True)
+    out = still[iy, ix].copy()
+    rim = inside & ~binary_erosion(inside)
+    out[rim, :3] = out[rim, :3] * .35  # (the outline)
+    out[:, :, 3] = soft * 255
+    return out
+
+
 def front_mask(hero, r, c, shift):
-    """Hero pixels in front of a chest piece in this frame: where the frame shows something other than the idle torso
-    moved by its anchor (a swinging forearm, a hand, the Aetherlink)."""
-    from scipy.ndimage import binary_opening, binary_dilation
+    """The hero's arm in front of a chest piece in this frame, as one clean shape: where the frame differs from the idle
+    torso moved by its anchor, only the big pieces (a forearm and hand), holes filled, the outline smoothed."""
     f, ref = cell(hero, r, c), place(cell(hero, r, 0), *shift)
     diff = np.abs(f[:, :, :3] - ref[:, :, :3]).max(2)
-    m = (diff > FRONT_DIFF) & (f[:, :, 3] > 128)
-    m = binary_opening(m, iterations=2)
-    return binary_dilation(m, iterations=1) & (f[:, :, 3] > 0)
+    m, soft = clean_alpha((diff > FRONT_DIFF) & (f[:, :, 3] > 128), ARM_SIGMA)
+    return soft * (f[:, :, 3] / 255.0)
 
 
 # The hero's head in each idle frame, read by eye over a ruler (cell pixels): eye line, and the hair's left and right.
 # A helm is fitted once per direction from these: as wide as the hair (HELM_WIDEN), its eye slit on the eye line.
-HEAD = {'down': {'eye': 52, 'x0': 103, 'x1': 153}, 'left': {'eye': 43, 'x0': 97, 'x1': 148},
-        'right': {'eye': 47, 'x0': 108, 'x1': 155}, 'up': {'eye': 52, 'x0': 105, 'x1': 153}}
+# (x0/x1: the head's outline above the eyes, measured from its pixels)
+HEAD = {'down': {'eye': 52, 'x0': 101, 'x1': 153}, 'left': {'eye': 43, 'x0': 95, 'x1': 151},
+        'right': {'eye': 47, 'x0': 108, 'x1': 155}, 'up': {'eye': 52, 'x0': 104, 'x1': 154}}
 HELM_WIDEN = 1.1
 
 
@@ -128,7 +155,10 @@ def helm_stills(atlas_path):
         h = HEAD[view]; f = (h['x1'] - h['x0']) * HELM_WIDEN / q.width
         sw, sh = max(1, round(q.width * f)), max(1, round(q.height * f))
         q = q.resize((sw, sh), Image.LANCZOS)
-        x = round((h['x0'] + h['x1']) / 2 - sw / 2); y = round(h['eye'] - frac * sh)
+        # (front and back: centred on the head; side views: the helm's back on the back of the head, its visor reaching
+        # forward past the face as a helm's does, never set by the middle)
+        x = {'left': h['x1'] + 1 - sw, 'right': h['x0'] - 1}.get(view, round((h['x0'] + h['x1']) / 2 - sw / 2))
+        y = round(h['eye'] - frac * sh)
         c = Image.new('RGBA', (CELL, CELL)); c.alpha_composite(q, (x, y)); out[view] = np.asarray(c).astype(np.float32)
     return out
 
@@ -142,16 +172,14 @@ def preview(outdir):
     helms = helm_stills(ROOT / 'tools/art-refresh/wearable/neon-visor/source-atlas.png')
     sheet = hero.copy()
     for r, view in enumerate(VIEWS):
-        plate = still_from_look(chest, r, anchors[view]['torso'])
+        plate = solid_still(still_from_look(chest, r, anchors[view]['torso']))
         hat = helms[view]
         Image.fromarray(plate.astype(np.uint8)).save(outdir / f'still-chest-{view}.png')
         for c in range(COLS):
             f = cell(hero, r, c).copy()
             front = front_mask(hero, r, c, anchors[view]['torso'][c])
-            pl = place(plate, *anchors[view]['torso'][c])
-            pl[~binary_dilation(f[:, :, 3] > 128, iterations=PLATE_MARGIN)] = 0  # (never off the body)
-            f2 = over(f, pl)
-            f2[front] = f[front]
+            f2 = over(f, place(plate, *anchors[view]['torso'][c]))
+            k = front[:, :, None]; f2[:, :, :3] = f[:, :, :3] * k + f2[:, :, :3] * (1 - k)  # (the arm, drawn back over)
             f2 = over(f2, place(hat, *anchors[view]['head'][c]))
             sheet[r * CELL:(r + 1) * CELL, c * CELL:(c + 1) * CELL] = f2
     img = Image.fromarray(sheet.clip(0, 255).astype(np.uint8)); img.save(outdir / 'sheet.png')

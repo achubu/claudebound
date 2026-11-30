@@ -3496,6 +3496,18 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 597: clean cuts for anchored gear, the helm set by the back of the head (owner: "you are still cutting with too much precision, too many random pixels, we need clean cuts"; "the helmet seems to shift to the left a bit")
+
+- `tools/gear_anchors.py` cuts no more pixel by pixel. A still is one solid piece (`solid_still`): holes filled, specks
+  dropped, the outline smoothed (`clean_alpha`, `CLEAN_SIGMA` 2px, pieces under `MIN_PIECE` 40px dropped), the colour inside
+  filled from the nearest drawn pixel (no see-through spots), a 1px anti-aliased edge and a crisp dark outline.
+- The arm drawn back over a chest piece is one smooth shape (`front_mask` through `clean_alpha`, `ARM_SIGMA`), never single
+  pixels; the plate is no longer trimmed to the body's outline (that made its ragged edge).
+- Helms: the head's width is measured from its outline; in the side views the helm's back sits on the back of the head and its
+  visor reaches forward past the face (it had been centred, so it sat 1-2px forward/left); front and back stay centred. The
+  hero's own head sways up to 5px in the walk frames, and the helm follows it.
+- Previews re-made in `tools/art-refresh/wearable/anchor-test/`. Still not in the game.
+
 ## Round 596: the anchored helm fitted to the head (owner: "the helm front has the eye visor at the neck")
 
 - The Round 595 test borrowed the old helm look's idle frame, which was sized too tall, so the eye slit sat at the mouth.
