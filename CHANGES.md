@@ -3496,6 +3496,16 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 594: the simple gear process asked for (two hero sheets, four-step walk, overlays only)
+
+Owner: "lets try to go to 4" (walk frames), "we also need to remove the utility belt because you struggle to replace that area with new
+belt gear", "we need to simplify the entire process, the cuts are too complex", "the hero can keep the belt however when we get a new
+belt it will be built over the beltless sprite". A beltless hero made by patching (Round 559's base plus restored hands) still showed a
+key chain and a pouch outline: patching finished art is the complexity. CHATGPT-NOTES.md now asks ChatGPT for two pixel-aligned hero
+sheets (with and without the utility belt) on a 1280 x 1024 grid of 5 columns (standing + a four-step walk), an even walk in every
+direction (today's left-facing row bobs and twists), and gear as plain overlays that cover what they replace, belts drawn on the
+beltless sheet. The game changes when the art arrives; nothing in the game changes in this round.
+
 ## Round 593: the layered hero (gear as one overlay per slot; never the bare base)
 
 Owner: "i want to implement a technique that allows us to integrate new gear easily by overlaying parts, i asked it to create a clean
