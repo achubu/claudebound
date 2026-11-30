@@ -3,6 +3,40 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## NEW HERO SHEETS: the simple gear process (owner, Nov 30; Round 594). Read this first; it replaces the earlier gear contracts
+
+The owner: "we need to simplify the entire process, the cuts are too complex"; "lets try to go to 4" (walk frames); "the hero can
+keep the belt however when we get a new belt it will be built over the beltless sprite". No more cut patches, `cleaned.png`/`clear.png`,
+default layers, fit-template ownership or hidden underlayer. From now on:
+
+**1. Draw two hero sheets, the same character in the same poses, pixel-aligned:**
+- `hero.png`: the hero exactly as today (blond hair, navy polo, khaki trousers, brown shoes, brown utility belt with its pouch,
+  wristband, the Aetherlink on his anatomical LEFT arm). Shown whenever no belt item is worn.
+- `hero-beltless.png`: the same drawing with the utility belt, pouch, buckle and key chain **not drawn** (the polo tucked into the
+  trousers at a clean waist). Every other pixel identical to `hero.png`. Shown whenever a belt item is worn.
+
+**2. The grid (both sheets and every gear piece):** 1280 x 1024 RGBA, transparent background. 4 rows (down, left, right, up) x
+5 columns of 256 x 256 cells: column 0 standing, columns 1-4 a four-step walk (step with one foot forward, passing pose, step with
+the other foot, passing pose). Same scale, same ground line (feet on the same row in every cell), same position in the cell as
+today's `assets/characters/protagonist-walk9.png`. The game shows a cell at about 84px.
+
+**3. The walk must be even in all four directions.** Today's left-facing row is drawn unevenly: the head bobs 9px (6px facing right),
+the body lurches 10px forward and back, and the passing frames turn his chest toward the camera (pocket and device arm in front).
+Draw every direction like today's right-facing walk: a steady side-on body, a small even bob, the two steps the same length. Don't
+make left by mirroring right: the Aetherlink must stay on his left arm.
+
+**4. Each piece of gear is one overlay sheet** on the same 1280 x 1024 grid, drawn over the hero and nothing else: no patch, no cut
+from the hero. It must **cover what it replaces**: a helm covers all the hair; boots cover the shoes; trousers cover the khakis;
+chest armour covers the polo and is at least as wide (he keeps his build); gloves cover the hands they wear on. A **belt** is drawn
+over `hero-beltless.png` (the game swaps to that sheet when a belt is worn), so it only needs to sit on the clean waist. Nothing
+covers the Aetherlink. The game stacks: hero sheet, then trousers, boots, chest, belt, gloves, helm.
+
+**5. Hand over:** a folder with `hero.png`, `hero-beltless.png`, a walk GIF per direction at 84px, and for each gear piece
+`overlay.png` + a one-line `manifest.json` (`{"look": name, "slot": slot, "items": [ids]}`). Check every cell by eye at 256px and
+84px with the whole outfit before handing over. Start with the two hero sheets; then refit the cyber set (pants, boots, chest, belt,
+gloves, Neon Helm) to the new grid; then the five other helms. Claude will switch the game to these sheets and retire the old
+machinery (layered base, default layers, clear patches) when they arrive.
+
 ## Your PRs #364 and #365 (the bare base and the v2 cyber set): the owner's answer, and what changed (Round 593)
 
 The owner saw the bald, barefoot, slimmer base and the set fitted to it: "that looks monstrous". The overlay technique stays; the
