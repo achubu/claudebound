@@ -3496,6 +3496,21 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 595: anchor-point gear, a prototype (owner: "lets try it and see how it goes")
+
+- Why: an image generator can't draw the same item consistently on 20 or 36 walk frames, but it draws one still well. Rigid
+  gear (helms, chest plates) is one still per direction, placed on every frame at its body part's anchor, as Stardew
+  Valley's hats and most games' weapons are.
+- `tools/gear_anchors.py anchors` measures the anchors: for each direction the idle frame's head (helmet template) and torso
+  core (middle of the shirt template) are matched against every walk frame; the torso is searched only within 5px of the
+  head's shift, so a swinging arm can't pull it away. Written to `assets/characters/wearable/anchors.json`.
+- `tools/gear_anchors.py preview OUT` places the Neon Helm (its idle still) and a chest plate (one still per direction,
+  assembled from the existing chest look) on every frame; hero pixels that differ from the anchored idle torso (forearm,
+  hand, Aetherlink) stay in front of the plate; the plate is trimmed to the body (3px).
+- Result for the owner: `tools/art-refresh/wearable/anchor-test/`. Clean front and back views, the helm right on every
+  frame. Still to fix: hair showing under the helm in side views (a hide-hair mask per direction), the left walk's twisted
+  frames 3-5, a sliver behind the back in two right-facing frames. Not in the game yet.
+
 ## Round 594: the simple gear process asked for (two hero sheets, four-step walk, overlays only)
 
 Owner: "lets try to go to 4" (walk frames), "we also need to remove the utility belt because you struggle to replace that area with new
