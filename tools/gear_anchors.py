@@ -108,17 +108,42 @@ def front_mask(hero, r, c, shift):
     return binary_dilation(m, iterations=1) & (f[:, :, 3] > 0)
 
 
+# The hero's head in each idle frame, read by eye over a ruler (cell pixels): eye line, and the hair's left and right.
+# A helm is fitted once per direction from these: as wide as the hair (HELM_WIDEN), its eye slit on the eye line.
+HEAD = {'down': {'eye': 52, 'x0': 103, 'x1': 153}, 'left': {'eye': 43, 'x0': 97, 'x1': 148},
+        'right': {'eye': 47, 'x0': 108, 'x1': 155}, 'up': {'eye': 52, 'x0': 105, 'x1': 153}}
+HELM_WIDEN = 1.1
+
+
+def helm_stills(atlas_path):
+    """A helm's four stills (a 2x2 atlas: down, left, right, up), each scaled by one factor and placed on the idle frame.
+    The eye slit is the glowing band (cyan); a view without one (the back) puts it where the front view has it."""
+    a = Image.open(atlas_path).convert('RGBA'); W, H = a.size; out = {}; front_frac = None
+    for i, view in enumerate(VIEWS):
+        q = a.crop(((i % 2) * W // 2, (i // 2) * H // 2, (i % 2 + 1) * W // 2, (i // 2 + 1) * H // 2))
+        q = q.crop(q.getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox()); n = np.asarray(q).astype(int)  # (faint halo ignored)
+        glow = (n[:, :, 3] > 40) & (n[:, :, 2] > 200) & (n[:, :, 1] > 180) & (n[:, :, 0] < 120)
+        frac = np.median(np.where(glow)[0]) / q.height if view != 'up' and glow.sum() > 100 else front_frac
+        if view == 'down': front_frac = frac
+        h = HEAD[view]; f = (h['x1'] - h['x0']) * HELM_WIDEN / q.width
+        sw, sh = max(1, round(q.width * f)), max(1, round(q.height * f))
+        q = q.resize((sw, sh), Image.LANCZOS)
+        x = round((h['x0'] + h['x1']) / 2 - sw / 2); y = round(h['eye'] - frac * sh)
+        c = Image.new('RGBA', (CELL, CELL)); c.alpha_composite(q, (x, y)); out[view] = np.asarray(c).astype(np.float32)
+    return out
+
+
 def preview(outdir):
     from scipy.ndimage import binary_dilation
     outdir = Path(outdir); outdir.mkdir(parents=True, exist_ok=True)
     anchors = json.loads(OUT.read_text()) if OUT.exists() else measure()
     hero = rgba(HERO)
     chest = rgba(ROOT / 'tools/art-refresh/wearable/cyber-chest/overlay.png')
-    helm = rgba(ROOT / 'tools/art-refresh/wearable/neon-visor/overlay.png')
+    helms = helm_stills(ROOT / 'tools/art-refresh/wearable/neon-visor/source-atlas.png')
     sheet = hero.copy()
     for r, view in enumerate(VIEWS):
         plate = still_from_look(chest, r, anchors[view]['torso'])
-        hat = cell(helm, r, 0)
+        hat = helms[view]
         Image.fromarray(plate.astype(np.uint8)).save(outdir / f'still-chest-{view}.png')
         for c in range(COLS):
             f = cell(hero, r, c).copy()

@@ -3496,6 +3496,15 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 596: the anchored helm fitted to the head (owner: "the helm front has the eye visor at the neck")
+
+- The Round 595 test borrowed the old helm look's idle frame, which was sized too tall, so the eye slit sat at the mouth.
+- Now each helm still comes straight from its 2x2 atlas and is fitted once per direction (`helm_stills` in
+  `tools/gear_anchors.py`): scaled by one factor to the head's width (`HEAD`, x 1.1, `HELM_WIDEN`), and placed so its glowing
+  eye slit sits on the hero's eye line (`HEAD[view].eye`, read over a ruler; the back view uses the front's slit height).
+  The atlas's faint halo is ignored when measuring. The helm now also covers the hair in the side views.
+- Previews in `tools/art-refresh/wearable/anchor-test/` re-made. Still not in the game.
+
 ## Round 595: anchor-point gear, a prototype (owner: "lets try it and see how it goes")
 
 - Why: an image generator can't draw the same item consistently on 20 or 36 walk frames, but it draws one still well. Rigid
