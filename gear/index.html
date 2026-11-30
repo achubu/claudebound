@@ -135,14 +135,14 @@
 <script src="../assets/gear-recipe.js"></script>
 <script>
 'use strict';
-const W = 2304, H = 1024, CELL = 256, BASE = '../' + HERO_WEAR_BASE, ORIGINAL = '../assets/characters/protagonist-walk9.png';
+const W = 2304, H = 1024, CELL = 256, BASE = '../assets/characters/protagonist-walk9-base.png' /* (the fitting base: checks and the designer) */, LAYERED = '../' + HERO_WEAR_BASE /* (Round 593: what the game draws on) */, ORIGINAL = '../assets/characters/protagonist-walk9.png';
 const SLOTS = HERO_WEAR_SLOTS, DATA = HERO_WEAR_DATA, DEFAULTS = HERO_WEAR_DEFAULTS;
 const OLD_CLOTHES = { pants: [[152, 119, 81], 118, 236], boots: [[80, 40, 25], 212, 256] }, SKIN = [178, 124, 70]; // (as tools/wearable_add.py)
 const $ = id => document.getElementById(id);
 const load = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('could not load ' + src)); i.src = src; });
 const canvasOf = img => { const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(img, 0, 0); return c; };
 const pixels = c => c.getContext('2d').getImageData(0, 0, W, H).data;
-let baseImg, baseData, gear = {}, newLook = null; const cache = {};
+let baseImg, layeredImg, baseData, gear = {}, newLook = null; const cache = {};
 async function lookImg(src) { return cache[src] || (cache[src] = await load('../' + src)); }
 // the game's drawing (assets/hero-wear.js): the base, clear patches source-atop, then per slot the look's overlay or the default
 function compose(base, clears, layers) { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
@@ -150,19 +150,20 @@ function compose(base, clears, layers) { const c = document.createElement('canva
   for (const l of layers) { g.globalCompositeOperation = l.op; g.drawImage(l.img, 0, 0); } g.globalCompositeOperation = 'source-over'; return c; }
 async function outfitFor(choice) { // choice: slot -> look name | '' (none) | '*new*'
   const clears = [], layers = [], wornSl = new Set(SLOTS.filter(sl => choice[sl] && !(choice[sl] === '*new*' && !(newLook && newLook.slot === sl)) && !(choice[sl] === '*recipe*' && !(designed && designed.slot === sl)) && !(choice[sl] === '*set*' && !setLooks[sl])));
-  for (const sl of SLOTS) if (DEFAULTS[sl] && !wornSl.has(sl)) layers.push({ img: await lookImg(DEFAULTS[sl].under), op: 'source-atop' }); // (Round 565: a default's cloth part, under every look)
+  for (const sl of SLOTS) if (DEFAULTS[sl] && !wornSl.has(sl) && DEFAULTS[sl].under) layers.push({ img: await lookImg(DEFAULTS[sl].under), op: 'source-atop' }); // (Round 565: a default's cloth part, under every look)
   for (const sl of SLOTS) { const v = choice[sl];
     if (v === '*new*' && newLook && newLook.slot === sl) { if (newLook.clear) clears.push(newLook.clear); layers.push({ img: newLook.overlay, op: 'source-over' }); }
     else if (v === '*recipe*' && designed && designed.slot === sl) layers.push({ img: designed.canvas, op: 'source-over' });
     else if (v === '*set*' && setLooks[sl]) layers.push({ img: setLooks[sl].canvas, op: 'source-over' });
     else if (v && DATA[v]) { if (DATA[v].clear) clears.push(await lookImg(DATA[v].clear)); layers.push({ img: await lookImg(DATA[v].overlay), op: 'source-over' }); }
+    else if (DEFAULTS[sl] && DEFAULTS[sl].layer) layers.push({ img: await lookImg(DEFAULTS[sl].layer), op: 'source-over' }); // (Round 593: the slot's default layer, today's hero there)
     else if (DEFAULTS[sl]) layers.push({ img: await lookImg(DEFAULTS[sl].over), op: 'source-atop' }); }
-  return compose(baseImg, clears, layers); }
+  return compose(layeredImg || baseImg, clears, layers); }
 // ---------------- the wardrobe ----------------
 const choice = {}; let walkTimer = null;
 function buildSlots() { const host = $('slots'); host.innerHTML = '';
   for (const sl of SLOTS) { const d = document.createElement('div'), s = document.createElement('select'); s.id = 'slot-' + sl;
-    s.append(new Option(DEFAULTS[sl] ? 'none (the brown belt)' : 'none', ''));
+    s.append(new Option(DEFAULTS[sl] ? 'none (as he is)' : 'none', ''));
     for (const [n, v] of Object.entries(DATA)) if (v.slot === sl) s.append(new Option(n + ' · ' + v.items.join(', '), n));
     if (newLook && newLook.slot === sl) s.append(new Option('★ new: ' + newLook.name, '*new*'));
     if (designed && designed.slot === sl) s.append(new Option('✎ designer', '*recipe*'));
@@ -299,7 +300,7 @@ function dItems() { const sl = $('dSlot').value, host = $('dItems'); host.innerH
 // ---------------- start ----------------
 (async () => {
   try {
-    baseImg = await load(BASE); baseData = pixels(canvasOf(baseImg));
+    baseImg = await load(BASE); baseData = pixels(canvasOf(baseImg)); layeredImg = await load(LAYERED);
     // the gear items, read from assets/gear.js's text (the file wraps game functions, so it isn't loaded as a script here)
     const src = await (await fetch('../assets/gear.js')).text();
     for (const m of src.matchAll(/^\s*(\w+):\s*\{\s*name:\s*'([^']+)',\s*slot:\s*'(\w+)'/gm)) gear[m[1]] = { name: m[2], slot: m[3] };

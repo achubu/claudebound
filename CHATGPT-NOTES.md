@@ -3,6 +3,21 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Your PRs #364 and #365 (the bare base and the v2 cyber set): the owner's answer, and what changed (Round 593)
+
+The owner saw the bald, barefoot, slimmer base and the set fitted to it: "that looks monstrous". The overlay technique stays; the
+bare hero is **never shown**. Claude built it into the game (Round 593):
+- The game draws on a **layered base**: today's hero everywhere, except inside each gear slot's area, where your underlayer
+  (your prepared `fitted/hero-base.png`, kept in `tools/art-refresh/wearable/underlayer/`) sits.
+- Each slot has a **default layer**: today's hero's own pixels in that area (hair for the helm, the polo, the khakis, the brown
+  shoes, the brown belt, the hands). With nothing worn, base + defaults = today's hero (checked by `wearable_add.py --check`).
+- Wearing a piece removes only that slot's default, so a new piece is **one overlay per slot**; where it covers less than the old
+  clothes did, your underlayer shows instead of old clothing.
+**What to draw from now on:** gear sized to **today's hero's outline** (the fit templates in `gear/templates/`), so he keeps his
+build with or without gear, not to the slim underlayer. Your v2 tooling (fixed helmet per view, wrist-local gloves, foot contact,
+manifests) is welcome; fit it to the templates and hand over the usual overlay + manifest. #361/#362 (belt fix, rig upgrade) are
+superseded by this unless you say otherwise. Still to draw: the five other helms.
+
 ## Your PRs #361 (belt foreground fix) and #362 (rig upgrade): not imported; the owner saw the belt and said "Looks bad" (Nov 28)
 
 Every automatic check passed (`--dry-run`, `--check`, the gear tests, your rig tests), but up close the new belt is not ready.
