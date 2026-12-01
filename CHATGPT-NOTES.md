@@ -3,6 +3,39 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## NEW JOB: the chest armour, one frame at a time (owner, Dec 1; Round 605). Read this first
+
+The owner: "maybe we can ask chat gpt to create the chest armor 1 frame at a time and keep it consistent". Gemini started it and
+drifts: frame 4's plate came back with a different design. **Consistency is the whole job.** It replaces the cancelled list below.
+
+**The hero:** the original sheet, `assets/characters/protagonist-walk9.png` (2304 x 1024; frames numbered 1-36 row by row: down
+1-9, left 10-18, right 19-27, up 28-36; in each row the standing pose, then the 8-step walk). The game draws it with no gear.
+
+**The armour (already designed, copy it):** a dark gunmetal and graphite segmented chest plate over the navy polo, a single glowing
+cyan line down the middle of the chest with cyan lines beside it, small rounded shoulder guards with a cyan dot; it covers chest
+and stomach down to the belt and fits close to the body. The approved frames are Gemini's pictures in
+`tools/art-refresh/armor-frames/cyber-chest/gemini/`: **frame-01.jpg (front), frame-02.jpg, frame-03.jpg (front walk), frame-10.jpg
+(left)**. frame-04.jpg drifted (bigger round shoulder pads, no centre line): redo frame 4. Use frames 1-3 and 10 as references for
+every frame, and the side and back references you make yourself once they are right.
+
+**For each frame N you still need** (4-9, 11-36):
+1. Make its source picture: `python3 tools/armor_frames.py source N frame-NN.png` (the frame alone, 1024 x 1024 on flat green).
+2. Edit it with your image model: add the armour exactly as in the references; keep his pose, size, position, face, hair, arms,
+   hands, wristband, Aetherlink gauntlet, trousers, shoes, belt and pouch as they are; the armour never covers an arm, a hand or
+   the gauntlet (in side views an arm swinging in front of the body stays on top); flat pure green (#00FF00) background; 1024 x 1024.
+3. Check it: `python3 tools/armor_frames.py frame cyber-chest N your-result.png`. It lines the picture up with the frame and cuts the
+   armour out; it refuses a picture that moved or reshaped the hero (outline overlap under 94%) or that repeats another frame.
+   Then `python3 tools/armor_frames.py preview cyber-chest /tmp/prev` and look at the frame next to its neighbours at 256px: same
+   plate, same lines, same shoulder guards. If it drifted, make it again.
+4. Save your picture as `tools/art-refresh/armor-frames/cyber-chest/gemini/frame-NN.jpg` (or .png; the folder name stays).
+
+**Side and back views** need their own correct view of the plate: from the side a slim plate following chest, stomach and back
+with a guard flat on top of the shoulder (not sticking out behind it); from the back a matching back plate. Get frame 19 (right
+standing) and frame 28 (back standing) right first and use them as references for their rows.
+
+**Hand over** one PR with the pictures and the cut frames (`frame-NN.png` next to the folder, written by step 3) and a preview
+sheet. Don't change game code: Claude runs `build`, adds the look with `tools/hero_look_add.py` and tests it.
+
 ## STOP: hero gear rolled back (Round 603, Dec 1). Read this first
 
 The owner rolled the hero back to the original sheet, `assets/characters/protagonist-walk9.png` (9 columns, 8-step walk), with no
