@@ -3496,6 +3496,14 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 609: Vespera's art prompts for the generator (owner: "can we build the next world with prompts?")
+
+- Vespera (world 5, the storm coast) is the next world for the generator. `tools/art-refresh/vespera-gen-prompts.md` holds its
+  eight prompts, each complete on its own, in the same sheet layouts as Solaris, the Sky Isles and Elaris (so the same tools cut
+  them): ground textures, edges, two building sheets (harbour market, homes, storm works, tide shrines), yard pieces and clutter,
+  ruins and walkable gardens, landmarks/vehicles/trees/rooftop kit, and both piers in one picture (Round 585's bridge rules).
+  The look follows the owner's Vespera tiles (Round 227); every sheet is on flat green, as the art is violet.
+
 ## Round 608: Sky Isles bridges as wide as their road, and nothing parked against them (owner: "bridge in this image is over a tile and that tile is showing"; "you also have objects too close to bridges or under them"; "theres a car underneath and you cut off part of the bridge")
 
 - Checked the Sky Isles: their tests pass, every door and object was walked on five seeds (1, 2, 9, 77, 1234) with no problems.
