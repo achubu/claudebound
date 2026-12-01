@@ -23,7 +23,7 @@ const r = JSON.parse(run(`(() => { newGame(); ensureGear(); const out = {};
   const before = gearStat('pierce'); equipGear('belt', 'stormglassBelt'); out.swapped = heroWearLooks().join('+'); out.pierce = [before, gearStat('pierce')];
   equipGear('belt', null); out.off = heroWearLooks().join('+');
   state.relics.push('ember'); equipGear('belt', 'scarabBelt'); equipGear('gloves', 'ember'); out.stacked = heroWearLooks().join('+'); equipGear('gloves', null); /* (looks stack in slot order) */
-  state.relics.push('cloudstepBoots', 'mossweavePants'); equipGear('belt', null); equipGear('boots', 'cloudstepBoots'); equipGear('pants', 'mossweavePants'); out.noArt = heroWearLooks().join('+'); equipGear('boots', null); equipGear('pants', null); /* (Round 598: trousers and boots sent back: no look yet) */
+  state.relics.push('cloudstepBoots', 'mossweavePants'); equipGear('belt', null); equipGear('boots', 'cloudstepBoots'); equipGear('pants', 'mossweavePants'); out.legs = heroWearLooks().join('+'); equipGear('boots', null); equipGear('pants', null); /* (Round 601: trousers and boots, redrawn) */
   equipGear('belt', 'scarabBelt'); collectRelic(['hourglassBelt']); out.foundWhileWorn = [state.gear.belt, heroWearLooks().join('+')];
   return JSON.stringify(out); })()`));
 for (const f of r.files) assert(fs.existsSync(path.join(ROOT, f)), f + ' is on disk');
@@ -36,7 +36,7 @@ assert.strictEqual(r.swapped, 'cyber-belt', 'and after a swap');
 assert.deepStrictEqual(r.pierce, [1, 2], 'belt stats are as before');
 assert.strictEqual(r.off, '', 'taking it off goes back to the plain hero');
 assert.strictEqual(r.stacked, 'cyber-belt+cyber-gloves', 'belt and gloves worn together stack, in slot order');
-assert.strictEqual(r.noArt, '', 'trousers and boots have no look yet (Round 598): the plain hero');
+assert.strictEqual(r.legs, 'cyber-pants+cyber-boots', 'trousers and boots show, trousers first (Round 601)');
 assert.deepStrictEqual(r.foundWhileWorn, ['scarabBelt', 'cyber-belt'], 'finding a belt while one is worn keeps the worn one');
 console.log('hero-wear (harness) ok');
 

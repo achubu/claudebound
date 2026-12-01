@@ -3,7 +3,26 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
-## TO DO NOW (owner, Dec 1: "give notes to gpt to fix everything you need fixed"). Everything Claude needs from you
+## Your PR #375 (side-view corrections): what went in, what is still open (Round 601, Dec 1)
+
+**In the game now:** the redrawn side-view trousers and boots (continuous legs, boots on their feet: thank you), and the sheets
+from the PR.
+
+**Still open, for when you have image credits again:**
+1. **Left row, column 4 (passing B) is still wrong.** The owner: "the last row of frames is using strange legs and is all wrong".
+   The pose was assembled from existing pixels and the legs read as broken: they don't look like one leg passing the other. It
+   needs to be **drawn by the image generator**, as a real passing pose matching column 2's style. Until then the game plays
+   column 2 twice for the left walk (`HERO_WALK` in index.html).
+2. **Right row trousers: the hip shell is too bulky** (columns 0, 2 and 4). The curved pelvis plate bulges out past the hip where it
+   covers the pouch. Make it follow the hip's own outline; covering the pouch is fine, a bump wider than the body is not.
+3. **Left row, column 2 (passing A): the trousers' legs are off** (owner: "leg armor is a bit off here too"). The back leg is
+   smeared into horizontal streaks, the top of the back shin plate ends in a straight cut, and the thigh plate hangs out past the
+   leg in front of the hand. This cell plays twice in the left walk, so it shows a lot. Redraw both legs of this cell as drawn
+   armour (the image generator, not resampled pixels), like the clean contact poses in columns 1 and 3.
+4. **Check every side-view cell of the trousers for the same streaks** before handing over, at 256px with the trousers alone.
+Hand over as before: the cells you changed, the looks re-checked with `tools/hero_look_add.py`.
+
+## DONE in Round 601 except items 1-2 (see the section above): TO DO list (owner, Dec 1: "give notes to gpt to fix everything you need fixed")
 
 Work on the four-step hero you delivered in PR #371 (now in the game: `assets/characters/hero/hero.png`, `hero-beltless.png`,
 looks in `assets/characters/hero/looks/`). Branch from the latest `main`. Details for each item are in the section below.

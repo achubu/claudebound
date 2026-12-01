@@ -11,7 +11,7 @@
 // four-step walk) x 4 rows. Worn looks are plain overlays drawn over it in slot order; with a belt look worn the hero is the
 // beltless sheet. No clear patches, default layers or hidden body any more (the 36-frame process is kept for the Gear Studio
 // only: gear/legacy-looks.js).
-const HERO_WEAR_VERSION = '598';
+const HERO_WEAR_VERSION = '601'; // (raise when the hero sheets change)
 const HERO_SHEET_W = 1280, HERO_SHEET_H = 1024;
 const HERO_BASE_SHEET = (typeof HERO_WEAR_BASE === 'string' ? HERO_WEAR_BASE : 'assets/characters/hero/hero.png') + '?v=' + HERO_WEAR_VERSION;
 const HERO_WEAR_LOOKS = typeof HERO_WEAR_DATA === 'object' ? HERO_WEAR_DATA : {};
