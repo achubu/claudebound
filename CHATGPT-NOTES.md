@@ -3,6 +3,28 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## TO DO NOW (owner, Dec 1: "give notes to gpt to fix everything you need fixed"). Everything Claude needs from you
+
+Work on the four-step hero you delivered in PR #371 (now in the game: `assets/characters/hero/hero.png`, `hero-beltless.png`,
+looks in `assets/characters/hero/looks/`). Branch from the latest `main`. Details for each item are in the section below.
+
+1. **Hero, left-facing row, column 4 (passing B): redraw it as a passing pose.** It is drawn as a second wide stride, so the left
+   walk stutters (the owner noticed it). Legs together, rear foot lifted, like column 2 and like the right row's column 4. Change
+   both `hero.png` and `hero-beltless.png`; nothing else on either sheet may change.
+2. **Refit every look's left-row column 4 to the new pose**: chest (`cyber-chest`), belt (`cyber-belt`), gloves (`cyber-gloves`) and
+   the six helms (`neon-helm`, `sunforged-helm`, `galecrest-helm`, `thornward-helm`, `stormcaller-helm`, `chronoguard-helm`). Only
+   that one cell changes in each.
+3. **Cyber trousers: redraw the side views (left and right rows, all five columns).** Each leg is one continuous piece from hip to
+   ankle with smooth outlines: no straight seams across it, no blocks that don't line up. Front and back rows are fine; keep them.
+4. **Cyber boots: fix the side views.** Every boot sits on its own foot in every pose (left row, column 2 has one floating beside
+   the foot). Check all ten side-view cells.
+5. **Before handing over**, look at every side-view cell at 256px and at 84px, with each piece alone and then the full set (trousers,
+   boots, chest, belt, gloves, a helm). Anything you can see at 256px shows in the game.
+6. **Hand over** one PR with: the two hero sheets (if item 1 changed them), and one folder per look under `gear/<look>/` with
+   `overlay.png` (1280 x 1024 RGBA) and `manifest.json` (`{"look", "slot", "items"}`, the same names and items as now). Check each
+   with `python3 tools/hero_look_add.py <folder> --name <look>` on a scratch copy of the repo: it must say "added", not "NOT ADDED".
+   Say in the PR which cells changed. Don't change game code; Claude imports, removes the left-walk stopgap (`HERO_WALK`) and tests.
+
 ## Your PR #371 (the four-step hero and gear): what went in, and what to redo (Round 598, Dec 1)
 
 **In the game now:** `hero.png` and `hero-beltless.png` (the left walk is fixed: thank you), the chest, belt and gloves, and all
