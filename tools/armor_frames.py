@@ -111,7 +111,13 @@ def preview(look, out):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if len(a) == 4 and a[0] == 'frame':
-        look, n = a[1], int(a[2]); out, iou = cut(n, a[3])
+        look, n = a[1], int(a[2])
+        import hashlib
+        h = hashlib.sha256(open(a[3], 'rb').read()).hexdigest(); src = os.path.join(WORK, look, 'gemini')
+        for f in sorted(os.listdir(src)) if os.path.isdir(src) else []:   # (the same picture given for another frame: a mix-up)
+            if f != f'frame-{n:02d}.jpg' and not os.path.samefile(os.path.join(src, f), a[3]) and hashlib.sha256(open(os.path.join(src, f), 'rb').read()).hexdigest() == h:
+                sys.exit(f'{look}: this picture is already {f}; frame {n} needs its own')
+        out, iou = cut(n, a[3])
         os.makedirs(os.path.join(WORK, look), exist_ok=True)
         Image.fromarray(out.clip(0, 255).astype(np.uint8)).save(os.path.join(WORK, look, f'frame-{n:02d}.png'))
         print(f'{look}: frame {n} cut (outline overlap {iou:.3f}, {int((out[..., 3] > 128).sum())} px of armour)')
