@@ -3496,6 +3496,21 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 608: Sky Isles bridges as wide as their road, and nothing parked against them (owner: "bridge in this image is over a tile and that tile is showing"; "you also have objects too close to bridges or under them"; "theres a car underneath and you cut off part of the bridge")
+
+- Checked the Sky Isles: their tests pass, every door and object was walked on five seeds (1, 2, 9, 77, 1234) with no problems.
+- **Bridges narrower than their road.** On a short crossing the Round 584 reach rule shrank the whole bridge by one factor, so
+  it came out narrower than its road and a row of the road's floor tiles showed beside it over the sky. Now the end pieces'
+  plain deck inside the pylons is cut shorter instead (`genBridgeEnds`, the theme's `bridgeTrim`: east-west ends 185 source px
+  each, north end 200, south end 100), so the bridge keeps its road's full width; the landing plates outside the pylons are
+  never cut (owner: "you cut off part of the bridge"). Only a crossing too short even for that still scales the bridge.
+- **Nothing under or against a bridge.** Every bridge's whole picture in a room is `genBridgeBoxes` (the painter's own rules);
+  interactable objects already kept clear of it, and now parked cars and street furniture (lamps, signs, clutter) keep
+  `CITY_BRIDGE_CLEAR` (12px) from it too.
+- `tests/sky-bridges.cjs [seeds]` paints every Sky Isles room and fails on any road or kerb showing over the open sky outside
+  a bridge (it reads where each bridge is drawn, `GEN_BRIDGE_LOG`) and on any car or post against a bridge. Before: 10-16 rooms per
+  seed; after: none on seeds 1, 2 and 77. Before/after picture: `tools/art-refresh/sky-bridges-round608.png`.
+
 ## Round 607: Gemini's armour frames scrapped (owner: "scrap our gemini generated images, they are not consistent")
 
 - `tools/art-refresh/armor-frames/cyber-chest/` (Gemini's pictures and the cut frames 1-4 and 10) is deleted. CHATGPT-NOTES.md
