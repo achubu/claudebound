@@ -8,3 +8,10 @@ Built-in image generation, with true-alpha output. The original hero at main cc5
 4. Belt removal: edit a 5×4 atlas of the actual actor's waist closeups. Remove only the utility belt, buckle, pouch, blue key ring and keychain. Reconstruct natural khaki trouser cloth and a tucked polo waist. Preserve hands, forearms, wristband, cyan Aetherlink and all poses. No background, shadow or labels.
 
 Selected source parts: left-walk-1/2/3 came from the first corrected left atlas; left-walk-4 came from the final low-knee edit. The final 20 beltless patch crops are saved individually. The builder restores canonical original heads and clamps belt edits to a reviewed waist domain while retaining foreground skin/device/shirt and projected original finger masks. The two delivered hero sheets are the flat integration files; those authoring masks are not game layers.
+
+
+## Five additional helmet designs
+
+Generated four-view transparent atlases, cropped without repainting into `sources/helms/`. Direction order: front, anatomical left-facing profile, right-facing profile, back. No human, visible hair, skin, text or checkerboard. Compact game-readable silhouettes, dark outer line, painted metal/wood detail, consistent lighting. Front/back/profile drawings remain independent.
+
+Design constraints: Sunforged — bronze sun crest and short sand cloth neck guard; Galecrest — light silver swept wing crest and cyan slit; Thornward — carved dark wood, green leaf plates, compact thorn spikes; Stormcaller — storm steel, lightning-blue trim and compact fin; Chronoguard — brass/gunmetal clockwork, round temple gears and a cyan lens. These are actual generated source pixels, not programmatically drawn replacement art. `SOURCE-ART.json` pins each cropped source.

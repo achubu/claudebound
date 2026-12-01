@@ -4,7 +4,7 @@ import argparse,hashlib,json,zipfile
 import numpy as np
 from PIL import Image
 from scipy.ndimage import label
-from build_hero import HERE,ORIGINAL,SOURCE_HASH,ROWS,CUT,clean,warp,load_original
+from build_hero import HERE,ORIGINAL,SOURCE_HASH,ROWS,CUT,clean,warp,load_original,retained_hand_matte
 
 FACE=[(110,43,149,73),(102,35,144,66),(121,39,151,67),(106,21,151,65)]
 def require(ok,message):
@@ -30,7 +30,7 @@ def validate(folder):
     labs,count=label(cell[:,:,3]>32,structure=np.ones((3,3)));require(count==1,f'Detached pixels: {n} {r},{c}: {count}')
     require(not (cell[0,:,3]>0).any()and not (cell[:,0,3]>0).any()and not (cell[:,-1,3]>0).any(),'Frame touches edge')
    if c==0 or r!=1:
-    original_col=0 if c==0 else poses[r,c]['source_original_frame'];mask=hand_masks.crop((original_col*256,r*256,(original_col+1)*256,(r+1)*256));rgba=Image.new('RGBA',(256,256),(255,255,255,0));rgba.putalpha(mask)
+    original_col=0 if c==0 else poses[r,c]['source_original_frame'];mask=retained_hand_matte(hand_masks.crop((original_col*256,r*256,(original_col+1)*256,(r+1)*256)),r,original_col);rgba=Image.new('RGBA',(256,256),(255,255,255,0));rgba.putalpha(mask)
     if c:
      p=poses[r,c];rgba=warp(np.array(rgba),p['source_head_delta'],p['source_waist'],p['target_waist'],p['head_bob'],source_floor=p['source_floor'])
     protected=np.array(rgba)[:,:,3]>0;require(np.array_equal(q[protected],t[protected]),f'Original hand/fingers changed during belt removal: {r},{c}');total_hands+=int(protected.sum())

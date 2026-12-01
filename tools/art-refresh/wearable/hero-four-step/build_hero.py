@@ -11,6 +11,12 @@ SOURCE_HASH='5c0e6e4f834f317f193e33202700ae7dbb94e0570a5c2924d48c0a079400fb42'
 ROWS=['down','left','right','up'];CHOICES=[[3,5,7,1],[1,2,3,4],[1,3,5,7],[3,5,7,1]]
 CUT=[76,74,74,74];YY,XX=np.indices((256,256))
 
+def retained_hand_matte(matte,row,column):
+ """Exclude an old pouch sliver accidentally included in the historical hand ROI."""
+ a=np.array(matte.convert('L')).copy()
+ if row==1 and column==0:a[143:154,132:137]=0
+ return Image.fromarray(a)
+
 
 def verify_sources():
  meta=json.loads((HERE/'SOURCE-ART.json').read_text())

@@ -7,7 +7,7 @@
       -1
     ],
     "registration_error": 140.37,
-    "changed_pixels": 2987
+    "changed_pixels": 2894
   },
   {
     "row": 0,
@@ -17,7 +17,7 @@
       -1
     ],
     "registration_error": 121.08,
-    "changed_pixels": 2580
+    "changed_pixels": 2506
   },
   {
     "row": 0,
@@ -27,7 +27,7 @@
       -1
     ],
     "registration_error": 107.36,
-    "changed_pixels": 2977
+    "changed_pixels": 2881
   },
   {
     "row": 0,
@@ -37,7 +37,7 @@
       -1
     ],
     "registration_error": 122.35,
-    "changed_pixels": 2915
+    "changed_pixels": 2828
   },
   {
     "row": 0,
@@ -47,7 +47,7 @@
       -1
     ],
     "registration_error": 106.22,
-    "changed_pixels": 3013
+    "changed_pixels": 2964
   },
   {
     "row": 1,
@@ -57,7 +57,7 @@
       -1
     ],
     "registration_error": 238.08,
-    "changed_pixels": 2140
+    "changed_pixels": 2039
   },
   {
     "row": 1,
@@ -67,7 +67,7 @@
       -1
     ],
     "registration_error": 110.27,
-    "changed_pixels": 3271
+    "changed_pixels": 3124
   },
   {
     "row": 1,
@@ -77,7 +77,7 @@
       -1
     ],
     "registration_error": 222.49,
-    "changed_pixels": 2430
+    "changed_pixels": 2235
   },
   {
     "row": 1,
@@ -87,7 +87,7 @@
       -1
     ],
     "registration_error": 146.47,
-    "changed_pixels": 3351
+    "changed_pixels": 3221
   },
   {
     "row": 1,
@@ -97,7 +97,7 @@
       -1
     ],
     "registration_error": 69.78,
-    "changed_pixels": 3272
+    "changed_pixels": 3135
   },
   {
     "row": 2,
@@ -117,7 +117,7 @@
       -1
     ],
     "registration_error": 160.38,
-    "changed_pixels": 3061
+    "changed_pixels": 2997
   },
   {
     "row": 2,
@@ -137,7 +137,7 @@
       0
     ],
     "registration_error": 187.08,
-    "changed_pixels": 3151
+    "changed_pixels": 3106
   },
   {
     "row": 2,
@@ -147,7 +147,7 @@
       -1
     ],
     "registration_error": 372.99,
-    "changed_pixels": 2043
+    "changed_pixels": 1994
   },
   {
     "row": 3,
@@ -157,7 +157,7 @@
       -1
     ],
     "registration_error": 114.07,
-    "changed_pixels": 3522
+    "changed_pixels": 3424
   },
   {
     "row": 3,
@@ -167,7 +167,7 @@
       -2
     ],
     "registration_error": 127.98,
-    "changed_pixels": 3321
+    "changed_pixels": 3265
   },
   {
     "row": 3,
@@ -177,7 +177,7 @@
       -1
     ],
     "registration_error": 73.71,
-    "changed_pixels": 3393
+    "changed_pixels": 3315
   },
   {
     "row": 3,
@@ -187,7 +187,7 @@
       -2
     ],
     "registration_error": 72.03,
-    "changed_pixels": 3246
+    "changed_pixels": 3154
   },
   {
     "row": 3,
@@ -197,6 +197,6 @@
       -1
     ],
     "registration_error": 72.83,
-    "changed_pixels": 3336
+    "changed_pixels": 3254
   }
 ]

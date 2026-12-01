@@ -238,6 +238,142 @@
     "sources/shirt-up.png": {
       "sha256": "80eb51a8ca8996388122157ce1ff57534253d0931e6acbc3f1dc26dbad8eacf6",
       "bytes": 62576
+    },
+    "sources/helms/chronoguard-down.png": {
+      "sha256": "c5e7fb6185b81939dc0944fe14b3f4391219e719aba1dc1774949c14af79c401",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/chronoguard-left.png": {
+      "sha256": "d25f0a9ced3fcb6f671b668654973e0a00e2955df365afe75f7e144f4f49353d",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/chronoguard-right.png": {
+      "sha256": "2c851d2b301a9b557fcc3e6f6dde5b495b782e6271a45b7b4e916f4093f19950",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/chronoguard-up.png": {
+      "sha256": "652a167a4d7918d91b832a57dda9ebd5189a6f1b096ab7f17b8ffdd46f8d579d",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/galecrest-down.png": {
+      "sha256": "668f2d4041d2d852d950b782d51a490878cb1dac1b4f5e4da67e8127a6effaa5",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/galecrest-left.png": {
+      "sha256": "f5e8527d4f5745956dd14ccce0355151f29f680f81a7e40128620dba750199e4",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/galecrest-right.png": {
+      "sha256": "d5e60e308d79095341fb67edf6a0b5ee66d5f75a39a80b080f99b94c47e6d4ed",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/galecrest-up.png": {
+      "sha256": "54c561686a870fe42e9912b4c2503ecfce0b7cfc7ef934c3c7d3df83f7b62f7b",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/stormcaller-down.png": {
+      "sha256": "decb70f611877ac1f9ea804067fd2788de1cbdbd828ce8495518036156d7af9d",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/stormcaller-left.png": {
+      "sha256": "0c26a4d6b9cde2f2dbbcdd0fb9d66696b6e7e95053e36818e7021984acf6ca5e",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/stormcaller-right.png": {
+      "sha256": "8b81400a4535176ca794a4eeb1c2f6fe6d7ebe347ef0d5e20d6e892cb77f5d77",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/stormcaller-up.png": {
+      "sha256": "450c427cf44ce660c58740455e131050b5d6f71aeb8bd393e43a049b8a80748a",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/sunforged-down.png": {
+      "sha256": "3d7258594a1c156d514db7084a06036d87b8e620869d8d5d1da063d1c4e29b22",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/sunforged-left.png": {
+      "sha256": "95b60aa378b3e6cfdd44c86b453b8c9554d3a963af29010d101544fb6248ef21",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/sunforged-right.png": {
+      "sha256": "e8c18b3e8b96547b83549096831744ab14c96fbfe38d219487de4cbcb1ebe75d",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/sunforged-up.png": {
+      "sha256": "d0216e2313764cf61e68b44a8c4d7e2ee50d0afd8d978ec1e80b52eb48dcc0e8",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/thornward-down.png": {
+      "sha256": "b31e2920a4c017e7a38602f049c73b276acc711a9390240e356d26d335257f22",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/thornward-left.png": {
+      "sha256": "a5bea389f2caa43b84ae1cc485cb88ca209136b73d327615ff31f9d1928ee3a4",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/thornward-right.png": {
+      "sha256": "ba5fb72f0f03b3cb70f2ae89c04724d5052cd103a7b820865b5e908702060c7e",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/thornward-up.png": {
+      "sha256": "d7d9dfca72123450cbdf19c657680224a479f47ea597e8a9fd3eb95f1660bfcf",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/native-cyber/belt-atlas.png": {
+      "sha256": "f2169955d9d3655c5d10fd8c381207ce959d3eb3e36b92cbc80ed016856e6b44",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/boots-row-0.png": {
+      "sha256": "454c616cd41159fc03f934ce9f4d46904fac1ef4f18e4e0264108c4916401e87",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613; upper shaft cropped on standing poses for a short-boot fit"
+    },
+    "sources/native-cyber/boots-row-1.png": {
+      "sha256": "4158d5d0f02a03fd3cfed8dc0c906c0e55cbc9d69a1c7a85d7932279bda6465f",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/boots-row-2.png": {
+      "sha256": "9f3eb20d0eac224f282a07cf33a6fe0c2acd49292849e2b0aa23b6cad77fd65c",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/boots-row-3.png": {
+      "sha256": "9466852e937b0c7764dbefa54a2a3ae2101ee0e55651c3b45b9a352d89da494c",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613; upper shaft cropped on standing poses for a short-boot fit"
+    },
+    "sources/native-cyber/chest-atlas.png": {
+      "sha256": "6b13667655f8ce04ba406aaa6eada24cc8ef54c120d6c24972880303b0ae8d5d",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/foot-calibration.json": {
+      "sha256": "908ad0caf1c4d531fa7eff48b174d29c4c60a44e8fb51823cca1b2a23b6692ee",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/gloves-atlas.png": {
+      "sha256": "eba090b316719e286ae3624c89ca5998bea4aa274907918c559d071322505419",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/helmet-atlas.png": {
+      "sha256": "8e676fd1c450f73ba3e6cd6466f6a1e24f957bbb8ba0d2fb22513a20748c5f15",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/original-rig.json": {
+      "sha256": "f6dd44d0fc5f8d050c7c967f0060d6023b41495e6f0641470e97a7ef2de28994",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/pants-row-0.png": {
+      "sha256": "ef6234ee7a67766eaeafbb523879364896e4094dfb73dd0534c4642823b08bb7",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/pants-row-1.png": {
+      "sha256": "3d754701a438925d4d1f376dcca431977cf5727e04c8e0fcad6993d8f512a24a",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/pants-row-2.png": {
+      "sha256": "8ab09e9905b1701365719cefc9ab44429f9940795fe951c029b3246d5ce56b6c",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/pants-row-3.png": {
+      "sha256": "d30d40b568d3e996b2ba16faa658a0fbc829a125babc7a67bf7106610ce6678f",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
     }
   }
 }

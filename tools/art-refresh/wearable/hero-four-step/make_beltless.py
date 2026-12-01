@@ -4,7 +4,7 @@ import argparse,json,zipfile
 import numpy as np
 from PIL import Image
 from scipy.ndimage import binary_dilation,binary_fill_holes,binary_propagation,label,shift
-from build_hero import HERE,ROOT,clean,ROWS,shirt_anchor,warp
+from build_hero import HERE,ROOT,clean,ROWS,shirt_anchor,warp,retained_hand_matte
 
 def hue_skin(a,ratio=.49):
  r,g,b=[a[:,:,i].astype(float)for i in range(3)];return (r>100)&(r-g>30)&((g-b)<(r-b)*ratio)&(g-b>10)&(a[:,:,3]>128)
@@ -45,15 +45,20 @@ def build(folder):
    for index in range(1,n+1):
     component=labs==index
     if (component&supported).sum()>=max(2,component.sum()*.25):keep[index]=True
-   core=keep[labs];device=binary_dilation(core,iterations=5)
-   rr,gg,bb=[old[:,:,i].astype(float)for i in range(3)];metal=device&(bb>=rr*.55)&(gg>=rr*.8)
+   core=keep[labs];device=binary_dilation(core,iterations=7)
+   # The casing's corner bolts lie outside a Manhattan-radius cyan halo.
+   # Keep the complete original device rectangle, anchored to its largest screen.
+   sizes=np.bincount(labs.ravel());sizes[0]=0
+   if sizes.max()>0:
+    ay,ax=np.where(labs==sizes.argmax());device[max(0,ay.min()-8):min(128,ay.max()+9),max(0,ax.min()-8):min(128,ax.max()+9)]=True
+   rr,gg,bb=[old[:,:,i].astype(float)for i in range(3)];metal=device&(old[:,:,3]>0)
    skin|=binary_dilation(core,iterations=1)
    dark=(old[:,:,:3].max(2)-old[:,:,:3].min(2)<30)&(old[:,:,:3].max(2)<105)&(old[:,:,3]>32)
    skin|=dark&binary_dilation(skin,iterations=2)
    # Original finger mattes travel through exactly the same geometric transform.
    if c==0 or r!=1:
     column=0 if c==0 else poses[r,c]['source_original_frame']
-    matte=original_hands.crop((column*256,r*256,(column+1)*256,(r+1)*256))
+    matte=retained_hand_matte(original_hands.crop((column*256,r*256,(column+1)*256,(r+1)*256)),r,column)
     mask_image=Image.new('RGBA',(256,256),(255,255,255,0));mask_image.putalpha(matte)
     if c:
      record=poses[r,c];mask_image=warp(np.array(mask_image),record['source_head_delta'],record['source_waist'],record['target_waist'],record['head_bob'],source_floor=record['source_floor'])
@@ -68,6 +73,12 @@ def build(folder):
    # Every other pixel comes directly from hero.png, including all heads and feet.
    q=old.copy();q[mask]=edited[mask];out[sl]=q;allowed[sl]=roi;protected[sl]=guard&roi
    records.append({'row':r,'frame':c,'source_translation_2x':reg[:2],'registration_error':round(reg[2],2),'changed_pixels':int(np.any(q!=old,axis=2).sum())})
+ # Removing a pouch can leave its translucent outline detached beside the arm.
+ # Clean only within the authorized waist edit domain; identity pixels stay locked.
+ for r in range(4):
+  for c in range(5):
+   sl=(slice(r*256,(r+1)*256),slice(c*256,(c+1)*256));a=out[sl];labs,n=label(a[:,:,3]>32,structure=np.ones((3,3)));counts=np.bincount(labs.ravel());counts[0]=0
+   support=binary_dilation(labs==counts.argmax(),structure=np.ones((3,3)));a[~support&allowed[sl]]=0
  Image.fromarray(out).save(folder/'hero-beltless.png',optimize=True);Image.fromarray((allowed*255).astype('uint8')).save(folder/'belt-edit-domain.png',optimize=True);Image.fromarray((protected*255).astype('uint8')).save(folder/'belt-foreground-lock.png',optimize=True)
  Image.fromarray(out).resize((420,336),Image.Resampling.LANCZOS).save(folder/'beltless-review-84.png',optimize=True)
  (folder/'belt-removal-registration.json').write_text(json.dumps(records,indent=2)+'\n')
