@@ -3496,6 +3496,17 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 604: armour one frame at a time with Gemini, the tool (owner: "start adding armor 1 frame at a time with gemini")
+
+- `tools/armor_frames.py`: `source N` makes frame N of the original hero (frames 1-36 row by row: down 1-9, left 10-18, right
+  19-27, up 28-36) as a 1024 x 1024 picture on green for Gemini; `frame LOOK N result.jpg` cuts the armour out of Gemini's
+  repainted frame by its colours (gunmetal, cyan) inside the shirt's area, with a smoothed outline and a dark rim, after checking
+  Gemini kept the hero's outline (95%+ overlap); `preview` shows the frames done on the hero; `build` writes the look's overlay
+  once all 36 are done, for `tools/hero_look_add.py`. The hero keeps his own face, hair and belt (whole Gemini frames would
+  flicker and couldn't stack with other gear).
+- The cyber chest plate: frames 1 and 10 done (`tools/art-refresh/armor-frames/cyber-chest/`, Gemini's pictures in `gemini/`).
+  Not in the game until all 36 are done.
+
 ## Round 603: the gear rolled back to the original hero (owner: "roll back all of our gear implementation and start back from our base sprite sheet and start adding armor 1 frame at a time with gemini")
 
 - The game draws the original hero again, `assets/characters/protagonist-walk9.png` (9 columns: idle and an 8-step walk at
