@@ -600,7 +600,7 @@ GEN_THEMES.sky = Object.assign({}, GEN_THEMES.solaris, { id: 'sky', art: 'assets
   yardSets: { cargo: ['sky-pods', 'hover-crates', 'drone-pad', 'cargo-crane'], market: ['neon-kiosk', 'holo-stand', 'glow-vending', 'noodle-cart'] },
   clutterH: { 'planter-cluster': 34, 'curved-bench': 26, 'glow-lamp': 48, 'recycle-bin': 30, 'crate-pile': 28, 'potted-blossom': 46, 'mini-dish': 34, 'glow-bollard': 26 },
   // the glass bridges (Rounds 545-546), measured in each piece's own px like Solaris's (CITY_BRIDGE_DECK, CITY_BRIDGE_V)
-  bridgeDeck: [173, 399], bridgePieces: [438, 383, 438] /* (the west, middle and east pieces' widths) */, bridgeV: { north: { deckL: 64, w: 312, start: 62, cut: 414 }, mid: { deckL: 57, w: 312, top: 0, bottom: 367 }, south: { deckL: 56, w: 312, top: 0, end: 448 } } /* Round 587: the owner's blue bridges (prompt 12), measured by tools/cut_sky_bridges.py */ });
+  bridgeDeck: [173, 399], bridgePieces: [438, 383, 438], bridgeTrim: { out: 0, inner: 185, v: { north: 200, south: 100 } } /* (Round 608: only the plain deck inside the pylons, past the lamp; the landing plates stay whole, owner) */ /* (the west, middle and east pieces' widths) */, bridgeV: { north: { deckL: 64, w: 312, start: 62, cut: 414 }, mid: { deckL: 57, w: 312, top: 0, bottom: 367 }, south: { deckL: 56, w: 312, top: 0, end: 448 } } /* Round 587: the owner's blue bridges (prompt 12), measured by tools/cut_sky_bridges.py */ });
 // =====================================================================
 // Round 552 (owner: "lets do whatever will yield us consistent results across worlds when using our procedural algorithm"):
 // Elaris, the forest, on the generator: the Sky Isles' room hooks on Elaris's own rooms (TILE_WORLD_DATA.wilds.layout) and the
@@ -1322,25 +1322,38 @@ function genBridgeFit(water, ends, half, b) { const RR = GEN.bridgeReach != null
   // where it lies: over the water, then on past each bank as evenly as the two reaches allow, never less than its landing
   const extra = Math.max(0, len - Math.max(0, water)); let eA = Math.max(mA, Math.min(rA, extra / 2)), eB = Math.max(mB, Math.min(rB, extra - eA)); eA = Math.max(mA, Math.min(rA, extra - eB));
   return { len, f: ends <= max ? 1 : Math.max(0.35, max / ends), eA, eB }; } // (never below 0.35: a crossing with no room at all once scaled the bridge to nothing, and its middle sections, 0px long, were laid for ever)
+// Round 608 (owner: "bridge in this image is over a tile and that tile is showing"): a bridge scaled down to fit a short crossing
+// (fit.f < 1) came out narrower than its road, and the road's tiles showed beside it over the sky. Where the theme says how much of
+// an end piece can go (GEN.bridgeTrim, source px: `out`, the landing plate outside the pylons; `inner`, plain deck inside them),
+// the ends are cut shorter instead (never distorted) and the bridge keeps its full width; only past that is it still scaled.
+function genBridgeEnds(fit, endsFull, k, availSrc) { const T = GEN.bridgeTrim; if (fit.f >= 1 || !T) return { f: fit.f, trim: 0 };
+  const need = endsFull - fit.len, avail = (availSrc != null ? availSrc : 2 * (T.out + T.inner)) * k; return need <= avail ? { f: 1, trim: need } : { f: fit.f, trim: 0 }; }
 // Round 587: a bridge is as wide as its road and the road's kerbs (GEN.bridgeKerbPad px each side, default 5), so its sides lie on
 // the kerbs instead of across them (it was 1.3 x the road, Round 526, which on land covered the kerbs and what lay beside them)
 function genBridgeWide(road) { return road + 2 * (GEN.bridgeKerbPad != null ? GEN.bridgeKerbPad : 5); }
+// Round 608: when GEN_BRIDGE_LOG is an array, each bridge drawn adds its deck's box in world px (tests/sky-bridges.cjs reads it)
+var GEN_BRIDGE_LOG = null;
 function cityBridgeGrandV(ctx, b, ox, oy, K, [N, M, S]) { const C = FG_CELL, V = GEN.bridgeV || CITY_BRIDGE_V; /* Round 548: a theme's own pieces */
   const road = (b.x1 - b.x0) * C; let wide = genBridgeWide(road), k = wide / V.north.w, kS = wide / V.south.w;
   let a0 = b.y0 * C, a1 = b.y1 * C;
-  const reach = genBridgeFit(a1 - a0 - 2 * C, (V.north.cut - V.north.start) * k + (V.south.end - V.south.top) * kS, (V.mid.bottom - V.mid.top) * k * 0.5, b); k *= reach.f; kS *= reach.f; wide *= reach.f; // (Round 584: at most CITY_BRIDGE_REACH past the water)
+  const endsV = (V.north.cut - V.north.start) * k + (V.south.end - V.south.top) * kS, TV = (GEN.bridgeTrim && GEN.bridgeTrim.v) || { north: 0, south: 0 };
+  const reach = genBridgeFit(a1 - a0 - 2 * C, endsV, (V.mid.bottom - V.mid.top) * k * 0.5, b), endsFitV = genBridgeEnds(reach, endsV, k, TV.north + TV.south); reach.f = endsFitV.f; k *= reach.f; kS *= reach.f; wide *= reach.f; // (Round 584: at most CITY_BRIDGE_REACH past the water)
+  // (Round 608: a short crossing cuts the plain deck below the north end's pylons, then above the south end's, instead of shrinking the bridge)
+  const tN = Math.min(TV.north, endsFitV.trim / k), tS = Math.min(TV.south, Math.max(0, endsFitV.trim / k - tN));
   const deckX = b.x0 * C - (wide - road) / 2 - ox;
   { const w0 = a0 + C, w1 = a1 - C; a0 = w0 - reach.eA; a1 = w1 + reach.eB; if (a1 - a0 < reach.len) { const c = (a0 + a1) / 2; a0 = c - reach.len / 2; a1 = c + reach.len / 2; } }
-  const nCut = a0 + (V.north.cut - V.north.start) * k, sTop = a1 - V.south.end * kS, sCut = sTop + V.south.top * kS, step = (V.mid.bottom - V.mid.top) * k;
+  if (GEN_BRIDGE_LOG) GEN_BRIDGE_LOG.push({ horiz: false, x0: deckX + ox, x1: deckX + ox + wide, y0: a0, y1: a1 });
+  const nCut = a0 + (V.north.cut - V.north.start - tN) * k, sTop = a1 - V.south.end * kS, sCut = sTop + (V.south.top + tS) * kS, step = (V.mid.bottom - V.mid.top) * k;
   const RY = v => Math.round((v - oy) * K), D = (img, x, y, kk) => ctx.drawImage(img, x * K, RY(y), img.width * kk * K, RY(y + img.height * kk) - RY(y)); // (Round 587: top and bottom on whole pixels, so pieces meet without a line)
-  D(N, deckX - V.north.deckL * k, a0 - V.north.start * k, k);
+  ctx.save(); ctx.beginPath(); ctx.rect(-1e4, -1e4, 2e4, RY(nCut) + 1e4); ctx.clip(); D(N, deckX - V.north.deckL * k, a0 - V.north.start * k, k); ctx.restore(); // (cut where its trimmed deck ends)
   ctx.save(); ctx.beginPath(); ctx.rect(-1e4, -1e4, 2e4, RY(sCut) + 1e4); ctx.clip(); // (the last middle copy is cut short where the south end begins)
   if (step > 1) for (let u = nCut; u < sCut; u += step) D(M, deckX - V.mid.deckL * k, u - V.mid.top * k, k);
   ctx.restore();
   // Round 585 (owner: "these are upside down"): the south end's pylons, drawn hanging below its deck, came out upside down; until
   // the regenerated bridge (prompt 12) comes, the south piece is drawn only down to the end of its deck (V.south.clip)
-  if (V.south.clip) { ctx.save(); ctx.beginPath(); ctx.rect(-1e4, -1e4, 2e4, (a1 - oy) * K + 1e4); ctx.clip(); D(S, deckX - V.south.deckL * kS, sTop, kS); ctx.restore(); }
-  else D(S, deckX - V.south.deckL * kS, sTop, kS); }
+  ctx.save(); ctx.beginPath(); ctx.rect(-1e4, RY(sCut), 2e4, 2e4); ctx.clip(); // (Round 608: from where its trimmed deck begins)
+  if (V.south.clip) { ctx.beginPath(); ctx.rect(-1e4, -1e4, 2e4, (a1 - oy) * K + 1e4); ctx.clip(); }
+  D(S, deckX - V.south.deckL * kS, sTop, kS); ctx.restore(); }
 function cityBridgeGrand(ctx, b, ox, oy, K, [W, M, E]) { const C = FG_CELL, horiz = b.horiz, CITY_BRIDGE_DECK = GEN.bridgeDeck || CITY_BRIDGE_DECK_BASE; /* Round 548: a theme's own pieces */
   const road = horiz ? (b.y1 - b.y0) * C : (b.x1 - b.x0) * C; let wide = genBridgeWide(road), k = wide / (CITY_BRIDGE_DECK[1] - CITY_BRIDGE_DECK[0]);
   let a0 = (horiz ? b.x0 : b.y0) * C, a1 = (horiz ? b.x1 : b.y1) * C;
@@ -1348,16 +1361,18 @@ function cityBridgeGrand(ctx, b, ox, oy, K, [W, M, E]) { const C = FG_CELL, hori
   // edge"): a bridge reaches at most CITY_BRIDGE_REACH px past the open water or sky on each side (the span is the water plus a
   // cell each side). A short crossing gives up the extra half middle section first; if even its two ends are too long, the whole
   // bridge is drawn smaller, by one factor (never stretched)
-  const reach = genBridgeFit(a1 - a0 - 2 * C, (W.width + E.width) * k, M.width * k * 0.5, b); k *= reach.f; wide *= reach.f;
-  const grow = (wide - road) / 2, ew = W.width * k, eeW = E.width * k, mw = M.width * k, ph = W.height * k; { const w0 = a0 + C, w1 = a1 - C; a0 = w0 - reach.eA; a1 = w1 + reach.eB; if (a1 - a0 < reach.len) { const c = (a0 + a1) / 2; a0 = c - reach.len / 2; a1 = c + reach.len / 2; } }
-  const L = a1 - a0, top = -CITY_BRIDGE_DECK[0] * k; ctx.save();
+  const reach = genBridgeFit(a1 - a0 - 2 * C, (W.width + E.width) * k, M.width * k * 0.5, b), endsFit = genBridgeEnds(reach, (W.width + E.width) * k, k); reach.f = endsFit.f; k *= reach.f; wide *= reach.f;
+  // (Round 608: the trim, in source px, is taken from each end alike: the landing plate first, then the plain deck inside the pylons)
+  const TR = GEN.bridgeTrim || { out: 0, inner: 0 }, cutEach = endsFit.trim / 2 / k, cutOut = Math.min(TR.out, cutEach), cutIn = Math.min(TR.inner, cutEach - cutOut);
+  const grow = (wide - road) / 2, ew = (W.width - cutOut - cutIn) * k, eeW = (E.width - cutOut - cutIn) * k, mw = M.width * k, ph = W.height * k; { const w0 = a0 + C, w1 = a1 - C; a0 = w0 - reach.eA; a1 = w1 + reach.eB; if (a1 - a0 < reach.len) { const c = (a0 + a1) / 2; a0 = c - reach.len / 2; a1 = c + reach.len / 2; } }
+  const L = a1 - a0, top = -CITY_BRIDGE_DECK[0] * k; if (GEN_BRIDGE_LOG) GEN_BRIDGE_LOG.push(horiz ? { horiz, x0: a0, x1: a1, y0: b.y0 * C - grow, y1: b.y1 * C + grow } : { horiz, x0: b.x0 * C - grow, x1: b.x1 * C + grow, y0: a0, y1: a1 }); ctx.save();
   if (horiz) ctx.translate((a0 - ox) * K, (b.y0 * C - grow - oy) * K); else { ctx.translate((b.x1 * C + grow - ox) * K, (a0 - oy) * K); ctx.rotate(Math.PI / 2); }
   // (turned, the deck's top edge lies on the east side: local v runs from x1 back to x0)
   // Round 587: each piece's ends land on whole pixels (Math.round), so two pieces share one exact boundary; at a fractional one the
   // edge pixel was only partly covered and the walkway showed through as a pale line at every join
   const R = v => Math.round(v * K), put = (img, sx, sw, u0, u1) => ctx.drawImage(img, sx, 0, sw, img.height, R(u0), top * K, R(u1) - R(u0), ph * K);
   if (mw > 1) for (let u = ew; u < L - eeW; u += mw) { const w = Math.min(mw, L - eeW - u); put(M, 0, w / k, u, u + w); }
-  put(W, 0, W.width, 0, ew); put(E, 0, E.width, L - eeW, L); ctx.restore(); }
+  put(W, cutOut, W.width - cutOut - cutIn, 0, ew); put(E, cutIn, E.width - cutOut - cutIn, L - eeW, L); ctx.restore(); }
 // Round 517: one bridge: the parapet strip down both long sides of the deck (its outer face outward, world-anchored along its
 // length so it meets itself across a room's edge) and a square pier block at each of the four corners
 function cityBridgeDraw(ctx, b, ox, oy, K, art) { const C = FG_CELL, T = 16, x0 = b.x0 * C - ox, y0 = b.y0 * C - oy, x1 = b.x1 * C - ox, y1 = b.y1 * C - oy;
@@ -1417,9 +1432,10 @@ function cityParkedCars(seed, plan) { const out = [];
       if (!hz) continue; // Round 445: the vehicles are painted side-on, so they park along east-west streets only (one across a north-south lane looked crashed); the rest stand in parking lots (cityYardPieces)
       for (let d = 70; d < L - 70; d += 80 + rr() * 120) { if (rr() < 0.45) continue; const t = d / L, cx = a[0] + (b[0] - a[0]) * t, cy = a[1] + (b[1] - a[1]) * t, side = rr() < 0.5 ? -1 : 1;
         const off = hz ? (side < 0 ? rd.w / 2 - 38 : rd.w / 2 - 22) : rd.w / 2 - 40; // Round 425: the larger cars still inside the street // the whole car inside the street (Round 410)
-        const px = hz ? cx : cx + side * off, py = hz ? cy + side * off : cy, skip = Math.hypot(px - plan.hub[0], py - plan.hub[1] - 22) < 110 || px < 70 || px > 730 || py < 70 || py > 430 || (plan.plazas || []).some(([qx, qy]) => Math.hypot(px - qx, py - qy) < 90);
+        const px = hz ? cx : cx + side * off, py = hz ? cy + side * off : cy; let skip = Math.hypot(px - plan.hub[0], py - plan.hub[1] - 22) < 110 || px < 70 || px > 730 || py < 70 || py > 430 || (plan.plazas || []).some(([qx, qy]) => Math.hypot(px - qx, py - qy) < 90);
         // Round 415: a car blocks the way, so none at a room's crossing (where the game sets you down), at its doors, or by an object
-        const rec = { px, py, hz, col: ['#c9a227', '#8a1c2b', '#2d4f7c', '#d8d8d8', '#1d1d1d', '#3f6b4a'][Math.floor(rr() * 6)], artR: rr(), flip: rr() < 0.5 }; if (!skip) out.push(rec); } } }
+        const nearBridge = genBridgeBoxes(seed, plan.key).some(q => px + 31 > q[0] - CITY_BRIDGE_CLEAR && px - 31 < q[2] + CITY_BRIDGE_CLEAR && py + 20 > q[1] - CITY_BRIDGE_CLEAR && py - 20 < q[3] + CITY_BRIDGE_CLEAR); // (Round 608: never under or against a bridge)
+        const rec = { px, py, hz, col: ['#c9a227', '#8a1c2b', '#2d4f7c', '#d8d8d8', '#1d1d1d', '#3f6b4a'][Math.floor(rr() * 6)], artR: rr(), flip: rr() < 0.5 }; if (!skip && !nearBridge) out.push(rec); } } }
   return out; }
 // Round 424 (owner: "more grass variety to make those grass areas more like park areas with rubble"; "street lights and
 // stop lights and traffic signs"; "destroyed buildings"). Where each of these stands is worked out here, from the seed
@@ -1517,13 +1533,14 @@ function cityStreetFurniture(seed, plan) {
   const wl = genWorld(seed), [wx, wy] = GEN.world(plan.key), ox = wx * 800, oy = wy * 500, terrain = chronoTerrain(seed, plan.key), out = [], rr = chronoRng(seed + ':furniture:' + plan.key);
   const lots = wl.lotsPx.filter(l => l.use !== 'plaza').map(l => [l.r[0] - ox, l.r[1] - oy, l.r[2] - ox, l.r[3] - oy]).filter(r => r[2] > 0 && r[0] < 800 && r[3] > 0 && r[1] < 500);
   const road = (x, y) => x >= 0 && y >= 0 && x < 800 && y < 500 && !!plan.floor[Math.floor(y / FG_CELL) * FG_COLS + Math.floor(x / FG_CELL)];
-  const cars = cityParkedCars(seed, plan), mains = plan.shapes.filter(r => r.t === 'road' && !r.pave && r.w >= 90);
+  const bridgeBoxes = genBridgeBoxes(seed, plan.key), cars = cityParkedCars(seed, plan), mains = plan.shapes.filter(r => r.t === 'road' && !r.pave && r.w >= 90);
   // (a building's own box is its lot less a 4px footing; posts may stand on the footing, where the kerb runs)
   const onLot = (x, y) => lots.some(r => x > r[0] + 3 && x < r[2] - 3 && y > r[1] + 3 && y < r[3] - 3);
   const ground = (x, y, hubOk) => x > 30 && x < 770 && y > 40 && y < 470 && !road(x, y) && !onLot(x, y)
     && !onLot(x, y) && ![[0, 0], [-28, -28], [28, -28], [-28, 28], [28, 28]].some(([a, b]) => terrain.chasm(Math.floor((x + a) / CG_CELL), Math.floor((y + b) / CG_CELL))) /* Round 516: clear of the drawn water's soft edge too */
     && (hubOk || Math.hypot(x - plan.hub[0], y - plan.hub[1]) > 90) && !(plan.plazas || []).some(([qx, qy]) => Math.hypot(x - qx, y - qy) < 80)
-    && !cars.some(c => Math.abs(x - c.px) < 40 && Math.abs(y - c.py) < 30) && !out.some(o => Math.hypot(x - o.x, y - o.y) < 60);
+    && !cars.some(c => Math.abs(x - c.px) < 40 && Math.abs(y - c.py) < 30) && !out.some(o => Math.hypot(x - o.x, y - o.y) < 60)
+    && !bridgeBoxes.some(q => x > q[0] - CITY_BRIDGE_CLEAR - 20 && x < q[2] + CITY_BRIDGE_CLEAR + 20 && y > q[1] - CITY_BRIDGE_CLEAR - 30 && y < q[3] + CITY_BRIDGE_CLEAR + 10); // (Round 608: a post's picture stands above its foot)
   // buildings stand close to the road (a 4px footing, the kerb strip over it): from (x, y) step out along (nx, ny) to the
   // road's edge and stand the post on the kerb, 3px past it, or up to 10px in where the sidewalk is wider
   const kerb = (x, y, nx, ny) => { let t = 0; while (t < 70 && road(x + nx * t, y + ny * t)) t += 1; if (t >= 70) return null; let e = t; while (e < t + 30 && !road(x + nx * e, y + ny * e) && !onLot(x + nx * e, y + ny * e)) e += 1;
@@ -1571,6 +1588,21 @@ function cityStreetFurniture(seed, plan) {
 // { x0, y0, x1, y1, kind }: buildings (their lots), landmarks, yard pieces, park trees and rubble, parked cars, lamps,
 // lights, signs and street clutter. An object's own picture (cityItemBox) must not touch any of them:
 // tests/city-layout.test.cjs holds the rule on six seeds, and cityParkedCars keeps cars off the squares.
+// Round 608 (owner: "you also have objects too close to bridges or under them"): every bridge's whole picture in a room, in room
+// px [x0, y0, x1, y1], from the painter's own rules (genBridgeFit, genBridgeEnds, the theme's piece sizes); interactable objects
+// (citySpriteBoxes), parked cars and street furniture all keep clear of them
+const genBridgeBoxMemo = new Map();
+function genBridgeBoxes(seed, key) { const mk = GEN.id + ':' + seed + '#' + key; if (genBridgeBoxMemo.has(mk)) return genBridgeBoxMemo.get(mk);
+  const wl = genWorld(seed), [wx, wy] = GEN.world(key), ox = wx * 800, oy = wy * 500, out = [];
+  if (!(GEN.hole && CITY_HAS('bridge'))) return out;
+  { const x0 = wx * FG_COLS, y0 = wy * FG_ROWS, road = (X, Y) => X >= 0 && Y >= 0 && X < wl.CW && Y < wl.CH && wl.cell[Y * wl.CW + X] === 2, river = (X, Y) => !!GEN.hole(seed, Math.floor(X / 2), Math.floor(Y / 2));
+    for (const b of cityBridgeSpans(road, river, x0, y0)) { const C = FG_CELL, rw = (b.horiz ? b.y1 - b.y0 : b.x1 - b.x0) * C, wide = genBridgeWide(rw); // Round 587: the box the painter's own rules give (genBridgeFit, the theme's piece sizes), not the old city bridge's
+      let k, ends, half, side, ahead; if (b.horiz) { const DK = GEN.bridgeDeck || CITY_BRIDGE_DECK_BASE, P = GEN.bridgePieces || CITY_BRIDGE_PIECES; k = wide / (DK[1] - DK[0]); ends = (P[0] + P[2]) * k; half = P[1] * k * 0.5; side = DK[0] * k + (wide - rw) / 2; ahead = 0; }
+      else { const V = GEN.bridgeV || CITY_BRIDGE_V; k = wide / V.north.w; ends = (V.north.cut - V.north.start + V.south.end - V.south.top) * k; half = (V.mid.bottom - V.mid.top) * k * 0.5; side = V.north.deckL * k + (wide - rw) / 2; ahead = V.north.start * k; }
+      const fit = genBridgeFit((b.horiz ? b.x1 - b.x0 : b.y1 - b.y0) * C - 2 * C, ends, half, b), f = b.horiz ? genBridgeEnds(fit, ends, k).f : genBridgeEnds(fit, ends, k, ((GEN.bridgeTrim && GEN.bridgeTrim.v) || { north: 0, south: 0 }).north + ((GEN.bridgeTrim && GEN.bridgeTrim.v) || { south: 0 }).south).f, A0 = (b.horiz ? b.x0 : b.y0) * C, A1 = (b.horiz ? b.x1 : b.y1) * C;
+      let a0 = A0 + C - fit.eA, a1 = A1 - C + fit.eB; if (a1 - a0 < fit.len) { const c = (a0 + a1) / 2; a0 = c - fit.len / 2; a1 = c + fit.len / 2; }
+      if (b.horiz) out.push([a0 - ox, b.y0 * C - side * f - oy, a1 - ox, b.y1 * C + side * f - oy]); else out.push([b.x0 * C - side * f - ox, a0 - ahead * f - oy, b.x1 * C + side * f - ox, a1 - oy]); } }
+  genBridgeBoxMemo.set(mk, out); return out; }
 function citySpriteBoxes(seed, key, plan) { const wl = genWorld(seed), [wx, wy] = GEN.world(key), ox = wx * 800, oy = wy * 500, out = [], add = (x0, y0, x1, y1, kind) => out.push({ x0, y0, x1, y1, kind });
   for (const l of wl.lotsPx) { const r = [l.r[0] - ox + 4, l.r[1] - oy + 4, l.r[2] - ox - 4, l.r[3] - oy - 4]; if (r[2] < 0 || r[0] > 800 || r[3] < 0 || r[1] > 500) continue;
     if (l.use === 'landmark') { const b = cityLandmarkBox(l, r); add(b.x, b.y, b.x + b.w, b.y + b.h, 'landmark'); }
@@ -1593,17 +1625,12 @@ function citySpriteBoxes(seed, key, plan) { const wl = genWorld(seed), [wx, wy] 
     for (const l of wl.lotsPx) { if (!(cityIsYard(l) || l.use === 'park')) continue; const r = [l.r[0] - ox, l.r[1] - oy, l.r[2] - ox, l.r[3] - oy], R = 14; if (r[2] < -20 || r[0] > 820 || r[3] < -20 || r[1] > 520) continue;
       add(r[0], r[1], r[2], r[1] + R, 'edge:rim'); add(r[0], r[3] - R, r[2], r[3], 'edge:rim'); add(r[0], r[1], r[0] + R, r[3], 'edge:rim'); add(r[2] - R, r[1], r[2], r[3], 'edge:rim'); } }
   // Round 520: a grand bridge's picture (Round 519): its deck and the gate towers that stand out past the road on both banks
-  if (GEN.hole && CITY_HAS('bridge')) { const x0 = wx * FG_COLS, y0 = wy * FG_ROWS, road = (X, Y) => X >= 0 && Y >= 0 && X < wl.CW && Y < wl.CH && wl.cell[Y * wl.CW + X] === 2, river = (X, Y) => !!GEN.hole(seed, Math.floor(X / 2), Math.floor(Y / 2));
-    for (const b of cityBridgeSpans(road, river, x0, y0)) { const C = FG_CELL, rw = (b.horiz ? b.y1 - b.y0 : b.x1 - b.x0) * C, wide = genBridgeWide(rw); // Round 587: the box the painter's own rules give (genBridgeFit, the theme's piece sizes), not the old city bridge's
-      let k, ends, half, side, ahead; if (b.horiz) { const DK = GEN.bridgeDeck || CITY_BRIDGE_DECK_BASE, P = GEN.bridgePieces || CITY_BRIDGE_PIECES; k = wide / (DK[1] - DK[0]); ends = (P[0] + P[2]) * k; half = P[1] * k * 0.5; side = DK[0] * k + (wide - rw) / 2; ahead = 0; }
-      else { const V = GEN.bridgeV || CITY_BRIDGE_V; k = wide / V.north.w; ends = (V.north.cut - V.north.start + V.south.end - V.south.top) * k; half = (V.mid.bottom - V.mid.top) * k * 0.5; side = V.north.deckL * k + (wide - rw) / 2; ahead = V.north.start * k; }
-      const fit = genBridgeFit((b.horiz ? b.x1 - b.x0 : b.y1 - b.y0) * C - 2 * C, ends, half, b), f = fit.f, A0 = (b.horiz ? b.x0 : b.y0) * C, A1 = (b.horiz ? b.x1 : b.y1) * C;
-      let a0 = A0 + C - fit.eA, a1 = A1 - C + fit.eB; if (a1 - a0 < fit.len) { const c = (a0 + a1) / 2; a0 = c - fit.len / 2; a1 = c + fit.len / 2; }
-      if (b.horiz) add(a0 - ox, b.y0 * C - side * f - oy, a1 - ox, b.y1 * C + side * f - oy, 'bridge'); else add(b.x0 * C - side * f - ox, a0 - ahead * f - oy, b.x1 * C + side * f - ox, a1 - oy, 'bridge'); } }
+  for (const bx of genBridgeBoxes(seed, key)) add(bx[0], bx[1], bx[2], bx[3], 'bridge');
   return out; }
 // Round 520 (owner: "they should have at least a 5px buffer between anything else next to them"): the clear space round every
 // interactable object's picture, against every sprite (citySpriteBoxes) and every other object in its room
 const CITY_ITEM_GAP = 5;
+const CITY_BRIDGE_CLEAR = 12; // (Round 608) px of clear space round a bridge's picture for parked cars and street furniture
 // Round 473 (owner: "scale interactable objects to be scaled to the main character sprite"): each kind of object has its own
 // size, in room px, set against the hero (about 60px tall: a person): things a person stands at (terminals, machines, boards,
 // the merchant) about the hero's height, waist-high things (chests, caches, a campfire) about two thirds of it, the waypoint
@@ -2446,6 +2473,7 @@ function paintChronoRoom(canvas, key) {
     if (!plan.floor[cy * FG_COLS + cx]) return false;
     if (!roadDrawnMemo) { const fs = drawFloor(0), vec = GEN.square ? closed(fs, GEN.cornerR || GEN.pavement + 30) : fs; roadDrawnMemo = vec.getContext('2d').getImageData(0, 0, W, H).data; }
     return roadDrawnMemo[(Math.round((cy + 0.5) * FG_CELL * K) * W + Math.round((cx + 0.5) * FG_CELL * K)) * 4 + 3] > 127; };
+  let skyPainted = null; // (Round 608) the sky as painted (tests/sky-bridges.cjs)
   let coastBeachMask = null, coastLipDraw = null, coastWallDraw = null, coastSandCell = null; // (Round 461) for the streets drawn later: their kerbs stop at the sand, the lip runs on along them
   if (any(terrain.chasm) && GEN.beach && GEN.topdown) {
     // Round 412 (owner: "sand and grass tiles still do not transition well"): as in autotiled games, the coast keeps to the
@@ -2582,8 +2610,11 @@ function paintChronoRoom(canvas, key) {
       // line the island's rail runs along (not the coast's smooth fields, which left a soft band of deck outside the rail); the walk
       // mask reads the same cells (genSeaDrawn)
       const skyMask = GEN.skyEdge ? genSkyEdgeMask(key, W, H, K) : coast.sea;
-      ctx.drawImage(tintIn(skyMask, g => waterFill(g)), 0, 0);
-      genSkyClouds(ctx, key, skyMask, K, W, H, imgs);
+      // (Round 608: painted on its own canvas and kept as skyPainted: tests/sky-bridges.cjs reads where the sky is)
+      skyPainted = document.createElement('canvas'); skyPainted.width = W; skyPainted.height = H;
+      skyPainted.getContext('2d').drawImage(tintIn(skyMask, g => waterFill(g)), 0, 0);
+      genSkyClouds(skyPainted.getContext('2d'), key, skyMask, K, W, H, imgs);
+      ctx.drawImage(skyPainted, 0, 0);
       // Round 556 (owner: "we need edges where the ground meets open sky"): an edge strip on every seam between ground (a road
       // counts as ground, so a bridge's sides are left to its own parapet) and open sky, on the 25px grid by the 3x3 bitmask
       // (cityGridKerb: one piece per straight run, an arc per corner), drawn after the streets like the sea wall; street kerbs
