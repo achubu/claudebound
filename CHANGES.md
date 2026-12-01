@@ -3496,6 +3496,12 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 612: the first quest NPCs cut (Neon Aftermath and Solaris)
+
+- The owner's first two NPC sheets are cut by the new `tools/cut_npc_sheet.py` (3 x 2 on green; Gemini's thin grid lines are
+  ignored, every piece of a character is kept, specks dropped) into `assets/characters/npcs/<world>/<role>.webp`, one per quest
+  kind (see its README). Not in the game yet: they replace the quest-giving objects once every world's sheet is in.
+
 ## Round 611: quest NPC prompts (owner: "lets create NPC sprites that will be the new quest sources ... each world will need its own set of still NPCs")
 
 - `tools/art-refresh/quest-npc-prompts.md`: one prompt per world, each a sheet of six still standing NPCs, one for each of the
