@@ -3496,6 +3496,27 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 613: quest NPCs in Neon Aftermath and Solaris (owner: "implement what we have for now"; "no they should be seperate"; "rewards are seperate from NPCs, npcs only hold quests"; "they should each have a short story explaining why they need their quest completed"; "half funny half serious stories")
+
+- `assets/quest-npcs.js` (loaded before `god-mode`): in a world with a drawn cast (`QUEST_NPC_WORLDS`: the city and Solaris for
+  now) its six quests come from six people, each alone in a quiet room near the start (`questNpcRooms`, after the rooms Round
+  350 gives the start-room objects), standing on open ground off the street and reachable (`questNpcSpot`, the generator's own
+  object placement). They only hold quests: talking to one shows their story (half funny, half serious), the quest and its
+  reward. The shrines, campfires, caches and sealed doors keep their rewards and give no quests there; worlds without a cast
+  keep their quests on them. Each NPC is drawn about the hero's height (62px), with the gold ❗ while it has a quest, on the Map
+  screen too, with a walkable pad round it.
+- `questGiverObjects()` (quests.js's Quests screen counts the NPCs); `tests/playtest-walk.cjs` walks to every NPC.
+- Tests: new `tests/quest-npcs.test.cjs` (six per world, one per quest, each alone and reachable, the objects give none, a world
+  without a cast unchanged); `tests/quests.test.cjs` takes the city's quests from its NPCs; `tests/world-bugs.test.cjs` puts
+  Vespera (generated since Round 610) with the generated worlds and checks the painted world's chest pad with its tiles switched
+  back on (missed in Round 610).
+- **Checked on every world** (owner: "run testing to make sure pathing is good on all worlds and that the edges are all
+  beautiful"): `node tests/playtest-walk.cjs` on all six worlds, seeds 2 and 77 (and 9 for the city and Solaris with the NPCs):
+  every room, door and object (NPCs included) reached, no problems, no page errors. `node tests/seam-check.cjs` on every
+  generated world: Vespera none; the city 6, Solaris 26, Sky Isles 76, Elaris 33 listed stretches, the same counts as before
+  Round 608, and looked at by eye they are building outlines, island rims and railings that fall on a room's edge (the ground,
+  clouds and textures continue across). The tests that touch Vespera, quests and objects (57 files) pass.
+
 ## Round 612: the first quest NPCs cut (Neon Aftermath and Solaris)
 
 - The owner's first two NPC sheets are cut by the new `tools/cut_npc_sheet.py` (3 x 2 on green; Gemini's thin grid lines are

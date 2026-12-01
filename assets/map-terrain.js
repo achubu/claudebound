@@ -240,6 +240,7 @@ function mapRoomObjects(key) {
   if (typeof cardsmithRoom === 'function' && cardsmithRoom() === key && typeof cardsmithSpot === 'function') { const c = cardsmithSpot(key), cp = { type: 'cardsmith', key }; if (c) add(c.x, c.y, poiSrc(cp), false, '⚒'); }
   if (typeof cityNightsItems === 'function') for (const it of cityNightsItems(key)) add(it.x, it.y, poiSrc(it), used(it), glyph(it));
   if (typeof worldRelayItems === 'function') for (const it of worldRelayItems(key)) add(it.x, it.y, poiSrc(it), used(it), glyph(it)); // Round 345
+  if (typeof questNpcItems === 'function') for (const it of questNpcItems(key)) add(it.x, it.y, poiSrc(it), false, glyph(it)); // Round 613: quest NPCs
   const chest = typeof chestFor === 'function' ? chestFor(key) : null;
   if (chest && !(state.chests || []).includes(chest.id)) {
     const art = typeof WORLD_CHEST_ART !== 'undefined' && WORLD_CHEST_ART[activeRegion];
