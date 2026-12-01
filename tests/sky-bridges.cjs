@@ -3,7 +3,7 @@
 // Isles must lie under a bridge's deck; one that doesn't shows its floor tiles over the clouds. Paints every room of the world
 // for a few seeds (the page served on :8123) and lists the cells where road or kerb shows over the sky (4px or more inside it, so the
 // seam under an island's rim doesn't count) outside every bridge's deck.
-//   node tests/sky-bridges.cjs [seeds, e.g. 1,2,77]
+//   node tests/sky-bridges.cjs [seeds, e.g. 1,2,77]   (WORLD=vespera: Vespera's piers; nothing parked against them)
 const { chromium } = require('playwright');
 (async () => {
   const seeds = (process.argv[2] || '1,2,9,77').split(',');
@@ -11,11 +11,11 @@ const { chromium } = require('playwright');
   await page.goto('http://localhost:8123/index.html?x=' + Date.now()); await page.waitForTimeout(1200);
   let bad = 0;
   for (const seed of seeds) {
-    const r = await page.evaluate(async seed => {
-      newGame(); state.seed = +seed; state.region = 'sky'; configureRegion('sky');
+    const r = await page.evaluate(async ([seed, W]) => {
+      newGame(); state.seed = +seed; state.region = W; configureRegion(W);
       const out = [], keys = Object.keys(TILE_WORLD_DATA.sky.layout);
       for (const key of keys) { const c = document.createElement('canvas'); if (chronoPainted.clear) chronoPainted.clear(); GEN_BRIDGE_LOG = [];
-        for (let t = 0; t < 200; t++) { if (genWith('sky', () => paintChronoRoom(c, key))) break; GEN_BRIDGE_LOG = []; await new Promise(r => setTimeout(r, 30)); }
+        for (let t = 0; t < 200; t++) { if (genWith(W, () => paintChronoRoom(c, key))) break; GEN_BRIDGE_LOG = []; await new Promise(r => setTimeout(r, 30)); }
         const boxes = GEN_BRIDGE_LOG; GEN_BRIDGE_LOG = null; out.boxes = (out.boxes || 0) + boxes.length;
         // every painted road or kerb pixel over the painted sky must be under a bridge's deck (checked every 2px)
         const L = boxes, miss = [];
@@ -29,13 +29,13 @@ const { chromium } = require('playwright');
             cells.add(Math.floor(x / 25) + ',' + Math.floor(y / 25)); }
           miss.push(...cells); }
         // (and nothing parked or standing under or against a bridge: cars and street furniture keep CITY_BRIDGE_CLEAR from its picture)
-        const near = genWith('sky', () => { const sd = chronoSeed(), plan = genPlan('sky', key, sd), bb = genBridgeBoxes(sd, key), g = CITY_BRIDGE_CLEAR - 1, hit = [];
+        const near = genWith(W, () => { const sd = chronoSeed(), plan = genPlan(W, key, sd), bb = genBridgeBoxes(sd, key), g = CITY_BRIDGE_CLEAR - 1, hit = []; if (!plan) return hit;
           for (const c of cityParkedCars(sd, plan)) if (bb.some(q => c.px + 31 > q[0] - g && c.px - 31 < q[2] + g && c.py + 20 > q[1] - g && c.py - 20 < q[3] + g)) hit.push('car ' + Math.round(c.px) + ',' + Math.round(c.py));
           for (const f of cityStreetFurniture(sd, plan)) if (bb.some(q => f.x > q[0] - g && f.x < q[2] + g && f.y > q[1] - g && f.y < q[3] + g)) hit.push((f.slot || f.kind || 'post') + ' ' + Math.round(f.x) + ',' + Math.round(f.y));
           return hit; });
         if (near.length) out.push(key + ': by a bridge: ' + near.join(', '));
         if (miss && miss.length) out.push(key + ': ' + miss.length + ' cells with road or kerb over sky (' + miss.slice(0, 6).join(' ') + (miss.length > 6 ? ' ...' : '') + ')'); }
-      return { list: out, boxes: out.boxes }; }, seed).then(x => { const l = x.list; l.boxes = x.boxes; return l; });
+      return { list: out, boxes: out.boxes }; }, [seed, process.env.WORLD || 'sky']).then(x => { const l = x.list; l.boxes = x.boxes; return l; });
     console.log('seed ' + seed + ' (' + r.boxes + ' bridges drawn): ' + (r.length ? r.length + ' rooms with street over open sky and no bridge\n  ' + r.join('\n  ') : 'every street over the sky is under a bridge'));
     bad += r.length; }
   if (errs.length) console.log('page errors:', errs.slice(0, 3));
