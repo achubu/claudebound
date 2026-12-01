@@ -3496,6 +3496,19 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 601: ChatGPT's side-view trousers and boots in the game; the left walk's last pose still on the stopgap (owner: "the last row of frames is using strange legs and is all wrong")
+
+- ChatGPT's PR #375 merged in (`tools/art-refresh/wearable/side-view-corrections/`): new hero sheets (only the left row's column 4
+  changed), the cyber trousers and boots with redrawn side views, and the other nine looks re-checked. All eleven looks were
+  added with `tools/hero_look_add.py`, so the Mossweave/Galeweave trousers and both boots now show on the hero.
+- The redrawn left passing pose (column 4) was made from existing pixels (ChatGPT had no image credits), and the owner found its
+  legs wrong. The left walk keeps playing column 2 twice (`HERO_WALK`). The redraw, a too-bulky hip shell on the right-facing
+  trousers and the left passing pose's smeared trouser legs (owner: "leg armor is a bit off here too") are asked for in
+  CHATGPT-NOTES.md; the trousers stay on meanwhile.
+- `HERO_WEAR_VERSION` 601 and the sheet's `?v=601`, so browsers fetch the new sheets.
+- `tests/hero-walk.test.cjs` was flaky (on main too): a random city could stop the hero against a wall or at a door. It now holds
+  him mid-room while it reads the poses. `tests/hero-wear.test.cjs`: trousers and boots show, trousers first.
+
 ## Round 600: ChatGPT's to-do list (owner: "give notes to gpt to fix everything you need fixed")
 
 - A numbered TO DO NOW list at the top of CHATGPT-NOTES.md: redraw the left walk's column 4 (both hero sheets), refit that cell in

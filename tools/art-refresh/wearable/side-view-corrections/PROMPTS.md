@@ -1,0 +1,9 @@
+# Image-generation and art provenance
+
+Mode: built-in image generation/editing. One new passing-pose image was generated. Further generation returned allowance limit 429; no new trousers or boots generation is claimed. The finished garment corrections reuse the existing independently drawn complete directional armor sources and fit them continuously, rather than synthesizing gear in code.
+
+Edit target: the original left row, column 4, enlarged for drawing. Supporting reference: left row, column 2, for the narrow passing gait only. Successful prompt:
+
+> Correct ONLY the legs and brown shoes of image 1 into the opposite PASSING B walk pose, walking LEFT. Preserve the exact face, hair, neck, navy polo, torso, utility belt/pouch/keychain, arms, hands, left-arm cyan Aetherlink and wristband. Do not change arm swing. Keep the hero at the same scale and position, transparent background. One straight planted leg directly under the hips, brown shoe on the original ground line; the other leg bends back with its heel lifted behind the standing calf, its brown shoe clearly above ground. Knees/legs gathered closely, feet beneath/just behind the pelvis. No wide stride, forward-reaching foot, squat, two planted feet or high kick. Continuous khaki trousers and brown shoes from hip to ankle. An ordinary calm leftward walk, opposite leg bearing weight from image 2; do not copy its arm pose. No text, shadows or floor.
+
+Finishing: register the new legs to the original waist/ground, gently gather the foot span to 63px, restore exact original upper-body and device/hand pixels, reuse the already-painted clean khaki waist for the beltless version, and retain the original utility foreground for the normal version. The final two source cells are the approved compositing inputs; their faces are original pixels, not generated faces.
