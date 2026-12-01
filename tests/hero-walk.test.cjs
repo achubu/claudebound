@@ -31,6 +31,10 @@ server.listen(0, async () => {
       assert(new Set(frames).size >= 4 && frames.every(p => /^(0|-84|-168|-252|-336)px /.test(p)), key + ': walks through the cycle on its own row (' + [...seen].join(', ') + ')');
       await page.waitForTimeout(300);
     }
+    { await page.evaluate(() => { state.pos = { x: 500, y: 250 }; renderWorld(); }); await page.keyboard.down('ArrowLeft'); const seen = new Set();
+      for (let i = 0; i < 20; i++) { await page.waitForTimeout(60); seen.add(await read()); } await page.keyboard.up('ArrowLeft'); await page.waitForTimeout(300);
+      const cols = [...seen].filter(p => p.endsWith(' -84px')).map(p => p.split(' ')[0]).sort();
+      assert(JSON.stringify([...new Set(cols)]) === JSON.stringify(['-168px', '-252px', '-84px']), 'ArrowLeft: strides and its one good passing pose, never column 4 (Round 599: ' + [...seen].join(', ') + ')'); }
     assert((await read()) .startsWith('0px '), 'standing again when he stops');
     const pb = await page.locator('#player').boundingBox(); await page.evaluate(() => { state.pos = { x: 300, y: 250 }; renderWorld(); });
     const p2 = await page.locator('#player').boundingBox(); await page.mouse.click(p2.x + p2.width / 2 + 220, p2.y + p2.height / 2);
