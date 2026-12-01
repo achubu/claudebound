@@ -3496,6 +3496,19 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 610: Vespera on the generator (owner: "can we build the next world with prompts?")
+
+- The owner's eight Vespera sheets are cut into `assets/environment/vespera-gen/` (see its README): 8 ground textures and 5 edge
+  strips, 32 buildings in four quarters (harbour market, homes, storm works, tide shrines), 8 ruins, 8 walkable gardens, yard
+  pieces and clutter, 4 landmarks, carts, trees, rooftop kit, lamps and posts, and the pier in six pieces.
+- `GEN_THEMES.vespera` (`assets/chrono-gen.js`): Elaris's machinery on Vespera's own rooms (51, 9 x 6, three cut), three sea
+  inlets crossed by piers, its own textures, colours, sizes and map colours (`MAP_LOOK.vespera`); played by default
+  (`GEN_VESPERA_LIVE`, `assets/city-gen.js`). The pier keeps its road's width on short crossings (Round 608's trim).
+- Checks: `tests/gen-theme-contract.test.cjs` passes for Vespera; `node tests/playtest-walk.cjs vespera` reaches every room, door
+  and object on seeds 1, 2, 9 and 77; `WORLD=vespera node tests/sky-bridges.cjs` (now any world) finds nothing parked against a
+  pier; `THEME=vespera node tests/city-atlas.cjs` paints it. A room by eye: `tools/art-refresh/vespera-gen-round610.png`.
+- Not used yet, as in Elaris: the sea-rock bank strip (a strip bent round a curving shore breaks up, Round 507).
+
 ## Round 609: Vespera's art prompts for the generator (owner: "can we build the next world with prompts?")
 
 - Vespera (world 5, the storm coast) is the next world for the generator. `tools/art-refresh/vespera-gen-prompts.md` holds its
