@@ -24,6 +24,9 @@ frame. One look per item group, in this order (the chest plate first, as in the 
 | `cyber-pants` | pants | galeweavePants, mossweavePants |
 | `sunforged-helm`, `galecrest-helm`, `thornward-helm`, `stormcaller-helm`, `chronoguard-helm` | helmet | sunforgedHelm, galecrestHelm, thornwardHelm, stormcallerHelm, chronoguardHelm |
 
+**The Gemini frames are scrapped** (owner: "scrap our gemini generated images, they are not consistent"): there are no
+reference frames; design every item yourself, starting from the description in the section below.
+
 For every item:
 1. **Design it once** on frame 1 (front, standing), then frame 10 (left), 19 (right) and 28 (back), each the correct view of the
    same object. These four are the references for every other frame of their row.
@@ -50,14 +53,12 @@ drifts: frame 4's plate came back with a different design. **Consistency is the 
 **The hero:** the original sheet, `assets/characters/protagonist-walk9.png` (2304 x 1024; frames numbered 1-36 row by row: down
 1-9, left 10-18, right 19-27, up 28-36; in each row the standing pose, then the 8-step walk). The game draws it with no gear.
 
-**The armour (already designed, copy it):** a dark gunmetal and graphite segmented chest plate over the navy polo, a single glowing
-cyan line down the middle of the chest with cyan lines beside it, small rounded shoulder guards with a cyan dot; it covers chest
-and stomach down to the belt and fits close to the body. The approved frames are Gemini's pictures in
-`tools/art-refresh/armor-frames/cyber-chest/gemini/`: **frame-01.jpg (front), frame-02.jpg, frame-03.jpg (front walk), frame-10.jpg
-(left)**. frame-04.jpg drifted (bigger round shoulder pads, no centre line): redo frame 4. Use frames 1-3 and 10 as references for
-every frame, and the side and back references you make yourself once they are right.
+**The armour (design it; the owner's description):** a high-tech chest plate over the navy polo: dark gunmetal and graphite
+segmented plates with thin glowing cyan accent lines matching the Aetherlink's cyan, small rounded shoulder guards; it covers chest
+and stomach down to the belt and fits close to the body. (Gemini's frames were scrapped as inconsistent, Round 607: there are no
+references; frame 1 you make is the reference for the rest.)
 
-**For each frame N you still need** (4-9, 11-36):
+**For each frame N** (all 36):
 1. Make its source picture: `python3 tools/armor_frames.py source N frame-NN.png` (the frame alone, 1024 x 1024 on flat green).
 2. Edit it with your image model: add the armour exactly as in the references; keep his pose, size, position, face, hair, arms,
    hands, wristband, Aetherlink gauntlet, trousers, shoes, belt and pouch as they are; the armour never covers an arm, a hand or
@@ -66,7 +67,7 @@ every frame, and the side and back references you make yourself once they are ri
    armour out; it refuses a picture that moved or reshaped the hero (outline overlap under 94%) or that repeats another frame.
    Then `python3 tools/armor_frames.py preview cyber-chest /tmp/prev` and look at the frame next to its neighbours at 256px: same
    plate, same lines, same shoulder guards. If it drifted, make it again.
-4. Save your picture as `tools/art-refresh/armor-frames/cyber-chest/gemini/frame-NN.jpg` (or .png; the folder name stays).
+4. Save your picture as `tools/art-refresh/armor-frames/cyber-chest/gemini/frame-NN.png` (the tool's folder name; any image model).
 
 **Side and back views** need their own correct view of the plate: from the side a slim plate following chest, stomach and back
 with a guard flat on top of the shoulder (not sticking out behind it); from the back a matching back plate. Get frame 19 (right
