@@ -3,6 +3,7 @@
 Things the owner (Aleksey) asked to be reminded about later. They are not to be built until the owner says so. When the
 owner asks what is in the notes, list these. When one is done, move it to CHANGES.md under its round.
 
+- **Vespera on the generator (Round 609)**: prompts in `tools/art-refresh/vespera-gen-prompts.md`, given one at a time; when the sheets are back, cut them into `assets/environment/vespera-gen/` like Elaris's (Round 549) and add `GEN_THEMES.vespera` (sea inlets as rivers, piers as bridges).
 - **Hero gear (Round 603)**: rolled back to the original hero (`protagonist-walk9.png`) with no looks. The owner is adding armour one frame at a time with Gemini (a frame enlarged to 1024 x 1024 on green; Claude cuts the armour out by colour, the hero's outline stays the same, and adds it with `tools/hero_look_add.py`; Round 604: `tools/armor_frames.py`, Round 607: Gemini's frames scrapped as inconsistent; every armour item on all 36 frames asked of ChatGPT, see CHATGPT-NOTES.md). The four-step hero and its looks are in `unused assets/characters/hero-four-step/`. The Gear Studio (aethercede.com/gear) is still on the old 36-frame process (`gear/legacy-looks.js`).
 - **Designed gear (vector shapes + textures), on hold** (Round 580, 2026-11-26): "we aren't quite getting the results we need,
   let's scrap this idea, maybe we will revisit it at a later time". Everything is kept: `assets/gear-recipe.js`, the Gear Studio's
