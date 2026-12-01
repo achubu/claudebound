@@ -3496,6 +3496,14 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 605: the chest armour's frames handed to ChatGPT (owner: "maybe we can ask chat gpt to create the chest armor 1 frame at a time and keep it consistent")
+
+- Gemini drifts between frames (frame 4's plate came back redesigned), so the remaining frames are asked of ChatGPT in
+  CHATGPT-NOTES.md: the same per-frame process (`tools/armor_frames.py source`, its image model with frames 1-3 and 10 as references,
+  `frame` to check and cut, `preview` to compare with the neighbours), and frame 4 redone.
+- `tools/armor_frames.py`: Gemini's picture is lined up with the frame (a few px and a few percent, one scale for both sides)
+  before cutting, and a picture already used for another frame is refused. Frames 1-4 and 10 are cut.
+
 ## Round 604: armour one frame at a time with Gemini, the tool (owner: "start adding armor 1 frame at a time with gemini")
 
 - `tools/armor_frames.py`: `source N` makes frame N of the original hero (frames 1-36 row by row: down 1-9, left 10-18, right
