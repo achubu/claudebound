@@ -3,6 +3,13 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## STOP: hero gear rolled back (Round 603, Dec 1). Read this first
+
+The owner rolled the hero back to the original sheet, `assets/characters/protagonist-walk9.png` (9 columns, 8-step walk), with no
+gear drawn, and is adding armour one frame at a time with Gemini. The four-step hero (Rounds 598-602) and its looks are retired
+to `unused assets/characters/hero-four-step/`. **The to-do lists below (frames 8 and 10, the trousers, the boots) are cancelled.**
+Don't open more hero or gear PRs unless the owner asks.
+
 ## Frame numbers, and frames 8 and 10 removed (Round 602, Dec 1). Read this first
 
 The owner numbers the hero sheet's frames 1-20, row by row: down 1-5, left 6-10, right 11-15, up 16-20 (in each row: standing,

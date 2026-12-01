@@ -1,6 +1,6 @@
 'use strict';
 // Round 251: the hero walks with the owner's sheets: a standing pose and a walk per direction; keys and tap routes both
-// turn him and step through the cycle. Round 598: five columns (idle and a four-step walk). Runs in Chromium.
+// turn him and step through the cycle. Round 603: the original 9-column sheet again (idle and an 8-step walk). Runs in Chromium.
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const assert = (ok, msg) => { if (!ok) { console.error('FAIL', msg); process.exit(1); } console.log('ok', msg); };
@@ -20,14 +20,14 @@ server.listen(0, async () => {
     await page.evaluate(() => { newGame(); if (state.tutorialPending && typeof tutorialFinish === 'function') tutorialFinish(state.pool.slice(0, 6)); closeMenu(); startBattle = function () {}; collides = function () { return false; }; NeonCity.blocked = function () { return false; }; /* (the animation is under test, not walls: a random city can stop him against one) */ state.pos = { x: 400, y: 250 }; renderWorld(); });
     const read = () => page.evaluate(() => { if (!window.keepRoute) state.pos = { x: 400, y: 250 }; /* (kept mid-room: a door or the room's edge would stop the walk) */ return document.querySelector('#player .hero-sprite').style.backgroundPosition; });
     const size = await page.evaluate(() => getComputedStyle(document.querySelector('#player .hero-sprite')).backgroundSize);
-    assert(size === '420px 336px', 'the sheet has 5 columns and 4 rows (' + size + ')');
+    assert(size === '756px 336px', 'the sheet has 9 columns and 4 rows (' + size + ')');
     // (Round 602) each direction's poses, driven through animateHero with a fixed step: what plays doesn't depend on the random
     // world (a pop-up or the room's edge could pause the real walk); the real keyboard walk and a tap route are checked below
     const cycle = key => page.evaluate(key => { for (const k of Object.keys(keys)) keys[k] = false; keys[key] = true; const seen = [];
-      for (let i = 0; i < 16; i++) { animateHero(HERO_STEP / 2, true); seen.push(document.querySelector('#player .hero-sprite').style.backgroundPosition); }
+      for (let i = 0; i < 16; i++) { animateHero(.085, true); seen.push(document.querySelector('#player .hero-sprite').style.backgroundPosition); }
       keys[key] = false; for (let i = 0; i < 4; i++) animateHero(.1, false); return seen; }, key);
-    const want = { ArrowDown: ['0px', ['-84px', '-168px', '-252px', '-336px']], ArrowRight: ['-168px', ['-84px', '-168px', '-252px', '-336px']], ArrowUp: ['-252px', ['-84px', '-168px', '-252px', '-336px']],
-      ArrowLeft: ['-84px', ['-84px', '-252px']] /* (frames 8 and 10 removed: only the two strides) */ };
+    const eight = [1, 2, 3, 4, 5, 6, 7, 8].map(c => -c * 84 + 'px');
+    const want = { ArrowDown: ['0px', eight], ArrowLeft: ['-84px', eight], ArrowRight: ['-168px', eight], ArrowUp: ['-252px', eight] };
     for (const [key, [row, cols]] of Object.entries(want)) { const seen = await cycle(key);
       assert(seen.every(p => p.endsWith(' ' + row)) && JSON.stringify([...new Set(seen.map(p => p.split(' ')[0]))].sort()) === JSON.stringify(cols.slice().sort()), key + ': its own row, poses ' + cols.join(' ') + ' (' + [...new Set(seen)].join(', ') + ')'); }
     { await page.evaluate(() => { state.pos = { x: 400, y: 250 }; renderWorld(); }); await page.keyboard.down('ArrowRight'); const seen = new Set();

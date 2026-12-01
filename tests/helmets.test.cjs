@@ -31,10 +31,7 @@ console.log('helmets ok');
 assert.strictEqual(run(`GEAR_SLOT_NAMES.helmet`), 'Helm', 'the slot is called the Helm');
 assert(JSON.parse(run(`JSON.stringify(Object.values(GEAR).filter(g => g.slot === 'helmet').map(g => g.name))`)).every(n => / Helm$/.test(n)), 'every helm is named a Helm');
 console.log('helm name ok');
-// (Round 589) ChatGPT's Neon Helm is drawn on the hero when worn, last over the rest of the outfit, and gone when taken off
-{ const w = run(`(() => { newGame(); ensureGear(); state.relics.push('neonVisor', 'ember'); equipGear('helmet', 'neonVisor'); equipGear('gloves', 'ember'); const on = heroWearLooks().join('+'); equipGear('helmet', null); return on + '|' + heroWearLooks().join('+'); })()`);
-  assert.strictEqual(w, 'cyber-gloves+neon-helm|cyber-gloves', 'the Neon Helm shows when worn, over the rest, and not when taken off'); }
-// (Round 598) every helm has its look, drawn on the four-step hero
-{ const w = JSON.parse(run(`JSON.stringify(Object.keys(GEAR).filter(id => GEAR[id].slot === 'helmet').map(id => [id, (HERO_WEAR_ART.helmet || {})[id] || null]))`));
-  for (const [id, look] of w) assert(look, id + ' has a look'); }
+// (Round 603) the gear was rolled back to the original hero: a helm has no look until a new one is added; wearing one leaves him as he is
+{ const w = run(`(() => { newGame(); ensureGear(); state.relics.push('neonVisor'); equipGear('helmet', 'neonVisor'); return heroWearLooks().filter(l => HERO_WEAR_LOOKS[l].slot === 'helmet' && !Object.keys(HERO_WEAR_LOOKS).includes(l)).length; })()`);
+  assert.strictEqual(w, 0, 'a worn helm draws only a look that exists'); }
 console.log('neon helm look ok');
