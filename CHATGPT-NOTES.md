@@ -3,6 +3,18 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Frame numbers, and frames 8 and 10 removed (Round 602, Dec 1). Read this first
+
+The owner numbers the hero sheet's frames 1-20, row by row: down 1-5, left 6-10, right 11-15, up 16-20 (in each row: standing,
+stride A, passing A, stride B, passing B). Use these numbers when you talk about frames.
+
+The owner: "8 and 10 are complete junk, remove". **Frames 8 and 10 (the left walk's two passing poses) are now blank** in
+`assets/characters/hero/hero.png` and `hero-beltless.png`, and the left walk alternates its two strides (7 and 9) until they come
+back. **Redraw frames 8 and 10 with the image generator** (not from resampled pixels): true side-view passing poses facing left,
+legs together with the rear foot lifted, the same character, scale, head height and ground line as frames 7 and 9, the
+Aetherlink on the arm nearest the viewer. Then refit every look's frames 8 and 10 to them. Frame 6 (left standing) is turned
+toward the viewer while 7 and 9 are side-on: worth redrawing side-on too if you redraw the row.
+
 ## Your PR #375 (side-view corrections): what went in, what is still open (Round 601, Dec 1)
 
 **In the game now:** the redrawn side-view trousers and boots (continuous legs, boots on their feet: thank you), and the sheets

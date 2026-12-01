@@ -21,20 +21,18 @@ server.listen(0, async () => {
     const read = () => page.evaluate(() => { if (!window.keepRoute) state.pos = { x: 400, y: 250 }; /* (kept mid-room: a door or the room's edge would stop the walk) */ return document.querySelector('#player .hero-sprite').style.backgroundPosition; });
     const size = await page.evaluate(() => getComputedStyle(document.querySelector('#player .hero-sprite')).backgroundSize);
     assert(size === '420px 336px', 'the sheet has 5 columns and 4 rows (' + size + ')');
-    const rows = { ArrowDown: '0px', ArrowRight: '-168px', ArrowUp: '-252px' };
-    for (const [key, row] of Object.entries(rows)) {
-      await page.evaluate(() => { state.pos = { x: 400, y: 250 }; renderWorld(); });
-      await page.keyboard.down(key); const seen = new Set();
-      for (let i = 0; i < 20; i++) { await page.waitForTimeout(60); seen.add(await read()); }
-      await page.keyboard.up(key);
-      const frames = [...seen].filter(p => p.endsWith(' ' + row));
-      assert(new Set(frames).size >= 4 && frames.every(p => /^(0|-84|-168|-252|-336)px /.test(p)), key + ': walks through the cycle on its own row (' + [...seen].join(', ') + ')');
-      await page.waitForTimeout(300);
-    }
-    { await page.evaluate(() => { state.pos = { x: 500, y: 250 }; renderWorld(); }); await page.keyboard.down('ArrowLeft'); const seen = new Set();
-      for (let i = 0; i < 20; i++) { await page.waitForTimeout(60); seen.add(await read()); } await page.keyboard.up('ArrowLeft'); await page.waitForTimeout(300);
-      const cols = [...seen].filter(p => p.endsWith(' -84px')).map(p => p.split(' ')[0]).sort();
-      assert(JSON.stringify([...new Set(cols)]) === JSON.stringify(['-168px', '-252px', '-84px']), 'ArrowLeft: strides and its one good passing pose, never column 4 (Rounds 599, 601: ' + [...seen].join(', ') + ')'); }
+    // (Round 602) each direction's poses, driven through animateHero with a fixed step: what plays doesn't depend on the random
+    // world (a pop-up or the room's edge could pause the real walk); the real keyboard walk and a tap route are checked below
+    const cycle = key => page.evaluate(key => { for (const k of Object.keys(keys)) keys[k] = false; keys[key] = true; const seen = [];
+      for (let i = 0; i < 16; i++) { animateHero(HERO_STEP / 2, true); seen.push(document.querySelector('#player .hero-sprite').style.backgroundPosition); }
+      keys[key] = false; for (let i = 0; i < 4; i++) animateHero(.1, false); return seen; }, key);
+    const want = { ArrowDown: ['0px', ['-84px', '-168px', '-252px', '-336px']], ArrowRight: ['-168px', ['-84px', '-168px', '-252px', '-336px']], ArrowUp: ['-252px', ['-84px', '-168px', '-252px', '-336px']],
+      ArrowLeft: ['-84px', ['-84px', '-252px']] /* (frames 8 and 10 removed: only the two strides) */ };
+    for (const [key, [row, cols]] of Object.entries(want)) { const seen = await cycle(key);
+      assert(seen.every(p => p.endsWith(' ' + row)) && JSON.stringify([...new Set(seen.map(p => p.split(' ')[0]))].sort()) === JSON.stringify(cols.slice().sort()), key + ': its own row, poses ' + cols.join(' ') + ' (' + [...new Set(seen)].join(', ') + ')'); }
+    { await page.evaluate(() => { state.pos = { x: 400, y: 250 }; renderWorld(); }); await page.keyboard.down('ArrowRight'); const seen = new Set();
+      for (let i = 0; i < 12; i++) { await page.waitForTimeout(60); seen.add(await read()); } await page.keyboard.up('ArrowRight'); await page.waitForTimeout(400);
+      assert([...seen].some(p => p !== '0px -168px' && p.endsWith(' -168px')), 'the keyboard walks him (' + [...seen].join(', ') + ')'); }
     assert((await read()) .startsWith('0px '), 'standing again when he stops');
     const pb = await page.locator('#player').boundingBox(); await page.evaluate(() => { state.pos = { x: 300, y: 250 }; renderWorld(); });
     await page.evaluate(() => { window.keepRoute = true; }); const p2 = await page.locator('#player').boundingBox(); await page.mouse.click(p2.x + p2.width / 2 + 220, p2.y + p2.height / 2);

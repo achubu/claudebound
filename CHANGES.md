@@ -3496,6 +3496,14 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 602: frames 8 and 10 removed (owner: "8 and 10 are complete junk, remove and send new sheet")
+
+- The hero sheet's frames are numbered 1-20 row by row (down 1-5, left 6-10, right 11-15, up 16-20). Frames 8 and 10, the left
+  walk's two passing poses, are blanked in `hero.png` and `hero-beltless.png`; the left walk alternates its two strides (7 and 9,
+  `HERO_WALK`). Their redraw is asked for in CHATGPT-NOTES.md. `HERO_WEAR_VERSION` and the sheet's `?v=` are 602.
+- `tests/hero-walk.test.cjs` checks each direction's poses through `animateHero` with a fixed step (it was still flaky: a pop-up or
+  the room's edge could pause the real walk in a random world), then the real keyboard walk and a tap route.
+
 ## Round 601: ChatGPT's side-view trousers and boots in the game; the left walk's last pose still on the stopgap (owner: "the last row of frames is using strange legs and is all wrong")
 
 - ChatGPT's PR #375 merged in (`tools/art-refresh/wearable/side-view-corrections/`): new hero sheets (only the left row's column 4
