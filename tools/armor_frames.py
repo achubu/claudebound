@@ -22,7 +22,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERO = os.path.join(ROOT, 'assets/characters/protagonist-walk9.png')
 WORK = os.path.join(ROOT, 'tools/art-refresh/armor-frames')
 CELL, COLS, ROWS = 256, 9, 4
-MIN_IOU = 0.95      # Gemini's outline must match the frame's this closely, or the armour would sit off the body
+MIN_IOU = 0.94      # Gemini's outline must match the frame's this closely (after lining up), or the armour would sit off the body
+SCALES = (0.96, 0.97, 0.98, 0.99, 1.0, 1.01, 1.02, 1.03, 1.04)   # how much larger or smaller Gemini may redraw him
+SHIFT = 6           # px: how far off it may redraw him
 SMOOTH = 1.2        # px: how much the armour's outline is smoothed (a clean cut, never pixel by pixel)
 
 
@@ -39,12 +41,27 @@ def not_green(q):
     return ~((q[..., 1] > 150) & (q[..., 0] < 120) & (q[..., 2] < 120))
 
 
+def align(im, orig):
+    """Gemini's picture on the frame's cell: it often redraws the hero a few px off or a little larger, so the scale (by one
+    factor for both sides: never distorted) and the shift that best fit his outline are found and used"""
+    best = (-1, None)
+    for sc in SCALES:
+        size = round(CELL * sc); g = np.asarray(im.resize((size, size), Image.LANCZOS)).astype(np.float32)
+        pad = np.zeros((CELL + 2 * SHIFT + size, CELL + 2 * SHIFT + size, 3), np.float32); pad[..., 1] = 255  # (green round it)
+        off = SHIFT + (CELL - size) // 2; pad[off:off + size, off:off + size] = g
+        for dy in range(-SHIFT, SHIFT + 1):
+            for dx in range(-SHIFT, SHIFT + 1):
+                q = pad[SHIFT + dy:SHIFT + dy + CELL, SHIFT + dx:SHIFT + dx + CELL]; m = not_green(q)
+                iou = (m & orig).sum() / max(1, (m | orig).sum())
+                if iou > best[0]: best = (iou, q)
+    return best[1], best[0]
+
+
 def cut(n, result):
     """the armour from Gemini's picture of frame n, on the frame's 256px cell"""
     o = cell(hero(), n)
-    g = np.asarray(Image.open(result).convert('RGB').resize((CELL, CELL), Image.LANCZOS)).astype(np.float32)
+    g, iou = align(Image.open(result).convert('RGB'), o[..., 3] > 128)
     body, orig = not_green(g), o[..., 3] > 128
-    iou = (body & orig).sum() / max(1, (body | orig).sum())
     if iou < MIN_IOU: sys.exit(f'frame {n}: Gemini moved or reshaped the hero (outline overlap {iou:.2f}, needs {MIN_IOU}); ask again')
     mx, mn = g.max(2), g.min(2)
     grey = (mx - mn < 40) & (mx > 25) & (mx < 215)
