@@ -28,7 +28,7 @@ assert(o.key_green.some(p => /green or magenta/.test(p)), 'background colour lef
 assert(o.aetherlink.some(p => /Aetherlink/.test(p)), 'paint over the Aetherlink is caught (Round 563)');
 assert(o.no_items.some(p => /no item ids/.test(p)) && o.repeated.some(p => /repeated/.test(p)) && o.wrong_slot.some(p => /not a boots/.test(p)), 'item ids checked');
 // --check is read-only
-const reg = path.join(ROOT, 'assets/hero-wear-looks.js'), before = fs.readFileSync(reg, 'utf8');
+const reg = path.join(ROOT, 'gear/legacy-looks.js'), before = fs.readFileSync(reg, 'utf8');
 try { fs.writeFileSync(reg, before + '// stale\n'); const c = spawnSync('python3', ['tools/wearable_add.py', '--check'], { cwd: ROOT, encoding: 'utf8' });
   assert.equal(c.status, 1, 'a stale registry fails the check'); assert.equal(fs.readFileSync(reg, 'utf8'), before + '// stale\n', 'and --check leaves it as it was');
 } finally { fs.writeFileSync(reg, before); }

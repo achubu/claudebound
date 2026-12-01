@@ -7,8 +7,13 @@
 // must go, a clear patch (only the pixels it repaints, opaque). The hero's sheet is drawn, then every worn look's clear patch
 // source-atop (its colours, the hero's own outline), then every overlay, in slot order (HERO_WEAR_SLOTS: pants, boots,
 // shirt, belt, gloves). So looks for different slots stack, with no cleaned hero for each combination.
-const HERO_WEAR_VERSION = '565', HERO_WEAR_LAYER_V = '593'; // (Round 593: raise when the layered base or default layers change)
-const HERO_BASE_SHEET = 'assets/characters/protagonist-walk9.png?v=round251';
+// Round 598: the four-step hero (assets/hero-wear-looks.js, tools/hero_look_add.py): 1280 x 1024, 5 columns (idle and a
+// four-step walk) x 4 rows. Worn looks are plain overlays drawn over it in slot order; with a belt look worn the hero is the
+// beltless sheet. No clear patches, default layers or hidden body any more (the 36-frame process is kept for the Gear Studio
+// only: gear/legacy-looks.js).
+const HERO_WEAR_VERSION = '598';
+const HERO_SHEET_W = 1280, HERO_SHEET_H = 1024;
+const HERO_BASE_SHEET = (typeof HERO_WEAR_BASE === 'string' ? HERO_WEAR_BASE : 'assets/characters/hero/hero.png') + '?v=' + HERO_WEAR_VERSION;
 const HERO_WEAR_LOOKS = typeof HERO_WEAR_DATA === 'object' ? HERO_WEAR_DATA : {};
 const HERO_WEAR_ART = {}; for (const [look, d] of Object.entries(HERO_WEAR_LOOKS)) for (const id of d.items) (HERO_WEAR_ART[d.slot] = HERO_WEAR_ART[d.slot] || {})[id] = look;
 // Round 559 (Codex's review, tools/art-refresh/reviews/wearable-process-2026-11-25/): each composed sheet's blob URL has one
@@ -46,7 +51,7 @@ function heroWearLooks() {
   if (typeof state === 'undefined' || !state || typeof ensureGear !== 'function') return [];
   ensureGear(); const out = [], order = typeof HERO_WEAR_SLOTS !== 'undefined' ? HERO_WEAR_SLOTS : Object.keys(HERO_WEAR_ART);
   for (const slot of order) { const id = state.gear && state.gear[slot]; if (!id) continue; const look = HERO_WEAR_ART[slot] && HERO_WEAR_ART[slot][id];
-    const rl = heroWearRecipeFor(id, slot); if (rl) out.push(rl); else if (look && HERO_WEAR_LOOKS[look]) out.push(look); } // (a recipe, when the item has one, before its drawn look)
+    if (look && HERO_WEAR_LOOKS[look]) out.push(look); } // (Round 598: recipes were fitted to the old 36-frame sheet: not drawn)
   return out;
 }
 function heroWearPaint() { if (typeof document === 'undefined' || !document.querySelector) return; const el = document.querySelector('#player .hero-sprite'); if (el && el.style) el.style.backgroundImage = heroWearUrl ? 'url("' + heroWearUrl + '")' : ''; }
@@ -62,34 +67,17 @@ function heroWearApply() {
   // (the look on screen stays until the new sheet is ready and decoded: never a blank hero)
   if (heroWearPending.has(key) || typeof document === 'undefined' || !document.createElement || typeof Image === 'undefined') return;
   heroWearPending.add(key);
-  const ver = l => '?v=' + HERO_WEAR_VERSION + '.' + (HERO_WEAR_LOOKS[l].v || 1); // (a look's art version: tools/wearable_add.py raises it on every update)
-  const clears = looks.filter(l => HERO_WEAR_LOOKS[l].clear).map(l => HERO_WEAR_LOOKS[l].clear + ver(l));
-  // Round 559: drawn on the base (the hero without his brown tool belt); slot by slot the worn look's overlay, or the slot's
-  // default look (the brown belt) where nothing with a look is worn there, laid like a clear patch so base + it is the hero exactly
-  const worn = new Set(looks.map(l => HERO_WEAR_LOOKS[l].slot)), defs = typeof HERO_WEAR_DEFAULTS === 'object' ? HERO_WEAR_DEFAULTS : {}, order = typeof HERO_WEAR_SLOTS !== 'undefined' ? HERO_WEAR_SLOTS : [];
-  const tv = '?v=' + HERO_WEAR_VERSION + '.' + (Object.values(HERO_WEAR_LOOKS).filter(d => !d.recipe).map(d => d.v).join('.')); // (the fit templates change with the drawn looks)
-  // (Round 565: a default look comes in two parts: its cloth (the shirt and trousers round the brown belt) drawn first, under
-  // every look, and the belt itself in its slot; a part given as one path is the old single patch)
-  const part = (d, k) => typeof d === 'string' ? (k === 'over' ? d : null) : d && d[k];
-  const layers = []; for (const sl of order) if (defs[sl] && !worn.has(sl) && part(defs[sl], 'under')) layers.push({ src: part(defs[sl], 'under') + '?v=' + HERO_WEAR_VERSION, op: 'source-atop' });
-  for (const sl of order) { const l = looks.find(x => HERO_WEAR_LOOKS[x].slot === sl);
-    if (l && HERO_WEAR_LOOKS[l].recipe) { const r = HERO_WEAR_LOOKS[l].recipe; layers.push({ recipe: r, srcs: ['gear/templates/' + sl + '-mask.png' + tv, 'gear/templates/protected.png' + tv].concat(GEAR_TEXTURES[r.texture] ? [] : [r.texture]), op: 'source-over' }); }
-    else if (l) layers.push({ src: HERO_WEAR_LOOKS[l].overlay + ver(l), op: 'source-over' });
-    // (Round 593: the layered hero: an empty slot draws its default layer, today's hero's own pixels there, over the layered base)
-    else if (defs[sl] && !worn.has(sl) && defs[sl].layer) layers.push({ src: defs[sl].layer + '?v=' + HERO_WEAR_VERSION + '.' + HERO_WEAR_LAYER_V, op: 'source-over' });
-    else if (defs[sl] && !worn.has(sl) && part(defs[sl], 'over')) layers.push({ src: part(defs[sl], 'over') + '?v=' + HERO_WEAR_VERSION, op: 'source-atop' }); }
-  const base = typeof HERO_WEAR_BASE === 'string' ? HERO_WEAR_BASE + '?v=' + HERO_WEAR_VERSION + '.' + HERO_WEAR_LAYER_V : HERO_BASE_SHEET, srcs = [base, ...clears, ...layers.flatMap(x => x.recipe ? x.srcs : [x.src])];
+  const ver = l => '?v=' + HERO_WEAR_VERSION + '.' + (HERO_WEAR_LOOKS[l].v || 1); // (a look's art version: tools/hero_look_add.py raises it on every update)
+  const belted = looks.some(l => HERO_WEAR_LOOKS[l].slot === 'belt');
+  const base = belted && typeof HERO_WEAR_BELTLESS === 'string' ? HERO_WEAR_BELTLESS + '?v=' + HERO_WEAR_VERSION : HERO_BASE_SHEET;
+  const srcs = [base, ...looks.map(l => HERO_WEAR_LOOKS[l].overlay + ver(l))]; // (looks come in slot order: later over earlier)
   Promise.all(srcs.map(src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('failed to load ' + src)); i.src = src; })))
     .then(imgs => {
-      const texSrcs = new Set(layers.filter(x => x.recipe && x.srcs.length > 2).map(x => x.srcs[2]));
-      const W = imgs[0].naturalWidth, H = imgs[0].naturalHeight, odd = srcs.filter((s, i) => !texSrcs.has(s) && (imgs[i].naturalWidth !== W || imgs[i].naturalHeight !== H || (W && (W !== 2304 || H !== 1024))));
-      if (odd.length) throw new Error('not on the hero\'s 2304 x 1024 grid: ' + odd.join(', ')); // (a misplaced picture would cache a misregistered outfit)
+      const odd = srcs.filter((s, i) => imgs[i].naturalWidth !== HERO_SHEET_W || imgs[i].naturalHeight !== HERO_SHEET_H);
+      if (odd.length) throw new Error('not on the hero\'s ' + HERO_SHEET_W + ' x ' + HERO_SHEET_H + ' grid: ' + odd.join(', ')); // (a misplaced picture would cache a misregistered outfit)
       if (key !== heroWearKey) { heroWearPending.delete(key); return; } // (no longer wanted: not encoded)
-      const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
-      g.drawImage(imgs[0], 0, 0); g.globalCompositeOperation = 'source-atop'; for (let i = 1; i <= clears.length; i++) g.drawImage(imgs[i], 0, 0); // (the clear patches: their colours inside the hero's own outline)
-      let k = 1 + clears.length; for (const x of layers) { g.globalCompositeOperation = x.op;
-        if (x.recipe) { const [mask, prot, tex] = x.srcs.map(() => imgs[k++]); g.drawImage(gearRecipeRender(x.recipe, { base: imgs[0], mask, protected: prot, texture: tex }), 0, 0); } // (Round 564: a recipe drawn here)
-        else g.drawImage(imgs[k++], 0, 0); } g.globalCompositeOperation = 'source-over';
+      const c = document.createElement('canvas'); c.width = HERO_SHEET_W; c.height = HERO_SHEET_H; const g = c.getContext('2d');
+      for (const im of imgs) g.drawImage(im, 0, 0);
       c.toBlob(b => { try {
         if (!b) return heroWearFail(key, 'no image from the canvas');
         heroWearPending.delete(key); heroWearFailed.delete(key); const url = URL.createObjectURL(b); heroWearStore(key, url);

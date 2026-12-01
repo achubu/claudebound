@@ -4,7 +4,7 @@
 // toBlob callbacks, so the order things finish in is controlled; the real assets/hero-wear.js.
 const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict'), path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname, '../assets/hero-wear.js'), 'utf8');
-function fixture({ fail = 0, nullBlob = 0, size = [2304, 1024] } = {}) {
+function fixture({ fail = 0, nullBlob = 0, size = [1280, 1024] } = {}) {
   const callbacks = [], created = [], revoked = []; let imageLoads = 0, failLeft = fail, nullLeft = nullBlob, now = 1e6;
   const looks = {}; for (const k of ['A', 'B', 'C', 'D', 'E', 'F']) looks[k] = { slot: 'belt', items: [k], overlay: k + '.png', v: 1 };
   class Image { constructor() { this.naturalWidth = size[0]; this.naturalHeight = size[1]; } set src(s) { if (String(s).startsWith('blob:')) return; imageLoads++; const error = failLeft > 0; if (error) failLeft--; queueMicrotask(() => error ? this.onerror() : this.onload()); } decode() { return Promise.resolve(); } }

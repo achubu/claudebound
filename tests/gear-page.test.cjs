@@ -5,7 +5,7 @@
 // refuses a picture of the wrong size.
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const ROOT = path.join(__dirname, '..'), html = fs.readFileSync(path.join(ROOT, 'gear/index.html'), 'utf8'), tool = fs.readFileSync(path.join(ROOT, 'tools/wearable_add.py'), 'utf8');
-assert(html.includes('../assets/hero-wear-looks.js') && html.includes('HERO_WEAR_BASE') && html.includes("fetch('../assets/gear.js')"), 'reads the registry, the base and the gear table');
+assert(html.includes('legacy-looks.js') && html.includes('HERO_WEAR_BASE') && html.includes("fetch('../assets/gear.js')"), 'reads the registry, the base and the gear table');
 assert(/OUTLINE_SLACK = 2000/.test(tool) && /past > 2000/.test(html), 'the same outline allowance as the tool');
 assert(/< 40\)/.test(html) && /< 40/.test(tool), 'the same 40 solid pixels per frame');
 assert(/'pants': \(\(152, 119, 81\), \(118, 236\)\)/.test(tool) && /pants: \[\[152, 119, 81\], 118, 236\]/.test(html), 'the same old-clothing colours as the tool');
