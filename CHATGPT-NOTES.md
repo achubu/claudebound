@@ -3,6 +3,45 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## THE PLAN NOW (owner, Dec 1; Round 606): back to the 36 frames, every armour item drawn on them. Read this first
+
+The owner: "let it know we are rolling back to the 36 frames and see if it can generate 36 frames with armor items on them".
+
+**The hero is the original 36-frame sheet again**, `assets/characters/protagonist-walk9.png` (2304 x 1024; 4 rows: down, left,
+right, up; 9 columns: standing, then an 8-step walk; frames numbered 1-36 row by row). The four-step sheet (Rounds 598-602) is
+retired to `unused assets/characters/hero-four-step/`; don't use it.
+
+**The job: each armour item drawn on all 36 frames, one frame at a time**, with your image model, the item identical in every
+frame. One look per item group, in this order (the chest plate first, as in the section below, then the rest):
+
+| Look | Slot | Items it shows for |
+|---|---|---|
+| `cyber-chest` | shirt | sunwovenShirt, timewornShirt |
+| `neon-helm` | helmet | neonVisor |
+| `cyber-gloves` | gloves | ember, thornhideGloves, tempestGloves |
+| `cyber-belt` | belt | scarabBelt, stormglassBelt, hourglassBelt |
+| `cyber-boots` | boots | boots, cloudstepBoots |
+| `cyber-pants` | pants | galeweavePants, mossweavePants |
+| `sunforged-helm`, `galecrest-helm`, `thornward-helm`, `stormcaller-helm`, `chronoguard-helm` | helmet | sunforgedHelm, galecrestHelm, thornwardHelm, stormcallerHelm, chronoguardHelm |
+
+For every item:
+1. **Design it once** on frame 1 (front, standing), then frame 10 (left), 19 (right) and 28 (back), each the correct view of the
+   same object. These four are the references for every other frame of their row.
+2. **Each frame on its own:** `python3 tools/armor_frames.py source N frame-NN.png` gives frame N alone, 1024 x 1024 on flat green.
+   Add the item exactly as in the references; keep everything else about the hero as it is (pose, size, position, face, hair,
+   other clothes, the Aetherlink gauntlet); arms and hands in front of the body stay on top; flat pure green background.
+3. **Cut the item out onto the frame's 256px cell** as a transparent overlay (only the item's pixels, a clean smooth outline, no
+   green fringe, nothing of the hero). For the chest plate `tools/armor_frames.py frame cyber-chest N picture` does it; for the
+   other items do the same with your own cut and keep the hero's outline unchanged (except where the item really sticks out:
+   shoulder guards, a helm's crest, boot soles).
+4. **Check consistency:** put the 36 cells together (`tools/armor_frames.py preview` for the chest) and look at each row's walk at
+   256px and 84px. The item must not change shape, size, colour or details between frames. Redo any frame that drifts.
+5. **Hand over** one folder per look: `overlay.png` (2304 x 1024 RGBA, all 36 cells) and `manifest.json`
+   (`{"look", "slot", "items"}` as in the table), plus your source pictures and a walk GIF per direction. Check each with
+   `python3 tools/hero_look_add.py <folder> --name <look>` on a scratch copy of the repo: it must say "added".
+
+One item per PR is fine; start with the chest. Don't change game code: Claude adds the looks and tests them in the game.
+
 ## NEW JOB: the chest armour, one frame at a time (owner, Dec 1; Round 605). Read this first
 
 The owner: "maybe we can ask chat gpt to create the chest armor 1 frame at a time and keep it consistent". Gemini started it and

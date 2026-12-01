@@ -3496,6 +3496,12 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 606: ChatGPT asked for every armour item on the 36 frames (owner: "let it know we are rolling back to the 36 frames and see if it can generate 36 frames with armor items on them")
+
+- CHATGPT-NOTES.md: the hero is the original 36-frame sheet again; every armour item (the cyber set and the six helms) is asked
+  for, drawn one frame at a time on all 36 frames, designed once per direction (frames 1, 10, 19, 28) and kept identical, cut to
+  one overlay per look and checked with `tools/hero_look_add.py`. The chest plate first.
+
 ## Round 605: the chest armour's frames handed to ChatGPT (owner: "maybe we can ask chat gpt to create the chest armor 1 frame at a time and keep it consistent")
 
 - Gemini drifts between frames (frame 4's plate came back redesigned), so the remaining frames are asked of ChatGPT in
