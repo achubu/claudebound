@@ -3496,6 +3496,14 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 599: the left walk's odd step (owner: "right to left walk still has that strange step")
+
+- In ChatGPT's left-facing row the last pose (column 4, meant to be the second passing pose) is drawn as a second wide stride, so
+  the walk went stride, pass, stride, stride. Until it is redrawn the left walk plays stride, pass, stride, pass, using the
+  row's good passing pose twice (`HERO_WALK` in index.html: the poses each row walks through). Worn gear follows, as it is drawn
+  per pose. The redraw is asked for in CHATGPT-NOTES.md.
+- `tests/hero-walk.test.cjs`: walking left uses columns 1-3 and never column 4.
+
 ## Round 598: the four-step hero in the game, with ChatGPT's chest, belt, gloves and six helms (owner: "Use the good parts")
 
 - ChatGPT's PR #371 (the Round 594 request) merged in: `tools/art-refresh/wearable/hero-four-step/`. The hero sheets and the

@@ -22,6 +22,12 @@ six helms. They are in `assets/characters/hero/` and were added with `python3 to
 
 Hand over the two overlays the same way (`gear/pants/`, `gear/boots/` with `overlay.png` + `manifest.json`).
 
+**Also redraw one hero pose: the left-facing row, column 4 (passing B)** (owner: "right to left walk still has that strange
+step"). It is drawn as a second wide stride with a bent forward knee (feet 59-150px apart) where it should be a passing pose like
+column 2 and like the right row's column 4 (legs together, the rear foot lifted, feet within about 60px). Until it is fixed the game
+plays column 2 twice for the left walk (`HERO_WALK` in index.html; remove that line when the new pose arrives). Redraw it in both
+`hero.png` and `hero-beltless.png`, and refit every gear overlay's left-row column 4 to it.
+
 ## NEW HERO SHEETS: the simple gear process (owner, Nov 30; Round 594). Read this first; it replaces the earlier gear contracts
 
 The owner: "we need to simplify the entire process, the cuts are too complex"; "lets try to go to 4" (walk frames); "the hero can

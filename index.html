@@ -530,7 +530,8 @@ actions.append(add,rem,up,destroy);wrap.append(actions);$('poolCards').append(wr
 $('closeMenu').onclick=closeMenu}
 // Round 251: four rows (down, left, right, up), nine columns: standing, then an eight-frame walk.
 // Facing follows the way the hero actually moves (keys or a tap route).
-let heroFacing=0,heroWalkTime=0,heroLast=null,heroStill=0;const HERO_STEP=.17;/* seconds per walk pose (Round 598: four poses at about the old eight-pose stride) */
+let heroFacing=0,heroWalkTime=0,heroLast=null,heroStill=0;const HERO_STEP=.17;/* Round 599 (owner: "right to left walk still has that strange step"): the poses each row walks through; the left row's
+ second passing pose (column 4) is drawn as a stride, so its first passing pose plays twice until it is redrawn */const HERO_WALK={1:[1,2,3,2]};/* seconds per walk pose (Round 598: four poses at about the old eight-pose stride) */
 function animateHero(dt,moved){
  const p=$('player');if(!p)return;
  const pos=state&&state.pos,last=heroLast;heroLast=pos?{x:pos.x,y:pos.y,room:state.room}:null;
@@ -539,7 +540,7 @@ function animateHero(dt,moved){
   if(dx||dy)heroFacing=dx&&(!dy||Math.abs(dx)>=Math.abs(dy))?(dx<0?1:2):(dy<0?3:0);heroWalkTime+=dt;heroStill=0}else if((heroStill+=dt)>.15)heroWalkTime=0;
  const walking=moved||heroWalkTime>0;/* a tap route skips frames now and then: only a pause of 0.15s stops the gait */
  p.classList.toggle('walking',walking);
- const frame=walking?1+Math.floor(heroWalkTime/HERO_STEP)%4:0;/* Round 598: the four-step walk (5 columns: idle, contact A, passing A, contact B, passing B) */
+ const frame=walking?(HERO_WALK[heroFacing]||[1,2,3,4])[Math.floor(heroWalkTime/HERO_STEP)%4]:0;/* Round 598: the four-step walk (5 columns: idle, contact A, passing A, contact B, passing B) */
  p.querySelector('.hero-sprite').style.backgroundPosition=(-frame*84)+'px '+(-heroFacing*84)+'px';
 }
 function loop(t){const dt=Math.min(.033,(t-last)/1000||0);last=t;const previous=state?{...state.pos,room:state.room}:null;move(dt);animateEnemy(dt);const moved=!!(previous&&state&&!state.battle&&$('menuOverlay').classList.contains('hidden')&&(previous.room!==state.room||Math.hypot(state.pos.x-previous.x,state.pos.y-previous.y)>.01));animateHero(dt,moved);requestAnimationFrame(loop)}
