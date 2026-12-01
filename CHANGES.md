@@ -3496,6 +3496,12 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 600: ChatGPT's to-do list (owner: "give notes to gpt to fix everything you need fixed")
+
+- A numbered TO DO NOW list at the top of CHATGPT-NOTES.md: redraw the left walk's column 4 (both hero sheets), refit that cell in
+  every look, redraw the cyber trousers' side views, fix the boots' side views, check every side-view cell at 256px and 84px, and
+  hand over one PR checked with `tools/hero_look_add.py`.
+
 ## Round 599: the left walk's odd step (owner: "right to left walk still has that strange step")
 
 - In ChatGPT's left-facing row the last pose (column 4, meant to be the second passing pose) is drawn as a second wide stride, so
