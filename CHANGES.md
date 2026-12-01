@@ -3496,6 +3496,13 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 611: quest NPC prompts (owner: "lets create NPC sprites that will be the new quest sources ... each world will need its own set of still NPCs")
+
+- `tools/art-refresh/quest-npc-prompts.md`: one prompt per world, each a sheet of six still standing NPCs, one for each of the
+  world's six quests in `QUEST_ORDER` (bounty hunter: hunt; scout: first mini-boss; the world's leader: final boss; veteran:
+  elites; tracker: one species; messenger: second mini-boss), themed per world, the hero's height. Elaris's on magenta.
+  When the sheets are back, the NPCs replace the shrines, campfires, caches and sealed doors as quest givers.
+
 ## Round 610: Vespera on the generator (owner: "can we build the next world with prompts?")
 
 - The owner's eight Vespera sheets are cut into `assets/environment/vespera-gen/` (see its README): 8 ground textures and 5 edge
