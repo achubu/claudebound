@@ -85,7 +85,7 @@
 .hero-portrait{display:block;width:100%;max-height:340px;object-fit:cover;object-position:center;border:1px solid #8cb8bf;border-radius:8px;margin:15px auto}.opening-portrait{aspect-ratio:16/9;max-height:none;box-shadow:0 0 28px #50d6ff35,0 14px 35px #000a;border-color:#64dce7}.sheet-portrait{max-height:240px;object-position:center 32%}
 #player{width:84px;height:84px;overflow:visible;filter:drop-shadow(0 3px 2px #0008);pointer-events:none}
 #player:after{display:block;left:31px;bottom:2px;width:22px;height:7px;border:0;border-radius:50%;background:#0005;z-index:-1}
-#player .hero-sprite{display:block;width:84px;height:84px;background-image:url('assets/characters/hero/hero.png?v=602');background-size:420px 336px;background-repeat:no-repeat;image-rendering:pixelated;transform-origin:50% 90%;transform:scale(.8)}
+#player .hero-sprite{display:block;width:84px;height:84px;background-image:url('assets/characters/protagonist-walk9.png?v=round251');background-size:756px 336px;background-repeat:no-repeat;image-rendering:pixelated;transform-origin:50% 90%;transform:scale(.8)}
 #player:not(.walking) .hero-sprite{animation:hero-breathe 2.4s ease-in-out infinite}
 @keyframes hero-breathe{0%,100%{transform:scale(.8)}50%{transform:scale(.8,.812)}}
 @media(prefers-reduced-motion:reduce){#player:not(.walking) .hero-sprite{animation:none}}
@@ -530,9 +530,7 @@ actions.append(add,rem,up,destroy);wrap.append(actions);$('poolCards').append(wr
 $('closeMenu').onclick=closeMenu}
 // Round 251: four rows (down, left, right, up), nine columns: standing, then an eight-frame walk.
 // Facing follows the way the hero actually moves (keys or a tap route).
-let heroFacing=0,heroWalkTime=0,heroLast=null,heroStill=0;const HERO_STEP=.17;/* seconds per walk pose (Round 598: four poses at about the old eight-pose stride) */
-/* Rounds 599-602: the poses each row walks through, when a row needs its own order. Round 602 (owner: "8 and 10 are complete junk,
- remove"): the left row's passing poses (frames 8 and 10) are blank until redrawn, so the left walk alternates its two strides */const HERO_WALK={1:[1,3,1,3]};
+let heroFacing=0,heroWalkTime=0,heroLast=null,heroStill=0;/* Round 603: the original sheet again (9 columns: idle and an 8-step walk, 0.085s a step) */
 function animateHero(dt,moved){
  const p=$('player');if(!p)return;
  const pos=state&&state.pos,last=heroLast;heroLast=pos?{x:pos.x,y:pos.y,room:state.room}:null;
@@ -541,7 +539,7 @@ function animateHero(dt,moved){
   if(dx||dy)heroFacing=dx&&(!dy||Math.abs(dx)>=Math.abs(dy))?(dx<0?1:2):(dy<0?3:0);heroWalkTime+=dt;heroStill=0}else if((heroStill+=dt)>.15)heroWalkTime=0;
  const walking=moved||heroWalkTime>0;/* a tap route skips frames now and then: only a pause of 0.15s stops the gait */
  p.classList.toggle('walking',walking);
- const frame=walking?(HERO_WALK[heroFacing]||[1,2,3,4])[Math.floor(heroWalkTime/HERO_STEP)%4]:0;/* Round 598: the four-step walk (5 columns: idle, contact A, passing A, contact B, passing B) */
+ const frame=walking?1+Math.floor(heroWalkTime/.085)%8:0;
  p.querySelector('.hero-sprite').style.backgroundPosition=(-frame*84)+'px '+(-heroFacing*84)+'px';
 }
 function loop(t){const dt=Math.min(.033,(t-last)/1000||0);last=t;const previous=state?{...state.pos,room:state.room}:null;move(dt);animateEnemy(dt);const moved=!!(previous&&state&&!state.battle&&$('menuOverlay').classList.contains('hidden')&&(previous.room!==state.room||Math.hypot(state.pos.x-previous.x,state.pos.y-previous.y)>.01));animateHero(dt,moved);requestAnimationFrame(loop)}
@@ -623,8 +621,8 @@ requestAnimationFrame(loop);
 <script src="assets/ui-clarity.js?v=round344"></script>
 <script src="assets/item-names.js?v=round325"></script>
 <script src="assets/world-font.js?v=round326"></script>
-<script src="assets/hero-wear-looks.js?v=round601"></script>
+<script src="assets/hero-wear-looks.js?v=round603"></script>
 <script src="assets/gear-recipe.js?v=round579"></script>
-<script src="assets/hero-wear.js?v=round602"></script>
+<script src="assets/hero-wear.js?v=round603"></script>
 <script src="assets/god-mode.js?v=round198"></script>
 </body></html>

@@ -3496,6 +3496,17 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 603: the gear rolled back to the original hero (owner: "roll back all of our gear implementation and start back from our base sprite sheet and start adding armor 1 frame at a time with gemini")
+
+- The game draws the original hero again, `assets/characters/protagonist-walk9.png` (9 columns: idle and an 8-step walk at
+  0.085s a step), the sheet the owner pointed to. No gear is drawn on him: `assets/hero-wear-looks.js` lists no looks.
+- Rounds 598-602's four-step hero (both sheets) and its eleven looks are moved to `unused assets/characters/hero-four-step/`.
+- What stays: the simple drawing (`assets/hero-wear.js`: the base, then each worn look's overlay in slot order; the grid now
+  comes from `HERO_WEAR_GRID`) and `tools/hero_look_add.py`, now on the 2304 x 1024 grid with looks in
+  `assets/characters/looks/<look>/`. New armour from Gemini, one frame at a time, goes in through it.
+- Tests: hero-walk (9 columns, all four directions through 8 poses), hero-wear (no looks; the drawing checked with a stand-in
+  overlay registered by the test), helmets (a helm without a look leaves the hero as he is), hero-wear-renderer (the grid).
+
 ## Round 602: frames 8 and 10 removed (owner: "8 and 10 are complete junk, remove and send new sheet")
 
 - The hero sheet's frames are numbered 1-20 row by row (down 1-5, left 6-10, right 11-15, up 16-20). Frames 8 and 10, the left
