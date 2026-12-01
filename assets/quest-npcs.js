@@ -1,0 +1,114 @@
+'use strict';
+// =====================================================================
+// Round 613 (owner: "lets create NPC sprites that will be the new quest sources"; "implement what we have for now"; "no they
+// should be seperate"; "rewards are seperate from NPCs, npcs only hold quests"): in a world with a drawn cast
+// (assets/characters/npcs/<world>/, QUEST_NPC_WORLDS) its six quests come from six people who stand on their own, each alone in
+// a quiet room near the start (no other object, boss or lock there, as Round 350's rule): a bounty hunter (hunt), a scout
+// (first mini-boss), the world's leader (final boss), a veteran (elites), a tracker (one species) and a messenger (second
+// mini-boss). They only hold quests. The shrines, campfires, caches and sealed doors keep their rewards and no longer give
+// quests there. Worlds without a cast yet keep their quests on those objects.
+// =====================================================================
+const QUEST_NPC_ROLE = { hunt: 'bounty-hunter', mini: 'scout', boss: 'leader', elite: 'veteran', species: 'tracker', mini2: 'messenger' };
+const QUEST_NPC_PX = 62; // on screen, about the hero's height
+// Round 613 (owner: "they should each have a short story explaining why they need their quest completed"; "half funny half
+// serious stories"): each person's story, told when you talk to them
+const QUEST_NPC_WORLDS = {
+  city: {
+    names: { 'bounty-hunter': 'Bounty Hunter', scout: 'Scout', leader: 'Resistance Leader', veteran: 'Veteran', tracker: 'Tracker', messenger: 'Courier' },
+    lines: {
+      'bounty-hunter': 'Ten years I hunted the worst this grid ever made. Then the grid went dark, and now everything out there is the worst it ever made. My contracts don\'t pay in credits any more, they pay in sleep. Thin the streets out for me, and we both sleep tonight.',
+      scout: 'I ran the rooftops for a living: messages, medicine, the odd stolen noodle cart. Last night something on the roofs ran me. It was big, it was patient, and it waved. Nobody waves. Bring it down before it learns my name.',
+      leader: 'Everyone in the Refuge looks at me like I have a plan. I have a map, three good fighters and a kettle that works on Tuesdays. Whatever rules this dark is the plan. End it, and the city gets to have mornings again.',
+      veteran: 'See this arm? Chrome. The original lost an argument with an elite enforcer, and so did my pride. The ones with the star don\'t fight like the rest: they learn you. Beat three of them and you\'ll understand why I flinch at bright lights.',
+      tracker: 'My scanner pings the same breed over and over. They nest in the old transit lines, and every week the nests get bigger and the trains stay quieter. I\'m not cruel. I\'m just very, very outnumbered. Help me even the count.',
+      messenger: 'I carry one parcel no one ever signs for. It\'s addressed to the second warden of this city, marked "urgent, final notice". I don\'t know what\'s inside. It ticks. Clear the warden out and I can finally mark it "delivered".' } },
+  elaris: {
+    names: { 'bounty-hunter': 'Desert Ranger', scout: 'Dune Runner', leader: 'Sun Priest', veteran: 'Veteran Guard', tracker: 'Beast Tracker', messenger: 'Caravan Runner' },
+    lines: {
+      'bounty-hunter': 'The temple pays me for every thief, raider and sand-beast I bring down. Business is too good. When a ranger runs out of wanted posters, the sands have gone wrong. Clear some of them out, and maybe I can retire to an oasis and argue with ducks.',
+      scout: 'I mapped every dune between here and the old road. Then a dune moved. Dunes don\'t move like that; they don\'t have teeth either. Whatever guards that road ate my best map and my second-best sandal. Get them both back. The sandal is optional.',
+      leader: 'For a thousand years the sun answered our prayers. Now something in the heart of Solaris prays louder, and the sun hesitates. I am old, my staff is heavy and my sermons are long. Bring it down, and I promise a short one.',
+      veteran: 'I guarded the gate for thirty summers with this shield. Then the starred ones came: faster, meaner, and somehow always smug. Three of them broke my spear and my record. Beat three for me and I will tell everyone it was a team effort.',
+      tracker: 'My falcon, Ashka, hunts one breed above all others. She is never wrong, she is never late, and she will not eat until they are dealt with. Neither, apparently, will I. Help us, before one of us starts on the other.',
+      messenger: 'I carry a letter sealed in gold for the second guardian of the dunes: a peace offering from the old kings. Nobody knows if it is a peace offering. It is heavy and it hums. Defeat the guardian and I will read it to its remains, as is polite.' } },
+};
+function questNpcWorld(region = activeRegion) { return QUEST_NPC_WORLDS[region] || null; }
+// their rooms: the quiet rooms near the start after the ones Round 350 already gives the start-room objects (the city's Wanted
+// Board and Afterlight Vault, another world's puzzle vault)
+function questNpcRooms() {
+  if (!questNpcWorld() || typeof quietItemRooms !== 'function') return [];
+  const k = activeRegion === 'city' ? 2 : (typeof WORLD_RELAYS !== 'undefined' && WORLD_RELAYS[activeRegion] ? 1 : 0);
+  return quietItemRooms(k + QUEST_ORDER.length).slice(k);
+}
+const questNpcSpotCache = {};
+// where one stands: open ground beside the streets that can be walked to, as every object (organicItemSpot, which the generated
+// worlds hold to their rules: off the street, clear of every sprite and edge, reachable), away from the room's patrols
+function questNpcSpot(key) {
+  const spawns = roomSpawns(key).map(q => ({ x: q.x, y: q.y })), ok = q => q && walkable(key, q.x, q.y) && !(typeof cityItemOnStreet === 'function' && typeof genLive === 'function' && genLive() && cityItemOnStreet(key, q.x, q.y))
+    && (typeof organicReachableAt !== 'function' || organicReachableAt(key, q));
+  for (const gap of [110, 80, 50]) for (const [tx, ty] of [[560, 330], [240, 330], [560, 170], [240, 170], [640, 250], [160, 250], [400, 250]]) {
+    const q = typeof organicItemSpot === 'function' ? organicItemSpot(key, tx, ty, spawns, gap) : null;
+    if (ok(q) && spawns.every(a => Math.hypot(a.x - q.x, a.y - q.y) > gap)) return { x: q.x, y: q.y }; }
+  return typeof relaySpot === 'function' ? relaySpot(key, 'npc', []) : { x: 400, y: 250 };
+}
+function questNpcItems(key = state && state.room) {
+  const W = questNpcWorld(); if (!W || !state || !rooms[key]) return [];
+  const i = questNpcRooms().indexOf(key); if (i < 0) return [];
+  const kind = QUEST_ORDER[i], role = QUEST_NPC_ROLE[kind], ck = activeRegion + ':' + state.seed + ':' + key;
+  let s = questNpcSpotCache[ck];
+  if (!s) s = questNpcSpotCache[ck] = questNpcSpot(key);
+  return [{ key, type: 'npc', kind, role, name: W.names[role], line: W.lines[role], id: activeRegion + ':npc:' + role, x: s.x, y: s.y }];
+}
+// the quests move to the people (questOffer reads questGivers by giver id)
+if (typeof questGivers === 'function') { const questGiversBeforeNpc = questGivers;
+  questGivers = function (region = activeRegion) { if (!questNpcWorld(region) || region !== activeRegion) return questGiversBeforeNpc.apply(this, arguments);
+    const out = {}; for (const k of questNpcRooms()) for (const n of questNpcItems(k)) out[n.id] = n.kind; return out; }; }
+function questGiverObjects() { if (!questNpcWorld()) return Object.values(worldPOIs()); return questNpcRooms().flatMap(k => questNpcItems(k)); }
+// drawing: a person, never greyed out; on the Map screen too (its object pictures come from poiArt)
+if (typeof poiArt === 'function') { const poiArtBeforeNpc = poiArt; poiArt = function (p) { return p && p.type === 'npc' ? '../../characters/npcs/' + activeRegion + '/' + p.role : poiArtBeforeNpc.apply(this, arguments); }; }
+if (typeof poiDisplay === 'function') { const poiDisplayBeforeNpc = poiDisplay; poiDisplay = function (p) { return p && p.type === 'npc' ? { icon: '🗣', name: p.name } : poiDisplayBeforeNpc.apply(this, arguments); }; }
+if (typeof poiUsed === 'function') { const poiUsedBeforeNpc = poiUsed; poiUsed = function (p) { return p && p.type === 'npc' ? false : poiUsedBeforeNpc.apply(this, arguments); }; }
+if (typeof cityItemPx === 'function') { const cityItemPxBeforeNpc = cityItemPx; cityItemPx = function (p, kind) { return (kind || (p && p.type)) === 'npc' ? QUEST_NPC_PX : cityItemPxBeforeNpc.apply(this, arguments); }; }
+const renderWorldBeforeNpc = renderWorld;
+renderWorld = function () {
+  const out = renderWorldBeforeNpc.apply(this, arguments);
+  if (!state || state.battle || typeof document === 'undefined' || !document.createElement) return out;
+  const world = $('world'); if (world && world.append) for (const n of questNpcItems()) world.append(poiNode(n));
+  return out;
+};
+// talking to one
+function openQuestNpc(n) {
+  const q = typeof questOffer === 'function' ? questOffer(n) : null, id = activeRegion + ':' + n.kind;
+  const taken = state.quests && state.quests.taken[id], done = state.quests && state.quests.done.includes(id);
+  const status = q ? '<div class="quest-offer"><b>📜 Quest: ' + q.text + '</b><span>Reward: ' + questReward(q) + '</span></div>'
+    : taken ? '<p class="muted">Your quest: ' + taken.text + ' (' + (taken.have || 0) + '/' + taken.need + ').</p>'
+    : done ? '<p class="muted">"You did it. I won\'t forget."</p>' : '<p class="muted">"Nothing for you right now."</p>';
+  const buttons = (q ? [{ id: 'npcQuest', label: '📜 Take quest', primary: true, onclick: () => { takeQuest(q); openQuestNpc(n); } }] : []).concat([{ id: 'npcBye', label: 'Goodbye', primary: !q, onclick: closeMenu }]);
+  keys = {};
+  openMenu('<div class="eyebrow">' + questWorldName().toUpperCase() + '</div><div class="npc-talk"><img src="assets/characters/npcs/' + activeRegion + '/' + n.role + '.webp" alt=""><div><h2>' + n.name + '</h2><p class="npc-line">' + n.line + '</p></div></div>'
+    + status + '<div class="poi-actions">' + buttons.map(b => '<button id="' + b.id + '"' + (b.primary ? ' class="primary"' : '') + '>' + b.label + '</button>').join('') + '</div>');
+  for (const b of buttons) { const el = $(b.id); if (el) el.onclick = b.onclick; }
+}
+if (typeof openPOI === 'function') { const openPOIBeforeNpc = openPOI; openPOI = function (p) { return p && p.type === 'npc' ? openQuestNpc(p) : openPOIBeforeNpc.apply(this, arguments); }; }
+let questNpcArmed = null;
+const checkWorldInteractionsBeforeNpc = checkWorldInteractions;
+checkWorldInteractions = function () {
+  checkWorldInteractionsBeforeNpc.apply(this, arguments);
+  if (!state || state.battle || !$('menuOverlay').classList.contains('hidden')) return;
+  const near = questNpcItems().find(n => Math.hypot(state.pos.x - n.x, state.pos.y - n.y) < 40);
+  if (!near) { questNpcArmed = null; return; }
+  if (questNpcArmed === near.id) return;
+  if (typeof touchPassingBy === 'function' && touchPassingBy(near)) return; // only a tap on one opens it while passing (Round 184)
+  questNpcArmed = near.id; openQuestNpc(near);
+};
+// a walkable pad round each (Round 275), for player movement only
+if (typeof itemPadsFor === 'function') { const itemPadsForBeforeNpc = itemPadsFor;
+  itemPadsFor = function (key) { const pads = itemPadsForBeforeNpc.apply(this, arguments);
+    if (!pads.questNpcs) { for (const n of questNpcItems(key)) pads.push({ x: n.x, y: n.y, r: 40 + (typeof ITEM_PAD_EXTRA !== 'undefined' ? ITEM_PAD_EXTRA : 0) }); Object.defineProperty(pads, 'questNpcs', { value: true }); }
+    return pads; }; }
+if (typeof document !== 'undefined' && document.createElement && document.head) {
+  const st = document.createElement('style');
+  st.textContent = '#world#world#world .poi-node.poi-npc{width:' + QUEST_NPC_PX + 'px!important;height:' + QUEST_NPC_PX + 'px!important}'
+    + '.npc-talk{display:flex;gap:14px;align-items:center;margin:6px 0 10px}.npc-talk{align-items:flex-start}.npc-talk img{height:140px;width:auto;flex:none}.npc-line{font-style:italic;color:#e8e2d0;line-height:1.45}';
+  document.head.append(st);
+}

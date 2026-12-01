@@ -80,6 +80,7 @@ const only = process.argv[2];
         if (m && m.key === key) list.push(['merchant', m, 40]);
         if (cs && cs.key === key) list.push(['cardsmith', cs, 40]);
         if (typeof cityNightsItems === 'function') for (const it of cityNightsItems(key)) list.push([it.type, it, 40]); // Round 298
+        if (typeof questNpcItems === 'function') for (const it of questNpcItems(key)) list.push(['npc ' + it.role, it, 40]); // Round 613: quest NPCs
         return list;
       };
       const inBox = (b, p, pad = 0) => b && p.x > b.x0 - pad && p.x < b.x1 + pad && p.y > b.y0 - pad && p.y < b.y1 + pad;

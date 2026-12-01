@@ -6,5 +6,4 @@ One sheet of six still NPCs per world (`src/<world>.jpeg`, from `tools/art-refre
 bounty-hunter = hunt, scout = mini, leader = boss, veteran = elite, tracker = species, messenger = mini2.
 World ids are the game's: city (Neon Aftermath), elaris (Solaris), sky, wilds (Elaris), vespera, chronospire.
 
-Done: city, elaris. Not yet wired into the game: they replace the quest-giving shrines, campfires, caches and sealed doors once
-every world's sheet is in.
+Done: city, elaris, in play since Round 613 (`assets/quest-npcs.js`: add a world's names and stories to `QUEST_NPC_WORLDS`).

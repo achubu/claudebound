@@ -5,8 +5,8 @@ const assert = require('assert');
 const { run } = require('./expansion.test.cjs');
 const r = JSON.parse(run(`(() => { const o = {};
   newGame(); configureRegion('city');
-  const givers = questGivers(), pois = Object.values(worldPOIs()); o.kinds = Object.values(givers).sort();
-  o.loreGiver = pois.some(p => !QUEST_GIVER_TYPES.includes(p.type) && givers[p.id]);
+  const givers = questGivers(), pois = questGiverObjects(); o.kinds = Object.values(givers).sort(); // (Round 613: the city's quests come from its NPCs)
+  o.loreGiver = Object.values(worldPOIs()).some(p => givers[p.id]); // (Round 613: no object gives a quest where NPCs do)
   const giverOf = k => pois.find(p => givers[p.id] === k);
   // The offer shows in the point of interest's menu and can be taken.
   const hp = giverOf('hunt'); openPOI(hp); o.menu = document.getElementById('menuModal').innerHTML || '';
@@ -33,8 +33,8 @@ const r = JSON.parse(run(`(() => { const o = {};
   const bad = JSON.parse(JSON.stringify(state)); bad.quests = 'x'; try { validateImport(bad); o.junk = 'accepted'; } catch (e) { o.junk = 'rejected'; }
   return JSON.stringify(o); })()`));
 assert.deepStrictEqual(r.kinds, ['boss', 'elite', 'hunt', 'mini', 'mini2', 'species'], 'Round 381: six quest givers per world');
-assert(!r.loreGiver, 'only shrines, campfires and caches give quests');
-assert(/Take quest/.test(r.menu) && /Defeat 10 enemies/.test(r.menu), 'the point of interest offers its quest');
+assert(!r.loreGiver, 'Round 613: in the city the NPCs give the quests, not the objects');
+assert(/Take quest/.test(r.menu) && /Defeat 10 enemies/.test(r.menu), 'the quest giver offers its quest');
 assert.deepStrictEqual(r.taken, ['city:hunt']); assert.strictEqual(r.offerAfter, null, 'a taken quest is not offered again');
 assert(r.huntDone && /Quest complete/.test(r.special), 'ten wins finish the hunt');
 assert(r.xpGain >= 60 + 10 * 1, 'the hunt pays its XP on top of the fights');
