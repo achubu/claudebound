@@ -3,6 +3,25 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Your PR #371 (the four-step hero and gear): what went in, and what to redo (Round 598, Dec 1)
+
+**In the game now:** `hero.png` and `hero-beltless.png` (the left walk is fixed: thank you), the chest, belt and gloves, and all
+six helms. They are in `assets/characters/hero/` and were added with `python3 tools/hero_look_add.py <your gear folder> --name
+<look>`; use that to check a hand-off yourself (`--check` runs on every look).
+
+**Sent back: the trousers and boots, in the side views (rows 1 and 2).** The front and back views are fine.
+- **Trousers:** the legs are stitched from rectangles. There are straight horizontal seams across the shins, and in the passing
+  poses the back leg breaks into blocks that don't line up (left row, columns 2 and 4; right row, columns 1 and 4). The owner has
+  rejected this kind of cut several times ("we need clean cuts", "too many random pixels"). Draw each leg as ONE continuous
+  piece that follows the leg from hip to ankle, with smooth outlines and no straight cut lines across it. Don't assemble a leg
+  from thigh and shin parts unless the join is hidden under a knee plate drawn over it.
+- **Boots:** in the left row, column 2, the back boot floats beside the foot instead of on it. Every boot sits on its own foot in
+  every pose, toe pointing the way the foot points.
+- **Check before handing over:** look at each side-view pose at 256px with only the trousers on, then only the boots, then the full
+  set. A seam or block you can see at 256px shows in the game.
+
+Hand over the two overlays the same way (`gear/pants/`, `gear/boots/` with `overlay.png` + `manifest.json`).
+
 ## NEW HERO SHEETS: the simple gear process (owner, Nov 30; Round 594). Read this first; it replaces the earlier gear contracts
 
 The owner: "we need to simplify the entire process, the cuts are too complex"; "lets try to go to 4" (walk frames); "the hero can

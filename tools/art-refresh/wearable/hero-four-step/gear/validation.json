@@ -1,0 +1,81 @@
+{
+  "status": "passed-offline-art-checks",
+  "grid": [
+    1280,
+    1024
+  ],
+  "frames_per_look": 20,
+  "looks": [
+    {
+      "look": "four-step-pants",
+      "slot": "pants",
+      "frames": 20,
+      "sha256": "9a8694f6d2736ffe025831a183598ded05b21cffe094e16ee6399eb3babffda6"
+    },
+    {
+      "look": "four-step-boots",
+      "slot": "boots",
+      "frames": 20,
+      "sha256": "8622858ec35d998caa3fba9ce12af46a752982d64991d333fc4d98feabb65e41"
+    },
+    {
+      "look": "four-step-shirt",
+      "slot": "shirt",
+      "frames": 20,
+      "sha256": "d72459b6541cf55247e4a6fbeef83e1d618de6fc997e6a4591b4571cc9f0426e"
+    },
+    {
+      "look": "four-step-belt",
+      "slot": "belt",
+      "frames": 20,
+      "sha256": "fd12958cbf3160e5c82df524f0c8dfbb8a84f2899997d3b32a2bcdb677a6c7b1"
+    },
+    {
+      "look": "four-step-gloves",
+      "slot": "gloves",
+      "frames": 20,
+      "sha256": "9cb53214b84d0728531ecb7dcdad12ed82aa7fb850a90d7556b76deaef7405e4"
+    },
+    {
+      "look": "four-step-neon-helm",
+      "slot": "helmet",
+      "frames": 20,
+      "sha256": "64af1d2d05ae6e86496c7976182233db3a836b693917b818d1cc8690a13e8bdf"
+    },
+    {
+      "look": "four-step-sunforged",
+      "slot": "helmet",
+      "frames": 20,
+      "sha256": "8fe44c3384d6b8f96c2529c9028d102e3e81eb4eafe3ae04f48d9083eb0d0982"
+    },
+    {
+      "look": "four-step-galecrest",
+      "slot": "helmet",
+      "frames": 20,
+      "sha256": "796a26d3def8014e5db4c85acf6c4413acbd18ca8340ef513782ec6e3ea4580e"
+    },
+    {
+      "look": "four-step-thornward",
+      "slot": "helmet",
+      "frames": 20,
+      "sha256": "10cdd20905e3157e06256f611d425cadbfc41c52804c7f34f4f880467e6e772f"
+    },
+    {
+      "look": "four-step-stormcaller",
+      "slot": "helmet",
+      "frames": 20,
+      "sha256": "ac7281f79f4a675d5031821ddbb22ace70b1d01cecccaa6d868d2a3b9428dfa8"
+    },
+    {
+      "look": "four-step-chronoguard",
+      "slot": "helmet",
+      "frames": 20,
+      "sha256": "5e9929f017f9fd9d91a41f152a5c38c402efc6fa35426f1654ba675e2a857d55"
+    }
+  ],
+  "cyber_combinations": 64,
+  "combination_pose_checks": 1280,
+  "helmet_pose_checks": 120,
+  "protected_device_overpaint": 0,
+  "runtime_integration_tested": false
+}

@@ -1,0 +1,379 @@
+{
+  "original_source_commit": "cc515133aae1768ff89909a0348b6ee2d7f88ddc",
+  "original_file_sha256": "5c0e6e4f834f317f193e33202700ae7dbb94e0570a5c2924d48c0a079400fb42",
+  "original_pixel_sha256": "397700dfcb00bdd6e43254f39e800c52033fd82f91d15df9b9d2918afd2756fd",
+  "files": {
+    "sources/belt-down.png": {
+      "sha256": "170b248153551ca1b52b083ab1824364dde80356a8d4f4e0d0e5522207d7cdfd",
+      "bytes": 29918
+    },
+    "sources/belt-left.png": {
+      "sha256": "d4a6faff73db51d67f82135e9e4acde05ec4cd06815c19ca76cc69726e6da278",
+      "bytes": 20102
+    },
+    "sources/belt-parts.png": {
+      "sha256": "cd39d0fa803b3155e631bb831094a3296a919013d293d89c430a68aceb657e27",
+      "bytes": 5779
+    },
+    "sources/belt-right.png": {
+      "sha256": "89a4992914039c12d77e56596dd5834653d2ef6f6f285d348f0a89d23d65b5b8",
+      "bytes": 25987
+    },
+    "sources/belt-up.png": {
+      "sha256": "2e81701afa2bc7eac3b24195c7c639a6ac97e0e7dba57b36a3db0738e457d77e",
+      "bytes": 24559
+    },
+    "sources/beltless-0-0.png": {
+      "sha256": "52854fbbd0b4c4c033d9137961e25b65e876a829285ac484755f92208584b8aa",
+      "bytes": 98357
+    },
+    "sources/beltless-0-1.png": {
+      "sha256": "a73dc1a9f8bb4c99143ffb3dd62abe3f2cf39a200bff0b842731c336ee1aeb5b",
+      "bytes": 91203
+    },
+    "sources/beltless-0-2.png": {
+      "sha256": "cb36b99acfc582cda621663e2dbaf1ffe966faf035880e842afc0c4ed41ef86d",
+      "bytes": 93072
+    },
+    "sources/beltless-0-3.png": {
+      "sha256": "63fbe0e070994bc05ed6d9bd42a0b1e0d40afc63301dbf15a2421c30bea36c55",
+      "bytes": 90453
+    },
+    "sources/beltless-0-4.png": {
+      "sha256": "360b8f4a4181359e4e48e10d285a745ff3b3eae1a544a3240e5cbdd19dd1487c",
+      "bytes": 91251
+    },
+    "sources/beltless-1-0.png": {
+      "sha256": "e0b8f53bcecf91f483253519721e9359f4c2c8d366576e58c37ba5d5be300802",
+      "bytes": 71483
+    },
+    "sources/beltless-1-1.png": {
+      "sha256": "414407c7d28e3d2de1d42088bc67ee2fbd65e380dfc5fbb3dc15a708fe8f3b61",
+      "bytes": 93240
+    },
+    "sources/beltless-1-2.png": {
+      "sha256": "06d9e3d9fa111a4807171772b70bc9697b2bfa75a1be25213776bb6ced691d24",
+      "bytes": 80859
+    },
+    "sources/beltless-1-3.png": {
+      "sha256": "92bdb2e83546866148288afbbbfffa69b2aab2af6a06d7091cac129b78ca7320",
+      "bytes": 94766
+    },
+    "sources/beltless-1-4.png": {
+      "sha256": "668a71550bee98865255a39137d348586635e4b78235cfbdb957f610e3c0bf32",
+      "bytes": 94135
+    },
+    "sources/beltless-2-0.png": {
+      "sha256": "094f94e346b1a9a369d5455d9574d11ec08b0ee651db28d0752a01ed1d54d891",
+      "bytes": 51952
+    },
+    "sources/beltless-2-1.png": {
+      "sha256": "de3b0d861019379917b72089f129163752b5312fbb46d0ad710b096d35cfb677",
+      "bytes": 86107
+    },
+    "sources/beltless-2-2.png": {
+      "sha256": "004a9dfa0a14136f5ccb2ca538c972bb4dfae3683486160167021d7ae3f7ea9d",
+      "bytes": 55941
+    },
+    "sources/beltless-2-3.png": {
+      "sha256": "da06cf2aa7fed72109d712458e5f64ddeee83ad08ff890191248a96f480e61ad",
+      "bytes": 91672
+    },
+    "sources/beltless-2-4.png": {
+      "sha256": "d726dd6ac51fca4f493ea3b9d5e37d50658d8946b71bdf25a553d2be5a7c7a74",
+      "bytes": 62941
+    },
+    "sources/beltless-3-0.png": {
+      "sha256": "b2f0f152c94e1352cef2145711312e2b4de033a6e917e9bd6887184e4fb0d56e",
+      "bytes": 100594
+    },
+    "sources/beltless-3-1.png": {
+      "sha256": "1ccd59fa18082606ee31f6df5a0bc221ecff94d769bee94fe8dc2ea4d6705b16",
+      "bytes": 92169
+    },
+    "sources/beltless-3-2.png": {
+      "sha256": "94fb67f3f3a4f8a08ff8661cc9b1101dbb818e2b00ad85a0bb1dafe58b498514",
+      "bytes": 92367
+    },
+    "sources/beltless-3-3.png": {
+      "sha256": "f223308dc3e2d6d80b11827fb9f3f3292d7e982ff68df0a3297d193018d8adf7",
+      "bytes": 91813
+    },
+    "sources/beltless-3-4.png": {
+      "sha256": "f0d6ebfbe54d8c866cf2fa890bedf2feaf0404646327ef9b4f390abfadac844f",
+      "bytes": 94115
+    },
+    "sources/boots-down.png": {
+      "sha256": "d1ab9510300560a8c71caf31c695c5eee44acbb27f97350bfd0e24330800e92f",
+      "bytes": 40879
+    },
+    "sources/boots-left.png": {
+      "sha256": "3dfd1172504edb27a09cc4c9a4abc7c3176e760eddcefefdc4e77504606a21cd",
+      "bytes": 52019
+    },
+    "sources/boots-parts.png": {
+      "sha256": "327e21d967996162f91bca6fa0bdeda44e48f300ba3e8a36a4bb9f1bc39da775",
+      "bytes": 10322
+    },
+    "sources/boots-right.png": {
+      "sha256": "ad6ff1761a732e6f4f655c0d3e3c36edbf25170fd05c9785f668a6eec03d8d6e",
+      "bytes": 53460
+    },
+    "sources/boots-up.png": {
+      "sha256": "8fb0018ee119cfce76fb734ad4fe0738c21fff8ad3128f7409224f637ae06664",
+      "bytes": 41734
+    },
+    "sources/gloves-down.png": {
+      "sha256": "a1adef7c5e77e11d50f0bf3a0f2c43400ebcabe639e1c703a56ec5fa8ea4825c",
+      "bytes": 14179
+    },
+    "sources/gloves-left.png": {
+      "sha256": "1f9ca34d83592055afc3ae191305647c10098524b643381af6be3623b9778b3b",
+      "bytes": 13284
+    },
+    "sources/gloves-parts.png": {
+      "sha256": "354a468c4d4d51581b351b5f938b317dea81cbbbb914f4de8758d47ff5641d75",
+      "bytes": 5780
+    },
+    "sources/gloves-right.png": {
+      "sha256": "4ad8ed37322087d0e9faffd9cee4e96ecca7bf68c4ff0f9927454466aec9af78",
+      "bytes": 11095
+    },
+    "sources/gloves-up.png": {
+      "sha256": "d73cdae265ee3f6850933ef554294026d6d4566440ec35b88b3d68037054f8e0",
+      "bytes": 9844
+    },
+    "sources/helmet-down.png": {
+      "sha256": "16b8d8291bb5a0d9eb18161830fe96439e24a573a5e64ca82a707dcf285fd9e1",
+      "bytes": 35946
+    },
+    "sources/helmet-left.png": {
+      "sha256": "dcbe057d06f0efcfebcee8f677ad059e40243d5b563bdb1809f8972eebfc12f8",
+      "bytes": 52595
+    },
+    "sources/helmet-parts.png": {
+      "sha256": "1a3b6ce7cff82869582825bb03051d1d0e145fd6e3ee30b9e69dad2b07bd6e86",
+      "bytes": 12294
+    },
+    "sources/helmet-right.png": {
+      "sha256": "7346d5d8fb1af88632f8f6e30b7b73cb45c5a66033279ce9cc934094f4fed4be",
+      "bytes": 41579
+    },
+    "sources/helmet-up.png": {
+      "sha256": "f483b49f7eaf151bf60ab234b1febea72855597524046eac0b06d9cfac608234",
+      "bytes": 37342
+    },
+    "sources/left-walk-1.png": {
+      "sha256": "87adcbda952ede570e7714383e787a02b6289b4d2d018fd19096ba9e5401e0f8",
+      "bytes": 209966
+    },
+    "sources/left-walk-2.png": {
+      "sha256": "19b0dd58d05ea9be87f57bace90c831cb7d6f9a9085d53cc9eaf81b0423f579b",
+      "bytes": 179762
+    },
+    "sources/left-walk-3.png": {
+      "sha256": "fe0bb36ccb5d8353295e58e69539b3b626bb4bd22eea819c2df70e212a5b96d4",
+      "bytes": 210843
+    },
+    "sources/left-walk-4.png": {
+      "sha256": "4aa6d2c825671640162edd1eb0fe8e0a586cbacbeadd8b644d7217fca43946f7",
+      "bytes": 206194
+    },
+    "sources/original-down.png": {
+      "sha256": "071d2d102fe9bbe1ad21ff549da0fba65fa158e23643668b463a3ca67c414596",
+      "bytes": 346774
+    },
+    "sources/original-hands.png": {
+      "sha256": "520915e44660a6cae7ee67043490d06000d59e75970bfe9871f55c7d861032d8",
+      "bytes": 7474
+    },
+    "sources/original-left.png": {
+      "sha256": "ab4e48d39a64dc18f9e4b18b9cd44001d24043602eca5902c5b1f5e903355240",
+      "bytes": 349519
+    },
+    "sources/original-right.png": {
+      "sha256": "2ec3157beb3848bfbe56db3ba1b1eac5f69b3102f7e698c1f6cb1cafe4697980",
+      "bytes": 317097
+    },
+    "sources/original-up.png": {
+      "sha256": "e859a9e0bc025fac7699f1e8cc62c5fcc8d90a74c9255acb50b71e09a62de19b",
+      "bytes": 337937
+    },
+    "sources/pants-down.png": {
+      "sha256": "cff1c0c414931961c9623d8f19c8ba10df5b7fb908a7bbaa2b8d2086ac2aef07",
+      "bytes": 80323
+    },
+    "sources/pants-left.png": {
+      "sha256": "d8af78d035ea4f4e5ac8676421e920e85e75787610c7c17a9bdb6ec198d2aab4",
+      "bytes": 91176
+    },
+    "sources/pants-parts.png": {
+      "sha256": "4db562ce3bb1eb71c29bc066c8289121357f0af1ab5c48fb0c5bbeed95eaf76b",
+      "bytes": 13824
+    },
+    "sources/pants-right.png": {
+      "sha256": "d9372007d4debd164b2e1c0d557e4c339884318d68810c29cd695f2406cb0718",
+      "bytes": 97445
+    },
+    "sources/pants-up.png": {
+      "sha256": "6e38583c75ac98553849188568f234125b858a689ce865fac17d9d022ed993ff",
+      "bytes": 78669
+    },
+    "sources/shirt-down.png": {
+      "sha256": "6d2bd26f975facea07e2ad20d272fc4f9bc0e2c47b4b7bb71fe408aed15831ca",
+      "bytes": 70716
+    },
+    "sources/shirt-left.png": {
+      "sha256": "856eae7220c439028d70f165cdfba1efb2fecb027bceb7a4c02f3b27b85879c9",
+      "bytes": 48564
+    },
+    "sources/shirt-parts.png": {
+      "sha256": "a937d31f5740db914a45ea8d10a5186fb4396b27ca916f7ff376f0273598e34e",
+      "bytes": 13862
+    },
+    "sources/shirt-right.png": {
+      "sha256": "9a6bccd3b53850f9507e874d06fb236f7416232b8af0bcc01d709b8caad38324",
+      "bytes": 51322
+    },
+    "sources/shirt-up.png": {
+      "sha256": "80eb51a8ca8996388122157ce1ff57534253d0931e6acbc3f1dc26dbad8eacf6",
+      "bytes": 62576
+    },
+    "sources/helms/chronoguard-down.png": {
+      "sha256": "c5e7fb6185b81939dc0944fe14b3f4391219e719aba1dc1774949c14af79c401",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/chronoguard-left.png": {
+      "sha256": "d25f0a9ced3fcb6f671b668654973e0a00e2955df365afe75f7e144f4f49353d",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/chronoguard-right.png": {
+      "sha256": "2c851d2b301a9b557fcc3e6f6dde5b495b782e6271a45b7b4e916f4093f19950",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/chronoguard-up.png": {
+      "sha256": "652a167a4d7918d91b832a57dda9ebd5189a6f1b096ab7f17b8ffdd46f8d579d",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/galecrest-down.png": {
+      "sha256": "668f2d4041d2d852d950b782d51a490878cb1dac1b4f5e4da67e8127a6effaa5",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/galecrest-left.png": {
+      "sha256": "f5e8527d4f5745956dd14ccce0355151f29f680f81a7e40128620dba750199e4",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/galecrest-right.png": {
+      "sha256": "d5e60e308d79095341fb67edf6a0b5ee66d5f75a39a80b080f99b94c47e6d4ed",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/galecrest-up.png": {
+      "sha256": "54c561686a870fe42e9912b4c2503ecfce0b7cfc7ef934c3c7d3df83f7b62f7b",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/stormcaller-down.png": {
+      "sha256": "decb70f611877ac1f9ea804067fd2788de1cbdbd828ce8495518036156d7af9d",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/stormcaller-left.png": {
+      "sha256": "0c26a4d6b9cde2f2dbbcdd0fb9d66696b6e7e95053e36818e7021984acf6ca5e",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/stormcaller-right.png": {
+      "sha256": "8b81400a4535176ca794a4eeb1c2f6fe6d7ebe347ef0d5e20d6e892cb77f5d77",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/stormcaller-up.png": {
+      "sha256": "450c427cf44ce660c58740455e131050b5d6f71aeb8bd393e43a049b8a80748a",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/sunforged-down.png": {
+      "sha256": "3d7258594a1c156d514db7084a06036d87b8e620869d8d5d1da063d1c4e29b22",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/sunforged-left.png": {
+      "sha256": "95b60aa378b3e6cfdd44c86b453b8c9554d3a963af29010d101544fb6248ef21",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/sunforged-right.png": {
+      "sha256": "e8c18b3e8b96547b83549096831744ab14c96fbfe38d219487de4cbcb1ebe75d",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/sunforged-up.png": {
+      "sha256": "d0216e2313764cf61e68b44a8c4d7e2ee50d0afd8d978ec1e80b52eb48dcc0e8",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/thornward-down.png": {
+      "sha256": "b31e2920a4c017e7a38602f049c73b276acc711a9390240e356d26d335257f22",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/thornward-left.png": {
+      "sha256": "a5bea389f2caa43b84ae1cc485cb88ca209136b73d327615ff31f9d1928ee3a4",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/thornward-right.png": {
+      "sha256": "ba5fb72f0f03b3cb70f2ae89c04724d5052cd103a7b820865b5e908702060c7e",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/helms/thornward-up.png": {
+      "sha256": "d7d9dfca72123450cbdf19c657680224a479f47ea597e8a9fd3eb95f1660bfcf",
+      "provenance": "Built-in image generation, four independent views, 2026-11-30"
+    },
+    "sources/native-cyber/belt-atlas.png": {
+      "sha256": "f2169955d9d3655c5d10fd8c381207ce959d3eb3e36b92cbc80ed016856e6b44",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/boots-row-0.png": {
+      "sha256": "454c616cd41159fc03f934ce9f4d46904fac1ef4f18e4e0264108c4916401e87",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613; upper shaft cropped on standing poses for a short-boot fit"
+    },
+    "sources/native-cyber/boots-row-1.png": {
+      "sha256": "4158d5d0f02a03fd3cfed8dc0c906c0e55cbc9d69a1c7a85d7932279bda6465f",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/boots-row-2.png": {
+      "sha256": "9f3eb20d0eac224f282a07cf33a6fe0c2acd49292849e2b0aa23b6cad77fd65c",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/boots-row-3.png": {
+      "sha256": "9466852e937b0c7764dbefa54a2a3ae2101ee0e55651c3b45b9a352d89da494c",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613; upper shaft cropped on standing poses for a short-boot fit"
+    },
+    "sources/native-cyber/chest-atlas.png": {
+      "sha256": "6b13667655f8ce04ba406aaa6eada24cc8ef54c120d6c24972880303b0ae8d5d",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/foot-calibration.json": {
+      "sha256": "908ad0caf1c4d531fa7eff48b174d29c4c60a44e8fb51823cca1b2a23b6692ee",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/gloves-atlas.png": {
+      "sha256": "eba090b316719e286ae3624c89ca5998bea4aa274907918c559d071322505419",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/helmet-atlas.png": {
+      "sha256": "8e676fd1c450f73ba3e6cd6466f6a1e24f957bbb8ba0d2fb22513a20748c5f15",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/original-rig.json": {
+      "sha256": "f6dd44d0fc5f8d050c7c967f0060d6023b41495e6f0641470e97a7ef2de28994",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/pants-row-0.png": {
+      "sha256": "ef6234ee7a67766eaeafbb523879364896e4094dfb73dd0534c4642823b08bb7",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/pants-row-1.png": {
+      "sha256": "3d754701a438925d4d1f376dcca431977cf5727e04c8e0fcad6993d8f512a24a",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/pants-row-2.png": {
+      "sha256": "8ab09e9905b1701365719cefc9ab44429f9940795fe951c029b3246d5ce56b6c",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    },
+    "sources/native-cyber/pants-row-3.png": {
+      "sha256": "d30d40b568d3e996b2ba16faa658a0fbc829a125babc7a67bf7106610ce6678f",
+      "provenance": "Existing original-source cyber-set-v2 drawn art and pose metadata, historical commit ce1e44270fb1062171cb502de21bd7aa0536b613"
+    }
+  }
+}

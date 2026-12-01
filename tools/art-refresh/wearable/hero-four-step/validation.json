@@ -1,0 +1,181 @@
+{
+  "status": "passed-flat-hero-pair",
+  "source_main_commit": "cc515133aae1768ff89909a0348b6ee2d7f88ddc",
+  "original_hero_sha256": "5c0e6e4f834f317f193e33202700ae7dbb94e0570a5c2924d48c0a079400fb42",
+  "size": [
+    1280,
+    1024
+  ],
+  "frames": 20,
+  "head_horizontal_motion_px": 0,
+  "head_bob_px": 2,
+  "ground_line_y": 247,
+  "outside_belt_pixel_changes": 0,
+  "original_hand_pixels_checked": 9280,
+  "all_head_references_match": true,
+  "runtime_integration_tested": false,
+  "hero_sha256": "bd0cc0aa7e124da3296e7fe06f73d13035a9100a28bd74fbd35fb80b8cb77eb1",
+  "beltless_sha256": "c4edaf5bbd6f70ec4e329ccfb56c16e8f3e48b49e1ba992fbf4340b67a2566b9",
+  "frames_checked": [
+    {
+      "row": 0,
+      "frame": 0,
+      "original_head_reference_equal": true,
+      "foot_line_y": 247,
+      "changes_outside_belt": 0,
+      "belt_removal_pixels": 2799
+    },
+    {
+      "row": 0,
+      "frame": 1,
+      "original_head_reference_equal": true,
+      "foot_line_y": 247,
+      "changes_outside_belt": 0,
+      "belt_removal_pixels": 2415
+    },
+    {
+      "row": 0,
+      "frame": 2,
+      "original_head_reference_equal": true,
+      "foot_line_y": 247,
+      "changes_outside_belt": 0,
+      "belt_removal_pixels": 2772
+    },
+    {
+      "row": 0,
+      "frame": 3,
+      "original_head_reference_equal": true,
+      "foot_line_y": 247,
+      "changes_outside_belt": 0,
+      "belt_removal_pixels": 2697
+    },
+    {
+      "row": 0,
+      "frame": 4,
+      "original_head_reference_equal": true,
+      "foot_line_y": 247,
+      "changes_outside_belt": 0,
+      "belt_removal_pixels": 2885
+    },
+    {
+      "row": 1,
+      "frame": 0,
+      "original_head_reference_equal": true,
+      "foot_line_y": 247,
+      "changes_outside_belt": 0,
+      "belt_removal_pixels": 1972
+    },
+    {
+      "row": 1,
+      "frame": 1,
+      "original_head_reference_equal": true,
+      "foot_line_y": 247,
+      "changes_outside_belt": 0,
+      "belt_removal_pixels": 3010
+    },
+    {
+      "row": 1,
+      "frame": 2,
+      "original_head_reference_equal": true,
+      "foot_line_y": 247,
+      "changes_outside_belt": 0,
+      "belt_removal_pixels": 2149
+    },
+    {
+      "row": 1,
+      "frame": 3,
+      "original_head_reference_equal": true,
+      "foot_line_y": 247,
+      "changes_outside_belt": 0,
+      "belt_removal_pixels": 3090
+    },
+    {
+      "row": 1,
+      "frame": 4,
+      "original_head_reference_equal": true,
+      "foot_line_y": 247,
+      "changes_outside_belt": 0,
+      "belt_removal_pixels": 3050
+    },
+    {
+      "row": 2,
+      "frame": 0,
+      "original_head_reference_equal": true,
+      "foot_line_y": 247,
+      "changes_outside_belt": 0,
+      "belt_removal_pixels": 1619
+    },
+    {
+      "row": 2,
+      "frame": 1,
+      "original_head_reference_equal": true,
+      "foot_line_y": 247,
+      "changes_outside_belt": 0,
+      "belt_removal_pixels": 2864
+    },
+    {
+      "row": 2,
+      "frame": 2,
+      "original_head_reference_equal": true,
+      "foot_line_y": 247,
+      "changes_outside_belt": 0,
+      "belt_removal_pixels": 2172
+    },
+    {
+      "row": 2,
+      "frame": 3,
+      "original_head_reference_equal": true,
+      "foot_line_y": 247,
+      "changes_outside_belt": 0,
+      "belt_removal_pixels": 2969
+    },
+    {
+      "row": 2,
+      "frame": 4,
+      "original_head_reference_equal": true,
+      "foot_line_y": 247,
+      "changes_outside_belt": 0,
+      "belt_removal_pixels": 1901
+    },
+    {
+      "row": 3,
+      "frame": 0,
+      "original_head_reference_equal": true,
+      "foot_line_y": 247,
+      "changes_outside_belt": 0,
+      "belt_removal_pixels": 3333
+    },
+    {
+      "row": 3,
+      "frame": 1,
+      "original_head_reference_equal": true,
+      "foot_line_y": 247,
+      "changes_outside_belt": 0,
+      "belt_removal_pixels": 3166
+    },
+    {
+      "row": 3,
+      "frame": 2,
+      "original_head_reference_equal": true,
+      "foot_line_y": 247,
+      "changes_outside_belt": 0,
+      "belt_removal_pixels": 3201
+    },
+    {
+      "row": 3,
+      "frame": 3,
+      "original_head_reference_equal": true,
+      "foot_line_y": 247,
+      "changes_outside_belt": 0,
+      "belt_removal_pixels": 3082
+    },
+    {
+      "row": 3,
+      "frame": 4,
+      "original_head_reference_equal": true,
+      "foot_line_y": 247,
+      "changes_outside_belt": 0,
+      "belt_removal_pixels": 3157
+    }
+  ]
+}

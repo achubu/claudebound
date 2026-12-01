@@ -3496,6 +3496,26 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 598: the four-step hero in the game, with ChatGPT's chest, belt, gloves and six helms (owner: "Use the good parts")
+
+- ChatGPT's PR #371 (the Round 594 request) merged in: `tools/art-refresh/wearable/hero-four-step/`. The hero sheets and the
+  chest, belt, gloves and six helms are used; the trousers and boots are not (stitched-rectangle legs and a floating boot in the
+  side views) and went back with notes in CHATGPT-NOTES.md. Those items show no look for now.
+- The game's hero is `assets/characters/hero/hero.png` (1280 x 1024: rows down, left, right, up; columns idle and a four-step
+  walk). The map sprite is 420 x 336 at 84px a cell, and the walk steps every `HERO_STEP` (0.17s), about the old stride.
+- `assets/hero-wear.js` draws the base, then each worn look's overlay in slot order (pants, boots, shirt, belt, gloves,
+  helmet). With a belt look worn the base is `hero-beltless.png`. Gone from the game: clear patches, default layers, the layered
+  base and the recipe drawing (recipes were fitted to the old sheet). Pictures not on the 1280 x 1024 grid are refused, so the
+  plain hero shows instead.
+- `tools/hero_look_add.py` adds a hand-off folder (`overlay.png` + `manifest.json`) as `assets/characters/hero/looks/<look>/`,
+  checks it (size, every one of the 20 poses drawn, items real, of the slot and in one look only) and writes
+  `assets/hero-wear-looks.js`. `--check` and `--rebuild` as before.
+- The 36-frame process stays for the Gear Studio only. Its registry moved to `gear/legacy-looks.js`, and `tools/wearable_add.py`
+  writes there; the Studio still shows the old sheet.
+- Tests: hero-walk (5 columns; each direction steps through 4 poses), hero-wear (the new check; what the game draws equals the base
+  and overlays exactly, the beltless base with a belt; trousers and boots show nothing), helmets (every helm has a look),
+  hero-wear-renderer (the new grid), gear-page and wearable-tool (the legacy registry).
+
 ## Round 597: clean cuts for anchored gear, the helm set by the back of the head (owner: "you are still cutting with too much precision, too many random pixels, we need clean cuts"; "the helmet seems to shift to the left a bit")
 
 - `tools/gear_anchors.py` cuts no more pixel by pixel. A still is one solid piece (`solid_still`): holes filled, specks
