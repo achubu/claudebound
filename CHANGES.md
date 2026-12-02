@@ -3496,6 +3496,11 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 635: the left-walk note made plainer (owner: "we need it mirrored but with the aetherlink")
+
+- `CHATGPT-NOTES.md`: the left walk is the right walk mirrored in full, with the one correction that the Aetherlink gauntlet
+  moves to the near arm (his left arm, toward the viewer when he walks left). Round 634's note kept today's upper body instead.
+
 ## Round 634: a note for ChatGPT: redraw the hero's right-to-left walk as a mirror of his left-to-right walk (owner)
 
 - Owner: "fix the right to left movement of the main character, that back leg is strange, need to mirror left to right
