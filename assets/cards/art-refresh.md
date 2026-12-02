@@ -22,7 +22,8 @@ Static, a curse card that never upgrades and shows one picture at every level on
 - The Mirrorguard, Prism Lance, Arc Bulwark, Lunar Edict, Phantom Resonance, Sovereign Gale and Tidebound upgrades, and all
   four stages of the seven Chronospire cards, listed here as remaining in October, were done since (Round 180 and later).
 - 17 starter cards (Strike, Guard, Focus, ...) keep their original illustrations (`.png`, a gold-tinted level 3); they are
-  full paintings, not emblems, and are only to be redrawn if the owner wants them to match the newer look.
+  full paintings, not emblems. **Owner (Round 625): "older style is fine, its actually better": keep them; don't propose
+  redrawing them.**
 
 To add or replace a picture: package it as a 512px WebP at `assets/cards/level<N>/<id>.webp`, list its stage in
 `refreshedCardArt` (`assets/cards.js`; a missing stage shows the one below) and in `tests/card-art.test.cjs`, and bump the
