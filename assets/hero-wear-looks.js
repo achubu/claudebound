@@ -50,5 +50,13 @@ const HERO_WEAR_DATA = {
   ],
   "overlay": "assets/characters/looks/cyber-pants/overlay.png",
   "v": 1
+ },
+ "neon-helm": {
+  "slot": "helmet",
+  "items": [
+   "neonVisor"
+  ],
+  "overlay": "assets/characters/looks/neon-helm/overlay.png",
+  "v": 1
  }
 };

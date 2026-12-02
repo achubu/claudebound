@@ -3496,6 +3496,16 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 627: ChatGPT's Neon Visor: the full cyber set, helmet included
+
+- ChatGPT's PR #408 fits the Neon Helm (`neonVisor`) to all 36 frames. Reviewed over the bare hero, view by view: it covers
+  the whole head with no hair showing, the visor's glow sits on the eye line in the front and side views, the back view has
+  none, and it keeps one shape as it moves with the head. Imported with `tools/hero_look_add.py` as `neon-helm`, its sources
+  and proofs in `tools/art-refresh/neon-visor-36/`; `--check` passes for all six looks. In the browser the hero wears all six
+  pieces at once, facing each of the four ways, with no errors. Tests: hero-wear, hero-walk, helmets, hero-wear-renderer.
+- The other five helms (Sunforged, Galecrest, Thornward, Stormcaller, Chronoguard) have no look yet: worn, they leave the
+  head as it is.
+
 ## Round 626: ChatGPT's graphite boots, gloves and belt: the whole cyber set is in
 
 - ChatGPT's PRs #404 (boots), #405 (gloves) and #406 (belt), each one design fitted to all 36 frames, reviewed over the bare
