@@ -19,8 +19,10 @@ const r = JSON.parse(run(`(() => { const out = {}; newGame();
     }
     for (const k of list) { const it = worldRelayItems(k).find(i => i.type === d.sw.type); state.room = k; openPOI(it); const b = $('relayAct'); if (b && b.onclick) b.onclick(); o.used = poiUsed(it); }
     o.on = worldRelayState(w).on.length;
-    const sh = state.shards, mat = materials(), pool = state.pool.length; state.room = vroom; openPOI(vault);
+    const sh = state.shards, mat = materials(), pool = state.pool.length, dev = state.device.crystals.length; state.room = vroom; openPOI(vault);
+    o.says = document.getElementById('menuModal').innerHTML.includes(vaultCrystalLabel(w));
     const take = $('relayLoot'); if (take && take.onclick) take.onclick();
+    const got = state.device.crystals.slice(dev); o.crystal = got.length === 1 && got[0].type === VAULT_CRYSTAL_TYPE[w] && got[0].rarity === vaultCrystalPreview(w).rarity;
     o.paid = state.shards - sh === d.shards && materials() === mat + 1 && state.pool.length === pool + 1 && worldRelayState(w).vault && poiUsed(vault);
     out[w] = o;
   }
@@ -37,6 +39,7 @@ for (const [w, o] of Object.entries(r)) {
   assert(o.startEmpty && o.vroomAlone, w + ': Round 350: the vault stands alone in its own room, not in the start room');
   assert(o.used && o.on === 3, w + ': all three switches set and shown as used');
   assert(o.paid, w + ': the vault pays its Shards, an Upgrade Crystal and a card once');
+  assert(o.says && o.crystal, w + ': Round 630: the vault holds one Aetherlink crystal of its type, named before you take it');
 }
 assert(r.cityAlone, 'Neon Aftermath keeps its own Blackout (city-nights.js)');
 // Round 346: the owner's paintings for the switches and vaults (Solaris's two still to come), and two Chronospire creatures.

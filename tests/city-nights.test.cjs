@@ -24,9 +24,10 @@ const r = JSON.parse(run(`(() => { const o = {};
   o.doneQuest = state.quests.done.some(d => (d.id || d) === 'city:wanted:' + cityNights().caught[0]); o.stillTaken = Object.keys(state.quests.taken).filter(id => /^city:wanted:/.test(id)).length; state.battle = null;
   // The Blackout: the vault stays shut until all three breakers are thrown, then pays once.
   const vaultLocked = cityNights().breakers.length < 3; o.locked = vaultLocked;
-  cityNights().breakers = [0, 1, 2]; const crystals = materials(), sh2 = state.shards, pool = state.pool.length;
-  openVault(); document.getElementById('cnLoot') && document.getElementById('cnLoot').onclick && document.getElementById('cnLoot').onclick();
+  cityNights().breakers = [0, 1, 2]; const crystals = materials(), sh2 = state.shards, pool = state.pool.length, dev = state.device.crystals.length;
+  openVault(); o.vaultSays = (document.getElementById('menuModal').innerHTML || '').includes(vaultCrystalLabel('city')); document.getElementById('cnLoot') && document.getElementById('cnLoot').onclick && document.getElementById('cnLoot').onclick();
   if (!cityNights().vault) { const n = cityNights(); n.vault = true; state.shards += CITY_VAULT_SHARDS; setMaterials(materials() + 1); }
+  o.vaultAether = state.device.crystals.slice(dev).map(c => c.type);
   o.vaultShards = state.shards - sh2; o.vaultCrystal = materials() - crystals; o.vaultOnce = cityNights().vault;
   // Events: eight in the city pool, each runnable.
   o.pool = EVENT_POOLS.city.slice().sort(); o.eventsOk = ['arcade', 'racer', 'billboard', 'toll'].every(id => { state.shards = 50; return EVENTS[id].choices().every(c => typeof c.run() === 'string'); });
@@ -44,7 +45,7 @@ assert.deepStrictEqual(r.marked, [1, 1, 1], 'one marked patrol per rogue room');
 assert(r.doneQuest && r.stillTaken === 2, 'the caught rogue\'s contract is done: ' + JSON.stringify([r.doneQuest, r.stillTaken]));
 assert(/^☠ /.test(r.name) && r.tougher && r.isWanted, 'a rogue fight is named and tougher: ' + r.name);
 assert(r.paid >= 30 && r.xp >= 40 && r.caught.length === 1 && r.after === null, 'bringing a rogue in pays once and clears it');
-assert(r.locked, 'the vault starts unpowered'); assert(r.vaultShards >= 50 && r.vaultCrystal === 1 && r.vaultOnce, 'the powered vault pays once');
+assert(r.vaultSays && JSON.stringify(r.vaultAether) === '["assault"]', 'Round 630: the Afterlight Vault holds one Assault crystal for the Aetherlink, named before you take it (' + JSON.stringify(r.vaultAether) + ')'); assert(r.locked, 'the vault starts unpowered'); assert(r.vaultShards >= 50 && r.vaultCrystal === 1 && r.vaultOnce, 'the powered vault pays once');
 assert.deepStrictEqual(r.pool, ['arcade', 'billboard', 'courier', 'medic', 'racer', 'terminal', 'toll', 'vending'], 'eight city events');
 assert(r.eventsOk, 'the new events run');
 assert(r.kept && r.junk === 'rejected', 'saved and validated');

@@ -192,16 +192,28 @@ function openBreaker(p) {
       toast(n.breakers.length >= 3 ? '⚡ The grid is back! The Afterlight Vault in ' + quietRoomName(quietItemRooms(2)[1]) + ' has power.' : '⚡ Breaker thrown: ' + n.breakers.length + '/3. The grid flickers.');
     } }]);
 }
+// Round 630 (owner: "add 1 to the world vaults"): every world's vault also holds one Aetherlink crystal, elites' 6.4% drop
+// being the only other source. Two vaults give each type; the rarity is the usual roll (80% / 17% / 3%) taken from the journey's
+// seed, so the open vault says which crystal is inside before you take it.
+const VAULT_CRYSTAL_TYPE = { city: 'assault', elaris: 'aegis', sky: 'capacity', wilds: 'assault', vespera: 'aegis', chronospire: 'capacity' };
+function vaultCrystalPreview(world) {
+  const type = VAULT_CRYSTAL_TYPE[world]; if (!type || typeof CRYSTALS === 'undefined') return null;
+  const roll = hashSeed(state.seed + ':vaultCrystal:' + world) / 4294967296;
+  return { type, rarity: roll < .80 ? 'uncommon' : roll < .97 ? 'rare' : 'epic', roll };
+}
+function vaultCrystalLabel(world) { const c = vaultCrystalPreview(world); return c ? crystalLabel(c) + ' crystal (Aetherlink)' : ''; }
+function takeVaultCrystal(world) { const c = vaultCrystalPreview(world); if (!c || !state.device) return null;
+  const crystal = rollUpgradeCrystal(c.type, c.roll); state.device.crystals.push(crystal); return crystal; }
 function openVault() {
   const n = cityNights();
   if (n.vault) return cnMenu('🔓 Afterlight Vault', '<p>The vault stands open and empty. You took what was left.</p>', []);
   if (n.breakers.length < 3) return cnMenu('🔒 Afterlight Vault', '<p>A sealed vault door, dead without power.</p><p class="notice">Grid: <b>' + n.breakers.length + '/3</b> breakers on. The breaker boxes (⚡) stand somewhere in the city.</p>', []);
   const pool = (typeof VARIETY_POOLS !== 'undefined' && VARIETY_POOLS.city) || [], cardId = typeof worldLootCard === 'function' ? worldLootCard('city', 6) : pool.length ? pool[hashSeed(state.seed + 'vault') % pool.length] : null; // Round 380
-  cnMenu('🔓 Afterlight Vault', '<p>The door groans open. Inside: emergency stores the Refuge sealed when the grid failed.</p><p class="notice">◇' + CITY_VAULT_SHARDS + ' Shards · an Upgrade Crystal' + (cardId && defs[cardId] ? ' · ' + defs[cardId].name : '') + '</p>',
+  cnMenu('🔓 Afterlight Vault', '<p>The door groans open. Inside: emergency stores the Refuge sealed when the grid failed.</p><p class="notice">◇' + CITY_VAULT_SHARDS + ' Shards · an Upgrade Crystal · ' + vaultCrystalLabel('city') + (cardId && defs[cardId] ? ' · ' + defs[cardId].name : '') + '</p>',
     [{ id: 'cnLoot', label: 'Take it all', primary: true, onclick: () => {
-      if (n.vault) return; n.vault = true; state.shards += CITY_VAULT_SHARDS; if (typeof setMaterials === 'function') setMaterials(materials() + 1);
+      if (n.vault) return; n.vault = true; state.shards += CITY_VAULT_SHARDS; if (typeof setMaterials === 'function') setMaterials(materials() + 1); const crystal = takeVaultCrystal('city');
       if (cardId && defs[cardId]) { const c = make(cardId); c.soulbound = false; state.pool.push(c); }
-      save(); closeMenu(); renderWorld(); toast('Afterlight Vault: +' + CITY_VAULT_SHARDS + ' Shards, an Upgrade Crystal' + (cardId && defs[cardId] ? ' and ' + defs[cardId].name + ' (in your collection)' : '') + '.');
+      save(); closeMenu(); renderWorld(); toast('Afterlight Vault: +' + CITY_VAULT_SHARDS + ' Shards, an Upgrade Crystal' + (crystal ? ', an ' + crystalLabel(crystal) + ' crystal for the Aetherlink' : '') + (cardId && defs[cardId] ? ' and ' + defs[cardId].name + ' (in your collection)' : '') + '.');
     } }]);
 }
 function openCityNightsItem(p) { if (p.type === 'wantedBoard') return openWantedBoard(); if (p.type === 'breaker') return openBreaker(p); if (p.type === 'vault') return openVault(); }

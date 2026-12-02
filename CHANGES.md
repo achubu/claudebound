@@ -3496,6 +3496,17 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 630: an Aetherlink crystal in every world's vault (owner: "add 1 to the world vaults")
+
+- Aetherlink crystals came only from elites (6.4% each; about 77 elite patrols in the whole game, so about five crystals a
+  playthrough for five sockets). Every world's vault (the Afterlight Vault, the Sunvault, the Gale Strongbox, the Heartwood
+  Hollow, the Stormlocked Strongroom, the Chrono Vault) now also holds one: Assault in Neon Aftermath and Elaris, Aegis in
+  Solaris and Vespera, Capacity in the Sky Isles and the Chronospire, so two of each. Its rarity is the usual roll (80%
+  Uncommon, 17% Rare, 3% Epic) taken from the journey's seed, so the open vault names the crystal before you take it
+  (`VAULT_CRYSTAL_TYPE`, `vaultCrystalPreview`, `takeVaultCrystal` in `assets/city-nights.js`, used by `assets/world-relays.js`).
+- `tests/city-nights.test.cjs` and `tests/world-relays.test.cjs`: each vault names and gives exactly one crystal of its type.
+  crystals-touch-boss and rebalance pass.
+
 ## Round 629: a World of Warcraft-style Gear screen (owner: "revamp the gear area so it looks more like how you equip gear in world of warcraft")
 
 - `showGear` (`assets/gear.js`) is now a character pane: the hero in the middle, drawn as he looks (his sheet with every worn look
