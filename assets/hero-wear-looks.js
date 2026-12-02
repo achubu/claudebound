@@ -3,4 +3,14 @@
 const HERO_WEAR_SLOTS = ["pants", "boots", "shirt", "belt", "gloves", "helmet"];
 const HERO_WEAR_BASE = 'assets/characters/protagonist-walk9.png';
 const HERO_WEAR_GRID = [2304, 1024];
-const HERO_WEAR_DATA = {};
+const HERO_WEAR_DATA = {
+ "cyber-chest": {
+  "slot": "shirt",
+  "items": [
+   "sunwovenShirt",
+   "timewornShirt"
+  ],
+  "overlay": "assets/characters/looks/cyber-chest/overlay.png",
+  "v": 1
+ }
+};

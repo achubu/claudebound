@@ -3496,6 +3496,15 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 618: the first worn look on the original hero, ChatGPT's graphite cyber chest
+
+- ChatGPT's PR #393 drew one chest piece on all 36 frames of `protagonist-walk9.png` (as `CHATGPT-NOTES.md` asked in Round
+  606). Checked frame by frame against the bare hero: the same graphite plate and cyan chevron in every frame, the swinging
+  arm in front of the chest in the side views, nothing drifting. Imported with `tools/hero_look_add.py` as `cyber-chest`
+  (shirt slot: the Sunwoven Shirt and the Timeworn Shirt), its sources and proofs kept in
+  `tools/art-refresh/armor-frames/cyber-chest/`; `--check` passes. In the browser, equipping the shirt draws it on the hero.
+  `hero-wear-looks.js?v=` bumped. Tests: hero-wear, hero-walk, helmets, hero-wear-renderer.
+
 ## Round 617: Vespera's quest NPCs (every world has its cast)
 
 - The owner's Vespera sheet (Gemini) is cut into `assets/characters/npcs/vespera/`: a harbour hunter, a lighthouse lookout, a
