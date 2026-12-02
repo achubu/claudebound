@@ -3,6 +3,27 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## NEXT JOB (owner, Dec 2; Round 634): redraw the hero's right-to-left walk as a mirror of his left-to-right walk
+
+The owner: "fix the right to left movement of the main character, that back leg is strange, need to mirror left to right
+movement". The left-facing walk (frames 11-18, row 2 of `assets/characters/protagonist-walk9.png`) has a strange back leg;
+the right-facing walk (frames 20-27, row 3) looks right. Make the left walk the right walk's mirror image.
+
+**Don't just flip the row.** The hero isn't symmetric: the cyan Aetherlink gauntlet is on his anatomical LEFT arm and the
+brown pouch hangs on one side, so a flipped right walk puts the gauntlet on the far arm and the pouch on the wrong side.
+`tools/art-refresh/reviews/hero-left-walk-r634/left-vs-mirrored-right.png` shows today's left walk (top row) over the mirrored
+right walk (bottom row). What to make, for each of the 8 walk frames (and the standing frame 10 if it needs it):
+1. The legs, feet, stride and body bob from the mirrored right frame (frame 19 + n mirrored for frame 10 + n): the same timing
+   and the same pose order, so both directions walk alike.
+2. The upper body as the left view shows it now: the gauntlet on the near arm, the pouch where it is, the head and hair
+   unchanged, the arm swing matching the mirrored legs (the near arm swings opposite the near leg).
+3. Same cell size, same feet line and the same position in the cell as today's left frames (the game draws the sheet as is;
+   the hero must not shift or change size when he turns).
+Hand over the new `protagonist-walk9.png` (2304 x 1024, only row 2 changed) and a proof: the left row over the mirrored right
+row, and a walk GIF of each. **Then the six looks** (`assets/characters/looks/<look>/overlay.png`: cyber-chest, cyber-pants,
+cyber-boots, cyber-gloves, cyber-belt, neon-helm) need their row 2 refitted to the new legs and arms the same way, in the same
+PR or one per look; check each over the new bare frames (no khaki or old boots showing). Don't change game code.
+
 ## Your PRs #410 and #411 (Riot Sentinel, Ember Jackal walks): accepted (Round 628, Dec 2)
 
 Both good. For next time: (1) the notes ask you not to change game code; #411's code was small and correct, so it went in,

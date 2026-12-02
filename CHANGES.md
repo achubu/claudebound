@@ -3496,6 +3496,14 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 634: a note for ChatGPT: redraw the hero's right-to-left walk as a mirror of his left-to-right walk (owner)
+
+- Owner: "fix the right to left movement of the main character, that back leg is strange, need to mirror left to right
+  movement". Not done in code: flipping the right row would move the Aetherlink gauntlet to the far arm and the pouch to the
+  wrong side, so it is a redraw (art is ChatGPT's job). `CHATGPT-NOTES.md` has the job at the top (the legs and stride from
+  the mirrored right walk, the upper body as the left view has it, same cell size and feet line, then the six looks' row 2
+  refitted), with a comparison sheet in `tools/art-refresh/reviews/hero-left-walk-r634/`. `NOTES.md` records it.
+
 ## Round 633: a slower walk up and down the screen (owner: "up and down seems too fast can that be a little slower")
 
 - Walking up or down the screen now takes a pose every `HERO_STEP_PX_VERTICAL` (13px) moved instead of 9px: about 30% slower
