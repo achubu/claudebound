@@ -50,7 +50,7 @@ const WILDLIFE_ART={
  // Round 252: the Ember Jackal is animated too: stand, rear back when hit, lunge with a raised paw.
  // Round 356 (trial of the owner's refreshed art): the new walk is used everywhere. Before:
  // emberling:{name:'Ember Jackal',sheet:'city/ember-jackal',cycle:'1.2s',poses:{attack:2,hurt:1,walk:'city/ember-jackal-walk'}},
- emberling:{name:'Ember Jackal',sheet:'city/ember-jackal-v3',cycle:'.8s'}, // Round 358: the owner's detailed 2x2-grid redraw (v2 was Round 356's)
+ emberling:{name:'Ember Jackal',sheet:'city/ember-jackal-walk12',cycle:'.8s',frames:12}, // Round 358: the owner's detailed 2x2-grid redraw (v2 was Round 356's)
  // Round 255: the Circuit Thornling scuttles (four of the owner's eight walk frames; no battle poses yet).
  // Round 356 (trial): before, thornling:{name:'Circuit Thornling',sheet:'city/circuit-thornling',cycle:'.8s'},
  thornling:{name:'Circuit Thornling',sheet:'city/circuit-thornling-v3',cycle:'.8s'}, // Round 358: the owner's detailed 2x2-grid redraw (v2 was Round 356's)
@@ -89,9 +89,9 @@ const cityMonsterArt=monsterArt;
 // Round 196: a sheet name with a folder ('sky/zenith-roc') is read from assets/monsters/<folder>/;
 // big:true draws it in the larger boss box.
 // Round 200: bump SPRITE_VERSION when sheets are re-cut, so browsers fetch the new images.
-const SPRITE_VERSION='476';
+const SPRITE_VERSION='628';
 function wildlifeSheetUrl(sheet){return 'assets/monsters/'+(sheet.includes('/')?sheet:'elaris/'+sheet)+'.png?v='+SPRITE_VERSION}
-monsterArt=function(id){const animal=ELARIS_WILDLIFE[id]||WILDLIFE_ART[id];if(!animal)return cityMonsterArt(id);return '<span class="monster-sprite wildlife-sprite'+(animal.big?' bloom-tyrant':'')+'" role="img" aria-label="'+animal.name+'" style="background-image:url('+wildlifeSheetUrl(animal.sheet)+');--wildlife-cycle:'+animal.cycle+'"></span>'};
+monsterArt=function(id){const animal=ELARIS_WILDLIFE[id]||WILDLIFE_ART[id];if(!animal)return cityMonsterArt(id);return '<span class="monster-sprite wildlife-sprite'+(animal.frames===12?' walk-twelve':'')+(animal.big?' bloom-tyrant':'')+'" role="img" aria-label="'+animal.name+'" style="background-image:url('+wildlifeSheetUrl(animal.sheet)+');--wildlife-cycle:'+animal.cycle+'"></span>'};
 // Round 249: a boss node's sprite box was square (142px, sized for Neon Aftermath's boss pictures), which
 // stretched the 3:4 sheet frames of every tile-world boss and mini-boss. Boss creature sprites keep 3:4.
 const wildlifeBossStyle=document.createElement('style');
@@ -105,6 +105,9 @@ wildlifeStyle.textContent=`
 .enemy-node:has(.wildlife-sprite):after{top:98px}
 .enemy-node.elite .wildlife-sprite{filter:drop-shadow(0 0 5px #e9ba65)}
 .battle-monster .wildlife-sprite{width:150px;height:200px;--enemy-facing:-1}
+#battleModal .compact-monster .walk-twelve,.wildlife-sprite.walk-twelve{background-size:1200% 100%}
+@media(prefers-reduced-motion:no-preference){.enemy-node .walk-twelve,.battle-monster .walk-twelve,#battleModal .compact-monster .walk-twelve{animation:walkTwelve calc(var(--wildlife-cycle) * 1.4) steps(12,jump-none) infinite}}
+@keyframes walkTwelve{from{background-position:0% 0}to{background-position:100% 0}}
 @keyframes wildlifeFrames{0%,100%{background-position:0% 0}25%{background-position:33.333333% 0}50%{background-position:66.666667% 0}75%{background-position:100% 0}}
 #world .region-portal{left:348px;top:310px;width:104px;height:165px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;animation:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .region-portal .portal-art{width:96px;height:144px;object-fit:contain;image-rendering:pixelated;animation:gatewayGlow 3s ease-in-out infinite;pointer-events:none}

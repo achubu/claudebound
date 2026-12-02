@@ -3496,6 +3496,18 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 628: ChatGPT's creature walks: the Riot Sentinel's fourth step and the Ember Jackal's twelve-step walk
+
+- PR #410: the Riot Sentinel's walk repeated its second pose in frame 4. ChatGPT drew the passing step from the original
+  draft; frames 1-3 are unchanged to the pixel, and all four now differ. Brought in as `assets/monsters/city/riot-sentinel.png`.
+- PR #411: the Ember Jackal walks on twelve poses (`city/ember-jackal-walk12.png`, 12 frames of 258 x 344, the dog filling
+  each frame as before), played by the `walk-twelve` class in `assets/elaris-wildlife.js` (`frames: 12`; a 12-step animation on
+  the map and in battle, still under reduced motion). ChatGPT hadn't tried it in a browser: checked here on the map and in
+  battle, the animation runs through the frames with no errors.
+- `SPRITE_VERSION` raised to 628 (the Riot Sentinel's picture changed under the same name) and the script and style tags bumped
+  (ChatGPT's own `jackal12` tags replaced). `tools/enemy_sizes.py` now measures twelve-frame `*-walk12.png` sheets too; re-run.
+  `tests/ember-jackal.test.cjs` follows the new sheet; the 30 tests that touch creature art pass.
+
 ## Round 627: ChatGPT's Neon Visor: the full cyber set, helmet included
 
 - ChatGPT's PR #408 fits the Neon Helm (`neonVisor`) to all 36 frames. Reviewed over the bare hero, view by view: it covers

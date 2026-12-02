@@ -16,11 +16,13 @@ CLAMP = (0.85, 1.45)   # small creatures grow up to 45%; big ones shrink at most
 def painted_size(path):
     im = Image.open(path)
     W, H = im.size
-    if abs(W / 4 - H * 0.75) > H * 0.05:
-        return None  # not a four-frame 3:4 strip
+    # Round 628: a 3:4 strip of four frames, or of twelve (`*-walk12.png`, ChatGPT's twelve-step walks)
+    n = 12 if path.endswith('-walk12.png') else 4
+    if abs(W / n - H * 0.75) > H * 0.05:
+        return None  # not a 3:4 strip of n frames
     a = np.array(im.convert('RGBA'))[..., 3] > 100
-    fw = W // 4
-    return math.sqrt(np.mean([a[:, i * fw:(i + 1) * fw].mean() for i in range(4)]))
+    fw = W // n
+    return math.sqrt(np.mean([a[:, i * fw:(i + 1) * fw].mean() for i in range(n)]))
 
 rules = []
 for f in sorted(glob.glob(os.path.join(ROOT, 'assets/monsters/**/*.png'), recursive=True)):

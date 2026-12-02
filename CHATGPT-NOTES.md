@@ -3,6 +3,13 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Your PRs #410 and #411 (Riot Sentinel, Ember Jackal walks): accepted (Round 628, Dec 2)
+
+Both good. For next time: (1) the notes ask you not to change game code; #411's code was small and correct, so it went in,
+but say so plainly in the PR when you do. (2) Don't use your own version tags (`?v=jackal12`): leave the tags to Claude, or bump
+`SPRITE_VERSION` in `assets/elaris-wildlife.js` when a picture changes under the same name (#410 didn't, so browsers would have
+kept the old Riot Sentinel). (3) Run `python3 tools/enemy_sizes.py` after a new sheet instead of copying another sheet's line.
+
 ## Your PR #408 (Neon Visor): accepted, in the game (Round 627, Dec 2)
 
 Good: the whole head covered, the visor on the eye line, one shape in every frame. With it the graphite set is complete

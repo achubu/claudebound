@@ -6,7 +6,9 @@ const assert = require('assert');
 const fs = require('fs');
 const { run } = require('./expansion.test.cjs');
 const r = JSON.parse(run(`JSON.stringify({ html: monsterArt('emberling'), poses: posesOf('emberling'), version: SPRITE_VERSION })`));
-assert(r.html.includes('city/ember-jackal-v3.png?v=' + r.version) && r.html.includes('Ember Jackal'), 'Round 356: the Ember Jackal walks on the owner\'s refreshed sheet');
+// Round 628: ChatGPT's twelve-step walk (12 frames of 258 x 344), played by the walk-twelve class
+assert(r.html.includes('city/ember-jackal-walk12.png?v=' + r.version) && r.html.includes('Ember Jackal') && r.html.includes('walk-twelve'), 'Round 628: the Ember Jackal walks on its twelve-step sheet');
+{ const b = fs.readFileSync('assets/monsters/city/ember-jackal-walk12.png'); assert.strictEqual(b.readUInt32BE(16), 3096, 'the walk is 12 frames wide'); assert.strictEqual(b.readUInt32BE(20), 344); }
 for (const f of ['assets/monsters/city/ember-jackal.png', 'assets/monsters/city/ember-jackal-walk.png']) {
   const b = fs.readFileSync(f); assert.strictEqual(b.readUInt32BE(16), 2064, f + ' is a 4-frame sheet'); assert.strictEqual(b.readUInt32BE(20), 688);
 }
