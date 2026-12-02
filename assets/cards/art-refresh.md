@@ -20,6 +20,11 @@ Thirteen upgradeable cards now have complete four-stage sets.
 Shared artwork resolvers use the completed stages in battles, decks, and the
 compendium. Pending stages continue to reuse their completed base illustration.
 
+## Round 620
+
+Scorching Sands, Skydive, Wind Wall and Stormbell Toll had only placeholder symbols; their base paintings (Canva) are in.
+Their levels 1-3 (12 pictures) are still to draw.
+
 ## Remaining work
 
 1. Generate levels 1–3 for Mirrorguard, Prism Lance, Arc Bulwark, Lunar Edict,
