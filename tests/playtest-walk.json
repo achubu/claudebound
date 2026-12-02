@@ -1,10 +1,10 @@
 {
- "city": {
-  "rooms": 54,
+ "wilds": {
+  "rooms": 51,
   "fights": 0,
-  "crossings": 387,
-  "arrivals": 137,
-  "itemRoutes": 93,
+  "crossings": 353,
+  "arrivals": 127,
+  "itemRoutes": 74,
   "problems": [],
   "interruptions": {},
   "unvisited": [],

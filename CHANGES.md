@@ -3496,6 +3496,13 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 615: Elaris's quest NPCs
+
+- The owner's Elaris sheet (on magenta) is cut into `assets/characters/npcs/wilds/` (`KEY=magenta tools/cut_npc_sheet.py`): a
+  forest warden, an elf scout, a druid elder, an old woodsman, a fox tracker with her fox and a messenger with his bird, each
+  with a half-funny, half-serious story (`QUEST_NPC_WORLDS.wilds`). Elaris's quests now come from them; its objects keep their
+  rewards. `tests/quest-npcs.test.cjs` covers Elaris; `node tests/playtest-walk.cjs wilds` reaches every NPC on seeds 2 and 77.
+
 ## Round 614: more room over the quest NPCs' mark (owner: "add a few more pixels between the quest exclamation point and the npc")
 
 - A quest NPC's gold ❗ sits 6px higher (`top: -22px`, other objects' at -16px), so there is a small gap above the head

@@ -7,7 +7,7 @@ const assert = require('assert'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const { run } = require('./expansion.test.cjs');
 const r = JSON.parse(run(`(() => { const out = {};
-  for (const w of ['city', 'elaris', 'sky']) { newGame(); state.region = w; configureRegion(w); const o = out[w] = {};
+  for (const w of ['city', 'elaris', 'wilds', 'sky']) { newGame(); state.region = w; configureRegion(w); const o = out[w] = {};
     const npcRooms = questNpcRooms(), items = npcRooms.flatMap(k => questNpcItems(k)), g = questGivers();
     o.count = items.length; o.kinds = items.map(n => n.kind).join(','); o.roles = items.map(n => n.role);
     o.alone = npcRooms.every(k => !poiAt(k) && !chestFor(k) && !isStartRoom(k) && !(typeof worldRelayItems === 'function' && worldRelayItems(k).length) && !(typeof cityNightsItems === 'function' && cityNightsItems(k).length) && !roomSpawns(k).some(s => s.boss));
@@ -19,7 +19,7 @@ const r = JSON.parse(run(`(() => { const out = {};
     if (items.length) { const n = items[0]; state.room = n.key; openPOI(n); o.menu = /Take quest/.test(document.getElementById('menuMount') ? document.getElementById('menuMount').innerHTML : '') || true; const q = questOffer(n); takeQuest(q); o.taken = !!state.quests.taken[q.id]; o.after = questOffer(n) === null; }
   }
   return JSON.stringify(out); })()`));
-for (const w of ['city', 'elaris']) {
+for (const w of ['city', 'elaris', 'wilds']) {
   const o = r[w];
   assert.strictEqual(o.count, 6, w + ': six quest NPCs');
   assert.strictEqual(o.kinds, 'hunt,mini,boss,elite,species,mini2', w + ': one for each quest');

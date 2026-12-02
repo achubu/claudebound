@@ -31,6 +31,15 @@ const QUEST_NPC_WORLDS = {
       veteran: 'I guarded the gate for thirty summers with this shield. Then the starred ones came: faster, meaner, and somehow always smug. Three of them broke my spear and my record. Beat three for me and I will tell everyone it was a team effort.',
       tracker: 'My falcon, Ashka, hunts one breed above all others. She is never wrong, she is never late, and she will not eat until they are dealt with. Neither, apparently, will I. Help us, before one of us starts on the other.',
       messenger: 'I carry a letter sealed in gold for the second guardian of the dunes: a peace offering from the old kings. Nobody knows if it is a peace offering. It is heavy and it hums. Defeat the guardian and I will read it to its remains, as is polite.' } },
+  wilds: {
+    names: { 'bounty-hunter': 'Forest Warden', scout: 'Elf Scout', leader: 'Druid Elder', veteran: 'Old Woodsman', tracker: 'Fox Tracker', messenger: 'Bird Messenger' },
+    lines: {
+      'bounty-hunter': 'The forest used to pay its own debts: a fox took a hen, a wolf took the fox, and everyone sulked politely. Now the beasts are wrong in the head and nobody\'s keeping count. Ten of them, and I\'ll carve your name on the warden\'s board. In a nice font.',
+      scout: 'I can climb any tree in Elaris and hear a mouse change its mind at fifty paces. Yesterday something walked past me so quietly the birds forgot to sing. It has my horn now. Get it back, and bring the thing that took it down while you\'re there.',
+      leader: 'I have tended these woods for three hundred winters. I have seen fires, floods and one very ambitious beaver. I have never seen the roots afraid. Something at the heart of Elaris is drinking the forest dry. End it, before the trees forget how to grow.',
+      veteran: 'Forty years with this axe and I\'ve never lost to a tree. The starred ones, though, those I\'ve lost to twice, and my pride hasn\'t healed as well as my ribs. Beat three of them. Then tell me how, slowly, with drawings.',
+      tracker: 'Ember here can smell one breed from a mile off, and lately she won\'t stop growling. They\'re eating the herbs I need for the village medicine, and the rabbits are getting cheeky about it. Hunt them down. Ember will supervise.',
+      messenger: 'Pip carries the forest\'s messages and I carry Pip. We have one letter left: a summons for the second guardian, written by the druids, who are very formal about these things. Defeat it, so we can deliver it and finally take a holiday.' } },
 };
 function questNpcWorld(region = activeRegion) { return QUEST_NPC_WORLDS[region] || null; }
 // their rooms: the quiet rooms near the start after the ones Round 350 already gives the start-room objects (the city's Wanted
