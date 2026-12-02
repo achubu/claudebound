@@ -40,6 +40,24 @@ const QUEST_NPC_WORLDS = {
       veteran: 'Forty years with this axe and I\'ve never lost to a tree. The starred ones, though, those I\'ve lost to twice, and my pride hasn\'t healed as well as my ribs. Beat three of them. Then tell me how, slowly, with drawings.',
       tracker: 'Ember here can smell one breed from a mile off, and lately she won\'t stop growling. They\'re eating the herbs I need for the village medicine, and the rabbits are getting cheeky about it. Hunt them down. Ember will supervise.',
       messenger: 'Pip carries the forest\'s messages and I carry Pip. We have one letter left: a summons for the second guardian, written by the druids, who are very formal about these things. Defeat it, so we can deliver it and finally take a holiday.' } },
+  sky: {
+    names: { 'bounty-hunter': 'Isle Marshal', scout: 'Glider Scout', leader: 'Sky Admiral', veteran: 'Deck Veteran', tracker: 'Cloud Tracker', messenger: 'Skyway Courier' },
+    lines: {
+      'bounty-hunter': 'Up here a wanted card used to mean a pickpocket on the glass deck. Now the cards fill themselves in, and the faces have too many teeth. Every isle that goes quiet is one more family packing to leave. Clear ten of them, and I\'ll stop printing new cards for a week.',
+      scout: 'I fly the gaps between the isles: wind on the left, a very long fall on the right. Last week something rode the wind faster than me and tore a strip off my wing to keep. I\'d like the strip back. I\'d like the thing grounded more.',
+      leader: 'I commanded a fleet once. Now I command a cane, a cape and a sky that won\'t stay where I put it. Something at the top of the isles is pulling them apart, one bridge at a time. Bring it down. I\'m too proud to lose the sky and too old to learn to fall.',
+      veteran: 'Twenty years on the deck guard, and this shield has stopped everything thrown at it: bolts, storms, one very angry gull. The starred ones go through it like it\'s weather. Beat three of them. If you find out what they eat, tell me, so I can stop eating it.',
+      tracker: 'This little one in the jar is the last of a breed that used to sing in the clouds. Now one other breed hunts them, out on every isle, and the clouds have gone very quiet. Thin them out for me. She\'s been watching the door, and she doesn\'t blink.',
+      messenger: 'I carry the scrolls between the isles, and these boots carry me, mostly. This one is a recall order for the second guardian: polite, signed and three months late. It won\'t accept post. Beat it, so I can deliver this and finally walk somewhere.' } },
+  chronospire: {
+    names: { 'bounty-hunter': 'Clockwork Marshal', scout: 'Gear Apprentice', leader: 'Chronomancer', veteran: 'Brass Guard', tracker: 'Pendulum Engineer', messenger: 'Pneumatic Runner' },
+    lines: {
+      'bounty-hunter': 'My wanted cards tick. When they stop ticking, the outlaw is caught. Lately they tick faster, and the faces on them haven\'t been born yet. I don\'t know what that means and I don\'t like it. Take down ten of them, and let the cards rest.',
+      scout: 'Cogsworth here is a wind-up bird; I built him myself, mostly from spare parts and spite. He flew past the first guardian\'s hall and came back running backwards. He hasn\'t been right since. Defeat it, so he can fly forwards again.',
+      leader: 'I have kept the hours of this tower for longer than I care to count, and I have counted all of them. Something at its summit is eating time: whole afternoons, whole birthdays. End it, before the tower forgets what tomorrow was for.',
+      veteran: 'This gear shield has turned every blade in the Spire. It turned the starred ones too, eventually, about an hour after they\'d already hit me. They fight a second ahead of you. Beat three of them, and teach me how to be early.',
+      tracker: 'My pendulum swings toward wrong time, and lately it points at one breed so hard it nearly pulls my arm off. Each one I find has been here before, and will be again. Break their loop. I\'d like my arm to stay where it is.',
+      messenger: 'Pneumatic post: in the tube, whoosh, delivered. Except this capsule, for the second guardian, keeps arriving before I send it. I\'ve delivered it nine times today and it\'s still in my hand. Defeat the guardian. I\'d like to go home before I left.' } },
 };
 function questNpcWorld(region = activeRegion) { return QUEST_NPC_WORLDS[region] || null; }
 // their rooms: the quiet rooms near the start after the ones Round 350 already gives the start-room objects (the city's Wanted
