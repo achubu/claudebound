@@ -4,7 +4,7 @@
 // Neon City"). Neon Aftermath's Blackout (Round 298: three breaker boxes power the Afterlight Vault in the Refuge)
 // now has a version in every other world. Three switches stand in rooms near, mid-way and far from the world's start
 // (placed from the journey's seed, in rooms with nothing else in them); setting all three opens a sealed vault in the
-// start room (since Round 350, a room of its own near the start): Shards (more in later worlds), an Upgrade Crystal and one of that world's cards.
+// start room (since Round 350, a room of its own near the start): Shards (more in later worlds), an Upgrade Crystal, an Aetherlink crystal (Round 630) and one of that world's cards.
 // =====================================================================
 const WORLD_RELAYS = {
   elaris: {
@@ -133,11 +133,11 @@ function openRelayVault() {
   if (s.vault) return relayMenu(shut, '<p>It stands open and empty. You took what was left.</p>', []);
   if (s.on.length < 3) return relayMenu(shut, '<p>' + d.lockedText + '</p><p class="notice"><b>' + s.on.length + '/3</b> ' + d.grid + '. Look for the ' + d.sw.name + 's (' + d.sw.icon + ') out in the world.</p>', []);
   const cardId = relayVaultCard(), card = cardId && defs[cardId];
-  relayMenu(shut, '<p>' + d.openText + '</p><p class="notice">◇' + d.shards + ' Shards · an Upgrade Crystal' + (card ? ' · ' + card.name : '') + '</p>',
+  relayMenu(shut, '<p>' + d.openText + '</p><p class="notice">◇' + d.shards + ' Shards · an Upgrade Crystal' + (typeof vaultCrystalLabel === 'function' ? ' · ' + vaultCrystalLabel(activeRegion) : '') + (card ? ' · ' + card.name : '') + '</p>',
     [{ id: 'relayLoot', label: 'Take it all', primary: true, onclick: () => {
-      if (s.vault) return; s.vault = true; state.shards += d.shards; if (typeof setMaterials === 'function') setMaterials(materials() + 1);
+      if (s.vault) return; s.vault = true; state.shards += d.shards; if (typeof setMaterials === 'function') setMaterials(materials() + 1); const crystal = typeof takeVaultCrystal === 'function' ? takeVaultCrystal(activeRegion) : null;
       if (card) { const c = make(cardId); c.soulbound = false; state.pool.push(c); }
-      save(); closeMenu(); renderWorld(); toast(d.vault.name + ': +' + d.shards + ' Shards, an Upgrade Crystal' + (card ? ' and ' + card.name + ' (in your collection)' : '') + '.');
+      save(); closeMenu(); renderWorld(); toast(d.vault.name + ': +' + d.shards + ' Shards, an Upgrade Crystal' + (crystal ? ', an ' + crystalLabel(crystal) + ' crystal for the Aetherlink' : '') + (card ? ' and ' + card.name + ' (in your collection)' : '') + '.');
     } }]);
 }
 function openRelayItem(p) { const d = WORLD_RELAYS[activeRegion]; if (!d) return; if (p.type === d.vault.type) return openRelayVault(); return openRelay(p); }
