@@ -3496,6 +3496,17 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 621: ChatGPT's redone cyber pants, the second worn look
+
+- ChatGPT's PR #398 replaces #395 (sent back in Round 619): a new graphite trouser design fitted to all 36 frames. Checked the
+  same way: the khaki left below the belt is 0-6% per frame (was 2-22%; what is left is mostly the brown pouch the measure
+  also catches), the knee plates hold still on the knees, and the belt and pouch stay in front. Imported with
+  `tools/hero_look_add.py` as `cyber-pants` (the Galeweave Pants and the Mossweave Pants), its sources and proofs kept in
+  `tools/art-refresh/armor-frames/cyber-pants/`; `--check` passes. In the browser the hero wears the chest and the pants
+  together. `hero-wear-looks.js?v=` bumped. Tests: hero-wear, hero-walk, helmets, hero-wear-renderer.
+- Canva made the 12 upgrade pictures (levels 1-3) for the four cards of Round 620, each from its base picture; they wait in
+  the owner's Canva folder to be downloaded.
+
 ## Round 620: real card art for Scorching Sands, Skydive, Wind Wall and Stormbell Toll (Canva)
 
 - A check of every card against the picture the game shows found four cards that never had an illustration, only a flat
