@@ -24,6 +24,7 @@ compendium. Pending stages continue to reuse their completed base illustration.
 
 Scorching Sands, Skydive, Wind Wall and Stormbell Toll had only placeholder symbols; their base paintings (Canva) are in.
 Rounds 622-623: all 12 of their upgrade pictures are in.
+
 ## Remaining work
 
 1. Generate levels 1–3 for Mirrorguard, Prism Lance, Arc Bulwark, Lunar Edict,
