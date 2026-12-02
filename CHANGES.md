@@ -3496,6 +3496,11 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 614: more room over the quest NPCs' mark (owner: "add a few more pixels between the quest exclamation point and the npc")
+
+- A quest NPC's gold ❗ sits 6px higher (`top: -22px`, other objects' at -16px), so there is a small gap above the head
+  instead of the mark touching it (`assets/quest-npcs.js`).
+
 ## Round 613: quest NPCs in Neon Aftermath and Solaris (owner: "implement what we have for now"; "no they should be seperate"; "rewards are seperate from NPCs, npcs only hold quests"; "they should each have a short story explaining why they need their quest completed"; "half funny half serious stories")
 
 - `assets/quest-npcs.js` (loaded before `god-mode`): in a world with a drawn cast (`QUEST_NPC_WORLDS`: the city and Solaris for
