@@ -3496,6 +3496,11 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 625: the starter cards keep their original art (owner)
+
+- Owner, on the 17 starter cards' original illustrations (Strike, Guard, Focus, ...): "older style is fine, its actually
+  better". Recorded in `assets/cards/art-refresh.md` so they are not proposed for redrawing.
+
 ## Round 624: Elder Root's base picture; every card now has its own picture at every level
 
 - A check of all 98 cards at all four levels against the picture the game shows found one gap: Elder Root's level 0
