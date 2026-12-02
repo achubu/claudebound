@@ -7,7 +7,7 @@ gallery; `arena.html` is a standalone prototype and is left untouched.
 **`CODEX-NOTES.md`** records Codex's generation review and recommendations for Claude; check its pinned baseline before acting.
 
 **`NOTES.md`** holds the owner's ideas for later (not to build until asked); remind the owner of them when
-relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 630) is
+relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 631) is
 logged there with its reasoning. Add a new `## Round N:` entry for each
 change set.
 
@@ -131,7 +131,8 @@ change set.
   and parking lots with aisles (`l.mall === 'parking'`, `cityYardPieces`); its streets stay as planned. Round 453: its own art in the slots `mall-wall`, `mall-roof`, `mall-shop` (`cityLotSlots`).
   Round 457 (owner): **an interactable object's picture never overlaps a building or any other sprite** (cars, signs, lamps,
   clutter, landmarks, yard pieces): `citySpriteBoxes` / `cityItemBox`, enforced in `assets/city-gen.js` (`cityFixSpot`), which
-  also keeps objects off the street; every room gets a square. Add new sprite kinds to `citySpriteBoxes`. Round 520 (owner): at least
+  also keeps objects off the street; every room gets a square. Add new sprite kinds to `citySpriteBoxes`. Round 631 (owner): no street furniture's picture within 4px of a parked car's (`CITY_CAR_BOX`, `CITY_FURNITURE_ASPECT`,
+  `cityBoxesTouch`; `tests/sprite-overlap.test.cjs`), and quest NPCs go through `cityFixSpot` too. Round 520 (owner): at least
   5px clear round every object (`CITY_ITEM_GAP`), from sprites and from other objects. Round 525: and from edges (kerbs, rims, sea
   wall: `edge:*` boxes), relaxed only where a room has no such spot (`cityEdgesSoft`); sprites stay absolute.
   Round 459: wall pictures with doors

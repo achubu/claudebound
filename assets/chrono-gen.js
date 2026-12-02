@@ -1596,6 +1596,15 @@ function cityParkRubble(seed, l, bx, trees) { if (!CITY_HAS('rubble')) return []
 // (x, y) is the foot of its post, h its drawn height (the picture keeps its own proportions); its post blocks the way.
 const CITY_CLUTTER_H = genThemed('clutterH', { dumpster: 40, bags: 24, vending: 46, recycler: 34, barricade: 34, barrier: 26, tyres: 24, 'bench-led': 28, 'pay-bollard': 30 }); // Round 447
 const CITY_FURNITURE_H = { lamp: 80, 'traffic-light': 70, 'sign-traffic': 48, clutter: 30 }; // Round 425: beside the 60px hero
+// Round 631 (owner: a vending machine drawn into a parked armoured car: "make sure this kind of object overlap doesnt occur"):
+// the picture boxes of parked cars and street furniture, measured from the art, so no piece of furniture's picture comes within
+// CITY_SPRITE_GAP of a car's. A car is drawn 61px wide, its foot 0.6 of its height down; the tallest car art reaches 35px above
+// its foot and 24px below. Furniture is drawn h tall at its picture's own proportions (width over height), widest listed here.
+const CITY_CAR_BOX = [-31, -35, 31, 24], CITY_SPRITE_GAP = 4;
+const CITY_FURNITURE_ASPECT = { lamp: 0.57, 'traffic-light': 0.75, 'sign-traffic': 0.78, bags: 1.38, barrel: 0.72, barricade: 0.79, barrier: 1.24, 'bench-led': 1.04, 'blue-lantern': 0.33, bollard: 0.63, bones: 1.44, buoys: 1.35, cactus: 0.43, 'crate-pile': 1.32, 'crystal-cluster': 0.9, 'curved-bench': 1.2, 'driftwood-bench': 1.15, 'driftwood-log': 1.33, 'dry-shrub': 1.24, dumpster: 0.94, fern: 1.18, 'flower-pots': 0.97, 'glow-bollard': 0.37, 'glow-lamp': 0.25, 'kelp-shells': 1.64, 'mini-dish': 0.59, 'mossy-log': 1.45, 'mossy-rocks': 1.41, 'mushroom-ring': 1.38, 'pay-bollard': 0.53, 'planter-cluster': 1.21, 'potted-blossom': 0.62, 'potted-palm': 0.71, pottery: 1.49, 'recycle-bin': 0.78, recycler: 0.91, rocks: 1.36, 'short-stump': 1.37, 'storm-lantern': 0.49, tyres: 1.22, vending: 0.67, 'water-jars': 0.9, 'wet-rocks': 1.36, 'wood-bench': 1.49 };
+function cityCarBox(c) { return [c.px + CITY_CAR_BOX[0], c.py + CITY_CAR_BOX[1], c.px + CITY_CAR_BOX[2], c.py + CITY_CAR_BOX[3]]; }
+function cityFurnitureBox(f) { const a = CITY_FURNITURE_ASPECT[f.slot === 'clutter' ? f.n : f.slot] || (f.slot === 'clutter' ? 1.64 : 0.8), hw = a * f.h / 2; return [f.x - hw, f.y - f.h, f.x + hw, f.y]; }
+function cityBoxesTouch(a, b, gap = CITY_SPRITE_GAP) { return a[0] < b[2] + gap && a[2] > b[0] - gap && a[1] < b[3] + gap && a[3] > b[1] - gap; }
 // Round 489 (owner: "missing edges and cut off textures"): street furniture (lamps, lights, signs, clutter) belongs to the room
 // it stands in, but a lamp's light reaches 80px and a post near a room's edge stands over it: the room beside cut them at the
 // seam. This room's furniture and its eight neighbours' that reach into it, in this room's coordinates, nearest last.
@@ -1620,7 +1629,11 @@ function cityStreetFurniture(seed, plan) {
   // road's edge and stand the post on the kerb, 3px past it, or up to 10px in where the sidewalk is wider
   const kerb = (x, y, nx, ny) => { let t = 0; while (t < 70 && road(x + nx * t, y + ny * t)) t += 1; if (t >= 70) return null; let e = t; while (e < t + 30 && !road(x + nx * e, y + ny * e) && !onLot(x + nx * e, y + ny * e)) e += 1;
     if (e - t < 3) return null; const u = Math.min(e - 1, t + Math.min(10, Math.max(3, (e - t) / 2))); return [x + nx * u, y + ny * u]; };
-  const add = (slot, x, y, hubOk) => { if (x == null || !CITY_HAS(slot) || !ground(x, y, hubOk)) return false; out.push({ slot, x, y, h: CITY_FURNITURE_H[slot], artR: rr(), flip: rr() < 0.5 }); return true; };
+  const carBoxes = cars.map(cityCarBox); // (and the neighbours' cars: a post near a seam reaches into the next room, Round 489)
+  if (GEN.span) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const np = GEN.span(wx + dx, wy + dy, seed); if (np) for (const c of cityParkedCars(seed, np)) carBoxes.push(cityCarBox({ px: c.px + dx * 800, py: c.py + dy * 500 })); }
+  const onCar = f => carBoxes.some(c => cityBoxesTouch(cityFurnitureBox(f), c)); // (Round 631: pictures, not feet)
+  const add = (slot, x, y, hubOk) => { if (x == null || !CITY_HAS(slot) || !ground(x, y, hubOk)) return false; const f = { slot, x, y, h: CITY_FURNITURE_H[slot], artR: rr(), flip: rr() < 0.5 };
+    if (slot !== 'clutter' && onCar(f)) return false; out.push(f); return true; }; // (clutter is checked once its piece, and so its size, is chosen)
   // traffic lights first: one on a corner of each crossing where three or more main roads meet (Round 443; was two)
   for (const sh of plan.shapes) { if (sh.t !== 'poly' || sh.pave) continue; const xs = sh.pts.map(p => p[0]), ys = sh.pts.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
     const meet = mains.filter(rd => rd.pts.some(([px, py]) => px >= x0 - 2 && px <= x1 + 2 && py >= y0 - 2 && py <= y1 + 2)).length; if (meet < 3) continue;
@@ -1651,7 +1664,10 @@ function cityStreetFurniture(seed, plan) {
         const at = back(a[0] + dx * d, a[1] + dy * d, -dy * sd, dx * sd); if (at && add('clutter', at[0], at[1])) { const f = out[out.length - 1]; f.n = names[Math.floor(f.artR * names.length)]; f.h = CITY_CLUTTER_H[f.n] || 30;
           // Round 473 (owner: "need a rule to keep objects from being placed on buildings ... although the lights are fine"): a piece of clutter's whole picture (up to 0.7 of its height to each side, its full height up) keeps 4px clear of every building and landmark; posts (lamps, lights, signs) may rise in front of them
           const hits = h => { const hw = h * 0.7; return wl.lotsPx.some(l => { const I2 = l.use === 'roof' ? 8 : l.use === 'landmark' ? 4 : -1; return I2 >= 0 && f.x - hw < l.r[2] - ox - I2 + 2 && f.x + hw > l.r[0] - ox + I2 - 2 && f.y - h < l.r[3] - oy - I2 + 2 && f.y > l.r[1] - oy + I2 - 2; }); };
-          if (hits(f.h)) { const alt = names.filter(n2 => !hits(CITY_CLUTTER_H[n2] || 30)).sort((a2, b2) => (CITY_CLUTTER_H[b2] || 30) - (CITY_CLUTTER_H[a2] || 30))[0]; if (alt) { f.n = alt; f.h = CITY_CLUTTER_H[alt] || 30; } else out.pop(); } } } } }
+          if (hits(f.h)) { const alt = names.filter(n2 => !hits(CITY_CLUTTER_H[n2] || 30)).sort((a2, b2) => (CITY_CLUTTER_H[b2] || 30) - (CITY_CLUTTER_H[a2] || 30))[0]; if (alt) { f.n = alt; f.h = CITY_CLUTTER_H[alt] || 30; } else { out.pop(); continue; } }
+          // Round 631: and clear of every parked car's picture: else the biggest piece that clears both, else none
+          if (onCar(f)) { const fits = n2 => { const g = Object.assign({}, f, { n: n2, h: CITY_CLUTTER_H[n2] || 30 }); return !hits(g.h) && !onCar(g); };
+            const alt = names.filter(fits).sort((a2, b2) => (CITY_CLUTTER_H[b2] || 30) - (CITY_CLUTTER_H[a2] || 30))[0]; if (alt) { f.n = alt; f.h = CITY_CLUTTER_H[alt] || 30; } else out.pop(); } } } } }
   return out.sort((p, q) => p.y - q.y);
 }
 // Round 415 (owner: "make it a rule that if the tile is just a texture tile, it can be walked on, unless it has another
@@ -1686,8 +1702,8 @@ function citySpriteBoxes(seed, key, plan) { const wl = genWorld(seed), [wx, wy] 
     else if (l.use === 'roof') add(r[0], r[1], r[2], r[3], 'building');
     else if (l.use === 'park') { const pool = cityOasisPool(r, r[2] - r[0], r[3] - r[1]); if (pool) add(pool[0], pool[1], pool[2], pool[3], 'pool'); const trees = cityParkTrees(chronoRng(seed + ':roof:' + l.seed), r, r[2] - r[0], r[3] - r[1]); for (const [tx, ty, tr] of trees) add(tx - tr, ty - tr, tx + tr, ty + tr, 'tree');
       for (const b of cityParkRubble(seed, l, r, trees)) add(b.x - b.L / 2, b.y - b.L / 2, b.x + b.L / 2, b.y + b.L / 2, 'rubble'); } }
-  for (const f of cityFurnitureNear(seed, plan)) { const hw = f.slot === 'clutter' ? f.h * 0.6 : f.h * 0.2; add(f.x - hw, f.y - f.h, f.x + hw, f.y, f.slot); } // Round 489: a neighbour's post over the edge counts too
-  for (const c of cityParkedCars(seed, plan)) add(c.px - 31, c.py - 20, c.px + 31, c.py + 20, 'car');
+  for (const f of cityFurnitureNear(seed, plan)) { const b = cityFurnitureBox(f); add(b[0], b[1], b[2], b[3], f.slot); } // Round 489: a neighbour's post over the edge counts too; Round 631: the pictures' measured widths
+  for (const c of cityParkedCars(seed, plan)) { const b = cityCarBox(c); add(b[0], b[1], b[2], b[3], 'car'); } // (Round 631: the tallest car's picture, was ±20px)
   // Round 525 (owner: "keep a buffer between interactable objects and edges as well"): every drawn edge's strip counts too:
   // the street kerbs (centred on a street's seam, 4px either side), yard and park rims (the outer 14px of the lot) and the sea
   // wall (centred on the paving's seam with the sand, 10px either side), one box per 25px stretch
@@ -1712,7 +1728,7 @@ const CITY_BRIDGE_CLEAR = 12; // (Round 608) px of clear space round a bridge's 
 // pad and the vault entrance larger. The painter's boxes (CSS, built from this table in city-gen.js), the overlap rule and
 // the tests all read it.
 const CITY_ITEM_PX = { portal: 80 /* Round 540: the world portal (59x79 art) */, nexus: 84, chest: 44, relic: 40, merchant: 96, cardsmith: 88, wantedBoard: 64, breaker: 60, vault: 92, lore: 58, shrine: 60, campfire: 46, cache: 46, sealed: 46,
-  'event:terminal': 58, 'event:medic': 76, 'event:vending': 60, 'event:courier': 44, 'event:arcade': 60, 'event:racer': 56, 'event:billboard': 62, 'event:toll': 80 };
+  'event:terminal': 58, 'event:medic': 76, 'event:vending': 60, 'event:courier': 44, 'event:arcade': 60, 'event:racer': 56, 'event:billboard': 62, 'event:toll': 80, npc: 68 /* Round 631: a quest NPC (62px, its gold mark above its head) */ };
 function cityItemPx(p, kind) { const k = kind || (p && p.type) || 'chest'; return CITY_ITEM_PX[k === 'event' && p && p.event ? 'event:' + p.event : k] || 48; }
 // an object's picture box at its spot (measured in the browser): standing on its spot, a little below it (the foot point);
 // a chest or a relic is centred on its spot

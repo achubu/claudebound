@@ -92,7 +92,12 @@ function questNpcItems(key = state && state.room) {
   const i = questNpcRooms().indexOf(key); if (i < 0) return [];
   const kind = QUEST_ORDER[i], role = QUEST_NPC_ROLE[kind], ck = activeRegion + ':' + state.seed + ':' + key;
   let s = questNpcSpotCache[ck];
-  if (!s) s = questNpcSpotCache[ck] = questNpcSpot(key);
+  if (!s) { s = questNpcSpot(key);
+    // Round 631 (owner: a quest NPC drawn over a sprite): in a generated world, the same rule as every object (cityFixSpot): its
+    // picture clear of every building, car, lamp, sign, piece of clutter, edge and object, and off the street
+    let sure = true;
+    if (typeof cityFixSpot === 'function' && typeof genLive === 'function' && genLive()) { const o = cityFixSpot(key, { x: s.x, y: s.y, type: 'npc', id: activeRegion + ':npc:' + key }); if (o) s = { x: o.x, y: o.y }; sure = !!(o && o.cityClear); }
+    if (sure) questNpcSpotCache[ck] = s; } // (a spot not yet checked, as while a world is being set up, is worked out again next time)
   return [{ key, type: 'npc', kind, role, name: W.names[role], line: W.lines[role], id: activeRegion + ':npc:' + role, x: s.x, y: s.y }];
 }
 // the quests move to the people (questOffer reads questGivers by giver id)

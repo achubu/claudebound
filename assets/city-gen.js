@@ -242,6 +242,7 @@ function cityRoomWalk(key, x, y) {
       } else { cityFixFail[fk] = Date.now(); return o; } } // (Round 473: nothing found, as while the region is still being set up and no ground counts as reachable yet: not remembered for good, so it is tried again; Round 587: but not sooner than 2s later)
     if (skipped) return o;
     cityFixCache[fk] = [o.x, o.y]; o.cityClear = mark(); return o; };
+  globalThis.cityFixSpot = cityFixSpot; // (Round 631: for objects added in later files, the quest NPCs)
   // "beside the street" in the city means: on open ground joined to the streets, off the street itself, clear of every sprite
   const besideStreetBeforeCity = organicBesideStreet;
   organicBesideStreet = function (key, p) { if (genLive() && rooms[key] && genWorldCell(key) && cityGenPlan(key)) return walkable(key, p.x, p.y) && !cityItemOnStreet(key, p.x, p.y) && cityItemSpotClear(key, p.x, p.y, p) && (typeof organicReachableAt !== 'function' || organicReachableAt(key, p)); return besideStreetBeforeCity.apply(this, arguments); };
