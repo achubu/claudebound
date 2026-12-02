@@ -530,12 +530,15 @@ actions.append(add,rem,up,destroy);wrap.append(actions);$('poolCards').append(wr
 $('closeMenu').onclick=closeMenu}
 // Round 251: four rows (down, left, right, up), nine columns: standing, then an eight-frame walk.
 // Facing follows the way the hero actually moves (keys or a tap route).
-let heroFacing=0,heroWalkTime=0,heroWalkDist=0,heroLast=null,heroStill=0;/* Round 603: the original sheet again (9 columns: idle and an 8-step walk) */
+let heroFacing=0,heroWalkTime=0,heroWalkSteps=0,heroLast=null,heroStill=0;/* Round 603: the original sheet again (9 columns: idle and an 8-step walk) */
 /* Round 632 (owner: "is there a way to smooth out the main character walk by adjusting the timing?"): the steps follow the ground
    covered, not the clock. At 0.085s a step a cycle took 0.68s while he moved 119px (at 175px/s) and his feet only cover about 70px
    at this size: he skated. Now one step every HERO_STEP_PX he moves (a cycle of 72px, 0.41s at full speed), so his feet stay on
-   the ground at any speed (diagonals, sliding along a wall, tap routes); a short stop picks the stride up where it left off. */
-const HERO_STEP_PX=9,HERO_SPEED=175;
+   the ground at any speed (diagonals, sliding along a wall, tap routes); a short stop picks the stride up where it left off.
+   Round 633 (owner: "up and down seems too fast can that be a little slower"): walking up or down the screen takes longer steps,
+   HERO_STEP_PX_VERTICAL (13px, about 30% slower). Poses are counted as he goes (heroWalkSteps), so turning never jumps the stride. */
+const HERO_STEP_PX=9,HERO_STEP_PX_VERTICAL=13,HERO_SPEED=175;
+function heroStepPx(facing=heroFacing){return facing===0||facing===3?HERO_STEP_PX_VERTICAL:HERO_STEP_PX}
 function animateHero(dt,moved){
  const p=$('player');if(!p)return;
  const pos=state&&state.pos,last=heroLast;heroLast=pos?{x:pos.x,y:pos.y,room:state.room}:null;
@@ -543,10 +546,10 @@ function animateHero(dt,moved){
   if(!dx&&!dy&&last&&pos&&last.room===state.room){const mx=pos.x-last.x,my=pos.y-last.y;if(Math.abs(mx)>Math.abs(my))dx=Math.sign(mx);else dy=Math.sign(my)}
   if(dx||dy)heroFacing=dx&&(!dy||Math.abs(dx)>=Math.abs(dy))?(dx<0?1:2):(dy<0?3:0);heroWalkTime+=dt;heroStill=0;
   /* the ground covered this frame; across a door (a new room) or a jump, what his speed would cover */
-  const d=last&&pos&&last.room===state.room?Math.hypot(pos.x-last.x,pos.y-last.y):0;heroWalkDist+=d>0&&d<40?d:HERO_SPEED*dt}else if((heroStill+=dt)>.15)heroWalkTime=0;
+  const d=last&&pos&&last.room===state.room?Math.hypot(pos.x-last.x,pos.y-last.y):0;heroWalkSteps+=(d>0&&d<40?d:HERO_SPEED*dt)/heroStepPx()}else if((heroStill+=dt)>.15)heroWalkTime=0;
  const walking=moved||heroWalkTime>0;/* a tap route skips frames now and then: only a pause of 0.15s stops the gait */
  p.classList.toggle('walking',walking);
- const frame=walking?1+Math.floor(heroWalkDist/HERO_STEP_PX)%8:0;
+ const frame=walking?1+Math.floor(heroWalkSteps)%8:0;
  p.querySelector('.hero-sprite').style.backgroundPosition=(-frame*84)+'px '+(-heroFacing*84)+'px';
 }
 function loop(t){const dt=Math.min(.033,(t-last)/1000||0);last=t;const previous=state?{...state.pos,room:state.room}:null;move(dt);animateEnemy(dt);const moved=!!(previous&&state&&!state.battle&&$('menuOverlay').classList.contains('hidden')&&(previous.room!==state.room||Math.hypot(state.pos.x-previous.x,state.pos.y-previous.y)>.01));animateHero(dt,moved);requestAnimationFrame(loop)}
