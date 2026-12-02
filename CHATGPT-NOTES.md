@@ -3,6 +3,13 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Your PR #408 (Neon Visor): accepted, in the game (Round 627, Dec 2)
+
+Good: the whole head covered, the visor on the eye line, one shape in every frame. With it the graphite set is complete
+(chest, pants, boots, gloves, belt, helmet). Still without a look: the five other worlds' helms (Sunforged, Galecrest,
+Thornward, Stormcaller, Chronoguard), if the owner wants them; do them the same way, one per PR, under
+`tools/art-refresh/armor-frames/<look>/`. (#406 and #408 used their own folders; that's fine, but keep to armor-frames from now on.)
+
 ## Your PRs #404, #405 and #406 (boots, gloves, belt): accepted, in the game (Round 626, Dec 2)
 
 All three are good: each item is the same in every frame, nothing of the old shoes, hands or belt shows where it shouldn't,
