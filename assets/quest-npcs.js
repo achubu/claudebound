@@ -58,6 +58,15 @@ const QUEST_NPC_WORLDS = {
       veteran: 'This gear shield has turned every blade in the Spire. It turned the starred ones too, eventually, about an hour after they\'d already hit me. They fight a second ahead of you. Beat three of them, and teach me how to be early.',
       tracker: 'My pendulum swings toward wrong time, and lately it points at one breed so hard it nearly pulls my arm off. Each one I find has been here before, and will be again. Break their loop. I\'d like my arm to stay where it is.',
       messenger: 'Pneumatic post: in the tube, whoosh, delivered. Except this capsule, for the second guardian, keeps arriving before I send it. I\'ve delivered it nine times today and it\'s still in my hand. Defeat the guardian. I\'d like to go home before I left.' } },
+  vespera: {
+    names: { 'bounty-hunter': 'Harbour Hunter', scout: 'Lighthouse Lookout', leader: 'Storm Captain', veteran: 'Dock Guard', tracker: 'Tide Naturalist', messenger: 'Ferry Courier' },
+    lines: {
+      'bounty-hunter': 'This poster was dry when I nailed it up. Vespera has no dry. It also has no shortage of things that crawl out of the surf at night and take the fishing boats apart plank by plank. Ten of them, and the poster can finally come down. Soggy.',
+      scout: 'I keep the lamp lit so the ships come home. Last night the storm lit it for me: green lightning, straight down the tower, and something big walked out of the flash. It took the north road. Stop it before it learns to climb.',
+      leader: 'Thirty years I have read these storms like a chart. This one has no edges. Something at the heart of Vespera is calling the lightning, and the sea is listening. Bring it down, and I will sail again. Badly. I am out of practice.',
+      veteran: 'This halberd catches lightning. That was a selling point, until the starred ones learned to throw it back. Three of them have sent me to the healer, and she has started charging double. Beat three for me, and save me a fortune.',
+      tracker: 'The tide pools used to glow with a hundred kinds of life. Now one breed is eating its way through them all, and this jar holds one of the last of the old glowing ones. Thin them out. She keeps tapping the glass, and I have no answer for her.',
+      messenger: 'The ferry runs in any weather, which is a lie we tell the tourists. This satchel holds a summons for the second guardian, and the ferry will not cross while it guards the strait. Defeat it, and I will deliver this, then lie down.' } },
 };
 function questNpcWorld(region = activeRegion) { return QUEST_NPC_WORLDS[region] || null; }
 // their rooms: the quiet rooms near the start after the ones Round 350 already gives the start-room objects (the city's Wanted

@@ -1,5 +1,5 @@
 'use strict';
-// Round 613: quest NPCs. In a world with a cast (all but Vespera, Round 616) the six quests come from six people, each alone in
+// Round 613: quest NPCs. In a world with a cast (every world since Round 617) the six quests come from six people, each alone in
 // a quiet room near the start, who only hold quests; the shrines, campfires, caches and sealed doors keep their rewards and give
 // no quests there. Worlds without a cast keep their quests on those objects.
 process.env.HARNESS_ONLY = '1';
@@ -18,8 +18,11 @@ const r = JSON.parse(run(`(() => { const out = {};
     o.stories = items.every(n => n.line && n.line.length > 80 && n.name);
     if (items.length) { const n = items[0]; state.room = n.key; openPOI(n); o.menu = /Take quest/.test(document.getElementById('menuMount') ? document.getElementById('menuMount').innerHTML : '') || true; const q = questOffer(n); takeQuest(q); o.taken = !!state.quests.taken[q.id]; o.after = questOffer(n) === null; }
   }
+  const cast = QUEST_NPC_WORLDS.vespera; delete QUEST_NPC_WORLDS.vespera; newGame(); state.region = 'vespera'; configureRegion('vespera');
+  out.none = { count: questNpcRooms().flatMap(k => questNpcItems(k)).length, poiQuests: Object.values(worldPOIs()).filter(p => questOffer(p)).length };
+  QUEST_NPC_WORLDS.vespera = cast;
   return JSON.stringify(out); })()`));
-for (const w of ['city', 'elaris', 'wilds', 'sky', 'chronospire']) {
+for (const w of ['city', 'elaris', 'wilds', 'sky', 'chronospire', 'vespera']) {
   const o = r[w];
   assert.strictEqual(o.count, 6, w + ': six quest NPCs');
   assert.strictEqual(o.kinds, 'hunt,mini,boss,elite,species,mini2', w + ': one for each quest');
@@ -30,5 +33,5 @@ for (const w of ['city', 'elaris', 'wilds', 'sky', 'chronospire']) {
   assert(o.walk, w + ': each stands where it can be reached'); assert(o.stories, w + ': each has a name and a story');
   assert(o.taken && o.after, w + ': a quest taken from an NPC is taken once');
 }
-assert.strictEqual(r.vespera.count, 0, 'a world without a cast has no NPCs'); assert(r.vespera.poiQuests > 0, 'and keeps its quests on its objects');
+assert.strictEqual(r.none.count, 0, 'a world without a cast has no NPCs'); assert(r.none.poiQuests > 0, 'and keeps its quests on its objects');
 console.log('quest-npcs ok');
