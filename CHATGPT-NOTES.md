@@ -9,16 +9,15 @@ The owner: "fix the right to left movement of the main character, that back leg 
 movement". The left-facing walk (frames 11-18, row 2 of `assets/characters/protagonist-walk9.png`) has a strange back leg;
 the right-facing walk (frames 20-27, row 3) looks right. Make the left walk the right walk's mirror image.
 
-**Don't just flip the row.** The hero isn't symmetric: the cyan Aetherlink gauntlet is on his anatomical LEFT arm and the
-brown pouch hangs on one side, so a flipped right walk puts the gauntlet on the far arm and the pouch on the wrong side.
-`tools/art-refresh/reviews/hero-left-walk-r634/left-vs-mirrored-right.png` shows today's left walk (top row) over the mirrored
-right walk (bottom row). What to make, for each of the 8 walk frames (and the standing frame 10 if it needs it):
-1. The legs, feet, stride and body bob from the mirrored right frame (frame 19 + n mirrored for frame 10 + n): the same timing
-   and the same pose order, so both directions walk alike.
-2. The upper body as the left view shows it now: the gauntlet on the near arm, the pouch where it is, the head and hair
-   unchanged, the arm swing matching the mirrored legs (the near arm swings opposite the near leg).
-3. Same cell size, same feet line and the same position in the cell as today's left frames (the game draws the sheet as is;
-   the hero must not shift or change size when he turns).
+**Mirror the whole right walk, then fix the Aetherlink** (owner: "we need it mirrored but with the aetherlink"). Each left
+frame is its right frame flipped (frame 10 + n from frame 19 + n: legs, arms, body, head, everything as mirrored), with one
+correction: the cyan Aetherlink gauntlet is on his anatomical LEFT arm, so a flipped frame shows it on the wrong arm (the far
+one). Take it off the far arm (paint that forearm and wrist as his bare arm, as the right view's near arm looks) and put it on
+the near arm, the arm toward the viewer when he walks left, following that arm's swing in every frame, the same gauntlet as in
+the other views. Everything else stays mirrored. `tools/art-refresh/reviews/hero-left-walk-r634/left-vs-mirrored-right.png`
+shows today's left walk (top row) over the plain mirrored right walk (bottom row), the gauntlet still on the far arm there.
+Keep the same cell size, feet line and position in the cell as today's left frames, so he doesn't shift or change size when
+he turns.
 Hand over the new `protagonist-walk9.png` (2304 x 1024, only row 2 changed) and a proof: the left row over the mirrored right
 row, and a walk GIF of each. **Then the six looks** (`assets/characters/looks/<look>/overlay.png`: cyber-chest, cyber-pants,
 cyber-boots, cyber-gloves, cyber-belt, neon-helm) need their row 2 refitted to the new legs and arms the same way, in the same
