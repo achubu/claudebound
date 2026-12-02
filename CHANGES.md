@@ -3496,6 +3496,17 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 624: Elder Root's base picture; every card now has its own picture at every level
+
+- A check of all 98 cards at all four levels against the picture the game shows found one gap: Elder Root's level 0
+  borrowed level 1's picture. Canva drew a calmer version of its level 1 (same root and ruins, the glow almost out); the
+  owner downloaded it; it is `assets/cards/level0/elderRoot.webp`, and `refreshedCardArt.elderRoot` is `[0,1,2,3]`.
+  No missing files, placeholders, shared or copied pictures remain (Static's levels are one picture on purpose: it never
+  upgrades). `cards.js?v=` bumped; `tests/card-art.test.cjs` updated.
+- `assets/cards/art-refresh.md`'s status was from October and listed finished work as remaining; rewritten with the current
+  status and how to add a picture. The 21 stale "pending" entries in `tools/art-refresh/prompts.json`, whose pictures exist,
+  are marked complete.
+
 ## Round 623: Scorching Sands level 1 (Canva), the last of the four cards' pictures
 
 - The owner's Canva Scorching Sands level 1 is in (`assets/cards/level1/scorchingSands.webp`), so Scorching Sands, Skydive,
