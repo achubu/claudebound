@@ -3496,6 +3496,16 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 617: Vespera's quest NPCs (every world has its cast)
+
+- The owner's Vespera sheet (Gemini) is cut into `assets/characters/npcs/vespera/`: a harbour hunter, a lighthouse lookout, a
+  storm captain, a dock guard with a lightning halberd, a tide naturalist (her net's green mesh keys out; the rim reads as a
+  net) and a ferry courier, each with a half-funny, half-serious story (`QUEST_NPC_WORLDS.vespera`). Every world's quests now
+  come from NPCs. `tests/quest-npcs.test.cjs` covers all six worlds and checks the no-cast case by taking Vespera's cast away
+  for one check; `node tests/playtest-walk.cjs vespera` reaches every NPC on seeds 2 and 77.
+- Canva's image generator was tried on the same prompt (it now has a connector): the job took several minutes and its sheet
+  had smaller, darker, less detailed characters, so Gemini's was used.
+
 ## Round 616: quest NPCs in the Sky Isles and the Chronospire
 
 - The owner's Sky Isles sheet is cut into `assets/characters/npcs/sky/`: an isle marshal, a glider scout, a sky admiral, a deck
