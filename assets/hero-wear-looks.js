@@ -12,5 +12,14 @@ const HERO_WEAR_DATA = {
   ],
   "overlay": "assets/characters/looks/cyber-chest/overlay.png",
   "v": 1
+ },
+ "cyber-pants": {
+  "slot": "pants",
+  "items": [
+   "galeweavePants",
+   "mossweavePants"
+  ],
+  "overlay": "assets/characters/looks/cyber-pants/overlay.png",
+  "v": 1
  }
 };

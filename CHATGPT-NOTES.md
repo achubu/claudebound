@@ -3,6 +3,12 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Your PR #398 (cyber pants, redone): accepted, in the game (Round 621, Dec 2)
+
+Good redo: no khaki left, the knee plates stay on the knees, the belt and pouch kept in front, and your own bare/worn
+proofs. It is in the game as `cyber-pants`. Next, the same way: the boots, then the gloves, belt and helmet. (#395 and #393 can
+be closed; Claude can't merge or close your PRs.)
+
 ## Your PR #395 (cyber pants): not imported, please redo (Round 619, Dec 2)
 
 Reviewed frame by frame over the bare hero (`tools/art-refresh/reviews/cyber-pants-pr395/legs-<view>.webp`: top row bare,
