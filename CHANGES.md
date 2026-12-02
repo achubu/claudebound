@@ -3496,6 +3496,11 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 623: Scorching Sands level 1 (Canva), the last of the four cards' pictures
+
+- The owner's Canva Scorching Sands level 1 is in (`assets/cards/level1/scorchingSands.webp`), so Scorching Sands, Skydive,
+  Wind Wall and Stormbell Toll have all 16 of their pictures. `cards.js?v=` bumped; `tests/card-art.test.cjs` lists the stages.
+
 ## Round 622: the upgrade levels for Scorching Sands, Skydive, Wind Wall and Stormbell Toll (Canva)
 
 - Canva drew each card's levels 1-3 from its base picture (the base given as the reference, each level a stronger version of

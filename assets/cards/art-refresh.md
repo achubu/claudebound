@@ -23,7 +23,7 @@ compendium. Pending stages continue to reuse their completed base illustration.
 ## Round 620
 
 Scorching Sands, Skydive, Wind Wall and Stormbell Toll had only placeholder symbols; their base paintings (Canva) are in.
-Round 622: 11 of their 12 upgrade pictures are in; Scorching Sands level 1 is still to come (Canva job AaI3W-Hx2vvSsh_aA01cdg, media MAHcl2Rgfus, in the owner's Aethercede art folder).
+Rounds 622-623: all 12 of their upgrade pictures are in.
 
 ## Remaining work
 
