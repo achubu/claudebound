@@ -3496,6 +3496,14 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 622: the upgrade levels for Scorching Sands, Skydive, Wind Wall and Stormbell Toll (Canva)
+
+- Canva drew each card's levels 1-3 from its base picture (the base given as the reference, each level a stronger version of
+  the same scene); the owner downloaded them. Matched to card and level by Canva's job number in each file name. 11 of the 12
+  are in (512px WebP, `assets/cards/level<N>/<id>.webp`); Scorching Sands level 1 wasn't in the downloads, so that level shows
+  its base until it comes (`refreshedCardArt`: a missing stage shows the one below). `cards.js?v=` bumped;
+  `tests/card-art.test.cjs` lists the stages. All 11 are served; the compendium loads them as you scroll (lazy).
+
 ## Round 621: ChatGPT's redone cyber pants, the second worn look
 
 - ChatGPT's PR #398 replaces #395 (sent back in Round 619): a new graphite trouser design fitted to all 36 frames. Checked the
