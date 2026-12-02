@@ -212,26 +212,113 @@ validateImport = function (s) {
 };
 
 // --- The Gear screen ---
+// Round 629 (owner: "revamp the gear area so it looks more like how you equip gear in world of warcraft"): a character pane.
+// The hero stands in the middle (his worn looks layered on, turned with ⟲ ⟳), square item slots run down both sides, the
+// stats sit beside him and the bags below. Item names and borders take a quality colour from the world they come from; hovering
+// shows a tooltip (white stats, green "Equip:" rule, the world's two-piece set), and a bag item's tooltip is compared with what
+// is worn. Click a slot for a list of what fits it (or to take it off); click a bag item to wear it, or drag it onto its slot;
+// drag a worn piece onto the bags to take it off.
+const GEAR_SLOT_SIDES = { left: ['helmet', 'shirt'], right: ['gloves', 'belt', 'pants', 'boots'] };
+const GEAR_QUALITY = ['uncommon', 'rare', 'epic', 'legendary'];
+const GEAR_WORLD_TIER = { city: 0, elaris: 0, sky: 1, wilds: 1, vespera: 2, chronospire: 2 };
+const GEAR_BAG_SLOTS = 16;
+let gearFacing = 0; // 0 down, 1 left, 2 right, 3 up (the hero sheet's rows)
+function gearQuality(id) { const g = GEAR[id]; return GEAR_QUALITY[Math.min(3, (GEAR_WORLD_TIER[g.world] || 0) + (g.bossDrop ? 1 : 0))]; }
+function gearEsc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+// a WoW-style tooltip for one piece (compare: a heading above it, "Currently equipped")
+function gearTooltip(id, heading) {
+  const g = GEAR[id], rule = typeof GEAR_RULES === 'object' && GEAR_RULES[id], q = gearQuality(id);
+  const set = g.bossDrop ? '' : (() => { const pair = gearOf(g.world), have = pair.filter(ownsGear).length;
+    return '<div class="wt-set">' + gearEsc(WORLD_NAMES[g.world]) + ' set (' + have + '/' + pair.length + ')</div>'
+      + pair.map(p => '<div class="wt-set-piece' + (ownsGear(p) ? ' have' : '') + '">' + gearEsc(GEAR[p].name) + '</div>').join('')
+      + '<div class="wt-set-bonus' + (have === pair.length ? ' on' : '') + '">(' + pair.length + ') Set: opens ' + gearEsc(WORLD_NAMES[g.world]) + '\'s final boss room.</div>'; })();
+  return (heading ? '<div class="wt-head">' + heading + '</div>' : '')
+    + '<div class="wt-name q-' + q + '">' + gearEsc(g.name) + '</div>'
+    + '<div class="wt-bind">Binds when picked up</div>'
+    + '<div class="wt-row"><span>' + GEAR_SLOT_NAMES[g.slot] + '</span><span>' + q[0].toUpperCase() + q.slice(1) + '</span></div>'
+    + '<div class="wt-stat">' + gearEsc(GEAR_STATS[g.stat](g.value)) + '</div>'
+    + (rule ? '<div class="wt-equip">Equip: ' + gearEsc(rule.icon + ' ' + rule.name + ': ' + rule.desc) + '</div>' : '')
+    + set
+    + '<div class="wt-from">' + (g.bossDrop ? 'Won from ' + gearEsc(WORLD_NAMES[g.world]) + '\'s final boss' : 'Guarded by a mini-boss of ' + gearEsc(WORLD_NAMES[g.world])) + '</div>';
+}
+// the hero as he looks: his sheet with every worn look layered on, one frame of the row he faces
+function gearModel() {
+  const base = typeof HERO_BASE_SHEET === 'string' ? HERO_BASE_SHEET : 'assets/characters/protagonist-walk9.png';
+  const looks = typeof heroWearLooks === 'function' ? heroWearLooks() : [];
+  const layers = [base].concat(looks.map(l => HERO_WEAR_LOOKS[l].overlay + '?v=' + (typeof HERO_WEAR_VERSION !== 'undefined' ? HERO_WEAR_VERSION : 1) + '.' + (HERO_WEAR_LOOKS[l].v || 1)));
+  return layers.map(src => '<div class="wow-layer" style="background-image:url(\'' + gearEsc(src) + '\');background-position:0 ' + (gearFacing * 100 / 3) + '%"></div>').join('');
+}
+function gearSlotButton(slot) {
+  const id = state.gear[slot];
+  return '<button type="button" class="wow-slot' + (id ? ' q-' + gearQuality(id) : ' empty') + '" data-gear-slot="' + slot + '"' + (id ? ' data-gear-item="' + id + '" draggable="true"' : '')
+    + ' aria-label="' + GEAR_SLOT_NAMES[slot] + ': ' + (id ? gearEsc(GEAR[id].name) : 'empty') + '">'
+    + (id ? '<img src="' + gearArtPath(id) + '" alt="">' : '<span class="wow-slot-icon">' + GEAR_SLOT_ICONS[slot] + '</span>')
+    + '<span class="wow-slot-label">' + (id ? '<b class="q-' + gearQuality(id) + '">' + gearEsc(GEAR[id].name) + '</b>' : '<i>' + GEAR_SLOT_NAMES[slot] + '</i>') + '</span></button>';
+}
 function showGear() {
   if (!state) return;
   ensureGear();
-  const slots = GEAR_SLOTS.map(slot => {
-    const id = state.gear[slot], options = Object.keys(GEAR).filter(g => GEAR[g].slot === slot && ownsGear(g));
-    return '<section class="panel gear-slot"><h3>' + GEAR_SLOT_ICONS[slot] + ' ' + GEAR_SLOT_NAMES[slot] + '</h3>'
-      + (id ? '<img class="gear-art" src="' + gearArtPath(id) + '" alt=""><b>' + GEAR[id].name + '</b><p>' + gearText(id) + '</p>' : '<div class="gear-empty">' + GEAR_SLOT_ICONS[slot] + '</div><p>Nothing worn</p>')
-      + '<label>Wear<select aria-label="Gear for ' + GEAR_SLOT_NAMES[slot] + '" data-gear-slot="' + slot + '"><option value="">Nothing</option>'
-      + options.map(g => '<option value="' + g + '"' + (g === id ? ' selected' : '') + '>' + GEAR[g].name + '</option>').join('') + '</select></label></section>';
-  }).join('');
+  const side = s => '<div class="wow-col wow-' + s + '">' + GEAR_SLOT_SIDES[s].map(gearSlotButton).join('') + '</div>';
+  const owned = Object.keys(GEAR).filter(ownsGear), worn = wornGear(), bag = owned.filter(g => !worn.includes(g));
+  const stat = (label, n, text) => '<div class="wow-stat' + (n ? '' : ' none') + '"><span>' + label + '</span><b>' + text + '</b></div>';
+  const stats = '<aside class="wow-stats"><h3>Attributes</h3>'
+    + stat('Health', 1, state.hp + ' / ' + state.maxHp) + stat('Gear health', gearStat('health'), '+' + gearStat('health'))
+    + '<h3>Offense</h3>' + stat('Attack damage', gearStat('attack'), '+' + gearStat('attack')) + stat('Elemental damage', gearStat('elemental'), '+' + gearStat('elemental')) + stat('Pierce', gearStat('pierce'), gearStat('pierce'))
+    + '<h3>Defense</h3>' + stat('Armor', gearStat('armor'), '+' + gearStat('armor')) + stat('Free cleanses', gearStat('cleanse'), gearStat('cleanse') + ' / fight') + '</aside>';
   // Round 199: only gear you have found is listed.
-  const collection = Object.keys(GEAR).filter(ownsGear).map(g => {
-    const worn = wornGear().includes(g);
-    return '<article class="gear-item"><img class="gear-art" src="' + gearArtPath(g) + '" alt="">'
-      + '<div><b>' + GEAR[g].name + '</b><p>' + gearText(g) + '</p>'
-      + '<small>' + WORLD_NAMES[GEAR[g].world] + ' · ' + GEAR_SLOT_NAMES[GEAR[g].slot] + (worn ? ' · Worn' : ' · In your pack') + '</small></div></article>';
-  }).join('') || '<p class="muted">No gear found yet. Each mini-boss guards a piece.</p>';
-  const totals = Object.keys(GEAR_STATS).map(s => gearStat(s) ? GEAR_STATS[s](gearStat(s)) : '').filter(Boolean).join(' · ') || 'No boosts yet';
-  openMenu('<div class="eyebrow">EQUIPMENT · GEAR</div><h1>Gear</h1><p>Each world has two gear pieces, one with each mini-boss. Holding both opens that world\'s final boss room. Wear one piece per slot.</p><p class="notice">Worn: ' + totals + '</p><div class="gear-slots">' + slots + '</div><h2>Gear collection</h2><div class="gear-collection">' + collection + '</div><p><button id="gearClose" class="primary">Close</button></p>');
-  document.querySelectorAll('[data-gear-slot]').forEach(s => s.onchange = () => { equipGear(s.dataset.gearSlot, s.value); showGear(); });
+  const cells = bag.map(g => '<button type="button" class="wow-bag-item q-' + gearQuality(g) + '" data-gear-item="' + g + '" draggable="true" aria-label="Wear ' + gearEsc(GEAR[g].name) + '"><img src="' + gearArtPath(g) + '" alt=""></button>');
+  while (cells.length < GEAR_BAG_SLOTS) cells.push('<span class="wow-bag-cell"></span>');
+  const bagNote = owned.length ? (bag.length ? 'Click a piece to wear it, or drag it onto its slot.' : 'Everything you have found is worn.') : 'No gear found yet. Each mini-boss guards a piece.';
+  openMenu('<div class="eyebrow">EQUIPMENT · GEAR</div><h1>Gear</h1>'
+    + '<div class="wow-sheet"><div class="wow-paper">' + side('left')
+    + '<div class="wow-model"><div class="wow-hero" role="img" aria-label="Your hero as he is dressed">' + gearModel() + '</div>'
+    + '<div class="wow-turn"><button type="button" data-gear-turn="1" aria-label="Turn left">⟲</button><button type="button" data-gear-turn="-1" aria-label="Turn right">⟳</button></div>'
+    + '<div class="wow-level">Level ' + (state.playerLevel || 1) + ' · ' + worn.length + ' / ' + GEAR_SLOTS.length + ' worn</div></div>'
+    + side('right') + '</div>' + stats + '</div>'
+    + '<p class="wow-hint">Each world has two pieces, one with each mini-boss; holding both opens its final boss room. Click a slot to choose what to wear.</p>'
+    + '<h2>Gear collection</h2><div class="wow-bags" id="gearBags">' + cells.join('') + '</div><p class="wow-bag-note">' + bagNote + '</p>'
+    + '<div id="gearTip" class="wow-tip" hidden></div><div id="gearFlyout" class="wow-flyout" hidden></div>'
+    + '<p><button id="gearClose" class="primary">Close</button></p>');
+  gearWire();
+}
+function gearWire() {
+  const tip = $('gearTip'), fly = $('gearFlyout'); if (!tip || !document.querySelectorAll) return;
+  const hideTip = () => { tip.hidden = true; };
+  const place = (box, el) => { const r = el.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight, vw = innerWidth, vh = innerHeight;
+    let x = r.right + 8; if (x + w > vw - 8) x = Math.max(8, r.left - w - 8); let y = Math.min(Math.max(8, r.top), vh - h - 8);
+    box.style.left = x + 'px'; box.style.top = Math.max(8, y) + 'px'; };
+  const showTip = el => { const id = el.dataset.gearItem; if (!id || !GEAR[id]) return;
+    const inBag = el.classList.contains('wow-bag-item'), cur = inBag && state.gear[GEAR[id].slot];
+    tip.innerHTML = '<div class="wt-box">' + gearTooltip(id) + (inBag ? '<div class="wt-hint">Click to wear</div>' : '') + '</div>' + (cur ? '<div class="wt-box wt-compare">' + gearTooltip(cur, 'Currently equipped') + '</div>' : '');
+    tip.hidden = false; place(tip, el); };
+  const equip = (slot, id) => { equipGear(slot, id); fly.hidden = true; hideTip(); showGear(); };
+  document.querySelectorAll('#menuModal [data-gear-item]').forEach(el => {
+    el.onmouseenter = el.onfocus = () => showTip(el); el.onmouseleave = el.onblur = hideTip;
+    el.ondragstart = e => { hideTip(); e.dataTransfer.setData('text/plain', el.dataset.gearItem); e.dataTransfer.effectAllowed = 'move'; };
+  });
+  document.querySelectorAll('#menuModal .wow-bag-item').forEach(el => { el.onclick = () => { const id = el.dataset.gearItem; equip(GEAR[id].slot, id); }; });
+  document.querySelectorAll('#menuModal [data-gear-slot]').forEach(el => {
+    const slot = el.dataset.gearSlot;
+    el.onclick = () => { hideTip(); if (!fly.hidden && fly.dataset.slot === slot) { fly.hidden = true; return; }
+      const id = state.gear[slot], opts = Object.keys(GEAR).filter(g => GEAR[g].slot === slot && ownsGear(g) && g !== id);
+      fly.dataset.slot = slot;
+      fly.innerHTML = '<div class="wf-title">' + GEAR_SLOT_ICONS[slot] + ' ' + GEAR_SLOT_NAMES[slot] + '</div>'
+        + (opts.map(g => '<button type="button" class="wf-item" data-gear-pick="' + g + '"><img src="' + gearArtPath(g) + '" alt=""><span><b class="q-' + gearQuality(g) + '">' + gearEsc(GEAR[g].name) + '</b><small>' + gearEsc(GEAR_STATS[GEAR[g].stat](GEAR[g].value)) + '</small></span></button>').join('')
+          || '<p class="wf-none">Nothing else found for this slot.</p>')
+        + (id ? '<button type="button" class="wf-remove" data-gear-pick="">Take off ' + gearEsc(GEAR[id].name) + '</button>' : '');
+      fly.hidden = false; place(fly, el);
+      fly.querySelectorAll('[data-gear-pick]').forEach(b => { b.onclick = () => equip(slot, b.dataset.gearPick); }); };
+    el.ondragover = e => { const id = e.dataTransfer && [...e.dataTransfer.types].includes('text/plain') ? 1 : 0; if (id) { e.preventDefault(); el.classList.add('drop'); } };
+    el.ondragleave = () => el.classList.remove('drop');
+    el.ondrop = e => { e.preventDefault(); el.classList.remove('drop'); const id = e.dataTransfer.getData('text/plain'); if (GEAR[id] && GEAR[id].slot === slot) equip(slot, id); else toast('That piece goes in the ' + (GEAR[id] ? GEAR_SLOT_NAMES[GEAR[id].slot] : '') + ' slot.'); };
+  });
+  const bags = $('gearBags'); if (bags) { bags.ondragover = e => e.preventDefault();
+    bags.ondrop = e => { e.preventDefault(); const id = e.dataTransfer.getData('text/plain'); if (GEAR[id] && state.gear[GEAR[id].slot] === id) equip(GEAR[id].slot, ''); }; }
+  document.querySelectorAll('#menuModal [data-gear-turn]').forEach(b => { b.onclick = () => {
+    const order = [0, 1, 3, 2]; gearFacing = order[(order.indexOf(gearFacing) + Number(b.dataset.gearTurn) + 4) % 4];
+    const hero = document.querySelector('#menuModal .wow-hero'); if (hero) hero.innerHTML = gearModel(); }; });
+  const modal = $('menuModal'); if (modal) { modal.onscroll = () => { hideTip(); fly.hidden = true; };
+    modal.onclick = e => { if (!fly.hidden && !e.target.closest('.wow-flyout,[data-gear-slot]')) fly.hidden = true; }; }
   const close = $('gearClose'); if (close) close.onclick = closeMenu;
 }
 if (typeof document !== 'undefined' && document.createElement) {
@@ -239,9 +326,40 @@ if (typeof document !== 'undefined' && document.createElement) {
   const device = nav && nav.querySelectorAll ? [...nav.querySelectorAll('button')].find(x => x.textContent === 'Aetherlink') : null;
   if (device && device.before) device.before(btn); else if (nav && nav.append) nav.append(btn);
   const style = document.createElement('style');
-  style.textContent = '.gear-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.gear-slot{text-align:center}.gear-slot select{width:100%;margin-top:4px}'
-    + '.gear-art{width:72px;height:72px;object-fit:contain;display:block;margin:4px auto;image-rendering:auto}.gear-empty{width:72px;height:72px;margin:4px auto;display:grid;place-items:center;border:1px dashed #5b8fa0;border-radius:12px;font-size:28px;opacity:.6}'
-    + '.gear-collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}.gear-item{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid #2e5566;border-radius:10px;background:#0b1a26}.gear-item .gear-art,.gear-item .gear-empty{width:48px;height:48px;margin:0;flex:0 0 auto}.gear-item p{margin:2px 0}'
+  style.textContent =
+    // (Round 629: the WoW-style character pane; quality colours as WoW's: uncommon green, rare blue, epic purple, legendary orange)
+    '.q-uncommon{color:#1eff00}.q-rare{color:#2f8fff}.q-epic{color:#b65cff}.q-legendary{color:#ff8000}'
+    + '.wow-sheet{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:12px;align-items:start}'
+    + '.wow-paper{display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);gap:10px;padding:14px;border:2px solid #6b5a33;border-radius:8px;background:radial-gradient(ellipse at 50% 45%,#2b2a2e 0,#141318 70%);box-shadow:inset 0 0 0 1px #000,inset 0 0 40px #000c}'
+    + '.wow-col{display:flex;flex-direction:column;gap:8px}.wow-right{align-items:stretch}'
+    + '.wow-slot{display:flex;align-items:center;gap:8px;min-height:58px;padding:4px;margin:0;background:transparent;border:0;color:#ddd;text-align:left;cursor:pointer;font:600 12px/1.2 system-ui}'
+    + '.wow-right .wow-slot{flex-direction:row-reverse;text-align:right}'
+    + '.wow-slot:hover,.wow-slot:focus,.wow-slot:active{background:linear-gradient(90deg,#ffd86b14,transparent)!important;border:0!important;box-shadow:none!important;transform:none!important}.wow-right .wow-slot:hover,.wow-right .wow-slot:focus{background:linear-gradient(270deg,#ffd86b14,transparent)!important}'
+    + '.wow-slot img,.wow-slot-icon{width:50px;height:50px;flex:0 0 50px;border-radius:5px;background:#0c0b10;border:2px solid #555;box-shadow:inset 0 0 8px #000,0 0 0 1px #000;object-fit:contain}'
+    + '.wow-slot-icon{display:grid;place-items:center;font-size:22px;opacity:.35;filter:grayscale(1)}'
+    + '.wow-slot.q-uncommon img{border-color:#1eff00}.wow-slot.q-rare img{border-color:#2f8fff}.wow-slot.q-epic img{border-color:#b65cff}.wow-slot.q-legendary img{border-color:#ff8000}'
+    + '.wow-slot:hover img,.wow-slot:hover .wow-slot-icon,.wow-slot:focus-visible img,.wow-slot.drop img,.wow-slot.drop .wow-slot-icon{box-shadow:0 0 10px #ffd86b,inset 0 0 8px #000;outline:none}'
+    + '.wow-slot-label{min-width:0;overflow:hidden}.wow-slot-label b{display:block;font-size:12px}.wow-slot-label i{color:#8c8577;font-style:normal}'
+    + '.wow-model{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}'
+    + '.wow-hero{position:relative;width:180px;height:180px}.wow-layer{position:absolute;inset:0;background-size:900% 400%;background-repeat:no-repeat;image-rendering:auto}'
+    + '.wow-turn{display:flex;gap:8px}.wow-turn button{width:34px;height:30px;padding:0;margin:0;font-size:16px;background:#2a2418;border:1px solid #8a7340;color:#f0d78c;border-radius:4px}'
+    + '.wow-level{font:600 12px system-ui;color:#f0d78c}'
+    + '.wow-stats{padding:10px 12px;border:2px solid #6b5a33;border-radius:8px;background:#141318;font:12px system-ui}.wow-stats h3{margin:8px 0 4px;font:700 12px system-ui;color:#f0d78c;border-bottom:1px solid #3d3522;padding-bottom:3px}.wow-stats h3:first-child{margin-top:0}'
+    + '.wow-stat{display:flex;justify-content:space-between;gap:8px;padding:2px 0;color:#e8e8e8}.wow-stat b{color:#1eff00}.wow-stat.none b{color:#777}.wow-stat:first-of-type b{color:#fff}'
+    + '.wow-hint,.wow-bag-note{font-size:12px;color:#b9b2a0;margin:8px 0}'
+    + '.wow-bags{display:grid;grid-template-columns:repeat(8,48px);gap:5px;padding:10px;width:max-content;max-width:100%;border:2px solid #6b5a33;border-radius:8px;background:#141318}'
+    + '.wow-bag-cell,.wow-bag-item{width:48px;height:48px;border-radius:5px;background:#0c0b10;border:2px solid #2c2a30;box-shadow:inset 0 0 8px #000;padding:0;margin:0}'
+    + '.wow-bag-item{cursor:pointer}.wow-bag-item img{width:100%;height:100%;object-fit:contain}.wow-bag-item.q-uncommon{border-color:#1eff00}.wow-bag-item.q-rare{border-color:#2f8fff}.wow-bag-item.q-epic{border-color:#b65cff}.wow-bag-item.q-legendary{border-color:#ff8000}.wow-bag-item:hover{box-shadow:0 0 10px #ffd86b}'
+    + '.wow-tip{position:fixed;z-index:200;display:flex;gap:6px;align-items:flex-start;pointer-events:none}.wow-tip[hidden]{display:none}'
+    + '.wt-box{width:250px;padding:8px 10px;background:#070b18f2;border:1px solid #8c8c8c;border-radius:4px;box-shadow:0 4px 18px #000;font:12px/1.35 system-ui;color:#fff}'
+    + '.wt-head{color:#9d9d9d;margin-bottom:3px}.wt-name{font:700 14px system-ui}.wt-bind,.wt-row{color:#fff}.wt-row{display:flex;justify-content:space-between}.wt-stat{color:#fff;margin-top:2px}'
+    + '.wt-equip{color:#1eff00;margin-top:4px}.wt-set{color:#ffd100;margin-top:6px}.wt-set-piece{color:#9d9d9d;padding-left:10px}.wt-set-piece.have{color:#ffff98}.wt-set-bonus{color:#9d9d9d;margin-top:3px}.wt-set-bonus.on{color:#1eff00}'
+    + '.wt-from{color:#ffd100;margin-top:6px;font-style:italic}.wt-hint{color:#1eff00;margin-top:6px;font-size:11px}'
+    + '.wow-flyout{position:fixed;z-index:190;width:240px;padding:6px;background:#100f14f5;border:2px solid #8a7340;border-radius:6px;box-shadow:0 6px 24px #000}.wow-flyout[hidden]{display:none}'
+    + '.wf-title{font:700 12px system-ui;color:#f0d78c;padding:2px 4px 6px}.wf-item{display:flex;gap:8px;align-items:center;width:100%;margin:0 0 4px;padding:4px;background:#1b1a20;border:1px solid #333;border-radius:4px;text-align:left;color:#ddd}'
+    + '.wf-item:hover{border-color:#ffd86b}.wf-item img{width:36px;height:36px;object-fit:contain;border:1px solid #555;border-radius:3px;background:#0c0b10}.wf-item span{display:flex;flex-direction:column;font:12px system-ui}.wf-item small{color:#ccc}'
+    + '.wf-remove{width:100%;margin:2px 0 0;padding:5px;font-size:12px;background:#2a1414;border:1px solid #7a3a3a;color:#ffb0a0;border-radius:4px}.wf-none{margin:4px;font-size:12px;color:#9d9d9d}'
+    + '@media(max-width:760px){.wow-sheet{grid-template-columns:1fr}.wow-paper{grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);padding:8px;gap:4px}.wow-hero{width:120px;height:120px}.wow-slot-label{display:none}.wow-slot{justify-content:center;min-height:52px}.wow-bags{grid-template-columns:repeat(6,44px)}.wow-bag-cell,.wow-bag-item{width:44px;height:44px}}'
     + '#world .relic.gear-relic{width:36px!important;height:36px!important;padding:0;background:#0b1a26cc;display:grid;place-items:center}#world .relic.gear-relic img{width:30px;height:30px;object-fit:contain}'
     + '.gear-cleanse{margin:6px 0;border-color:#9fe0a0!important;color:#dcffcf!important}';
   document.head.append(style);

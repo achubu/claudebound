@@ -3496,6 +3496,23 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 629: a World of Warcraft-style Gear screen (owner: "revamp the gear area so it looks more like how you equip gear in world of warcraft")
+
+- `showGear` (`assets/gear.js`) is now a character pane: the hero in the middle, drawn as he looks (his sheet with every worn look
+  layered on) and turned with ⟲ ⟳; square item slots down both sides (Helm and Shirt left; Gloves, Belt, Pants and Boots right);
+  an Attributes / Offense / Defense panel beside him; the bags below (16 squares, only what is found and not worn).
+- Quality colours as WoW's, from the world a piece comes from (Neon Aftermath and Solaris uncommon green, the Sky Isles and Elaris
+  rare blue, Vespera and the Chronospire epic purple; a final boss's helm one step up, the Chronoguard Helm legendary orange),
+  on names and icon borders (`gearQuality`).
+- Hovering a piece shows a WoW tooltip (`gearTooltip`): its name in its colour, slot and quality, its boost, its rule as a
+  green "Equip:" line, its world's two-piece set with the pieces you hold and the set bonus (opening the final boss room), and
+  where it comes from. A bag piece's tooltip is shown beside the worn piece's ("Currently equipped").
+- Click a slot for a list of what fits it (or to take it off); click a bag piece to wear it; drag a bag piece onto its slot, or a
+  worn piece onto the bags to take it off. On a phone the slots drop their names and the stats move below.
+- The Aetherlink Gauntlet stays below as before. `tests/gear-sheet.test.cjs`; gear, ui-clarity, gear-rules, hero-wear and
+  helmets pass; driven in the browser (flyout, turning, drag on and off; desktop and phone, no errors); the city playtest opens
+  every menu with no errors.
+
 ## Round 628: ChatGPT's creature walks: the Riot Sentinel's fourth step and the Ember Jackal's twelve-step walk
 
 - PR #410: the Riot Sentinel's walk repeated its second pose in frame 4. ChatGPT drew the passing step from the original
