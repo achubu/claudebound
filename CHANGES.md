@@ -3496,6 +3496,24 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 631: no street furniture drawn into a parked car; quest NPCs placed by the object rule (owner: "can we have a rule adjusted to make sure this kind of object overlap doesnt occur")
+
+- The owner's example: a vending machine on the sidewalk drawn into a parked armoured car. Street furniture kept from cars only
+  by the distance between their feet (40 x 30px), but a picture rises far above its foot (a lamp 80px). The new rule compares
+  pictures: no lamp, traffic light, sign or piece of clutter comes within `CITY_SPRITE_GAP` (4px) of a parked car's picture, in
+  this room or the next (a post near a seam reaches over it). Clutter that would touch a car swaps for the biggest piece that
+  clears it (and the buildings), else is left out; a post that would is left out (`assets/chrono-gen.js`, `cityStreetFurniture`).
+- The boxes are measured from the art: `CITY_CAR_BOX` covers the tallest car picture (35px above its foot, 24 below; the old
+  box allowed 20 either way) and `CITY_FURNITURE_ASPECT` holds each furniture picture's width over height (the old boxes allowed
+  0.4 for posts and 1.2 for clutter; a lamp is 0.57, the widest clutter 1.64). `citySpriteBoxes`, the rule that keeps
+  interactable objects clear of sprites, uses the same boxes now.
+- The owner's second example was the city Courier, whose pink parcel is part of his own picture. But quest NPCs were the one kind
+  of object not placed by the shared rule (`cityFixSpot`, now also `globalThis.cityFixSpot`); their spots now go through it, with
+  their size in `CITY_ITEM_PX` (`npc`: 68, the gold mark included), and a spot is only kept once checked.
+- `tests/sprite-overlap.test.cjs`: every generated world on seeds 77 and 2, no furniture picture touching a car's and every
+  quest NPC clear (run against the old code, seed 77's city had lamps drawn into cars in several rooms). city-furniture,
+  city-layout, quest-npcs, item-placement and city-buildings pass; playtest-walk city and vespera (seed 2) clean.
+
 ## Round 630: an Aetherlink crystal in every world's vault (owner: "add 1 to the world vaults")
 
 - Aetherlink crystals came only from elites (6.4% each; about 77 elite patrols in the whole game, so about five crystals a
