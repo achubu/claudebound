@@ -3496,6 +3496,16 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 632: the hero's steps follow the ground he covers (owner: "is there a way to smooth out the main character walk by adjusting the timing?")
+
+- The walk stepped on the clock (0.085s a pose): a cycle took 0.68s while he moved 119px at 175px/s, but his feet cover about
+  70px a cycle at the size he's drawn (the side view's feet at most 47px apart, less a foot's length, twice), so he skated.
+  `animateHero` (`index.html`) now advances a pose every `HERO_STEP_PX` (9px) of ground covered (`heroWalkDist`): a cycle of
+  72px, 0.41s at full speed, and slower when he is (diagonals, sliding along a wall, a tap route), so his feet stay put. Across a
+  door or a jump it counts what his speed would cover. A short stop keeps the stride where it was, so he picks it up again
+  instead of starting over. (The front and back views can't match the ground exactly: their feet move toward the viewer.)
+- `tests/hero-walk.test.cjs` moves him one step's length per call; hero-walk, hero-wear, hero-wear-renderer and helmets pass.
+
 ## Round 631: no street furniture drawn into a parked car; quest NPCs placed by the object rule (owner: "can we have a rule adjusted to make sure this kind of object overlap doesnt occur")
 
 - The owner's example: a vending machine on the sidewalk drawn into a parked armoured car. Street furniture kept from cars only
