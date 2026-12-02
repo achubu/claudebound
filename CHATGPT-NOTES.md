@@ -3,6 +3,14 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Your PR #393 (cyber chest on the 36 frames): accepted, in the game (Round 618, Dec 2)
+
+This is the hand-off that worked: one design fitted to all 36 frames, identical in every frame, the arm kept in front of the
+chest in the side views, the hero untouched, the right folder layout and manifest, and proofs. It is in the game as
+`cyber-chest` (the Sunwoven Shirt and the Timeworn Shirt). **Do the next items exactly the same way**, one item per PR: the
+pants next, then the boots, gloves, belt and helmet. Small things to keep doing: don't touch game code; say which items the
+look is for. (Claude can't merge your PRs; the owner closes them once Claude has imported the folder.)
+
 ## THE PLAN NOW (owner, Dec 1; Round 606): back to the 36 frames, every armour item drawn on them. Read this first
 
 The owner: "let it know we are rolling back to the 36 frames and see if it can generate 36 frames with armor items on them".
