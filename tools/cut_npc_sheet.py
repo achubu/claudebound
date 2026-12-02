@@ -4,8 +4,9 @@
   python3 tools/cut_npc_sheet.py sheet.jpeg <world> name1,name2,...,name6
 
 Cells are read left to right, top to bottom. Thin grid lines Gemini draws between cells are ignored (each cell is cut on its
-own, a few px inside its edges); in a cell, every piece of the character is kept (a hovering drone, a falcon) and specks are
-dropped. Green shut inside a character (between an arm and the body) is see-through. Saved as
+own, a few px inside its edges); labels Gemini writes over a character (despite the prompt) are skipped with TOP=<px>, the
+band at the top of each cell left out; in a cell, every piece of the character is kept (a hovering drone, a falcon) and specks are
+dropped (pieces under SHARE of the largest, 0.01 by default: lower it to keep small floating parts). Green shut inside a character (between an arm and the body) is see-through. Saved as
 assets/characters/npcs/<world>/<name>.webp, 300px tall at most, bottom-centred on the feet.
 """
 import os, sys
@@ -24,10 +25,10 @@ else:
     r2, g2, b2 = r, np.where(alpha < .99, np.minimum(g, np.maximum(r, b) + 12), g), b
 H, W = alpha.shape; out = os.path.join(ROOT, 'assets/characters/npcs', world); os.makedirs(out, exist_ok=True)
 for i, name in enumerate(names):
-    row, col = divmod(i, 3); y0, y1, x0, x1 = row * H // 2 + 12, (row + 1) * H // 2 - 12, col * W // 3 + 12, (col + 1) * W // 3 - 12
+    row, col = divmod(i, 3); top = int(os.environ.get('TOP', 0)); y0, y1, x0, x1 = row * H // 2 + 12 + top, (row + 1) * H // 2 - 12, col * W // 3 + 12, (col + 1) * W // 3 - 12
     al = alpha[y0:y1, x0:x1].copy(); solid = al > .5
     lab, n = ndimage.label(ndimage.binary_closing(solid, iterations=2)); sizes = ndimage.sum(np.ones_like(al), lab, range(1, n + 1))
-    keep = np.isin(lab, [j + 1 for j, s in enumerate(sizes) if s >= max(300, sizes.max() * .01)])
+    keep = np.isin(lab, [j + 1 for j, s in enumerate(sizes) if s >= max(300, sizes.max() * float(os.environ.get('SHARE', .01)))])
     al = np.where(ndimage.binary_dilation(keep, iterations=1), al, 0)
     ys, xs = np.nonzero(al > .05); t, bt, l, rt = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
     rgba = np.dstack([r2[y0:y1, x0:x1], g2[y0:y1, x0:x1], b2[y0:y1, x0:x1], al * 255]).clip(0, 255).astype(np.uint8)[t:bt, l:rt]

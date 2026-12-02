@@ -3496,6 +3496,18 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 616: quest NPCs in the Sky Isles and the Chronospire
+
+- The owner's Sky Isles sheet is cut into `assets/characters/npcs/sky/`: an isle marshal, a glider scout, a sky admiral, a deck
+  veteran, a cloud tracker with her jar and a courier on hover boots. Gemini wrote a name label above each character, so the
+  cutter now leaves out a band at the top of each cell (`TOP=95`).
+- The Chronospire sheet is cut into `assets/characters/npcs/chronospire/`: a clockwork marshal, a gear apprentice with a wind-up
+  bird, a chronomancer, a brass guard, a pendulum engineer and a pneumatic-post runner. The chronomancer's floating clock hands
+  are small separate pieces, which the cutter used to drop as specks; `SHARE=.002` keeps them (the default stays 0.01).
+- Each has a half-funny, half-serious story (`QUEST_NPC_WORLDS.sky`, `.chronospire`). Only Vespera is left without a cast, so its
+  quests stay on its objects. `tests/quest-npcs.test.cjs` covers five worlds (Vespera is the no-cast case);
+  `node tests/playtest-walk.cjs sky|chronospire` reaches every NPC on seeds 2 and 77.
+
 ## Round 615: Elaris's quest NPCs
 
 - The owner's Elaris sheet (on magenta) is cut into `assets/characters/npcs/wilds/` (`KEY=magenta tools/cut_npc_sheet.py`): a
