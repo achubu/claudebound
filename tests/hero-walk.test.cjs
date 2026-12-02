@@ -23,10 +23,11 @@ server.listen(0, async () => {
     assert(size === '756px 336px', 'the sheet has 9 columns and 4 rows (' + size + ')');
     // (Round 602) each direction's poses, driven through animateHero with a fixed step: what plays doesn't depend on the random
     // world (a pop-up or the room's edge could pause the real walk); the real keyboard walk and a tap route are checked below.
-    // (Round 632: the steps follow the ground covered, so each call moves him one step's length, HERO_STEP_PX)
+    // (Round 632: the steps follow the ground covered, so each call moves him one step's length, HERO_STEP_PX; Round 633: longer
+    // steps up and down the screen, HERO_STEP_PX_VERTICAL)
     const cycle = key => page.evaluate(key => { for (const k of Object.keys(keys)) keys[k] = false; keys[key] = true; const seen = [];
       const [sx, sy] = { ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1] }[key]; state.pos = { x: 400, y: 250 }; animateHero(.001, false);
-      for (let i = 0; i < 16; i++) { state.pos = { x: state.pos.x + sx * HERO_STEP_PX, y: state.pos.y + sy * HERO_STEP_PX }; animateHero(.05, true); seen.push(document.querySelector('#player .hero-sprite').style.backgroundPosition); }
+      for (let i = 0; i < 16; i++) { const st = sy ? HERO_STEP_PX_VERTICAL : HERO_STEP_PX; state.pos = { x: state.pos.x + sx * st, y: state.pos.y + sy * st }; animateHero(.05, true); seen.push(document.querySelector('#player .hero-sprite').style.backgroundPosition); }
       keys[key] = false; for (let i = 0; i < 4; i++) animateHero(.1, false); return seen; }, key);
     const eight = [1, 2, 3, 4, 5, 6, 7, 8].map(c => -c * 84 + 'px');
     const want = { ArrowDown: ['0px', eight], ArrowLeft: ['-84px', eight], ArrowRight: ['-168px', eight], ArrowUp: ['-252px', eight] };

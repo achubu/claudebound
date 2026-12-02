@@ -3496,6 +3496,13 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 633: a slower walk up and down the screen (owner: "up and down seems too fast can that be a little slower")
+
+- Walking up or down the screen now takes a pose every `HERO_STEP_PX_VERTICAL` (13px) moved instead of 9px: about 30% slower
+  steps; left and right stay at 9px (`heroStepPx` in `index.html`). The poses are counted as he goes (`heroWalkSteps`, was
+  the total distance), so turning between the two never jumps his stride. `tests/hero-walk.test.cjs` moves him one step's
+  length for each direction; hero-walk and hero-wear pass.
+
 ## Round 632: the hero's steps follow the ground he covers (owner: "is there a way to smooth out the main character walk by adjusting the timing?")
 
 - The walk stepped on the clock (0.085s a pose): a cycle took 0.68s while he moved 119px at 175px/s, but his feet cover about
