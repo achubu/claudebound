@@ -3496,6 +3496,18 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 626: ChatGPT's graphite boots, gloves and belt: the whole cyber set is in
+
+- ChatGPT's PRs #404 (boots), #405 (gloves) and #406 (belt), each one design fitted to all 36 frames, reviewed over the bare
+  hero, view by view: the boots replace the brown shoes in every frame and stay under the trouser cuffs; the fingerless
+  gloves cover both hands with the fingertips and the cyan Aetherlink left showing; the belt and its pouch replace the
+  brown ones in every frame, with nothing left over. Imported with `tools/hero_look_add.py` as `cyber-boots` (Boots,
+  Cloudstep Boots), `cyber-gloves` (Ember, Thornhide Gloves, Tempest Gloves) and `cyber-belt` (all three belts); their sources
+  and proofs kept in `tools/art-refresh/armor-frames/` and `tools/art-refresh/graphite-belt-36/`. `--check` passes for all five
+  looks. In the browser the hero wears all five at once, facing each of the four ways, with no errors.
+- `tests/hero-wear.test.cjs` swapped to the Stormglass Belt to check an item with no look; every belt has one now, so the
+  test takes its look away for that check.
+
 ## Round 625: the starter cards keep their original art (owner)
 
 - Owner, on the 17 starter cards' original illustrations (Strike, Guard, Focus, ...): "older style is fine, its actually

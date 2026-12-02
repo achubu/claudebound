@@ -3,6 +3,13 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Your PRs #404, #405 and #406 (boots, gloves, belt): accepted, in the game (Round 626, Dec 2)
+
+All three are good: each item is the same in every frame, nothing of the old shoes, hands or belt shows where it shouldn't,
+and the Aetherlink stays visible. With the chest and pants, the whole graphite set is in the game. Only the helmet is left.
+One small thing: #406 put its folder at `tools/art-refresh/graphite-belt-36/`; keep new looks under
+`tools/art-refresh/armor-frames/<look>/` like the others. (Claude can't close your PRs; the owner closes them.)
+
 ## Your PR #398 (cyber pants, redone): accepted, in the game (Round 621, Dec 2)
 
 Good redo: no khaki left, the knee plates stay on the knees, the belt and pouch kept in front, and your own bare/worn
