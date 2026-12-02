@@ -23,7 +23,10 @@ const r = JSON.parse(run(`(() => { newGame(); ensureGear(); const out = {};
   equipGear('helmet', null); equipGear('pants', null); equipGear('belt', null);
   HERO_WEAR_LOOKS['test-belt'] = { slot: 'belt', items: ['scarabBelt'], overlay: '${'${STAND_IN}'}', v: 1 }; (HERO_WEAR_ART.belt = HERO_WEAR_ART.belt || {}).scarabBelt = 'test-belt';
   out.ownedOnly = heroWearLooks().join('+'); equipGear('belt', 'scarabBelt'); out.worn = heroWearLooks().join('+');
+  // (Round 626: every belt has a look now, so Stormglass Belt's is taken away for this check and put back)
+  const sgLook = HERO_WEAR_ART.belt.stormglassBelt; delete HERO_WEAR_ART.belt.stormglassBelt;
   const before = gearStat('pierce'); state.relics.push('stormglassBelt'); equipGear('belt', 'stormglassBelt'); out.swapped = heroWearLooks().join('+'); out.pierce = [before, gearStat('pierce')];
+  if (sgLook) HERO_WEAR_ART.belt.stormglassBelt = sgLook;
   equipGear('belt', null); out.off = heroWearLooks().join('+');
   delete HERO_WEAR_LOOKS['test-belt']; delete HERO_WEAR_ART.belt.scarabBelt;
   return JSON.stringify(out); })()`.replace("'${STAND_IN}'", JSON.stringify(STAND_IN))));

@@ -4,6 +4,25 @@ const HERO_WEAR_SLOTS = ["pants", "boots", "shirt", "belt", "gloves", "helmet"];
 const HERO_WEAR_BASE = 'assets/characters/protagonist-walk9.png';
 const HERO_WEAR_GRID = [2304, 1024];
 const HERO_WEAR_DATA = {
+ "cyber-belt": {
+  "slot": "belt",
+  "items": [
+   "scarabBelt",
+   "stormglassBelt",
+   "hourglassBelt"
+  ],
+  "overlay": "assets/characters/looks/cyber-belt/overlay.png",
+  "v": 1
+ },
+ "cyber-boots": {
+  "slot": "boots",
+  "items": [
+   "boots",
+   "cloudstepBoots"
+  ],
+  "overlay": "assets/characters/looks/cyber-boots/overlay.png",
+  "v": 1
+ },
  "cyber-chest": {
   "slot": "shirt",
   "items": [
@@ -11,6 +30,16 @@ const HERO_WEAR_DATA = {
    "timewornShirt"
   ],
   "overlay": "assets/characters/looks/cyber-chest/overlay.png",
+  "v": 1
+ },
+ "cyber-gloves": {
+  "slot": "gloves",
+  "items": [
+   "ember",
+   "thornhideGloves",
+   "tempestGloves"
+  ],
+  "overlay": "assets/characters/looks/cyber-gloves/overlay.png",
   "v": 1
  },
  "cyber-pants": {
