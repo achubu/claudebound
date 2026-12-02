@@ -3496,6 +3496,16 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 620: real card art for Scorching Sands, Skydive, Wind Wall and Stormbell Toll (Canva)
+
+- A check of every card against the picture the game shows found four cards that never had an illustration, only a flat
+  placeholder symbol at all four levels. The owner's Canva paintings (prompts in the card style: detailed pixel art, no text)
+  are their base art now, packaged to 512px WebP like the others (`assets/cards/level0/<id>.webp`) and listed in
+  `refreshedCardArt` with stage 0 only, so levels 1-3 show the base painting until their upgrades are drawn.
+  `cards.js?v=` bumped in `index.html` and `compendium.html`; `tests/card-art.test.cjs` lists them. The compendium loads
+  all four at every level.
+- Canva works through its connector, but it hands back only a small preview: the owner downloads each picture at full size.
+
 ## Round 619: ChatGPT's cyber pants (PR #395) reviewed and sent back
 
 - Not imported: the original khaki shows through below the belt in every frame (2-22%, measured), the knee plates change
