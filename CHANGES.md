@@ -3496,6 +3496,12 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 619: ChatGPT's cyber pants (PR #395) reviewed and sent back
+
+- Not imported: the original khaki shows through below the belt in every frame (2-22%, measured), the knee plates change
+  shape and vanish between frames, and it reuses the rejected 36-pose trousers. What to redo, with the numbers, is in
+  `CHATGPT-NOTES.md`; the comparison sheets are in `tools/art-refresh/reviews/cyber-pants-pr395/`.
+
 ## Round 618: the first worn look on the original hero, ChatGPT's graphite cyber chest
 
 - ChatGPT's PR #393 drew one chest piece on all 36 frames of `protagonist-walk9.png` (as `CHATGPT-NOTES.md` asked in Round

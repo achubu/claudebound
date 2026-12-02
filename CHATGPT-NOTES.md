@@ -3,6 +3,25 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Your PR #395 (cyber pants): not imported, please redo (Round 619, Dec 2)
+
+Reviewed frame by frame over the bare hero (`tools/art-refresh/reviews/cyber-pants-pr395/legs-<view>.webp`: top row bare,
+bottom row wearing the pants). Three problems:
+
+1. **The khaki trousers show through in every frame.** Measured below the belt, 2% to 22% of the original khaki is still
+   visible: 13: 22%, 26: 17%, 17: 16%, 22: 16%, 14: 14%, 21 and 10: 11%. Whole thighs, hips and the crotch stay khaki
+   (right view 21, 22, 26, 27; back view 28-36 at the hips). Trousers must cover all of the khaki in every frame.
+2. **The knee plates don't hold still.** They change shape, jump and vanish between neighbouring frames (front view 2-9;
+   the left view's 13-17), so they flicker when he walks. The plate must be the same shape, the same size and on the same
+   place on the knee in every frame, moving only with the knee.
+3. **It reuses the old 36-pose trousers** (the ones the owner rejected for their strange legs) instead of fitting one design
+   to the original hero, as you did with the chest in PR #393.
+
+**Redo it the way PR #393 worked:** one trouser design (one front, one side, one back drawing), fitted to each of the 36
+frames' own legs, covering every khaki pixel, the belt and pouch kept in front, the knee plates fixed to the knees. Check
+your own proof with the same kind of comparison (bare above, worn below) before you hand it over; any khaki left between
+the belt and the boots is a fail. Same folder layout and manifest (`galeweavePants`, `mossweavePants`) as before.
+
 ## Your PR #393 (cyber chest on the 36 frames): accepted, in the game (Round 618, Dec 2)
 
 This is the hand-off that worked: one design fitted to all 36 frames, identical in every frame, the arm kept in front of the
