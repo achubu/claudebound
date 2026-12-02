@@ -9,40 +9,22 @@ tracked in `tools/art-refresh/prompts.json`. The original style reference is
 `assets/cards/level0/strike.png`: crisp pixel clusters, richly shaded materials,
 dark navy shadows, jewel-tone magic, and atmospheric cyan/violet lighting.
 
-## Current status — 2026-10-17
+## Current status (Round 624, 2026-12-02)
 
-**70 unique illustrations complete; 21 original prompts remain pending.**
-The latest batch adds 17 upgrades, completing the four-stage sets for Wildfire,
-Rootbind, Tidecall, Verdant Pact, Tempest Surge, and Storm Battery.
-The previous 26-image batch includes base replacements and all ten side cards.
-Thirteen upgradeable cards now have complete four-stage sets.
+**Every card has its own picture at every level.** A check of all 98 cards against the picture the game shows
+(`cardArtPath`) found no missing files, no placeholders, no pictures shared between cards and no copied levels, except
+Static, a curse card that never upgrades and shows one picture at every level on purpose.
 
-Shared artwork resolvers use the completed stages in battles, decks, and the
-compendium. Pending stages continue to reuse their completed base illustration.
+- Round 620: Scorching Sands, Skydive, Wind Wall and Stormbell Toll had only placeholder symbols; their base paintings
+  (Canva) are in. Rounds 622-623: all 12 of their upgrade pictures.
+- Round 624: Elder Root's base (level 0) painting (Canva, drawn from its level 1 as a calmer version); until now level 0
+  showed level 1's picture.
+- The Mirrorguard, Prism Lance, Arc Bulwark, Lunar Edict, Phantom Resonance, Sovereign Gale and Tidebound upgrades, and all
+  four stages of the seven Chronospire cards, listed here as remaining in October, were done since (Round 180 and later).
+- 17 starter cards (Strike, Guard, Focus, ...) keep their original illustrations (`.png`, a gold-tinted level 3); they are
+  full paintings, not emblems, and are only to be redrawn if the owner wants them to match the newer look.
 
-## Round 620
-
-Scorching Sands, Skydive, Wind Wall and Stormbell Toll had only placeholder symbols; their base paintings (Canva) are in.
-Rounds 622-623: all 12 of their upgrade pictures are in.
-
-## Remaining work
-
-1. Generate levels 1–3 for Mirrorguard, Prism Lance, Arc Bulwark, Lunar Edict,
-   Phantom Resonance, Sovereign Gale, and Tidebound (21 illustrations).
-2. Replace all four stages of the seven Chronospire designs: Temporal Barrage,
-   Delayed Bulwark, Clockwork Volley, Rewind Mend, Accelerate, Chrono Spike,
-   and Future Sight (28 illustrations, outside the original prompt manifest).
-
-**49 illustrations remain in total**, including Chronospire.
-Generation hit its usage limit before Mirrorguard level 1; the reported reset
-is October 18, 2026 at 10:59 AM EDT.
-
-Stop on the first usage-limit response and retain every successful output.
-After each batch, visually review the images, update the completion statuses
-and shared resolvers, check all card and side-card paths, run the existing tests,
-and verify rendering. Refresh the card script versions in `index.html` and
-`compendium.html`, the side-deck script version, and the compendium iframe URL.
-
-Maps, movement, card effects, progression, and saved-game data are outside this
-artwork pass. The older `generate_*_card_art.py` scripts create the superseded
-PNG emblems and should not overwrite the new illustrations.
+To add or replace a picture: package it as a 512px WebP at `assets/cards/level<N>/<id>.webp`, list its stage in
+`refreshedCardArt` (`assets/cards.js`; a missing stage shows the one below) and in `tests/card-art.test.cjs`, and bump the
+`cards.js?v=` tag in `index.html` and `compendium.html`. Canva (connector) is the current generator for card art: give it the
+card's existing picture as the reference so the levels match.
