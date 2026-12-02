@@ -109,6 +109,7 @@ if (typeof itemPadsFor === 'function') { const itemPadsForBeforeNpc = itemPadsFo
 if (typeof document !== 'undefined' && document.createElement && document.head) {
   const st = document.createElement('style');
   st.textContent = '#world#world#world .poi-node.poi-npc{width:' + QUEST_NPC_PX + 'px!important;height:' + QUEST_NPC_PX + 'px!important}'
+    + '#world#world#world#world .poi-node.poi-npc .quest-mark{top:-22px!important}' // (Round 614, owner: "a few more pixels between the quest exclamation point and the npc"; other objects' marks sit at -16px)
     + '.npc-talk{display:flex;gap:14px;align-items:center;margin:6px 0 10px}.npc-talk{align-items:flex-start}.npc-talk img{height:140px;width:auto;flex:none}.npc-line{font-style:italic;color:#e8e2d0;line-height:1.45}';
   document.head.append(st);
 }
