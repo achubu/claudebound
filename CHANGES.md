@@ -11498,3 +11498,9 @@ doors too (before, an open side door showed nothing). `tests/door-gates.test.cjs
 
 Owner: "oh no i only wanted that for the side profile doors". An opened north/south door shows its open gate in full colour again
 (as in Round 647); only an opened east/west door's side gate is greyscale at 45% opacity.
+
+## Round 650: a simpler gate prompt
+
+Owner: "make a new simpler prompt that will show open and closed doors, gemini got confused lets try again". A shorter
+6 x 4 sheet prompt in `tools/art-refresh/door-prompts.md` (front closed, front open, side closed, side open), each world's gate
+described once, with a one-row fallback. No game change.
