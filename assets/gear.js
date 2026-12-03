@@ -103,14 +103,29 @@ function gearRooms(world) {
   const miniOf = k => rooms[k].enemy[0];
   if (order) minis.sort((a, b) => order.indexOf(miniOf(a)) - order.indexOf(miniOf(b)));
   else if (TILE_REGIONS[world]) { const d = TILE_WORLD_DATA[world].roles; minis.sort((a, b) => (a === d.mini1 ? -1 : b === d.mini1 ? 1 : 0)); }
-  gearOf(world).forEach((id, i) => { const k = minis[i]; if (k) rooms[k].relic = [id, GEAR[id].name, GEAR_SLOT_ICONS[GEAR[id].slot], 330, 180]; });
+  // Round 645 (owner: "make the gear an item drop instead of showing it in the room with the boss"): each piece is
+  // dropped by its mini-boss when beaten (gearDropOf), not shown in the room.
+  gearOf(world).forEach((id, i) => { const k = minis[i]; if (k) rooms[k].gearDrop = id; });
   for (const boss of bossRooms) for (const r of Object.values(rooms)) for (const [dir, raw] of Object.entries(r.exits)) if (raw === boss) r.exits[dir] = { to: boss, requires: 'gate:' + world };
   return { minis, bossRooms };
+}
+function gearGuardRoom(id) { return Object.keys(rooms).find(k => rooms[k].gearDrop === id) || null; }
+function gearDropOf(enemyId) { const k = Object.keys(rooms).find(k => rooms[k].gearDrop && rooms[k].enemy && rooms[k].enemy[0] === enemyId); return k ? rooms[k].gearDrop : null; }
+// Gives a gear piece (worn at once if its slot is empty); returns the line for the victory screen.
+function grantGear(id) {
+  if (!state || !GEAR[id] || ownsGear(id)) return null;
+  const g = GEAR[id]; state.relics.push(id); ensureGear();
+  const wear = !state.gear[g.slot]; if (wear) state.gear[g.slot] = id;
+  syncTalentVitals(false);
+  const done = gearOf(g.world).every(ownsGear);
+  return g.name + ' dropped: ' + gearText(id) + '. ' + (wear ? 'You put it on.' : 'Open Gear to wear it.') + (done ? ' Both pieces found: the boss door is open.' : '');
 }
 const configureRegionBeforeGear = configureRegion;
 configureRegion = function (region) {
   const out = configureRegionBeforeGear.apply(this, arguments);
   gearRooms(region);
+  // saves from before Round 645: a mini-boss already beaten whose piece still lay in its room gives it now
+  if (state && Array.isArray(state.bosses) && Array.isArray(state.relics)) for (const id of gearOf(region)) { const k = gearGuardRoom(id); if (k && rooms[k].enemy && state.bosses.includes(rooms[k].enemy[0])) grantGear(id); }
   if (typeof placeOrganicRelics === 'function') placeOrganicRelics();
   return out;
 };
@@ -189,7 +204,7 @@ objective = function () {
   const world = activeRegion, boss = WORLD_BOSS_ROOMS[world];
   if (!state || !boss || state.bosses.includes(boss[1]) || gateOpen(world)) return objectiveBeforeGear();
   const left = gearOf(world).filter(g => !ownsGear(g));
-  const guard = left.map(g => { const k = Object.keys(rooms).find(k => rooms[k].relic && rooms[k].relic[0] === g); return GEAR[g].name + ' (' + (k ? enemies[rooms[k].enemy[0]].name + ', ' + rooms[k].name : '?') + ')'; });
+  const guard = left.map(g => { const k = gearGuardRoom(g); return GEAR[g].name + ' (' + (k ? enemies[rooms[k].enemy[0]].name + ', ' + rooms[k].name : '?') + ')'; });
   return (world === 'city' && state.room === regionStartRoom() ? 'Head east into the city. ' : '') + 'Find this world\'s gear: ' + guard.join(' and ') + '. Holding both opens ' + rooms[boss[0]].name + '.';
 };
 
@@ -373,6 +388,8 @@ if (typeof winBattle === 'function') { const winBattleBeforeHelmet = winBattle;
     try { const giveHelmet = w => { const id = Object.keys(GEAR).find(g => GEAR[g].bossDrop && GEAR[g].world === w); if (!id || state.relics.includes(id)) return; return id; };
       // (owner: "if we need more bosses add small chance for elite enemy to drop gear"): an elite has a small chance to drop its
       // world's helmet early; never a door piece, so the mini-bosses stay the way to the boss door
+      // Round 645: a mini-boss drops its gear piece (first win only; a rematch finds it owned)
+      if (b && b.enemy && b.enemy.boss && b.phase === 'reward') { const gid = gearDropOf(b.id), line = gid && grantGear(gid); if (line) { b.gearDrop = gid; (b.special = b.special || []).push('⚙ ' + line); toast(line); save(); } }
       if (b && b.enemy && b.enemy.elite && !b.enemy.boss && Math.random() < GEAR_ELITE_DROP) { const w = typeof activeRegion === 'string' ? activeRegion : state.region, id = giveHelmet(w);
         if (id) { state.relics.push(id); ensureGear(); const wear = !state.gear.helmet; if (wear) state.gear.helmet = id; syncTalentVitals(false); toast('The elite dropped the ' + GEAR[id].name + ': ' + gearText(id) + '. ' + (wear ? 'You put it on.' : 'Open Gear to wear it.')); save(); } }
       if (b && b.enemy && b.enemy.boss && typeof WORLD_BOSS_ROOMS === 'object') for (const [w, room] of Object.entries(WORLD_BOSS_ROOMS)) if (room && room[1] === b.id) {

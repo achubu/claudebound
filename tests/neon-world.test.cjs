@@ -18,7 +18,7 @@ for(const k of allKeys)for(const [d,raw] of Object.entries(rooms[k].exits)){
 // Crown Sentinel the Briarstep Boots; holding both opens the boss doors.
 const reach=held=>{const seen=new Set(['0,5']),q=['0,5'];while(q.length){const k=q.shift();for(const raw of Object.values(rooms[k].exits)){const to=typeof raw==='string'?raw:raw.to;if(typeof raw==='object'&&raw.requires&&!held.includes(raw.requires))continue;if(!seen.has(to)){seen.add(to);q.push(to)}}}return seen};
 const r0=reach([]);assert(!r0.has('8,4'),"the Warden's Crown starts sealed");assert.equal(r0.size,53,'every other room is open from the start');
-for(const [relic,k] of [['ember','5,7'],['boots','8,9']])assert.equal(rooms[k].relic[0],relic);
+for(const [gear,k] of [['ember','5,7'],['boots','8,9']])assert.equal(rooms[k].gearDrop,gear); // Round 645: the mini-bosses drop their gear
 assert(!Object.values(rooms).some(r=>r.relic&&r.relic[0]==='lens'),'the Moon Lens is retired');
 // Round 176: the hidden Upgrade Crystal is a crystal chest at 4,4, the dead end in the middle of the north edge.
 assert(!Object.values(rooms).some(r=>r.relic&&r.relic[0]==='material'),'no crystal relic any more');assert(chestFor('4,4')&&chestFor('4,4').reward==='crystal'&&r0.has('4,4'),'the crystal chest at 4,4 is reachable from the start');
@@ -35,7 +35,8 @@ state.room='0,5';const door=organicDoor('0,5','e');state.pos={x:786,y:door.edge.
 assert.equal(state.room,'1,5','walked east into Floodgate Plaza');assert(state.pos.x<60&&Math.abs(state.pos.y-(door.edge.y-22))<=90,'arrived at the matching spot');
 // Gates hold until the relic is found.
 state.room='7,4';state.relics=[];const g=organicDoor('7,4','e');state.pos={x:786,y:g.edge.y-22};keys={ArrowRight:true};move(.05);keys={};assert.equal(state.room,'7,4',"the Warden's Crown door is sealed");
-state.relics=['ember','boots'];state.pos={x:786,y:g.edge.y-22};keys={ArrowRight:true};move(.05);keys={};assert.equal(state.room,'8,4','both city gear pieces open it');
+state.relics=['ember','boots'];state.pos={x:786,y:g.edge.y-22};keys={ArrowRight:true};move(.05);keys={};assert.equal(state.room,'7,4','Round 645: gear opens no door');
+cityNights().breakers.push(0,1,2);state.pos={x:786,y:g.edge.y-22};keys={ArrowRight:true};move(.05);keys={};assert.equal(state.room,'8,4','the three Blackout breakers open it');
 // The Thorn Warden's arena holds the portal to Elaris.
 state.room='8,4';state.bosses.push('thornWarden');assert.equal(portalTarget().region,'elaris');
 // Round 92: everything you can interact with is on a patch of street you can reach, and every such patch shows its exits.

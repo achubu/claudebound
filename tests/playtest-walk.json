@@ -1,17 +1,11 @@
 {
- "city": {
+ "chronospire": {
   "rooms": 54,
   "fights": 0,
-  "crossings": 387,
-  "arrivals": 137,
-  "itemRoutes": 97,
-  "problems": [
-   {
-    "kind": "item on the path",
-    "room": "2,7",
-    "what": "cardsmith"
-   }
-  ],
+  "crossings": 296,
+  "arrivals": 121,
+  "itemRoutes": 69,
+  "problems": [],
   "interruptions": {},
   "unvisited": [],
   "menuErrors": []

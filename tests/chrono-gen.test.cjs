@@ -77,23 +77,23 @@ const L = JSON.parse(run(`(() => { const out = { bad: [], sizes: [], starts: new
   const locked = () => chronoLockedDoors().map(([a, b, t]) => { const raw = Object.values(rooms[a].exits).find(x => (x.to || x) === b), back = Object.values(rooms[b].exits).find(x => (x.to || x) === a); return (raw.requires === 'chrono:' + t && back.requires === 'chrono:' + t ? '' : '!') + (doorLocked(raw) ? 'L' : 'o'); }).join('');
   const reach = () => { const seen = new Set([R.start]), q = [R.start]; while (q.length) { const k = q.shift(); for (const raw of Object.values(rooms[k].exits)) { const t = raw.to || raw; if (seen.has(t) || doorLocked(raw)) continue; seen.add(t); q.push(t); } } return seen; };
   out.enemies = [R.mini1, R.mini2, R.boss1, R.boss2, R.boss].map(k => roomSpawns(k)[0] && roomSpawns(k)[0].type).join();
-  out.gearRooms = rooms[R.mini1].relic[0] === gear[0] && rooms[R.mini2].relic[0] === gear[1]; out.breakers = worldRelayRooms().join() === [R.breaker1, R.breaker2, R.breaker3].join();
+  out.gearRooms = rooms[R.mini1].gearDrop === gear[0] && rooms[R.mini2].gearDrop === gear[1] && !rooms[R.mini1].relic && !rooms[R.mini2].relic; out.breakers = worldRelayRooms().join() === [R.breaker1, R.breaker2, R.breaker3].join();
   out.breakerItems = worldRelayRooms().every(k => worldRelayItems(k).length === 1 && !poiAt(k) && !chestFor(k));
   const log = () => out.steps.push(chronoNextStep()[0] + ':' + locked() + ':' + reach().size + ':' + [R.breaker1, R.mini1, R.boss1, R.breaker2, R.mini2, R.boss2, R.breaker3, R.boss].map(k => reach().has(k) ? 1 : 0).join(''));
   const relay = worldRelayState('chronospire', true); log();
-  relay.on.push(0); log(); state.relics.push(gear[0]); log(); state.bosses.push('mainspringColossus'); log(); relay.on.push(1); log();
-  state.relics.push(gear[1]); log(); state.bosses.push('hollowHour'); log(); relay.on.push(2); log();
-  out.lockNames = ['chrono:breaker2', 'chrono:loot1'].map(relicName).join('|') === 'Breaker 2|' + GEAR[gear[0]].name;
+  relay.on.push(0); log(); bossDoorState('chrono:loot1', true).open = true; log(); state.bosses.push('mainspringColossus'); log(); relay.on.push(1); log();
+  bossDoorState('chrono:loot2', true).open = true; log(); state.bosses.push('hollowHour'); log(); relay.on.push(2); log();
+  out.lockNames = ['chrono:breaker2', 'chrono:loot1'].map(relicName).join('|') === 'Breaker 2|the Gear Lock';
   out.objective = objective(); out.wingNames = [rooms[R.boss1].name, rooms[R.boss2].name, rooms[R.boss].name, rooms[R.start].name];
   return JSON.stringify(out); })()`));
 assert.deepStrictEqual(L.bad, [], '150 room maps: 54 rooms, three wings joined by two doors, roles in their wings, boss rooms are dead ends, solvable in order');
 assert(L.area / 150 > 62, 'Round 383: the world is an irregular shape, not a full block: its 54 rooms span ' + Math.round(L.area / 150) + ' cells on average');
 assert(L.starts > 25, 'the gate stands in a different room from seed to seed: ' + L.starts);
-assert.strictEqual(L.enemies, 'clockwarden,paradoxTwin,mainspringColossus,hollowHour,chronarch'); assert(L.gearRooms && L.breakers && L.breakerItems, 'gear with the mini-bosses, a breaker alone in each breaker room');
-assert.deepStrictEqual(L.steps.map(s => s.split(':')[0]), ['breaker1', 'mini1', 'boss1', 'breaker2', 'mini2', 'boss2', 'breaker3', 'boss'], 'the objective walks the chain in order');
+assert.strictEqual(L.enemies, 'clockwarden,paradoxTwin,mainspringColossus,hollowHour,chronarch'); assert(L.gearRooms && L.breakers && L.breakerItems, 'gear dropped by the mini-bosses (not in their rooms), a breaker alone in each breaker room');
+assert.deepStrictEqual(L.steps.map(s => s.split(':')[0]), ['breaker1', 'lock1', 'boss1', 'breaker2', 'lock2', 'boss2', 'breaker3', 'boss'], 'Round 645: the objective walks the chain in order');
 assert.deepStrictEqual(L.steps.map(s => s.split(':')[1]), ['LLLLL', 'oLLLL', 'oLoLL', 'oLoLL', 'oooLL', 'ooooL', 'ooooL', 'ooooo'], 'each step opens its door (wing A, wing B, boss room 1, boss room 2, the last door)');
 assert.deepStrictEqual(L.steps.map(s => s.split(':')[3]), ['10000000', '11010000', '11110000', '11110000', '11111010', '11111110', '11111110', '11111111'], 'each step\'s room is in reach exactly when its turn comes');
-assert(L.lockNames, 'Round 383: the Map screen names a lock (Breaker 2, the gear piece), not its token');
+assert(L.lockNames, 'Round 383: the Map screen names a lock (Breaker 2, the Gear Lock), not its token');
 assert(/Face The Chronarch/.test(L.objective) && L.wingNames.join('|') === 'Mainspring Foundry|The Hollow Hour|The Last Second|Chronospire Gate');
 // A change of seed in one session gives exactly what a fresh page with that seed gives (no stale caches).
 run('newGame()'); run(SIG + '(31337)');
@@ -102,4 +102,4 @@ const fresh = cp.execFileSync(process.execPath, [__filename, 'sig', '2024'], { e
 assert.deepStrictEqual(JSON.parse(switched), JSON.parse(fresh), 'doors, patrols and objects after a seed change match a fresh start');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 assert(html.indexOf('assets/tile-worlds.js') < html.indexOf('assets/chrono-gen.js') && html.indexOf('assets/chrono-gen.js') < html.indexOf('assets/world-cards.js'), 'chrono-gen loads after tile-worlds');
-console.log('PASS: the Chronospire is generated from the journey seed (with pipe beds, chasms and inlays): sound rooms on three seeds, deterministic, props clear of the roads, older saves restart at the gate, a seed change leaves no stale caches, and the room map\'s locks open in order (breakers, mini-boss gear, bosses).');
+console.log('PASS: the Chronospire is generated from the journey seed (with pipe beds, chasms and inlays): sound rooms on three seeds, deterministic, props clear of the roads, older saves restart at the gate, a seed change leaves no stale caches, and the room map\'s locks open in order (breakers, the Gear Lock and the Hour Hands, bosses).');
