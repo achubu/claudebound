@@ -11546,3 +11546,16 @@ Owner: "can we slow down both the up and down and horizontal walk animation spee
 every HERO_STEP_PX he moves (Round 632); both step lengths are about 30% longer, sideways 9 -> 12px and up/down 13 -> 17px, so the
 legs cycle more slowly while he moves at the same speed (175px/s): a full stride is 0.55s sideways (was 0.41s) and 0.78s up or
 down (was 0.59s). `tests/hero-walk.test.cjs` passes.
+
+## Round 656: a narrower HUD panel with tracked quests; found cards in full colour
+
+Owner: "reduce the size of this area horizontally and add an option to track quests in this area below". The HUD panel is 260px
+wide (was 330px). `assets/quest-tracker.js` (after `boss-doors`): each active quest on the Quests screen has a Track button
+(`questTrack`, up to `QUEST_TRACK_MAX` = 3, the oldest dropped for a fourth); a newly taken quest is tracked while there is room;
+tracked quests show under the panel with their progress (another world's dimmed and named); finished quests fall off. Stored in
+`state.quests.tracked`. Quest rows carry `data-quest-id`. `tests/quest-tracker.test.cjs`; checked in the browser.
+
+Owner: "why do cards you find show up greyed out sometimes as reward?" Cards already given to you (a loot chest's card, a boss's
+card, a chest's or point of interest's cards) are drawn as unclickable cards, and every unclickable card was greyed like one you
+can't afford. In `#randomReward`, `#poiRewards` and `#chestCardHost` they now show in full colour with a "✓ Yours" tag
+(`assets/pickups.js`).
