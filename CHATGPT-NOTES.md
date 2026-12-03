@@ -3,6 +3,55 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## WORK QUEUE (Round 636, Dec 3): every graphics job waiting, in order. Read this first; one job per PR
+
+Claude checked every enemy sheet (frame by frame), the hero, the looks, the quest NPCs and the card art on Dec 3. Card art,
+NPCs and the six cyber looks are done. What is left, most important first:
+
+1. **The hero's right-to-left walk** (the NEXT JOB section below): the right walk mirrored, the Aetherlink moved back to the
+   near arm, then the six looks' row 2 refitted.
+2. **Three creatures that jerk sideways in one frame** (the body drawn off-centre in that cell, so it jumps when the walk
+   plays). Re-place that frame so the body's centre and the feet line match the other three; don't redraw the poses:
+   - Circuit Thornling, `assets/monsters/city/circuit-thornling-v3.png`, frame 1 (about 12% of the cell to the left).
+   - Lunar Enforcer (a mini-boss), `assets/monsters/city/lunar-enforcer-v2.png`, frame 2 (about 25% to the right).
+   - The Hollow Hour (a boss), `assets/monsters/chronospire/hollow-hour.png`, frame 2 (about 24% to the left).
+   Same file names and sizes; Claude bumps `SPRITE_VERSION`. (The moths, the Lag Wraith, the Featherfall Matriarch and the
+   Zenith Roc move a lot too, but that is their flapping and floating: leave them.)
+3. **Two mini-bosses with no art of their own**: the Tidebound Warden (`tideboundWarden`) wears the Drowned Heron's sheet
+   and the Gale Sovereign (`galeSovereignElaris`) the Storm Moth's, so they look like ordinary enemies. Each needs its own
+   4-frame walk sheet (four frames in one row, 3:4 cells, facing right, on transparent ground, the same size class as the
+   other mini-bosses, e.g. `assets/monsters/elaris/sun-revenant-walk.png`): a bigger, grander version of the creature it is named
+   for. Name them `assets/monsters/elaris/tidebound-warden.png` and `assets/monsters/elaris/gale-sovereign.png`.
+4. **The five other worlds' helms** (only the Neon Helm has a look): `sunforgedHelm`, `galecrestHelm`, `thornwardHelm`,
+   `stormcallerHelm`, `chronoguardHelm`. Each one fitted to all 36 frames exactly as the Neon Helm was (PR #408), one per PR,
+   in `tools/art-refresh/armor-frames/<look>/`, each in its own world's look (sun gold, sky steel and feathers, bark and thorn,
+   storm copper, clockwork brass). Do them after job 1, on the new left walk.
+5. **Battle poses for the bosses.** Only the Sunwrapped Revenant attacks and recoils in battle; every boss just walks. For
+   each, a 4-frame battle sheet like `assets/monsters/elaris/sun-revenant.png` (frame 1 standing, frame 2 its attack, frame 3
+   standing, frame 4 recoiling from a hit), same cell size as its walk sheet, saved as `<walk sheet name>-battle.png` beside
+   it. The final bosses first:
+   - Thorn Warden (`thornWarden`): walk sheet `assets/monsters/city/thorn-warden-v2.png`
+   - The Tempest Colossus (`stormTyrant`): walk sheet `assets/monsters/vespera/tempest-colossus.png`
+   - The Sun Pharaoh (`bloomTyrant`): walk sheet `assets/monsters/elaris/sun-pharaoh.png`
+   - The Mainspring Colossus (`mainspringColossus`): walk sheet `assets/monsters/chronospire/mainspring-colossus.png`
+   - The Hollow Hour (`hollowHour`): walk sheet `assets/monsters/chronospire/hollow-hour.png`
+   - The Chronarch (`chronarch`): walk sheet `assets/monsters/chronospire/chronarch.png`
+   - The Zenith Roc (`zenithRoc`): walk sheet `assets/monsters/sky/zenith-roc.png`
+   - The Bloom Tyrant (`elarisTyrant`): walk sheet `assets/monsters/elaris/bloom-tyrant.png`
+   then the mini-bosses:
+   - Lunar Enforcer (`moonKnight`): walk sheet `assets/monsters/city/lunar-enforcer-v2.png`
+   - The Crown Sentinel (`crownSentinel`): walk sheet `assets/monsters/city/crown-sentinel-v2.png`
+   - The Cistern Warden (`tidewardenElaris`): walk sheet `assets/monsters/elaris/cistern-warden.png`
+   - The Noon Toller (`galeSovereign`): walk sheet `assets/monsters/elaris/noon-toller.png`
+   - The Arc Sentinel (`arcSentinel`): walk sheet `assets/monsters/vespera/arc-sentinel.png`
+   - The Resonant Phantom (`resonantPhantom`): walk sheet `assets/monsters/city/phase-shade.png`
+   - The Clockwarden (`clockwarden`): walk sheet `assets/monsters/chronospire/clockwarden.png`
+   - The Paradox Twin (`paradoxTwin`): walk sheet `assets/monsters/chronospire/paradox-twin.png`
+   - The Stormbell Warden (`stormbellWarden`): walk sheet `assets/monsters/sky/stormbell-warden.png`
+   - The Featherfall Matriarch (`featherMatriarch`): walk sheet `assets/monsters/sky/featherfall-matriarch.png`
+   - The Tidebound Warden (`tideboundWarden`): after job 3, on its new `assets/monsters/elaris/tidebound-warden.png`
+   - The Gale Sovereign (`galeSovereignElaris`): after job 3, on its new `assets/monsters/elaris/gale-sovereign.png`
+
 ## NEXT JOB (owner, Dec 2; Round 634): redraw the hero's right-to-left walk as a mirror of his left-to-right walk
 
 The owner: "fix the right to left movement of the main character, that back leg is strange, need to mirror left to right
