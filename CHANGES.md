@@ -11573,3 +11573,12 @@ stand-ins (the pants' cut edges and the gloves' two separate hands show), prompt
 
 Owner's rules for the hero looks, written into `CHATGPT-NOTES.md`: shoulder pads sit on top of the shoulder (`cyber-chest`'s sit a
 little low), and no jagged edges anywhere (`cyber-pants`).
+
+## Round 658: jobs for ChatGPT: loot pictures for all gear, every look as good as the chest
+
+Owner: "the chest armor looks very good in game, all the other pieces need to look as nice" and "add a note to have chatgpt create
+loot based uncropped images for all gear". Two jobs at the top of `CHATGPT-NOTES.md`: (A) one clean, uncropped loot picture per
+look (11), 512px on transparent, saved in `assets/items/gear-loot/<look>.png`; (B) redraw the pants, boots, gloves, belt and six
+helms to `cyber-chest`'s standard, keeping the shoulder-pad and no-jagged-edge rules. `assets/gear.js`: a look listed in
+`GEAR_LOOT_PICS` (empty for now) is shown on the victory screen's gear tile from its loot picture instead of the cut-out front
+frame.

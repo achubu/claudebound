@@ -402,8 +402,12 @@ if (typeof winBattle === 'function') { const winBattleBeforeHelmet = winBattle;
 // front facing graphic inside"): each piece a battle gave (b.gearWon: a mini-boss's piece, a boss's or an elite's helm) shows on the
 // victory screen beside the loot cards, as a card-sized tile in its quality colour with its front view (the worn look's idle,
 // facing-the-camera frame, assets/items/gear-front/<look>.png from tools/gear_front_art.py; the gear icon where no look exists).
+// Round 658: ChatGPT's clean, uncropped loot pictures (CHATGPT-NOTES.md) go in assets/items/gear-loot/<look>.png and are listed in
+// GEAR_LOOT_PICS; a look listed there is shown from its loot picture instead of the cut-out front frame.
+const GEAR_LOOT_PICS = [];
 function gearFrontArt(id) {
   const look = typeof HERO_WEAR_DATA === 'object' ? Object.keys(HERO_WEAR_DATA).find(n => (HERO_WEAR_DATA[n].items || []).includes(id)) : null;
+  if (look && GEAR_LOOT_PICS.includes(look)) return 'assets/items/gear-loot/' + look + '.png?v=658';
   return look ? 'assets/items/gear-front/' + look + '.png?v=657' : gearArtPath(id);
 }
 function gearCardElement(id) {
