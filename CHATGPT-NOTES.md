@@ -35,6 +35,10 @@ gloves look, `cyber-gloves` included when it is redrawn, is a pair of gauntlets 
 - is drawn wholly on top of the hero (an overlay only): nothing of the hero's own arm is cut, erased or patched, so no edge can
   come out jagged. Its top edge tucks under or meets the sleeve's hem cleanly in every frame and facing.
 The loot picture (Job A) shows the pair of gauntlets side by side, the Aetherlink on its one.
+Owner, to be clear: "we would essentially be replacing the entirety of each arm with the new designs". The gauntlet is the whole
+visible arm below the sleeve: it covers every pixel of the hero's own arm there (forearm, elbow, wrist, hand, and the old
+Aetherlink) in every frame and facing, and reaches a little past the arm's outline, so none of the original arm shows round it.
+Check each frame over the hero for any skin or old-device pixels peeking out at the edges.
 
 ## Round 657 (Dec 3): owner's rules for every hero look, from now on
 

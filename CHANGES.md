@@ -11588,4 +11588,6 @@ frame.
 Owner: "maybe future gloves should be gauntlets that incorporate the aetherlink in their design and cover both arms fully up to the
 shirt sleeve, that way nothing needs to be cut jaggedly just overlaid". Written into `CHATGPT-NOTES.md` under Job B: every gloves
 look (cyber-gloves when redrawn) is a pair of gauntlets covering each forearm and hand up to the sleeve's hem, the Aetherlink built
-into its arm's gauntlet, drawn purely as an overlay so nothing of the hero is cut; its loot picture shows the pair. No game change.
+into its arm's gauntlet, drawn purely as an overlay so nothing of the hero is cut; its loot picture shows the pair. Owner: "we would essentially be replacing
+the entirety of each arm with the new designs": the gauntlet covers every pixel of the hero's arm below the sleeve, in every frame.
+No game change.
