@@ -47,3 +47,11 @@ Key the magenta (`KEY=magenta`, as Elaris's sheets), cut the 24 cells, trim each
 inner faces at their base) against its width; the game scales the gate so that opening matches the road's width at the
 doorway (the Chronospire's `CHRONO_GATE_OPEN` today), sets its feet on the room's edge across the road, and draws a side piece
 on the east or west edge the same way. The sealed or open piece follows `doorLocked` for that exit.
+
+## Round 647: the sheet that came in
+
+The owner's sheet came back as 6 rows x 3 columns (front sealed, front open, side sealed; no side open). The owner chose its third
+column for the side doors ("that's the look im going for"). `tools/cut_gate_sheet.py` cuts it (magenta unmixed, trimmed to the
+solid pixels) into `assets/items/poi/<world>-gate-<front-sealed|front-open|side-sealed>.webp`; `doorGateBox` in
+`assets/boss-doors.js` places them. An open side door shows no gate. A side+above prompt was tried and set aside (it drew
+something else).

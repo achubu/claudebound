@@ -259,3 +259,79 @@ restoreGame = function (s) {
   } catch (e) {}
   return out;
 };
+
+// --- Round 647: the gates drawn at every sealed door (owner's sheet, tools/cut_gate_sheet.py) ---
+// A door on the top or bottom edge shows the world's gate from the front; a door on the left or right edge shows the narrow
+// side-on gate (owner: "just use the 3rd [column] for doors on the sides for now, that's the look im going for"). The front
+// gate is scaled so the opening between its pillars is the road's width at the doorway (its pillars stand on the kerbs); the
+// side gate's length spans the road. Open doors show the front gate open; a side gate is gone once its door opens.
+const GATE_ART_VERSION = 647;
+const GATE_PICS = {city: {'front-sealed': [412, 159], 'front-open': [424, 159], 'side-sealed': [44, 156]}, elaris: {'front-sealed': [414, 158], 'front-open': [425, 158], 'side-sealed': [44, 148]}, sky: {'front-sealed': [409, 146], 'front-open': [404, 146], 'side-sealed': [44, 146]}, wilds: {'front-sealed': [419, 150], 'front-open': [419, 150], 'side-sealed': [44, 144]}, vespera: {'front-sealed': [419, 146], 'front-open': [418, 145], 'side-sealed': [43, 144]}, chronospire: {'front-sealed': [410, 149], 'front-open': [419, 149], 'side-sealed': [43, 146]}};
+// the share of a front gate's width between its pillars' inner faces (measured on the sheet)
+const GATE_OPEN = { city: 0.78, elaris: 0.70, sky: 0.78, wilds: 0.76, vespera: 0.76, chronospire: 0.78 };
+const GATE_SIDE_SPAN = 1.05; // a side gate is this many times the road's width (kerbs included) long
+function doorGateToken(raw) { return raw && typeof raw === 'object' && typeof raw.requires === 'string' && /^(gate|chrono):/.test(raw.requires) ? raw.requires : null; }
+// The road at a doorway: its middle and width along the room's edge. In the generated worlds it is the run of street cells
+// (25px) on the room's edge row or column of the world's street plan, plus a kerb (GATE_KERB) on each side, so the pillars
+// stand on the kerbs; in the Chronospire it is the 100px door stub.
+const GATE_KERB = 15;
+function doorRoadAt(key, dir) {
+  if (activeRegion === 'chronospire' && typeof chronoDoorCell === 'function' && typeof chronoSeed === 'function' && !(typeof genLive === 'function' && genLive()))
+    return { mid: (chronoDoorCell(chronoSeed(), key, dir) * 2 + 2) * 25, width: 100, stub: true };
+  if (typeof genLive !== 'function' || !genLive() || typeof cityGenPlan !== 'function') return null;
+  cityGenPlan(key);
+  const [wl, qx, qy] = genWith(genTheme(), () => [genWorld(cityGenSeed), ...GEN.world(key)]), horiz = dir === 'e' || dir === 'w', n = horiz ? FG_ROWS : FG_COLS;
+  const X0 = qx * FG_COLS, Y0 = qy * FG_ROWS, runs = []; let s = null;
+  for (let i = 0; i <= n; i++) {
+    const X = horiz ? (dir === 'e' ? X0 + FG_COLS - 1 : X0) : X0 + i, Y = horiz ? Y0 + i : (dir === 's' ? Y0 + FG_ROWS - 1 : Y0);
+    const street = i < n && wl.cell[Y * wl.CW + X] === 2;
+    if (street && s === null) s = i; if (!street && s !== null) { runs.push([s * FG_CELL, i * FG_CELL]); s = null; }
+  }
+  if (!runs.length) return null;
+  const d = typeof organicDoor === 'function' && organicDoor(key, dir), at = d && d.edge ? (horiz ? d.edge.y : d.edge.x) : null;
+  const run = at == null ? runs[0] : runs.slice().sort((a, b) => Math.abs((a[0] + a[1]) / 2 - at) - Math.abs((b[0] + b[1]) / 2 - at))[0];
+  return { mid: (run[0] + run[1]) / 2, width: run[1] - run[0] + 2 * GATE_KERB };
+}
+// Where a door's gate picture goes (room pixels) and which picture; null when nothing is drawn.
+function doorGateBox(key, dir, sealed = true, world = activeRegion) {
+  const pics = GATE_PICS[world], road = pics && doorRoadAt(key, dir); if (!road) return null;
+  if (dir === 'e' || dir === 'w') {
+    if (!sealed) return null;
+    const [pw, ph] = pics['side-sealed'], h = Math.round(road.width * GATE_SIDE_SPAN), w = Math.round(pw * h / ph);
+    return { pic: 'side-sealed', x: dir === 'w' ? 2 : 798 - w, y: Math.round(road.mid - h / 2), w, h };
+  }
+  const name = sealed ? 'front-sealed' : 'front-open', s = road.width / GATE_OPEN[world] / pics['front-sealed'][0], [pw, ph] = pics[name];
+  const w = Math.round(pw * s), h = Math.round(ph * s), x = Math.round(road.mid - w / 2);
+  // a south gate stands on the room's edge; a north gate just inside it (in the Chronospire, at the mouth of its door stub)
+  const foot = dir === 's' ? 500 : road.stub ? 112 : h + 4;
+  return { pic: name, x, y: foot - h, w, h };
+}
+function doorGateSrc(pic, world = activeRegion) { return 'assets/items/poi/' + world + '-gate-' + pic + '.webp?v=' + GATE_ART_VERSION; }
+const renderWorldBeforeGates = renderWorld;
+renderWorld = function () {
+  const out = renderWorldBeforeGates.apply(this, arguments);
+  if (!state || state.battle || !GATE_PICS[activeRegion] || typeof document === 'undefined' || !document.createElement) return out;
+  const world = $('world'), r = rooms[state.room]; if (!world || !world.append || !r) return out;
+  for (const [dir, raw] of Object.entries(r.exits || {})) {
+    if (!doorGateToken(raw)) continue;
+    const g = doorGateBox(state.room, dir, doorLocked(raw)); if (!g) continue;
+    const el = document.createElement('img'); el.className = 'door-gate'; el.alt = ''; el.dataset.dir = dir; el.dataset.pic = g.pic;
+    el.src = doorGateSrc(g.pic);
+    el.style.cssText = 'position:absolute;left:' + g.x + 'px;top:' + g.y + 'px;width:' + g.w + 'px;height:' + g.h + 'px;pointer-events:none;z-index:1';
+    world.append(el);
+    doorGateClearLabel(world, raw, dir, g);
+  }
+  return out;
+};
+// The exit's name label sits on the doorway: move it just off the gate, into the room, so the lock shows.
+function doorGateClearLabel(world, raw, dir, g) {
+  try {
+    const to = rooms[raw.to], wr = world.getBoundingClientRect(), k = wr.width / 800; if (!to || !k) return;
+    const label = [...world.querySelectorAll('div,span')].find(n => !n.children.length && n.textContent && n.textContent.replace(/^LOCKED · /, '') === to.name && !n.classList.contains('door-gate'));
+    if (!label) return;
+    const lr = label.getBoundingClientRect(), L = { x0: (lr.left - wr.left) / k, y0: (lr.top - wr.top) / k, x1: (lr.right - wr.left) / k, y1: (lr.bottom - wr.top) / k };
+    if (L.x1 < g.x || L.x0 > g.x + g.w || L.y1 < g.y || L.y0 > g.y + g.h) return;
+    const dx = dir === 'e' ? g.x - 4 - L.x1 : dir === 'w' ? g.x + g.w + 4 - L.x0 : 0, dy = dir === 'n' ? g.y + g.h + 4 - L.y0 : dir === 's' ? g.y - 4 - L.y1 : 0;
+    label.style.translate = Math.round(dx) + 'px ' + Math.round(dy) + 'px';
+  } catch (e) { /* cosmetic only */ }
+}

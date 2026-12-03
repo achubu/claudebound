@@ -7,7 +7,7 @@ gallery; `arena.html` is a standalone prototype and is left untouched.
 **`CODEX-NOTES.md`** records Codex's generation review and recommendations for Claude; check its pinned baseline before acting.
 
 **`NOTES.md`** holds the owner's ideas for later (not to build until asked); remind the owner of them when
-relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 646) is
+relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 647) is
 logged there with its reasoning. Add a new `## Round N:` entry for each
 change set.
 
@@ -81,7 +81,7 @@ change set.
     tile for a room from the same shapes. **Owner's plan: every world will eventually be built this way**; the Chronospire
     is where it is being ironed out. **Round 642 (owner: "have it built more like neon city"): the Chronospire is next onto the
     city's generator; prompts in `tools/art-refresh/chronospire-gen-prompts.md`, waiting on the owner's sheets.** Its gates are
-    sized to their door stubs (`chronoGateBox` in `assets/chrono-locks.js`).
+    sized to their door stubs; since Round 647 every world's gates are drawn by `doorGateBox` in `assets/boss-doors.js`.
   - Round 385: **scenery follows the streets** (`chronoRoomProps`): a district per room (`chronoDistrict`, four quarters
     with their own buildings in `CHRONO_DISTRICTS`), one landmark, rows of buildings on street-front lots with cobbled
     yards, lamps along the kerbs, clutter in the back lots. Add new building art to a district's table.
@@ -229,7 +229,7 @@ change set.
   (`rooms[k].gearDrop`, `grantGear`), nothing lies in its room, and **gear opens no door**. The boss doors (`gate:<world>`, the
   Chronospire's `chrono:loot1`/`loot2`) have locks in `assets/boss-doors.js` (`BOSS_DOOR_LOCKS`, owner: a mix): switches (the city's
   Blackout breakers, Elaris's lanterns), a quest given by the sealed door (three pieces in rooms of their own: Solaris, Vespera,
-  Chronospire wing 2) or a rune-ring puzzle near the door (Sky Isles, Chronospire wing 1); `bossDoorOpen(token)`. Its rooms are
+  Chronospire wing 2) or a rune-ring puzzle near the door (Sky Isles, Chronospire wing 1); `bossDoorOpen(token)`. Round 647: each locked door draws a gate from the owner's sheet (`tools/cut_gate_sheet.py` → `assets/items/poi/<world>-gate-*.webp`, `doorGateBox`): front gates on north/south doors sized so the pillars stand on the kerbs, the narrow side-on piece on east/west doors (nothing once open). Its rooms are
   picked after every other object system has placed its own. Round 644: bosses respawn ten minutes after a win (`state.bossBackAt`). Worn in 6 slots via the Gear screen (Round 629: a World of Warcraft-style character pane, `showGear`: paper-doll slots, quality colours `gearQuality`, tooltips `gearTooltip`, bags, drag to equip; Round 571: a helm per
   world from its final boss, `bossDrop`, or a 6% elite drop; never a door piece).
 - **Interactables** (chests, relics, POIs, merchant, Nexus Waypoints) sit just

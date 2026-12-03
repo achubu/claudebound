@@ -11469,3 +11469,21 @@ world at the seam". `tools/art-refresh/door-prompts.md`: one prompt, a 6 x 4 she
 a gate across the road at the room's edge, front (north and south doors) and side (east and west doors), sealed and open, with
 pillars on the kerbs and nothing drawn under them so the street shows through. Notes on checking and cutting the sheet. Waiting
 on the owner's sheet; today only the Chronospire draws a gate.
+
+## Round 647: gates on every locked door, from the owner's sheet
+
+Owner sent a 6x3 gate sheet (front sealed, front open, side sealed per world): "just use the 3rd row for doors on the sides for
+now, that's the look im going for" (read as the third column, the narrow side-on gates).
+
+- `tools/cut_gate_sheet.py` cuts the sheet: the magenta is unmixed from edge pixels (no pink fringe, none trapped inside), each
+  piece trimmed to its solid pixels, saved as `assets/items/poi/<world>-gate-<front-sealed|front-open|side-sealed>.webp`.
+- `assets/boss-doors.js`: `doorRoadAt(key, dir)` finds the road at a doorway (the street cells on the room's edge in the
+  generated worlds plus a kerb each side; the 100px door stub in the Chronospire); `doorGateBox` scales a front gate by one
+  factor so the gap between its pillars (`GATE_OPEN`, measured on the sheet) is that road, centred on it, standing on the south
+  edge or just inside the north one; a side gate is the side-on piece, as long as the road is wide, on the east or west edge,
+  drawn only while sealed. The sealed/open picture follows `doorLocked`.
+- The exit's name label ("LOCKED · Warden's Crown") moves just off its gate, into the room, so the lock shows.
+- The Chronospire's own Round 642 gate (`chronoGateBox`) is gone; its two pictures moved to `unused assets/items/poi/`.
+- Tests: `tests/door-gates.test.cjs` (every world: a road at each gated door, pictures exist, never stretched, front gates fit
+  the road and keep their pillars when open, side gates on the edge and only while sealed) replaces `chrono-gates.test.cjs`.
+  boss-doors, chrono-gen, neon-world, relic-quest, save-roundtrip and review-fixes pass; `SEED=9` city playtest walk clean.
