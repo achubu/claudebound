@@ -10,6 +10,7 @@
 #world .enemy-node .wildlife-sprite[style*="/chronospire/tick-moth.png"]{--enemy-fit:1.365} /* painted 0.403 */
 #world .enemy-node .wildlife-sprite[style*="/city/briar-sentinel-walk.png"]{--enemy-fit:0.874} /* painted 0.630 */
 #world .enemy-node .wildlife-sprite[style*="/city/briar-sentinel.png"]{--enemy-fit:0.958} /* painted 0.574 */
+#world .enemy-node .wildlife-sprite[style*="/city/circuit-thornling-v3-battle.png"]{--enemy-fit:1.216} /* painted 0.452 */
 #world .enemy-node .wildlife-sprite[style*="/city/circuit-thornling-v3.png"]{--enemy-fit:1.147} /* painted 0.479 */
 #world .enemy-node .wildlife-sprite[style*="/city/crown-observer-v2.png"]{--enemy-fit:1.319} /* painted 0.417 */
 #world .enemy-node .wildlife-sprite[style*="/city/crown-sentinel-v2.png"]{--enemy-fit:0.96} /* painted 0.573 */
@@ -19,14 +20,18 @@
 #world .enemy-node .wildlife-sprite[style*="/city/ember-jackal-walk.png"]{--enemy-fit:1.07} /* painted 0.514 */
 #world .enemy-node .wildlife-sprite[style*="/city/ember-jackal-walk12.png"]{--enemy-fit:1.45} /* painted 0.371 */
 #world .enemy-node .wildlife-sprite[style*="/city/ember-jackal.png"]{--enemy-fit:1.11} /* painted 0.495 */
+#world .enemy-node .wildlife-sprite[style*="/city/lunar-enforcer-v2-battle.png"]{--enemy-fit:1.337} /* painted 0.411 */
 #world .enemy-node .wildlife-sprite[style*="/city/lunar-enforcer-v2.png"]{--enemy-fit:1.396} /* painted 0.394 */
 #world .enemy-node .wildlife-sprite[style*="/city/lunar-enforcer.png"]{--enemy-fit:1.021} /* painted 0.539 */
 #world .enemy-node .wildlife-sprite[style*="/city/phase-shade-v2.png"]{--enemy-fit:1.411} /* painted 0.390 */
 #world .enemy-node .wildlife-sprite[style*="/city/phase-shade.png"]{--enemy-fit:1.05} /* painted 0.524 */
 #world .enemy-node .wildlife-sprite[style*="/city/reactor-mauler.png"]{--enemy-fit:0.85} /* painted 0.656 */
+#world .enemy-node .wildlife-sprite[style*="/city/riot-sentinel-battle.png"]{--enemy-fit:0.974} /* painted 0.565 */
 #world .enemy-node .wildlife-sprite[style*="/city/riot-sentinel.png"]{--enemy-fit:0.92} /* painted 0.598 */
+#world .enemy-node .wildlife-sprite[style*="/city/thorn-warden-v2-battle.png"]{--enemy-fit:1.22} /* painted 0.451 */
 #world .enemy-node .wildlife-sprite[style*="/city/thorn-warden-v2.png"]{--enemy-fit:1.158} /* painted 0.475 */
 #world .enemy-node .wildlife-sprite[style*="/city/thorn-warden.png"]{--enemy-fit:0.853} /* painted 0.645 */
+#world .enemy-node .wildlife-sprite[style*="/city/tunnel-borehound-v2-battle.png"]{--enemy-fit:1.288} /* painted 0.427 */
 #world .enemy-node .wildlife-sprite[style*="/city/tunnel-borehound-v2.png"]{--enemy-fit:1.299} /* painted 0.423 */
 #world .enemy-node .wildlife-sprite[style*="/city/tunnel-borehound.png"]{--enemy-fit:1.155} /* painted 0.476 */
 #world .enemy-node .wildlife-sprite[style*="/elaris/blight-antler.png"]{--enemy-fit:0.981} /* painted 0.560 */
@@ -58,6 +63,7 @@
 #world .enemy-node .wildlife-sprite[style*="/vespera/prism-thornling.png"]{--enemy-fit:0.977} /* painted 0.563 */
 #world .enemy-node .wildlife-sprite[style*="/vespera/rimeglass-stag.png"]{--enemy-fit:1.015} /* painted 0.542 */
 #world .enemy-node .wildlife-sprite[style*="/vespera/static-fox.png"]{--enemy-fit:1.138} /* painted 0.483 */
+#world .enemy-node .wildlife-sprite[style*="/vespera/tempest-colossus-battle.png"]{--enemy-fit:1.182} /* painted 0.465 */
 #world .enemy-node .wildlife-sprite[style*="/vespera/tempest-colossus.png"]{--enemy-fit:1.119} /* painted 0.492 */
 #world .enemy-node .wildlife-sprite[style*="/vespera/tempest-moth.png"]{--enemy-fit:1.12} /* painted 0.491 */
 #world .enemy-node .wildlife-sprite[style*="/vespera/thunder-mauler.png"]{--enemy-fit:0.96} /* painted 0.573 */

@@ -24,16 +24,18 @@ NPCs and the six cyber looks are done. What is left, most important first:
    4-frame walk sheet (four frames in one row, 3:4 cells, facing right, on transparent ground, the same size class as the
    other mini-bosses, e.g. `assets/monsters/elaris/sun-revenant-walk.png`): a bigger, grander version of the creature it is named
    for. Name them `assets/monsters/elaris/tidebound-warden.png` and `assets/monsters/elaris/gale-sovereign.png`.
-4. **The five other worlds' helms** (only the Neon Helm has a look): `sunforgedHelm`, `galecrestHelm`, `thornwardHelm`,
+4. ~~The five other worlds' helms~~: **done, PRs #427-431, in the game (Round 641).** The original job was: **The five other worlds' helms** (only the Neon Helm has a look): `sunforgedHelm`, `galecrestHelm`, `thornwardHelm`,
    `stormcallerHelm`, `chronoguardHelm`. Each one fitted to all 36 frames exactly as the Neon Helm was (PR #408), one per PR,
    in `tools/art-refresh/armor-frames/<look>/`, each in its own world's look (sun gold, sky steel and feathers, bark and thorn,
    storm copper, clockwork brass). Do them after job 1, on the new left walk.
-5. **Battle poses for the bosses.** Only the Sunwrapped Revenant attacks and recoils in battle; every boss just walks. For
+5. **Battle poses for the bosses.** **Partly done (PRs #432-438, in the game, Round 641): Thorn Warden, Tempest Colossus, Lunar
+   Enforcer, Crown Sentinel, and three regular enemies (Circuit Thornling, Tunnel Borehound, Riot Sentinel). Still to do: every
+   other boss and mini-boss below, in the same order.** Only the Sunwrapped Revenant attacks and recoils in battle; every boss just walks. For
    each, a 4-frame battle sheet like `assets/monsters/elaris/sun-revenant.png` (frame 1 standing, frame 2 its attack, frame 3
    standing, frame 4 recoiling from a hit), same cell size as its walk sheet, saved as `<walk sheet name>-battle.png` beside
    it. The final bosses first:
-   - Thorn Warden (`thornWarden`): walk sheet `assets/monsters/city/thorn-warden-v2.png`
-   - The Tempest Colossus (`stormTyrant`): walk sheet `assets/monsters/vespera/tempest-colossus.png`
+   - ~~Thorn Warden (`thornWarden`): walk sheet `assets/monsters/city/thorn-warden-v2.png`~~ done
+   - ~~The Tempest Colossus (`stormTyrant`): walk sheet `assets/monsters/vespera/tempest-colossus.png`~~ done
    - The Sun Pharaoh (`bloomTyrant`): walk sheet `assets/monsters/elaris/sun-pharaoh.png`
    - The Mainspring Colossus (`mainspringColossus`): walk sheet `assets/monsters/chronospire/mainspring-colossus.png`
    - The Hollow Hour (`hollowHour`): walk sheet `assets/monsters/chronospire/hollow-hour.png`
@@ -41,8 +43,8 @@ NPCs and the six cyber looks are done. What is left, most important first:
    - The Zenith Roc (`zenithRoc`): walk sheet `assets/monsters/sky/zenith-roc.png`
    - The Bloom Tyrant (`elarisTyrant`): walk sheet `assets/monsters/elaris/bloom-tyrant.png`
    then the mini-bosses:
-   - Lunar Enforcer (`moonKnight`): walk sheet `assets/monsters/city/lunar-enforcer-v2.png`
-   - The Crown Sentinel (`crownSentinel`): walk sheet `assets/monsters/city/crown-sentinel-v2.png`
+   - ~~Lunar Enforcer (`moonKnight`): walk sheet `assets/monsters/city/lunar-enforcer-v2.png`~~ done
+   - ~~The Crown Sentinel (`crownSentinel`): walk sheet `assets/monsters/city/crown-sentinel-v2.png`~~ done
    - The Cistern Warden (`tidewardenElaris`): walk sheet `assets/monsters/elaris/cistern-warden.png`
    - The Noon Toller (`galeSovereign`): walk sheet `assets/monsters/elaris/noon-toller.png`
    - The Arc Sentinel (`arcSentinel`): walk sheet `assets/monsters/vespera/arc-sentinel.png`

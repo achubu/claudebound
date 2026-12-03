@@ -3496,6 +3496,20 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 641: ChatGPT's five world helms and seven battle-pose sheets
+
+ChatGPT's PRs #427-438, reviewed and brought in (Claude can't merge them, so their files come in here and the PRs are closed).
+
+- **Five helms** (PRs #427-431): `sunforged-helm`, `galecrest-helm`, `thornward-helm`, `stormcaller-helm`, `chronoguard-helm`,
+  each fitted on all 36 frames. Added with `tools/hero_look_add.py` (`assets/characters/looks/<look>/`,
+  `assets/hero-wear-looks.js`, 11 looks); `--check` passes, and a composite of each on the hero fits in all four directions.
+- **Battle poses** (PRs #432-438): `-battle` sheets (frame 1 stand, 2 attack, 3 stand, 4 hurt, same cells as the walk) for the
+  Thorn Warden, Tempest Colossus, Lunar Enforcer, Crown Sentinel, Circuit Thornling, Tunnel Borehound and Riot Sentinel,
+  wired as `poses: { attack: 1, hurt: 3, walk: ... }` in `ELARIS_WILDLIFE`; `SPRITE_VERSION` 641; `tools/enemy_sizes.py` re-run.
+  Checked in the browser: battles load the pose sheets, map patrols still walk with the walk sheets. The sprite audit's
+  "magenta edge" on the Riot Sentinel's frames 1 and 3 is its pink energy shield, not keying fringe.
+- `CHATGPT-NOTES.md`: job 4 done, job 5 partly done with the rest listed.
+
 ## Round 640: world 1 playtest; a compact talent tree; scroll-wheel map zoom; one glow and one reach for objects; a third waypoint by each boss
 
 - **World 1 playtest** (owner: "playtest world 1 for issues, gameplay, pathing, errors, enemy design"):
