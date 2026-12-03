@@ -11539,3 +11539,10 @@ The owner's three pictures from the Round 653 prompts (one clean edge-on door ea
 trimmed into `tools/art-refresh/gates/<world>-door-edge.png`; `tools/cut_gate_sheet.py` uses them (`DOORS`) in place of the sheet's
 capped bars for Elaris, Vespera and the Chronospire, one door scaled by one factor between the two pillars. City, Solaris and Sky
 Isles side gates unchanged. `GATE_ART_VERSION` 654.
+
+## Round 655: a slower walk
+
+Owner: "can we slow down both the up and down and horizontal walk animation speed". The hero takes one step of the 8-step walk
+every HERO_STEP_PX he moves (Round 632); both step lengths are about 30% longer, sideways 9 -> 12px and up/down 13 -> 17px, so the
+legs cycle more slowly while he moves at the same speed (175px/s): a full stride is 0.55s sideways (was 0.41s) and 0.78s up or
+down (was 0.59s). `tests/hero-walk.test.cjs` passes.
