@@ -11582,3 +11582,10 @@ look (11), 512px on transparent, saved in `assets/items/gear-loot/<look>.png`; (
 helms to `cyber-chest`'s standard, keeping the shoulder-pad and no-jagged-edge rules. `assets/gear.js`: a look listed in
 `GEAR_LOOT_PICS` (empty for now) is shown on the victory screen's gear tile from its loot picture instead of the cut-out front
 frame.
+
+## Round 659: gloves become gauntlets (note for ChatGPT)
+
+Owner: "maybe future gloves should be gauntlets that incorporate the aetherlink in their design and cover both arms fully up to the
+shirt sleeve, that way nothing needs to be cut jaggedly just overlaid". Written into `CHATGPT-NOTES.md` under Job B: every gloves
+look (cyber-gloves when redrawn) is a pair of gauntlets covering each forearm and hand up to the sleeve's hem, the Aetherlink built
+into its arm's gauntlet, drawn purely as an overlay so nothing of the hero is cut; its loot picture shows the pair. No game change.
