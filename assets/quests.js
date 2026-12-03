@@ -153,7 +153,7 @@ function showQuests(world = activeRegion) {
   const here = world === activeRegion, taken = Object.values(state.quests.taken).filter(q => q.world === world);
   const done = state.quests.done.filter(id => id.split(':')[0] === world);
   const givers = here ? questGivers() : {}, open = here ? (typeof questGiverObjects === 'function' ? questGiverObjects() : Object.values(worldPOIs())).filter(p => givers[p.id] && questOffer(p)) : []; // (Round 613: the NPCs where a world has them)
-  const row = q => '<article class="quest-row"><span class="quest-icon">' + QUEST_KINDS[q.kind].icon + '</span><div><b>' + q.text + '</b><small>Reward: ' + questReward(q) + '</small>'
+  const row = q => '<article class="quest-row" data-quest-id="' + q.id + '"><span class="quest-icon">' + QUEST_KINDS[q.kind].icon + '</span><div><b>' + q.text + '</b><small>Reward: ' + questReward(q) + '</small>'
     + '<div class="quest-bar"><i style="width:' + Math.round((q.have || 0) / q.need * 100) + '%"></i></div></div><span class="quest-count">' + (q.have || 0) + '/' + q.need + '</span></article>';
   const tabs = questWorlds().map(w => { const n = Object.values(state.quests.taken).filter(q => q.world === w).length;
     return '<button class="quest-tab' + (w === world ? ' active' : '') + '" data-quest-world="' + w + '">' + questWorldName(w) + (w === activeRegion ? ' ◉' : '') + (n ? ' <span>' + n + '</span>' : '') + '</button>'; }).join('');

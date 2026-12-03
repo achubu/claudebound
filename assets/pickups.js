@@ -250,3 +250,13 @@ gauntletStyles.textContent = '.gauntlet{position:relative;width:100%;max-width:1
   // Narrow: the dropdown covers its whole socket invisibly, so a tap opens the crystal picker.
   + '@container (max-width:700px){.g-screen .crystal-socket p,.g-screen .crystal-socket b,.g-screen .crystal-socket label>:not(select){display:none}.g-screen .crystal-socket label{font-size:0}.g-screen .crystal-socket select{position:absolute;inset:0;opacity:0;width:100%;height:100%!important}.g-screen .crystal-socket h3{font-size:0}.g-screen .crystal-socket h3::first-letter{font-size:0}.g-screen .crystal-socket h3::after{content:attr(data-n);font-size:3.2cqw}.g-screen .crystal-socket .crystal-art{width:6.5cqw!important;height:6.5cqw!important}.g-screen .crystal-socket .empty-crystal{font-size:4cqw}}';
 document.head.append(gauntletStyles);
+// Round 656 (owner: "why do cards you find show up greyed out sometimes as reward?"): a card that is already yours (a loot chest's
+// card, a boss's or mini-boss's card, a chest's or point of interest's cards) is drawn as a card you can't click, and every
+// unclickable card was greyed like one you can't afford. These show in full colour with a "✓ Yours" tag instead.
+if (typeof document !== 'undefined' && document.createElement && document.head) {
+  const givenStyles = document.createElement('style');
+  givenStyles.textContent = ':is(#randomReward,#poiRewards,#chestCardHost) .card:disabled{opacity:1;cursor:default;filter:none}'
+    + ':is(#randomReward,#poiRewards,#chestCardHost) .card-wrap{position:relative}'
+    + ':is(#randomReward,#poiRewards,#chestCardHost) .card-wrap::after{content:"✓ Yours";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);padding:1px 8px;border-radius:9px;background:#13324a;border:1px solid #ffd27a;color:#ffd27a;font-size:11px;font-weight:700;white-space:nowrap;pointer-events:none;z-index:2}';
+  document.head.append(givenStyles);
+}
