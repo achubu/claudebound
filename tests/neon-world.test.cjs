@@ -35,7 +35,8 @@ state.room='0,5';const door=organicDoor('0,5','e');state.pos={x:786,y:door.edge.
 assert.equal(state.room,'1,5','walked east into Floodgate Plaza');assert(state.pos.x<60&&Math.abs(state.pos.y-(door.edge.y-22))<=90,'arrived at the matching spot');
 // Gates hold until the relic is found.
 state.room='7,4';state.relics=[];const g=organicDoor('7,4','e');state.pos={x:786,y:g.edge.y-22};keys={ArrowRight:true};move(.05);keys={};assert.equal(state.room,'7,4',"the Warden's Crown door is sealed");
-state.relics=['ember','boots'];state.pos={x:786,y:g.edge.y-22};keys={ArrowRight:true};move(.05);keys={};assert.equal(state.room,'8,4','both city gear pieces open it');
+state.relics=['ember','boots'];state.pos={x:786,y:g.edge.y-22};keys={ArrowRight:true};move(.05);keys={};assert.equal(state.room,'7,4','Round 645: gear opens no door');
+cityNights().breakers.push(0,1,2);state.pos={x:786,y:g.edge.y-22};keys={ArrowRight:true};move(.05);keys={};assert.equal(state.room,'8,4','the three Blackout breakers open it');
 // The Thorn Warden's arena holds the portal to Elaris.
 state.room='8,4';state.bosses.push('thornWarden');assert.equal(portalTarget().region,'elaris');
 // Round 92: everything you can interact with is on a patch of street you can reach, and every such patch shows its exits.
