@@ -3496,6 +3496,100 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 642: Chronospire gates fit their doorways; a little more in each room; the art prompts to build it like Neon Aftermath
+
+Owner (Dec 3): "think we need to refresh chronospire to have more buildings and objects and the like, i like the doors we have
+there but they don't quite fit into the doorway/path to the next room"; "lets try to have it built more like neon city"; "i can
+provide new graphics".
+
+- **Gates in their doorways** (`chronoGateBox` in `assets/chrono-locks.js`): the gate was a fixed 92px picture dropped near the
+  door point, clamped away from the screen's edges (north gates floated low, south gates high, none matched the road). Now the
+  arch's opening (`CHRONO_GATE_OPEN`, 63% of the picture's width at its foot) is the door stub's 100px, the picture is
+  158x177 (never stretched), centred on the stub; a south gate stands on the room's edge, a north gate at the mouth of its stub
+  (its top runs off the screen into the next room), an east or west gate just inside the edge on the road's lower kerb.
+  `tests/chrono-gates.test.cjs` (20 gates on seeds 3 and 77).
+- **More in each room** (`GEN_THEMES.chronospire.fill`, `chronoRoomProps`): the landmark tries each of the quarter's landmarks
+  until one fits (it used to give up on the first); a fill pass (4d) builds a second row beside the streets, trying every unused
+  building at each spot so narrow gaps get narrow buildings (Round 385's rules hold: within 60px of a road, a yard each, never
+  twice in a room); clutter gets more tries (up to 14) and no longer only beside buildings. The owner's spacing rule for small
+  pieces (165px) is unchanged. Per room on seed 77: buildings 3.3 to 4.4, landmarks 0.4 to 0.6, clutter 1.3 to 3.9. Measured: a
+  building can stand on only about 58% of the solid ground (the rest is too narrow between roads or by a chasm), so this painter
+  is near its limit; the real refresh is the next step.
+- **Built like Neon Aftermath: the art set** (`tools/art-refresh/chronospire-gen-prompts.md`): eight complete prompts in the
+  same sheet layouts as Vespera's (ground textures, edges, two building sheets, yard pieces and clutter, ruins and gardens,
+  landmarks/vehicles/trees/rooftop kit, both brass catwalks), keeping the Chronospire's look (brass and slate plates, machinery
+  ground, blue-violet night, amber lamps), with chasms of gears as its water. Once the owner's sheets arrive the Chronospire
+  moves onto the city's generator as Vespera did (Round 610); its room map, wings, sealed doors and breakers stay.
+- Also: `tools/enemy_sizes.py` skips `-battle` sheets (Round 641's battle poses had put them in `enemy-sizes.css`, which the
+  map never uses; `tests/enemy-sizes.test.cjs`). `tests/item-names.test.cjs` checks that opening an object or taking a relic
+  calls `showItemName` instead of reading `openPOI`'s source (it had failed since `quest-npcs.js` wrapped `openPOI` after it).
+  A Round 640 comment in `layout-polish.css` named Round 383 and moved `tests/item-size.test.cjs`'s anchor; reworded.
+  `tests/solaris-patrols.test.cjs` skips the third waypoint's room (Round 640 keeps patrols out of it). `sprites/manifest.json`
+  rebuilt for Round 641's art. Still failing, as on main: `tests/wearable-tool.test.cjs` (the legacy Gear Studio base sheet,
+  one pixel off its outline; not used by the game since Round 603).
+
+## Round 641: ChatGPT's five world helms and seven battle-pose sheets
+
+ChatGPT's PRs #427-438, reviewed and brought in (Claude can't merge them, so their files come in here and the PRs are closed).
+
+- **Five helms** (PRs #427-431): `sunforged-helm`, `galecrest-helm`, `thornward-helm`, `stormcaller-helm`, `chronoguard-helm`,
+  each fitted on all 36 frames. Added with `tools/hero_look_add.py` (`assets/characters/looks/<look>/`,
+  `assets/hero-wear-looks.js`, 11 looks); `--check` passes, and a composite of each on the hero fits in all four directions.
+- **Battle poses** (PRs #432-438): `-battle` sheets (frame 1 stand, 2 attack, 3 stand, 4 hurt, same cells as the walk) for the
+  Thorn Warden, Tempest Colossus, Lunar Enforcer, Crown Sentinel, Circuit Thornling, Tunnel Borehound and Riot Sentinel,
+  wired as `poses: { attack: 1, hurt: 3, walk: ... }` in `ELARIS_WILDLIFE`; `SPRITE_VERSION` 641; `tools/enemy_sizes.py` re-run.
+  Checked in the browser: battles load the pose sheets, map patrols still walk with the walk sheets. The sprite audit's
+  "magenta edge" on the Riot Sentinel's frames 1 and 3 is its pink energy shield, not keying fringe.
+- `CHATGPT-NOTES.md`: job 4 done, job 5 partly done with the rest listed.
+
+## Round 640: world 1 playtest; a compact talent tree; scroll-wheel map zoom; one glow and one reach for objects; a third waypoint by each boss
+
+- **World 1 playtest** (owner: "playtest world 1 for issues, gameplay, pathing, errors, enemy design"):
+  - Pathing: `tests/playtest-walk.cjs city` on seeds 1, 2, 9, 77 and 4242: every door (387 crossings) and every object reached,
+    no walk-past pop-ups, no page errors. One flag, seed 77: the Cardsmith stands on the pavement in room 2,7. Its large picture
+    has no open ground clear of buildings there, so `cityFixSpot` falls back to the street as designed.
+  - Two real bugs found on the way, both fixed. The Cardsmith's spot and room caches had no journey seed in their key, so a
+    second journey in one session (or loading another save) kept the last city's spot. Its five preferred spots also asked
+    for 110px from patrols and then checked for 120px, so on some maps all five failed and the fallback search (which didn't
+    avoid streets) was used. Both caches now carry the seed; the spots ask for 120px; the fallback skips streets.
+  - `tests/world1-campaign.cjs` (new, not in the suite): a whole world 1 journey in a real browser, as shipped (side deck locked,
+    tempers, traits and boss twists on), with the Difficulty lab's bot. No page errors, no stuck or NaN fights. The balance
+    findings are reported to the owner, with no changes made yet: the late world goes from winnable to unwinnable at the
+    Reactor Mauler, and the final boss is weaker than the regular enemies around it.
+- **Talent tree** (owner: "make the talent tree easier to navigate, more compact and clearer and easier to use"; then "placement
+  of momentum could be off to the side on the same level"). New `assets/talent-tree.js` (after `ui-clarity`) rebuilds the
+  Character page's talent section:
+  - One header with the points to spend, the points spent and Reset (Reset now asks first).
+  - A tab per branch with its points and how many talents are ready; only that branch's tree shows.
+  - Small icon tiles with their rank, a green + on any you can learn now, and locked ones greyed.
+  - Each row labelled with the branch points it needs (🔒 until reached), with straight lit lines.
+  - A details panel beside the tree (pinned to the bottom on phones) with what the talent does, a ✔/✖ checklist of what it
+    needs, and Learn. Hovering previews a talent; tapping a glowing talent a second time learns it.
+  - A talent needing the same points as the one it follows sits beside it on that row: Momentum by Edge Calibration, Overdrive
+    Pulse by Twin Overcharge, Echo Protocol by Recovery Protocol. Each branch is two rows shorter and fits on a laptop screen.
+  - The old big banner and path chips are gone. `inspectTalent`, `#talentDetail`, `#learnTalent` and `#resetTalents` keep their
+    names. `tests/talent-tree.test.cjs` (desktop and phone); `ui-clarity` reads `.tt-node`.
+- **Map zoom** (owner: "zoom in and out on the map using the scroll wheel"): the wheel zooms the Map screen round the cursor (it
+  used to need Ctrl). Shift + wheel and sideways trackpad swipes still scroll; dragging with the mouse moves the map, and a drag
+  never clicks. `tests/map-wheel.test.cjs`.
+- **Objects** (owner: "add a very light opaque glow to interactable objects and make the area consistent as to where you can
+  interact with each object"):
+  - Every object not yet used wears one soft pale halo (`layout-polish.css`, last rule). The Round 383 tint was too faint to
+    see, and chests had lost theirs. Waypoints keep their pulse.
+  - Interaction is one rule, `nearObject` in `assets/item-reach.js`: an object opens when the hero's body comes within
+    `INTERACT_GAP` (10px) of its picture box (`cityItemBox` in the generated worlds, 56/76px elsewhere). It replaces the
+    old 38/40/48px circles round each centre, so a big merchant no longer needs you inside its picture and a small chest no
+    longer opens from far off. Used by relics, chests, points of interest, the merchant, the Cardsmith, the city's board,
+    breakers and vault, the relay switches, quest NPCs and quest givers. `tests/interact-reach.test.cjs`.
+- **A third Nexus Waypoint** (owner: "lets add a 3rd waypoint, try to add waypoints within a few rooms of a boss"): new
+  `assets/boss-waypoints.js` (right after `waypoints.js`).
+  - Every world gets a waypoint two rooms from its final boss (three or one when no room two away is free), alone in its room:
+    no point of interest, merchant, Cardsmith, chest, relic, switch, quest NPC or patrol.
+  - After a loss sends you to the world's start, you can teleport straight back to the boss.
+  - The room comes from the room map and the journey's seed (`lateWaypointRoom`, `NEXUS_POINTS[world].late`, `nexusKeys`).
+    The waypoint lists, discovery, travel and god mode use all three.
+  - `tests/boss-waypoints.test.cjs` checks six worlds on three seeds.
+
 ## Round 639: Elaris's two mini-bosses get their own art (ChatGPT, work queue job 3)
 
 - PR #424: the Tidebound Warden (a crested heron in teal and cream) and the Gale Sovereign (a moon-marked grey moth) have their

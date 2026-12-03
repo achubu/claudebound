@@ -109,6 +109,21 @@ objective = function () {
 };
 
 // A gate stands in each locked doorway of the room: sealed, or open once its lock is answered.
+// Round 642 (owner: "i like the doors we have there but they don't quite fit into the doorway/path to the next room"): the
+// gate is sized to its road and set into the doorway. Its arch's opening (CHRONO_GATE_OPEN of the picture's width at its foot)
+// is the road's width, the arch is centred on the road, and its foot stands across the road: on the room's edge for a south
+// door, where the door's stub meets the room for a north door (its top runs off the screen, into the next room), and just
+// inside the edge for an east or west door, on the road's lower kerb.
+const CHRONO_GATE_OPEN = 0.63, CHRONO_GATE_ASPECT = 256 / 228;
+function chronoGateBox(key, dir) {
+  const d = typeof organicDoor === 'function' && organicDoor(key, dir); if (!d || !d.edge) return null;
+  const stub = typeof chronoDoorCell === 'function' && typeof chronoSeed === 'function' && GEN && GEN.id === 'chronospire';
+  const road = 100, mid = stub ? (chronoDoorCell(chronoSeed(), key, dir) * 2 + 2) * 25 : (dir === 'n' || dir === 's' ? d.edge.x : d.edge.y);
+  const w = Math.round(road / CHRONO_GATE_OPEN), h = Math.round(w * CHRONO_GATE_ASPECT);
+  if (dir === 's') return { x: mid - w / 2, y: 500 - h, w, h };
+  if (dir === 'n') return { x: mid - w / 2, y: 112 - h, w, h };
+  const foot = mid + road / 2 + 6; return { x: dir === 'w' ? 2 : 798 - w, y: foot - h, w, h };
+}
 const renderWorldBeforeChronoLocks = renderWorld;
 renderWorld = function () {
   const out = renderWorldBeforeChronoLocks.apply(this, arguments);
@@ -116,10 +131,10 @@ renderWorld = function () {
   const world = $('world'), r = rooms[state.room]; if (!world || !world.append || !r) return out;
   for (const [dir, raw] of Object.entries(r.exits)) {
     if (!raw || typeof raw !== 'object' || typeof raw.requires !== 'string' || !raw.requires.startsWith('chrono:')) continue;
-    const d = typeof organicDoor === 'function' && organicDoor(state.room, dir); if (!d || !d.edge) continue;
-    const el = document.createElement('img'); el.className = 'chrono-gate'; el.alt = '';
+    const g = chronoGateBox(state.room, dir); if (!g) continue;
+    const el = document.createElement('img'); el.className = 'chrono-gate'; el.alt = ''; el.dataset.dir = dir;
     el.src = 'assets/items/poi/chronospire-gate-' + (doorLocked(raw) ? 'sealed' : 'open') + '.webp?v=379';
-    el.style.cssText = 'position:absolute;left:' + Math.max(46, Math.min(754, d.edge.x)) + 'px;top:' + Math.max(40, Math.min(470, d.edge.y + 22)) + 'px;width:92px;transform:translate(-50%,-62%);pointer-events:none;z-index:1';
+    el.style.cssText = 'position:absolute;left:' + g.x + 'px;top:' + g.y + 'px;width:' + g.w + 'px;height:' + g.h + 'px;pointer-events:none;z-index:1';
     world.append(el);
   }
   return out;

@@ -224,7 +224,7 @@ const checkWorldInteractionsBeforeNights = checkWorldInteractions;
 checkWorldInteractions = function () {
   checkWorldInteractionsBeforeNights.apply(this, arguments);
   if (!state || state.battle || activeRegion !== 'city' || !$('menuOverlay').classList.contains('hidden')) return;
-  const near = cityNightsItems().find(it => Math.hypot(state.pos.x - it.x, state.pos.y - it.y) < 40);
+  const near = cityNightsItems().find(it => nearObject(it));
   if (!near) { cnArmed = null; return; }
   if (cnArmed === near.id) return;
   if (typeof touchPassingBy === 'function' && touchPassingBy(near)) return; // only a tap on it opens it while passing (Round 184)

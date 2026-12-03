@@ -26,6 +26,7 @@ def painted_size(path):
 
 rules = []
 for f in sorted(glob.glob(os.path.join(ROOT, 'assets/monsters/**/*.png'), recursive=True)):
+    if f.endswith('-battle.png'): continue  # battle-pose sheets are drawn in battle only, never on the map (Round 641)
     rel = os.path.relpath(f, os.path.join(ROOT, 'assets/monsters')).replace(os.sep, '/')
     if rel.startswith('src/') or '/src/' in rel or 'preview' in rel:
         continue

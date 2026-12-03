@@ -8,17 +8,17 @@
 POI_INFO.cardsmith = { icon: '⚒', name: 'Cardsmith' };
 const cardsmithCache = {};
 function cardsmithSpot(key) {
-  const ck = activeRegion + ':' + key; if (ck in cardsmithCache) return cardsmithCache[ck];
+  const ck = activeRegion + ':' + (state ? state.seed : '') + ':' + key; /* Round 640: the seed too (a second journey in one session kept the last city's spot, which could be a street) */ if (ck in cardsmithCache) return cardsmithCache[ck];
   const nexus = typeof poiAt === 'function' ? poiAt(key) : null, avoid = nexus ? [{ x: nexus.x, y: nexus.y }] : [];
   const spawns = typeof roomSpawns === 'function' ? roomSpawns(key).map(q => ({ x: q.x, y: q.y })) : [];
   const clear = (x, y) => avoid.every(a => Math.hypot(a.x - x, a.y - y) > 110) && spawns.every(a => Math.hypot(a.x - x, a.y - y) > 120); // away from the waypoint and the patrols
   for (const [tx, ty] of [[560, 330], [560, 170], [240, 380], [640, 250], [300, 140]]) {
-    const q = typeof organicItemSpot === 'function' ? organicItemSpot(key, tx, ty, avoid.concat(spawns), 110) : null;
+    const q = typeof organicItemSpot === 'function' ? organicItemSpot(key, tx, ty, avoid.concat(spawns), 120) /* Round 640: the same 120px the check below asks of patrols (110 made all five fail on some maps) */ : null;
     if (q && clear(q.x, q.y)) return cardsmithCache[ck] = { x: q.x, y: q.y };
   }
   for (let r = 0; r < 320; r += 12) for (let a = 0; a < 16; a++) {
     const x = Math.round(560 + r * Math.cos(a * Math.PI / 8)), y = Math.round(300 + r * .6 * Math.sin(a * Math.PI / 8));
-    if (x > 40 && x < 760 && y > 40 && y < 460 && walkable(key, x, y, 20) && clear(x, y)) return cardsmithCache[ck] = { x, y };
+    if (x > 40 && x < 760 && y > 40 && y < 460 && walkable(key, x, y, 20) && clear(x, y) && !(typeof genLive === 'function' && genLive() && typeof cityItemOnStreet === 'function' && cityItemOnStreet(key, x, y))) return cardsmithCache[ck] = { x, y };
   }
   return cardsmithCache[ck] = { x: 560, y: 300 };
 }
@@ -27,14 +27,14 @@ function cardsmithSpot(key) {
 const poiEligibleBeforeCardsmith = poiEligible;
 const cardsmithRoomCache = {};
 function cardsmithRoom() {
-  if (activeRegion in cardsmithRoomCache) return cardsmithRoomCache[activeRegion];
+  const rk = activeRegion + ':' + (state ? state.seed : ''); if (rk in cardsmithRoomCache) return cardsmithRoomCache[rk]; // Round 640: per journey (the third waypoint's room depends on the seed)
   const nx = typeof NEXUS_POINTS !== 'undefined' && NEXUS_POINTS[activeRegion] ? NEXUS_POINTS[activeRegion].mid : null;
   const nearNexus = k => k === nx || (nx && rooms[nx] && Object.values(rooms[nx].exits).some(v => (typeof v === 'string' ? v : v.to) === k));
   const frac = k => typeof regionDistanceFrac === 'function' ? regionDistanceFrac(k) : .5;
   // Round 382: never a room the Chronospire's map gave a role (its breakers stand alone in theirs).
   const role = k => activeRegion === 'chronospire' && typeof TILE_WORLD_DATA !== 'undefined' && Object.values(TILE_WORLD_DATA.chronospire.roles).includes(k);
   const keys = Object.keys(rooms).filter(k => poiEligibleBeforeCardsmith(k) && !nearNexus(k) && !role(k)).sort((a, b) => Math.abs(frac(a) - .5) - Math.abs(frac(b) - .5) || (a < b ? -1 : 1));
-  return cardsmithRoomCache[activeRegion] = keys[0] || nx || Object.keys(rooms).find(isStartRoom);
+  return cardsmithRoomCache[rk] = keys[0] || nx || Object.keys(rooms).find(isStartRoom);
 }
 poiEligible = function (key) { return poiEligibleBeforeCardsmith(key) && key !== cardsmithRoom(); };
 function cardsmithFor(region = activeRegion) {
@@ -98,7 +98,7 @@ const checkWorldInteractionsBeforeCardsmith = checkWorldInteractions;
 checkWorldInteractions = function () {
   checkWorldInteractionsBeforeCardsmith.apply(this, arguments);
   if (!state || state.battle || !$('menuOverlay').classList.contains('hidden')) return;
-  const s = cardsmithFor(), near = s && s.key === state.room && Math.hypot(state.pos.x - s.x, state.pos.y - s.y) < 40;
+  const s = cardsmithFor(), near = s && s.key === state.room && nearObject(s, 'cardsmith');
   if (!near) { cardsmithArmed = false; return; }
   if (cardsmithArmed) return;
   if (typeof touchPassingBy === 'function' && touchPassingBy(s)) return; // Round 184: only a tap on the Cardsmith opens it

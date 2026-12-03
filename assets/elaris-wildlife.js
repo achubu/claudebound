@@ -28,7 +28,7 @@ const WILDLIFE_ART={
  arcWisp:{name:'Arc Wisp',sheet:'vespera/arc-wisp',cycle:'.8s'},
  thunderMauler:{name:'Thunder Mauler',sheet:'vespera/thunder-mauler',cycle:'.8s'},
  arcSentinelArt:{name:'The Arc Sentinel',sheet:'vespera/arc-sentinel',cycle:'.8s'},
- tempestColossus:{name:'The Tempest Colossus',sheet:'vespera/tempest-colossus',cycle:'.8s',big:true},
+ tempestColossus:{name:'The Tempest Colossus',sheet:'vespera/tempest-colossus-battle',poses:{attack:1,hurt:3,walk:'vespera/tempest-colossus'},cycle:'.8s',big:true},
  gearhound:{name:'Gearhound',sheet:'chronospire/gearhound',cycle:'.8s'},
  tickMoth:{name:'Tick Moth',sheet:'chronospire/tick-moth',cycle:'.8s'},
  mainspringColossusArt:{name:'The Mainspring Colossus',sheet:'chronospire/mainspring-colossus',cycle:'.9s',big:true}, hollowHourArt:{name:'The Hollow Hour',sheet:'chronospire/hollow-hour',cycle:'.9s',big:true}, // Round 379: the owner's sheets
@@ -46,18 +46,18 @@ const WILDLIFE_ART={
  // and a walk on the map. The Arc Sentinel and the Brass Sentry borrow it.
  // Round 356 (trial of the owner's refreshed art): the new walk is used everywhere. Before:
  // vineguard:{name:'Briar Sentinel',sheet:'city/briar-sentinel',cycle:'1.6s',poses:{attack:2,hurt:1,walk:'city/briar-sentinel-walk'}},
- vineguard:{name:'Riot Sentinel',sheet:'city/riot-sentinel',cycle:'.8s'}, // Round 476 (owner): the Briar Sentinel is now the Riot Sentinel, a cybernetic security robot (owner's 2x2 draft; its fourth frame, missing the shield, replaced by the second) // Round 358: the owner's detailed 2x2-grid redraw (v2 was Round 356's)
+ vineguard:{name:'Riot Sentinel',sheet:'city/riot-sentinel-battle',poses:{attack:1,hurt:3,walk:'city/riot-sentinel'},cycle:'.8s'}, // Round 476 (owner): the Briar Sentinel is now the Riot Sentinel, a cybernetic security robot (owner's 2x2 draft; its fourth frame, missing the shield, replaced by the second) // Round 358: the owner's detailed 2x2-grid redraw (v2 was Round 356's)
  // Round 252: the Ember Jackal is animated too: stand, rear back when hit, lunge with a raised paw.
  // Round 356 (trial of the owner's refreshed art): the new walk is used everywhere. Before:
  // emberling:{name:'Ember Jackal',sheet:'city/ember-jackal',cycle:'1.2s',poses:{attack:2,hurt:1,walk:'city/ember-jackal-walk'}},
  emberling:{name:'Ember Jackal',sheet:'city/ember-jackal-walk12',cycle:'.8s',frames:12}, // Round 358: the owner's detailed 2x2-grid redraw (v2 was Round 356's)
  // Round 255: the Circuit Thornling scuttles (four of the owner's eight walk frames; no battle poses yet).
  // Round 356 (trial): before, thornling:{name:'Circuit Thornling',sheet:'city/circuit-thornling',cycle:'.8s'},
- thornling:{name:'Circuit Thornling',sheet:'city/circuit-thornling-v3',cycle:'.8s'}, // Round 358: the owner's detailed 2x2-grid redraw (v2 was Round 356's)
+ thornling:{name:'Circuit Thornling',sheet:'city/circuit-thornling-v3-battle',poses:{attack:1,hurt:3,walk:'city/circuit-thornling-v3'},cycle:'.8s'}, // Round 358: the owner's detailed 2x2-grid redraw (v2 was Round 356's)
  // Round 258: the Tunnel Borehound walks (four of the owner's eight frames; no battle poses yet).
  // Round 357 (trial): the owner's 2x2-grid redraw. Before:
  // burrower:{name:'Tunnel Borehound',sheet:'city/tunnel-borehound',cycle:'.8s'},
- burrower:{name:'Tunnel Borehound',sheet:'city/tunnel-borehound-v2',cycle:'.8s'},
+ burrower:{name:'Tunnel Borehound',sheet:'city/tunnel-borehound-v2-battle',poses:{attack:1,hurt:3,walk:'city/tunnel-borehound-v2'},cycle:'.8s'},
  // Round 264: the Phase Shade glides (four of the owner's eight frames; no battle poses yet).
  // Round 358 (trial): the owner's 2x2-grid redraw. Before:
  // shade:{name:'Phase Shade',sheet:'city/phase-shade',cycle:'.8s'},
@@ -70,16 +70,16 @@ const WILDLIFE_ART={
  crownEye:{name:'Crown Observer',sheet:'city/crown-observer-v2',cycle:'.8s'},
  // Round 354: the Reactor Mauler walks (four of the owner's eight frames; it had a single still picture, clipped at both sides).
  // Round 356: the Crown Sentinel (mini-boss) floats on its own sheet; it borrowed the Crown Observer's still picture.
- crownSentinel:{name:'The Crown Sentinel',sheet:'city/crown-sentinel-v2',cycle:'.8s'}, // Round 358: the owner's detailed 2x2-grid redraw (Round 356's sheet before)
+ crownSentinel:{name:'The Crown Sentinel',sheet:'city/crown-sentinel-v2-battle',poses:{attack:1,hurt:3,walk:'city/crown-sentinel-v2'},cycle:'.8s'}, // Round 358: the owner's detailed 2x2-grid redraw (Round 356's sheet before)
  forgeBeast:{name:'Reactor Mauler',sheet:'city/reactor-mauler',cycle:'.8s'},
  // Round 267: Neon Aftermath's final boss, the Thorn Warden, strides (four of the owner's eight side-walk frames).
  // Round 358 (trial): the owner's detailed 2x2-grid redraw. Before:
  // thornWarden:{name:'Thorn Warden',sheet:'city/thorn-warden',cycle:'1.1s'},
- thornWarden:{name:'Thorn Warden',sheet:'city/thorn-warden-v2',cycle:'1.1s'},
+ thornWarden:{name:'Thorn Warden',sheet:'city/thorn-warden-v2-battle',poses:{attack:1,hurt:3,walk:'city/thorn-warden-v2'},cycle:'1.1s'},
  // Round 268: the mini-boss Lunar Enforcer glides (four of the owner's eight frames; no battle poses yet).
  // Round 358 (trial): the owner's detailed 2x2-grid redraw. Before:
  // moonKnight:{name:'Lunar Enforcer',sheet:'city/lunar-enforcer',cycle:'.8s'},
- moonKnight:{name:'Lunar Enforcer',sheet:'city/lunar-enforcer-v2',cycle:'.8s'},
+ moonKnight:{name:'Lunar Enforcer',sheet:'city/lunar-enforcer-v2-battle',poses:{attack:1,hurt:3,walk:'city/lunar-enforcer-v2'},cycle:'.8s'},
  // Round 273: the Data Wisp's fragments orbit its core (four of the owner's eight frames). Vespera's Arc Wisp and
  // Chronospire's Rust Wisp borrow it.
  // Round 358 (trial): the owner's detailed 2x2-grid redraw (before: sheet 'city/data-wisp').
@@ -89,7 +89,7 @@ const cityMonsterArt=monsterArt;
 // Round 196: a sheet name with a folder ('sky/zenith-roc') is read from assets/monsters/<folder>/;
 // big:true draws it in the larger boss box.
 // Round 200: bump SPRITE_VERSION when sheets are re-cut, so browsers fetch the new images.
-const SPRITE_VERSION='639';
+const SPRITE_VERSION='641';
 function wildlifeSheetUrl(sheet){return 'assets/monsters/'+(sheet.includes('/')?sheet:'elaris/'+sheet)+'.png?v='+SPRITE_VERSION}
 monsterArt=function(id){const animal=ELARIS_WILDLIFE[id]||WILDLIFE_ART[id];if(!animal)return cityMonsterArt(id);return '<span class="monster-sprite wildlife-sprite'+(animal.frames===12?' walk-twelve':'')+(animal.big?' bloom-tyrant':'')+'" role="img" aria-label="'+animal.name+'" style="background-image:url('+wildlifeSheetUrl(animal.sheet)+');--wildlife-cycle:'+animal.cycle+'"></span>'};
 // Round 249: a boss node's sprite box was square (142px, sized for Neon Aftermath's boss pictures), which

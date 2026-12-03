@@ -156,7 +156,7 @@ const checkWorldInteractionsBeforeRelays = checkWorldInteractions;
 checkWorldInteractions = function () {
   checkWorldInteractionsBeforeRelays.apply(this, arguments);
   if (!state || state.battle || !WORLD_RELAYS[activeRegion] || !$('menuOverlay').classList.contains('hidden')) return;
-  const near = worldRelayItems().find(it => Math.hypot(state.pos.x - it.x, state.pos.y - it.y) < 40);
+  const near = worldRelayItems().find(it => nearObject(it));
   if (!near) { relayArmed = null; return; }
   if (relayArmed === near.id) return;
   if (typeof touchPassingBy === 'function' && touchPassingBy(near)) return; // only a tap on it opens it while passing (Round 184)

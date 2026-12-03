@@ -131,7 +131,7 @@ const checkWorldInteractionsBeforeQuests = checkWorldInteractions;
 checkWorldInteractions = function () {
   if (state && !state.battle && $('menuOverlay').classList.contains('hidden')) {
     const p = poiAt(state.room);
-    if (p && poiUsed(p) && poiArmed !== p.id && questOffer(p) && Math.hypot(state.pos.x - p.x, state.pos.y - p.y) < 40 && !(typeof touchPassingBy === 'function' && touchPassingBy(p))) { poiArmed = p.id; return openPOI(p); }
+    if (p && poiUsed(p) && poiArmed !== p.id && questOffer(p) && nearObject(p) && !(typeof touchPassingBy === 'function' && touchPassingBy(p))) { poiArmed = p.id; return openPOI(p); }
   }
   return checkWorldInteractionsBeforeQuests.apply(this, arguments);
 };

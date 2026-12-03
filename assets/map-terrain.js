@@ -578,7 +578,7 @@ showMap = function () {
   // Zoom controls just above the map.
   if (scroller && scroller.before) {
     const bar = document.createElement('div'); bar.className = 'map-zoom';
-    bar.innerHTML = '<button type="button" class="map-zoom-out" aria-label="Zoom out">−</button><span class="map-zoom-level">100%</span><button type="button" class="map-zoom-in" aria-label="Zoom in">+</button><button type="button" class="map-zoom-reset">Fit</button><small>Ctrl + scroll or pinch to zoom</small>';
+    bar.innerHTML = '<button type="button" class="map-zoom-out" aria-label="Zoom out">−</button><span class="map-zoom-level">100%</span><button type="button" class="map-zoom-in" aria-label="Zoom in">+</button><button type="button" class="map-zoom-reset">Fit</button><small>Scroll or pinch to zoom · drag to move</small>';
     scroller.before(bar);
     bar.querySelector('.map-zoom-in').onclick = () => applyMapZoom(map, scroller, mapZoom * 1.25);
     bar.querySelector('.map-zoom-out').onclick = () => applyMapZoom(map, scroller, mapZoom / 1.25);
@@ -587,12 +587,21 @@ showMap = function () {
       applyMapZoom(map, scroller, fit);
     };
     if (scroller.addEventListener) {
-      // Trackpad pinch and Ctrl+wheel arrive as wheel events with ctrlKey.
+      // Round 640 (owner: "zoom in and out on the map using the scroll wheel"): the wheel zooms around the cursor (it used
+      // to need Ctrl); trackpad pinches arrive the same way. Shift + wheel and a sideways trackpad swipe still scroll, and
+      // dragging with the mouse moves the map.
       scroller.addEventListener('wheel', e => {
-        if (!e.ctrlKey && !e.metaKey) return; e.preventDefault();
+        if (e.shiftKey || (!e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY))) return; e.preventDefault();
         const r = scroller.getBoundingClientRect();
         applyMapZoom(map, scroller, mapZoom * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * 0.004), { x: e.clientX - r.left, y: e.clientY - r.top });
       }, { passive: false });
+      let drag = null; // (mouse only: touch screens pan natively; capture starts only once it moves, so taps still click)
+      scroller.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, l: scroller.scrollLeft, t: scroller.scrollTop, moved: false }; });
+      scroller.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+        if (!drag.moved) { drag.moved = true; scroller.classList.add('map-dragging'); try { scroller.setPointerCapture(e.pointerId); } catch (er) { /* fine */ } }
+        scroller.scrollLeft = drag.l - dx; scroller.scrollTop = drag.t - dy; });
+      const endDrag = () => { if (drag && drag.moved) { scroller.classList.remove('map-dragging'); const stop = ev => { ev.stopPropagation(); ev.preventDefault(); }; scroller.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => scroller.removeEventListener('click', stop, { capture: true }), 0); } drag = null; };
+      scroller.addEventListener('pointerup', endDrag); scroller.addEventListener('pointercancel', endDrag);
       // Two-finger pinch on touch screens.
       let pinch = null;
       const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
@@ -638,7 +647,7 @@ if (typeof renderMinimap === 'function') {
 }
 const mapTerrainStyles = document.createElement('style');
 mapTerrainStyles.textContent = '.map-canvas.map-city{background:#070b10;min-width:0;flex:none}'
-  + '.map-zoom{display:flex;align-items:center;gap:6px;margin:0 0 6px}.map-zoom button{min-width:32px;padding:3px 10px}.map-zoom .map-zoom-level{min-width:46px;text-align:center;font:12px system-ui;color:#bfe6ff}.map-zoom small{opacity:.6;margin-left:6px}'
+  + '.map-dragging{cursor:grabbing!important;user-select:none}.map-dragging *{cursor:grabbing!important}' + '.map-zoom{display:flex;align-items:center;gap:6px;margin:0 0 6px}.map-zoom button{min-width:32px;padding:3px 10px}.map-zoom .map-zoom-level{min-width:46px;text-align:center;font:12px system-ui;color:#bfe6ff}.map-zoom small{opacity:.6;margin-left:6px}'
   + '.minimap-terrain{display:block;width:190px;height:auto;border-radius:4px}@media(max-width:720px){.minimap-terrain{width:140px}}'
   + '.map-terrain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:auto}'
   + '.map-city .map-links{z-index:1}'

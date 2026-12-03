@@ -1,11 +1,17 @@
 {
- "wilds": {
-  "rooms": 51,
+ "city": {
+  "rooms": 54,
   "fights": 0,
-  "crossings": 353,
-  "arrivals": 127,
-  "itemRoutes": 74,
-  "problems": [],
+  "crossings": 387,
+  "arrivals": 137,
+  "itemRoutes": 97,
+  "problems": [
+   {
+    "kind": "item on the path",
+    "room": "2,7",
+    "what": "cardsmith"
+   }
+  ],
   "interruptions": {},
   "unvisited": [],
   "menuErrors": []

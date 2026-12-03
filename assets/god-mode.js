@@ -21,7 +21,7 @@ function godFill() {
   if (!godSession || !state) return;
   state.godMode = true;
   state.poi = state.poi || {}; if (!Array.isArray(state.poi.nexus)) state.poi.nexus = [];
-  for (const [region, nx] of Object.entries(NEXUS_POINTS)) for (const key of [nx.start, nx.mid]) {
+  for (const [region, nx] of Object.entries(NEXUS_POINTS)) for (const key of [nx.start, nx.mid, nx.late]) {
     const id = nexusId(region, key); if (key && !state.poi.nexus.includes(id)) state.poi.nexus.push(id);
   }
   state.regionVisits = state.regionVisits || {};
