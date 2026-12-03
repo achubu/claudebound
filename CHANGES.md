@@ -11532,3 +11532,10 @@ Owner: "give me prompts that you think will get you what you need 1 at a time". 
 `tools/art-refresh/door-prompts.md`, one picture each: the closed door seen edge-on for the forest, the storm coast and the
 clockwork tower (the only pieces still wanted), each a plain upright strip about six times taller than wide, flat ends, its lock
 halfway up, nothing else. No game change.
+
+## Round 654: the owner's edge-on doors for the forest, coast and clockwork side gates
+
+The owner's three pictures from the Round 653 prompts (one clean edge-on door each, flat ends, the lock halfway up) are keyed and
+trimmed into `tools/art-refresh/gates/<world>-door-edge.png`; `tools/cut_gate_sheet.py` uses them (`DOORS`) in place of the sheet's
+capped bars for Elaris, Vespera and the Chronospire, one door scaled by one factor between the two pillars. City, Solaris and Sky
+Isles side gates unchanged. `GATE_ART_VERSION` 654.

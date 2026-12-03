@@ -20,6 +20,11 @@ from PIL import Image
 WORLDS = ['city', 'elaris', 'sky', 'wilds', 'vespera', 'chronospire']
 # Round 652: their edge-on doors have end caps, which repeat when stacked (owner: city, desert and sky look right as they are)
 ONE_LEAF = {'wilds', 'vespera', 'chronospire'}
+# Round 654: the owner's one-picture edge-on doors for those three (tools/art-refresh/door-prompts.md, Round 653), keyed and trimmed
+# into tools/art-refresh/gates/<world>-door-edge.png; they replace the sheet's capped bars.
+GATES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'art-refresh', 'gates')
+DOORS = {w: np.asarray(Image.open(os.path.join(GATES_DIR, w + '-door-edge.png')).convert('RGBA')) for w in ONE_LEAF
+         if os.path.exists(os.path.join(GATES_DIR, w + '-door-edge.png'))}
 SPAN = 1.8  # the distance between the two side pillars' feet, in pillar heights (so the doors show between them)
 
 def key(cell):
@@ -73,8 +78,9 @@ def main():
         def side_piece(pl, doors):
             c = np.zeros((SH, SW, 4), np.uint8); cx = lambda q: (SW - q.shape[1]) // 2
             if doors and w in ONE_LEAF:  # one copy, scaled by one factor so both its end caps hide behind the pillars
-                k = 1.3 * P / bar.shape[0]
-                b1 = np.asarray(Image.fromarray(bar, 'RGBA').resize((max(1, round(bar.shape[1] * k)), round(bar.shape[0] * k)), Image.LANCZOS))
+                door = DOORS.get(w, bar)
+                k = 1.3 * P / door.shape[0]
+                b1 = np.asarray(Image.fromarray(door, 'RGBA').resize((max(1, round(door.shape[1] * k)), round(door.shape[0] * k)), Image.LANCZOS))
                 c = paste(c, b1, cx(b1), P - round(.2 * P))
             elif doors:  # the doors edge-on behind both pillars, one leaf from the upper pillar's foot, the next below it
                 for top in (P - bar.shape[0] // 4, P - bar.shape[0] // 4 + bar.shape[0] // 2):
