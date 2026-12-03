@@ -3,6 +3,17 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 657 (Dec 3): owner's rules for every hero look, from now on
+
+- **Shoulder pads sit ON the shoulder.** Owner, on `cyber-chest`: "shoulderpads are a bit below the shoulder top, need to fix that
+  moving forward". The top of a pad meets the top of the hero's shoulder line in every frame (seen from the back too); the pad
+  never starts below it with bare shirt showing above. Check the up-facing row as well as the down-facing one.
+- **No jagged edges anywhere.** Owner: "those pants should be cut more cleanly", "can't have jagged edges anywhere". Every
+  look's outline is smooth and anti-aliased: no stair-step pixels, no ragged or torn-looking cut lines, no stray dark specks
+  left over from cutting it out. `cyber-pants` needs this now; check each new look's edges at 2x before handing it over.
+- (Loot pictures, Round 657: the victory screen shows each gear piece on a card-sized tile. Until clean loot pictures exist it
+  uses each look's front frame, `assets/items/gear-front/`, so ragged look edges show there too.)
+
 ## WORK QUEUE (Round 636, Dec 3): every graphics job waiting, in order. Read this first; one job per PR
 
 Claude checked every enemy sheet (frame by frame), the hero, the looks, the quest NPCs and the card art on Dec 3. Card art,
