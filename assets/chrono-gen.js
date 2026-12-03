@@ -361,7 +361,7 @@ const GEN_THEMES = {
   chronospire: { id: 'chronospire', art: 'assets/environment/chronospire/gen/', version: () => CHRONO_ART_VERSION,
     exits: key => { const r = TILE_WORLD_DATA.chronospire.layout[key]; return r ? r.exits : null; }, world: key => key.split(',').map(Number),
     bossRooms: () => { const R = TILE_WORLD_DATA.chronospire.roles; return [R.boss, R.boss1, R.boss2, R.mini1, R.mini2]; }, landing: null,
-    districtNames: ['clock', 'foundry', 'homes', 'ruins'], districts: CHRONO_DISTRICTS, landmarks: CHRONO_LANDMARKS, furniture: CHRONO_FURNITURE, clutter: CHRONO_CLUTTER, scale: CHRONO_SCENERY_SCALE, inlays: CHRONO_INLAYS,
+    fill: { reach: 9, buildings: 14, gap: 4, clutter: 14 } /* Round 642 */, districtNames: ['clock', 'foundry', 'homes', 'ruins'], districts: CHRONO_DISTRICTS, landmarks: CHRONO_LANDMARKS, furniture: CHRONO_FURNITURE, clutter: CHRONO_CLUTTER, scale: CHRONO_SCENERY_SCALE, inlays: CHRONO_INLAYS,
     tex: {}, kerb: ['#1c1206', '#b88a3c', '#5a3f18'], holeRim: ['#8a6c3a', '#17100a'], bedRim: ['#07060f', '#4a3a2a'], yardRim: ['#14101f', '#6f6a86'], groundShade: 'rgba(8,6,24,.28)', lamp: '255,196,96', vignette: '6,4,18' },
   city: { id: 'city', art: 'assets/environment/city-gen/', version: () => '543' /* Round 543: landmarks at a higher resolution */,
     landmarkPx: { billboard: 256, fountain: 256, 'holo-beam': 407, 'holo-stage': 495, hovercar: 256, mech: 461, metro: 256, pylon: 155, sculpture: 512 } /* Round 543: the landmark pictures' widths: never drawn wider than half (the room canvas is 2x) */,
@@ -2103,11 +2103,15 @@ function chronoRoomProps(seed, plan) {
     for (const b of wl.buildings) { const x = b.x - ox, y = b.y - oy, box = [x - b.w / 2 + 4, y - b.h + 6, x + b.w / 2 - 4, y - 1]; if (box[2] > 0 && box[0] < 800 && box[3] > 0 && box[1] < 500) out.push({ name: b.name, kind: 'building', x, y, w: b.w, h: b.h, box }); } }
   // 2. The landmark: where the open ground is widest.
   if (!GEN.worldLots)
-  { const all = Object.keys(GEN.landmarks[district]), names = all.filter(n => !banned.has(n)).length ? all.filter(n => !banned.has(n)) : all, name = names[Math.floor(rnd() * names.length)], [w, h] = size(GEN.landmarks[district], name, 'landmark'); let best = null;
+  { const all = Object.keys(GEN.landmarks[district]), names = all.filter(n => !banned.has(n)).length ? all.filter(n => !banned.has(n)) : all;
+    // Round 642 (owner: "refresh chronospire to have more buildings and objects"): a theme with `fill` tries each of the
+    // quarter's landmarks in turn until one fits, instead of leaving the room without one when the first is too big.
+    const order = GEN.fill ? names.map(n => [rnd(), n]).sort((a, b) => a[0] - b[0]).map(a => a[1]) : [names[Math.floor(rnd() * names.length)]];
+    for (const name of order) { const [w, h] = size(GEN.landmarks[district], name, 'landmark'); let best = null;
     if (!banned.has(name))
     for (let y = h + 8; y < 496; y += 12) for (let x = w / 2 + 8; x < 792 - w / 2; x += 12) { const box = fits(x, y, w, h, 0); if (!box || !seamOk(name, box)) continue;
       const d = dist[Math.min(FG_ROWS - 1, Math.floor((y - h * 0.3) / C)) * FG_COLS + Math.floor(x / C)]; if (!best || d > best.d) best = { x, y, box, d }; }
-    if (best) { put(name, 'landmark', best.x, best.y, w, h, best.box); if (!GEN.pavement) yards.push({ t: 'oct', x: best.x, y: best.y - h * 0.16, rx: w * 0.62, ry: h * 0.3 }); } }
+    if (best) { put(name, 'landmark', best.x, best.y, w, h, best.box); if (!GEN.pavement) yards.push({ t: 'oct', x: best.x, y: best.y - h * 0.16, rx: w * 0.62, ry: h * 0.3 }); break; } } }
   // 3 and 4. Street-front lots and their yards. Pass 0: the far side of a street (a road just below the foot); pass 1: beside or above a road.
   const own = Object.keys(GEN.districts[district]), others = Object.keys(GEN.districts).filter(d => d !== district);
   const pick = (x, y) => { const ok = n => !out.some(p => p.name === n) && !(x != null && GEN.span && tooNear(n, x, y)), free = own.filter(ok); if (free.length && rnd() < 0.85) { const n = free[Math.floor(rnd() * free.length)]; return [n, GEN.districts[district]]; } const d = others[Math.floor(rnd() * others.length)], t = Object.keys(GEN.districts[d]), tf = t.filter(ok), tt = tf.length ? tf : t; return [tt[Math.floor(rnd() * tt.length)], GEN.districts[d]]; };
@@ -2149,6 +2153,21 @@ function chronoRoomProps(seed, plan) {
       x = placed.box[2] + 6 + Math.floor(rnd() * 8);
     }
   }
+  // 4d. Round 642 (owner: "more buildings and objects"): a theme with `fill` builds a second row behind the street fronts
+  // and fills the open ground left between the roads, nearest the streets first, still never the same building twice in a
+  // room, never over a road, a chasm or another building.
+  if (GEN.fill && !GEN.span) { const spots = [];
+    // (Round 385's rule holds: a building faces a street, a road within 60px of its foot, sides or back)
+    const besideRoad = (x, y, w, h) => { for (let d = 0; d <= 60; d += 4) for (const [dx, dy] of [[0, d], [-w / 2 - d, -h * 0.2], [w / 2 + d, -h * 0.2], [0, -h - d]]) if (isFloor(x + dx, y + dy)) return true; return false; };
+    for (let y = 40; y < 496; y += 8) for (let x = 20; x < 782; x += 8) { const d = dist[Math.min(FG_ROWS - 1, Math.floor((y - 12) / C)) * FG_COLS + Math.floor(x / C)]; if (d >= 1 && d <= GEN.fill.reach) spots.push([d + rnd() * 1.5, x, y]); }
+    spots.sort((a, b) => a[0] - b[0]);
+    for (const [, x, y] of spots) { if (built >= GEN.fill.buildings) break;
+      // every building not yet in the room, the quarter's own first (in a seeded order), so a narrow gap gets a narrow one
+      const cand = (list, table) => list.filter(n => !out.some(p => p.name === n) && !banned.has(n)).map(n => [rnd(), n, table]).sort((a, b) => a[0] - b[0]);
+      const tries = [...cand(own, GEN.districts[district]), ...(rnd() < 0.3 ? others.flatMap(d => cand(Object.keys(GEN.districts[d]), GEN.districts[d])).slice(0, 4) : [])];
+      for (const [, name, table] of tries) { const [w, h] = size(table, name, 'building');
+        const box = besideRoad(x, y, w, h) && fits(x, y, w, h, GEN.fill.gap); if (box && seamOk(name, box)) { const placed = put(name, 'building', x, y, w, h, box); built++; const run = roadBelow(x, y, 30 + PAVE);
+          if (!GEN.pavement) yards.push({ t: 'rect', x0: placed.box[0] - 7, y0: y - h * 0.42, x1: placed.box[2] + 7, y1: y + (run ? run + 6 : 9) }); break; } } } }
   // 4b. Round 393 (owner: "use a building as a transition point between tiles so that seams are always hidden? could
   // that be a rule?"): where the ground changes kind (rubble to overgrowth) and nothing stands yet, a building may stand
   // over the seam, its base across it. It obeys every other rule (off the curb, out of the water, never repeated), so a
@@ -2176,9 +2195,10 @@ function chronoRoomProps(seed, plan) {
     for (const [dx, dy] of [[0, -78], [-92, 0], [92, 0], [-70, -60], [70, -60]]) { const x = px + dx, y = py + 22 + dy; if (!lonely(x, y)) continue; const box = fits(x, y, w, h, 3, 3); if (box && !isFloor(x, y)) { put((GEN.rename && GEN.rename[kind]) || kind, kind, x, y, w, h, box); break; } } } // one piece per square
   // 6. Back lots: clutter behind the rows, likelier near the road and beside a building.
   const clutter = Object.keys(GEN.clutter);
-  for (let t = 0, made = 0; t < 160 && made < 9; t++) { const name = clutter[Math.floor(rnd() * clutter.length)], [w, h] = size(GEN.clutter, name, 'clutter'), x = 20 + rnd() * 760, y = 30 + rnd() * 465;
-    const d = dist[Math.min(FG_ROWS - 1, Math.floor(y / C)) * FG_COLS + Math.floor(x / C)]; if (d * C < BIG_CLEAR || rnd() > Math.exp(-(d - 1) / 3.5)) continue;
-    if (!out.some(p => (p.kind === 'building' || p.kind === 'landmark') && Math.abs(p.x - x) < p.w / 2 + 46 && y > p.y - p.h * 0.5 && y < p.y + 40) && rnd() < 0.7) continue;
+  const CLUTTER_MAX = GEN.fill ? GEN.fill.clutter : 9, CLUTTER_TRIES = GEN.fill ? 600 : 160, BESIDE = GEN.fill ? 0.35 : 0.7; // (Round 642: `fill` themes scatter more)
+  for (let t = 0, made = 0; t < CLUTTER_TRIES && made < CLUTTER_MAX; t++) { const name = clutter[Math.floor(rnd() * clutter.length)], [w, h] = size(GEN.clutter, name, 'clutter'), x = 20 + rnd() * 760, y = 30 + rnd() * 465;
+    const d = dist[Math.min(FG_ROWS - 1, Math.floor(y / C)) * FG_COLS + Math.floor(x / C)]; if (d * C < BIG_CLEAR || (!GEN.fill && rnd() > Math.exp(-(d - 1) / 3.5))) continue;
+    if (!out.some(p => (p.kind === 'building' || p.kind === 'landmark') && Math.abs(p.x - x) < p.w / 2 + 46 && y > p.y - p.h * 0.5 && y < p.y + 40) && rnd() < BESIDE) continue;
     if (!lonely(x, y)) continue;
     const box = fits(x, y, w, h, 2); if (box) { put(name, 'clutter', x, y, w, h, box); made++; } }
   out.sort((a, b) => a.y - b.y);

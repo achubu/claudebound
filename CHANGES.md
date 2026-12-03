@@ -3496,6 +3496,35 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 642: Chronospire gates fit their doorways; a little more in each room; the art prompts to build it like Neon Aftermath
+
+Owner (Dec 3): "think we need to refresh chronospire to have more buildings and objects and the like, i like the doors we have
+there but they don't quite fit into the doorway/path to the next room"; "lets try to have it built more like neon city"; "i can
+provide new graphics".
+
+- **Gates in their doorways** (`chronoGateBox` in `assets/chrono-locks.js`): the gate was a fixed 92px picture dropped near the
+  door point, clamped away from the screen's edges (north gates floated low, south gates high, none matched the road). Now the
+  arch's opening (`CHRONO_GATE_OPEN`, 63% of the picture's width at its foot) is the door stub's 100px, the picture is
+  158x177 (never stretched), centred on the stub; a south gate stands on the room's edge, a north gate at the mouth of its stub
+  (its top runs off the screen into the next room), an east or west gate just inside the edge on the road's lower kerb.
+  `tests/chrono-gates.test.cjs` (20 gates on seeds 3 and 77).
+- **More in each room** (`GEN_THEMES.chronospire.fill`, `chronoRoomProps`): the landmark tries each of the quarter's landmarks
+  until one fits (it used to give up on the first); a fill pass (4d) builds a second row beside the streets, trying every unused
+  building at each spot so narrow gaps get narrow buildings (Round 385's rules hold: within 60px of a road, a yard each, never
+  twice in a room); clutter gets more tries (up to 14) and no longer only beside buildings. The owner's spacing rule for small
+  pieces (165px) is unchanged. Per room on seed 77: buildings 3.3 to 4.4, landmarks 0.4 to 0.6, clutter 1.3 to 3.9. Measured: a
+  building can stand on only about 58% of the solid ground (the rest is too narrow between roads or by a chasm), so this painter
+  is near its limit; the real refresh is the next step.
+- **Built like Neon Aftermath: the art set** (`tools/art-refresh/chronospire-gen-prompts.md`): eight complete prompts in the
+  same sheet layouts as Vespera's (ground textures, edges, two building sheets, yard pieces and clutter, ruins and gardens,
+  landmarks/vehicles/trees/rooftop kit, both brass catwalks), keeping the Chronospire's look (brass and slate plates, machinery
+  ground, blue-violet night, amber lamps), with chasms of gears as its water. Once the owner's sheets arrive the Chronospire
+  moves onto the city's generator as Vespera did (Round 610); its room map, wings, sealed doors and breakers stay.
+- Also: `tools/enemy_sizes.py` skips `-battle` sheets (Round 641's battle poses had put them in `enemy-sizes.css`, which the
+  map never uses; `tests/enemy-sizes.test.cjs`). `tests/item-names.test.cjs` checks that opening an object or taking a relic
+  calls `showItemName` instead of reading `openPOI`'s source (it had failed since `quest-npcs.js` wrapped `openPOI` after it).
+  A Round 640 comment in `layout-polish.css` named Round 383 and moved `tests/item-size.test.cjs`'s anchor; reworded.
+
 ## Round 641: ChatGPT's five world helms and seven battle-pose sheets
 
 ChatGPT's PRs #427-438, reviewed and brought in (Claude can't merge them, so their files come in here and the PRs are closed).

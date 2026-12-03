@@ -7,7 +7,7 @@ gallery; `arena.html` is a standalone prototype and is left untouched.
 **`CODEX-NOTES.md`** records Codex's generation review and recommendations for Claude; check its pinned baseline before acting.
 
 **`NOTES.md`** holds the owner's ideas for later (not to build until asked); remind the owner of them when
-relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 641) is
+relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 642) is
 logged there with its reasoning. Add a new `## Round N:` entry for each
 change set.
 
@@ -79,7 +79,9 @@ change set.
     for the mask): door stubs, roads in straight and 45-degree legs, eight-sided hubs and squares, loops and spurs.
     The owner rejected curved roads and round squares: keep the straight-edged look. `chronoMapTile` draws the Map screen's
     tile for a room from the same shapes. **Owner's plan: every world will eventually be built this way**; the Chronospire
-    is where it is being ironed out.
+    is where it is being ironed out. **Round 642 (owner: "have it built more like neon city"): the Chronospire is next onto the
+    city's generator; prompts in `tools/art-refresh/chronospire-gen-prompts.md`, waiting on the owner's sheets.** Its gates are
+    sized to their door stubs (`chronoGateBox` in `assets/chrono-locks.js`).
   - Round 385: **scenery follows the streets** (`chronoRoomProps`): a district per room (`chronoDistrict`, four quarters
     with their own buildings in `CHRONO_DISTRICTS`), one landmark, rows of buildings on street-front lots with cobbled
     yards, lamps along the kerbs, clutter in the back lots. Add new building art to a district's table.

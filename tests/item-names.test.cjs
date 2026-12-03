@@ -12,7 +12,7 @@ assert(peaks.length && Math.max(...peaks) <= 8, 'the glow reaches at most 8px (i
 assert(!/enemy-node/.test(src), 'enemy labels (level, bounty) are left alone');
 const html = fs.readFileSync('index.html', 'utf8');
 assert(html.indexOf('item-names.js') > html.indexOf('ui-clarity.js') && html.indexOf('item-names.js') < html.indexOf('god-mode.js'), 'loaded after ui-clarity');
-const r = JSON.parse(run(`(() => { newGame(); return JSON.stringify({ fn: typeof showItemName, open: String(openPOI).includes('showItemName'), relic: String(collectRelic).includes('showItemName'),
+const r = JSON.parse(run(`(() => { newGame(); return JSON.stringify({ fn: typeof showItemName, open: (() => { let hit = 0; const was = showItemName; showItemName = () => { hit++; }; try { openPOI({ type: 'nothing', id: 'test:x', key: state.room }); } catch (e) {} showItemName = was; closeMenu(); return hit > 0; })(), relic: (() => { let hit = 0; const was = showItemName; showItemName = () => { hit++; }; try { collectRelic({ id: 'test:relic', key: state.room, x: 0, y: 0 }); } catch (e) {} showItemName = was; closeMenu(); return hit > 0; })(),
   name: itemNameAt({ dataset: { name: 'Moonlit Spring · used' } }), title: itemNameAt({ dataset: {}, title: 'Hidden loot chest' }), safe: showItemName() }); })()`));
 assert.strictEqual(r.fn, 'function');
 assert(r.open && r.relic, 'opening a point of interest or taking a relic shows the name');
