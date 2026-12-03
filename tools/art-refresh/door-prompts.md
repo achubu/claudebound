@@ -55,3 +55,31 @@ column for the side doors ("that's the look im going for"). `tools/cut_gate_shee
 solid pixels) into `assets/items/poi/<world>-gate-<front-sealed|front-open|side-sealed>.webp`; `doorGateBox` in
 `assets/boss-doors.js` places them. An open side door shows no gate. A side+above prompt was tried and set aside (it drew
 something else).
+
+## Round 650: a simpler prompt, closed and open (owner: "gemini got confused lets try again")
+
+Same 6 x 4 sheet, cut by `tools/cut_gate_sheet.py` (its column list will gain the fourth column). Shorter and plainer than
+Round 646: each world's gate is described once, and the four columns are stated as plain pictures.
+
+```
+A sprite sheet for a 2D top-down adventure game: 24 gate pictures on a flat solid magenta (#FF00FF) background, arranged in a grid of 6 rows and 4 columns with clear space between them. No text, no labels, no ground and no shadows: only the gates on the magenta.
+
+Each row is one gate. The four pictures in a row are the same gate:
+Column 1: the gate seen from the front, CLOSED. Two pillars, one at the left and one at the right, with closed doors filling the space between them. Wide and short.
+Column 2: the same gate seen from the front, OPEN. The same two pillars in the same place, the doors swung wide open against the pillars, and the space between the pillars empty.
+Column 3: the same gate seen from the side, CLOSED. A tall, thin picture: one pillar at the top, one pillar at the bottom, and the closed doors seen edge-on as a thin straight bar joining them.
+Column 4: the same gate seen from the side, OPEN. The same tall, thin picture: the same two pillars at the top and bottom, with nothing between them, just empty magenta.
+
+The six rows:
+Row 1: a futuristic neon city: dark steel pillars with cyan neon strips, a heavy steel shutter door, a glowing cyan lock.
+Row 2: a desert city: golden sandstone pillars topped with sun discs, dark wooden doors with bronze bands, a glowing gold sun seal.
+Row 3: a floating sky city: pale steel pillars with blue glass panels, frosted blue glass doors, a glowing ice-blue lock. Blues, greys and white only.
+Row 4: an enchanted forest: mossy pale stone pillars wrapped in roots and leaves, doors of woven branches, a glowing blue flower rune.
+Row 5: a stormy sea coast: dark slate pillars with green copper caps, dark tarred wooden doors with copper bands, a glowing violet lock.
+Row 6: a clockwork tower: dark stone pillars banded with brass, round brass gear doors, a glowing amber clock-face lock.
+
+Every picture upright, never upside down. The pillars are exactly the same in the closed and open pictures. The lock glows only on the closed pictures. Clean, crisp game art with thin dark outlines and simple shading. No pink or magenta in the gates themselves.
+```
+
+If Gemini still mixes them up, make it one row at a time: keep the prompt as it is, delete five of the six rows, and change
+"24 gate pictures" to "4 gate pictures" and "6 rows and 4 columns" to "1 row of 4".
