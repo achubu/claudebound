@@ -296,7 +296,6 @@ function doorRoadAt(key, dir) {
 function doorGateBox(key, dir, sealed = true, world = activeRegion) {
   const pics = GATE_PICS[world], road = pics && doorRoadAt(key, dir); if (!road) return null;
   if (dir === 'e' || dir === 'w') {
-    if (!sealed) return null;
     const [pw, ph] = pics['side-sealed'], h = Math.round(road.width * GATE_SIDE_SPAN), w = Math.round(pw * h / ph);
     return { pic: 'side-sealed', x: dir === 'w' ? 2 : 798 - w, y: Math.round(road.mid - h / 2), w, h };
   }
@@ -306,6 +305,8 @@ function doorGateBox(key, dir, sealed = true, world = activeRegion) {
   const foot = dir === 's' ? 500 : road.stub ? 112 : h + 4;
   return { pic: name, x, y: foot - h, w, h };
 }
+// Round 648 (owner: "greyscale it when open and reduce opacity"): an opened gate stays, grey and faded.
+const GATE_OPEN_FADE = 0.45;
 function doorGateSrc(pic, world = activeRegion) { return 'assets/items/poi/' + world + '-gate-' + pic + '.webp?v=' + GATE_ART_VERSION; }
 const renderWorldBeforeGates = renderWorld;
 renderWorld = function () {
@@ -314,10 +315,11 @@ renderWorld = function () {
   const world = $('world'), r = rooms[state.room]; if (!world || !world.append || !r) return out;
   for (const [dir, raw] of Object.entries(r.exits || {})) {
     if (!doorGateToken(raw)) continue;
-    const g = doorGateBox(state.room, dir, doorLocked(raw)); if (!g) continue;
+    const sealed = doorLocked(raw), g = doorGateBox(state.room, dir, sealed); if (!g) continue;
     const el = document.createElement('img'); el.className = 'door-gate'; el.alt = ''; el.dataset.dir = dir; el.dataset.pic = g.pic;
     el.src = doorGateSrc(g.pic);
-    el.style.cssText = 'position:absolute;left:' + g.x + 'px;top:' + g.y + 'px;width:' + g.w + 'px;height:' + g.h + 'px;pointer-events:none;z-index:1';
+    el.style.cssText = 'position:absolute;left:' + g.x + 'px;top:' + g.y + 'px;width:' + g.w + 'px;height:' + g.h + 'px;pointer-events:none;z-index:1' + (sealed ? '' : ';filter:grayscale(1);opacity:' + GATE_OPEN_FADE);
+    el.classList.toggle('open', !sealed);
     world.append(el);
     doorGateClearLabel(world, raw, dir, g);
   }

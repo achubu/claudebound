@@ -11487,3 +11487,9 @@ now, that's the look im going for" (read as the third column, the narrow side-on
 - Tests: `tests/door-gates.test.cjs` (every world: a road at each gated door, pictures exist, never stretched, front gates fit
   the road and keep their pillars when open, side gates on the edge and only while sealed) replaces `chrono-gates.test.cjs`.
   boss-doors, chrono-gen, neon-world, relic-quest, save-roundtrip and review-fixes pass; `SEED=9` city playtest walk clean.
+
+## Round 648: opened gates turn grey and faded
+
+Owner: "greyscale it when open and reduce opacity". An opened boss door keeps its gate, drawn greyscale at 45% opacity
+(`GATE_OPEN_FADE` in `assets/boss-doors.js`): the front-open piece on north/south doors, and now the side piece on east/west
+doors too (before, an open side door showed nothing). `tests/door-gates.test.cjs` updated; checked by screenshot in all six worlds.
