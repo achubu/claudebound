@@ -305,7 +305,8 @@ function doorGateBox(key, dir, sealed = true, world = activeRegion) {
   const foot = dir === 's' ? 500 : road.stub ? 112 : h + 4;
   return { pic: name, x, y: foot - h, w, h };
 }
-// Round 648 (owner: "greyscale it when open and reduce opacity"): an opened gate stays, grey and faded.
+// Round 648 (owner: "greyscale it when open and reduce opacity"; Round 649: "i only wanted that for the side profile doors"):
+// an opened side door keeps its side gate, grey and faded; an opened front door shows its open gate in full colour.
 const GATE_OPEN_FADE = 0.45;
 function doorGateSrc(pic, world = activeRegion) { return 'assets/items/poi/' + world + '-gate-' + pic + '.webp?v=' + GATE_ART_VERSION; }
 const renderWorldBeforeGates = renderWorld;
@@ -318,7 +319,7 @@ renderWorld = function () {
     const sealed = doorLocked(raw), g = doorGateBox(state.room, dir, sealed); if (!g) continue;
     const el = document.createElement('img'); el.className = 'door-gate'; el.alt = ''; el.dataset.dir = dir; el.dataset.pic = g.pic;
     el.src = doorGateSrc(g.pic);
-    el.style.cssText = 'position:absolute;left:' + g.x + 'px;top:' + g.y + 'px;width:' + g.w + 'px;height:' + g.h + 'px;pointer-events:none;z-index:1' + (sealed ? '' : ';filter:grayscale(1);opacity:' + GATE_OPEN_FADE);
+    el.style.cssText = 'position:absolute;left:' + g.x + 'px;top:' + g.y + 'px;width:' + g.w + 'px;height:' + g.h + 'px;pointer-events:none;z-index:1' + (sealed || g.pic !== 'side-sealed' ? '' : ';filter:grayscale(1);opacity:' + GATE_OPEN_FADE);
     el.classList.toggle('open', !sealed);
     world.append(el);
     doorGateClearLabel(world, raw, dir, g);
