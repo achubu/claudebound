@@ -11504,3 +11504,15 @@ Owner: "oh no i only wanted that for the side profile doors". An opened north/so
 Owner: "make a new simpler prompt that will show open and closed doors, gemini got confused lets try again". A shorter
 6 x 4 sheet prompt in `tools/art-refresh/door-prompts.md` (front closed, front open, side closed, side open), each world's gate
 described once, with a one-row fallback. No game change.
+
+## Round 651: the second gate sheet
+
+The owner's sheet from the Round 650 prompt came back as seven pieces a row: the closed front gate, the open front gate as two
+halves, a side-view pillar with its seal, the doors edge-on (a thin bar) and plain pillars. `tools/cut_gate_sheet.py` (rewritten;
+the Round 647 cutter and pieces are in `unused assets/items/poi/gate-sheet-647/`) finds the pieces by the magenta between them and
+assembles four pictures per world: front-sealed; front-open (the two halves where the closed gate's outer pillars stand, both front
+pictures one size with level feet); side-sealed (a pillar on each kerb, 1.8 pillar heights apart, the doors edge-on behind and
+between them); side-open (the plain pillars alone). It prints `GATE_PICS`, `GATE_OPEN` and `GATE_SIDE` for `assets/boss-doors.js`.
+A side door's lower pillar stands on the road's lower kerb and its upper pillar on the upper kerb; an opened side door shows its own
+picture, so Rounds 648-649's grey fade is gone. The owner liked the city, desert and sky side pieces; the forest, storm coast and
+clockwork side pieces (their edge-on doors carry caps that repeat) are to be redone. `tests/door-gates.test.cjs` updated.

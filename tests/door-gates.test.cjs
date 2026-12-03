@@ -2,7 +2,8 @@
 // Round 647 (owner's gate sheet: "just use the 3rd row for doors on the sides for now, that's the look im going for"): every
 // world's locked boss doors (and the Chronospire's wing doors) draw a gate from tools/cut_gate_sheet.py's pieces. A front gate
 // (north or south door) is scaled by one factor so the gap between its pillars is the road at the doorway, kerbs included, and
-// centred on it; a side gate (east or west) is the narrow side-on piece, as long as the road is wide. Round 648: an open gate stays, greyscale and faded (GATE_OPEN_FADE).
+// centred on it; a side gate (east or west) is the narrow side-on piece, as long as the road is wide. Round 651 (the owner's second sheet): a side gate is a pillar on each kerb with the doors between,
+// and its open picture is the pillars alone.
 const assert = require('assert'), fs = require('fs'), path = require('path');
 process.env.HARNESS_ONLY = '1';
 const { run } = require('./expansion.test.cjs');
@@ -11,7 +12,7 @@ const r = JSON.parse(run(`(() => { const out = [];
     for (const k of Object.keys(rooms)) for (const [d, v] of Object.entries(rooms[k].exits || {})) {
       if (!doorGateToken(v)) continue;
       const road = doorRoadAt(k, d), s = doorGateBox(k, d, true), o = doorGateBox(k, d, false);
-      out.push({ w, k, d, road, s, o, open: GATE_OPEN[w], pics: GATE_PICS[w], src: s && doorGateSrc(s.pic) });
+      out.push({ w, k, d, road, s, o, open: GATE_OPEN[w], pics: GATE_PICS[w], side: GATE_SIDE[w], src: s && doorGateSrc(s.pic) });
     } }
   return JSON.stringify(out); })()`));
 const worlds = new Set(r.map(x => x.w));
@@ -25,9 +26,10 @@ for (const x of r) {
   assert(Math.abs(x.s.w - x.s.h * pw / ph) <= 0.6 + 0.5 * pw / ph, 'never stretched (one scale for both sides): ' + tag);
   if (x.d === 'e' || x.d === 'w') {
     assert.equal(x.s.pic, 'side-sealed', 'the side piece on a side door: ' + tag);
-    assert(Math.abs(x.s.y + x.s.h / 2 - x.road.mid) <= 1, 'centred on the road: ' + tag);
+    assert(Math.abs(x.s.y + x.s.h - (x.road.mid + x.road.width / 2)) <= 1, 'the lower pillar stands on the lower kerb: ' + tag);
+    assert(Math.abs(x.s.y + x.s.h - x.side[1] * x.s.h / x.pics['side-sealed'][1] - (x.road.mid - x.road.width / 2)) <= 1.5, 'the upper pillar stands on the upper kerb: ' + tag);
     assert(x.s.x >= 0 && x.s.x + x.s.w <= 800 && (x.d === 'w' ? x.s.x < 10 : x.s.x + x.s.w > 790), 'on the room edge: ' + tag);
-    assert(x.o && x.o.pic === 'side-sealed' && x.o.h === x.s.h, 'an open side door keeps its gate (drawn grey and faded): ' + tag);
+    assert(x.o && x.o.pic === 'side-open' && x.o.h === x.s.h && x.o.y === x.s.y, 'an open side door keeps its two pillars where they stood: ' + tag);
   } else {
     assert(Math.abs(x.s.x + x.s.w / 2 - x.road.mid) <= 1, 'centred on the road: ' + tag);
     assert(Math.abs(x.s.w * x.open - x.road.width) < 3, 'the gap between the pillars is the road: ' + tag);

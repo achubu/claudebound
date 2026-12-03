@@ -1,44 +1,92 @@
 #!/usr/bin/env python3
-"""Round 647: cut the owner's sealed-gate sheet (6 world rows x 4 columns on magenta, tools/art-refresh/door-prompts.md) into
-assets/items/poi/<world>-gate-<front-sealed|front-open|side-sealed>.webp. Columns: front sealed, front open, side sealed (the
-narrow side-on gate, owner: "that's the look im going for"); the fourth column (front-style open doors) is not used.
+"""Round 651: cut the owner's gate sheet (tools/art-refresh/door-prompts.md, Round 650 prompt) into
+assets/items/poi/<world>-gate-<front-sealed|front-open|side-sealed|side-open>.webp.
+
+The sheet came back with six world rows of seven pieces each on magenta: the closed front gate; the open front gate as two
+halves (left pillar with its door swung open, right pillar with its door); a side-view pillar (with its seal); the closed doors
+seen edge-on (a thin bar); two plain side-view pillars. The pieces are found by the magenta between them.
+- front-sealed: the closed gate as drawn.
+- front-open: the two halves on a canvas the closed gate's width, their pillars where the closed gate's outer pillars stand.
+- side-sealed: a door across a road that runs left and right, seen from above: one pillar standing on the road's upper kerb,
+  one on its lower kerb SPAN below, the edge-on doors (copies of the bar) behind both, showing in the gap between them.
+  Nothing is scaled.
+- side-open: the same two pillars (the plain ones) with nothing between them.
+Prints GATE_PICS / GATE_OPEN / GATE_SIDE for assets/boss-doors.js.
 Usage: python3 tools/cut_gate_sheet.py sheet.jpg [out_dir]"""
-import sys, os
+import sys, os, json
 import numpy as np
 from PIL import Image
 
 WORLDS = ['city', 'elaris', 'sky', 'wilds', 'vespera', 'chronospire']
-COLS = {'front-sealed': (0, 513), 'front-open': (514, 1155), 'side-sealed': (1157, 1568)}
-ROWS = [(0, 186), (187, 366), (368, 543), (544, 718), (720, 893), (895, 1091)]
+SPAN = 1.8  # the distance between the two side pillars' feet, in pillar heights (so the doors show between them)
 
 def key(cell):
     """Unmix the magenta: a pixel of magenta hue (red close to blue) is art blended with the background; its alpha comes from how
-    magenta it is and its colour is the art's own (observed - (1 - a) * magenta) / a. Other hues (Vespera's violet seal, cyan
-    sparks) stay opaque."""
+    magenta it is and its colour is the art's own. Other hues (violet seals, cyan glows) stay opaque."""
     a = cell.astype(float); r, g, b = a[..., 0], a[..., 1], a[..., 2]
     m = np.minimum(r, b) - g
     hue = np.abs(r - b) < 55
     alpha = np.where(hue, np.clip((225 - m) / 200, 0, 1), 1.0)
     al = np.maximum(alpha, 1e-3)[..., None]
-    mag = np.array([255.0, 0.0, 255.0])
-    rgb = np.clip((a - (1 - al) * mag) / al, 0, 255)
+    rgb = np.clip((a - (1 - al) * np.array([255.0, 0.0, 255.0])) / al, 0, 255)
     out = np.dstack([rgb, alpha * 255]).astype(np.uint8)
     out[alpha < .1] = 0
     return out
 
+def segs(a, gap):
+    out, s, last = [], None, None
+    for i, v in enumerate(a):
+        if v:
+            if s is None: s = i
+            last = i
+        elif s is not None and i - last > gap: out.append((s, last)); s = None
+    if s is not None: out.append((s, last))
+    return out
+
+def trim(rgba):
+    ys, xs = np.nonzero(rgba[..., 3] > 200)
+    return rgba[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+
+def paste(canvas, piece, x, y):
+    im = Image.fromarray(canvas, 'RGBA'); im.alpha_composite(Image.fromarray(piece, 'RGBA'), (int(x), int(y))); return np.asarray(im).copy()
+
 def main():
     src, out_dir = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else 'assets/items/poi')
-    im = np.asarray(Image.open(src).convert('RGB'))
-    sx, sy = im.shape[1] / 2000, im.shape[0] / 1091
-    for wi, (y0, y1) in enumerate(ROWS):
-        for name, (x0, x1) in COLS.items():
-            cell = im[int(y0 * sy) + 3:int(y1 * sy) - 3, int(x0 * sx) + 3:int(x1 * sx) - 3]
-            rgba = key(cell); ys, xs = np.nonzero(rgba[..., 3] > 200)  # (solid pixels: the sheet's faint grid lines key half see-through)
-            if not len(xs): print('empty', WORLDS[wi], name); continue
-            crop = rgba[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-            path = os.path.join(out_dir, '%s-gate-%s.webp' % (WORLDS[wi], name))
-            Image.fromarray(crop, 'RGBA').save(path, quality=92, method=6)
-            print(path, crop.shape[1], 'x', crop.shape[0])
+    im = np.asarray(Image.open(src).convert('RGB')); a = im.astype(int)
+    solid = (np.minimum(a[..., 0], a[..., 2]) - a[..., 1]) < 120
+    rows = segs(solid.sum(1) > 3, 8)
+    assert len(rows) == 6, rows
+    pics, opens, side = {}, {}, {}
+    for w, (y0, y1) in zip(WORLDS, rows):
+        cols = segs(solid[y0:y1 + 1].sum(0) > 2, 10)
+        assert len(cols) == 7, (w, cols)
+        p = [trim(key(im[max(0, y0 - 6):y1 + 7, max(0, x0 - 6):x1 + 7])) for x0, x1 in cols]
+        closed, left, right, pillar, bar, plain = p[0], p[1], p[2], p[3], p[4], p[5]
+        W, H = closed.shape[1], max(closed.shape[0], left.shape[0], right.shape[0])
+        out = {'front-sealed': paste(np.zeros((H, W, 4), np.uint8), closed, 0, H - closed.shape[0])}  # both front pictures one size, feet level
+        c = np.zeros((H, W, 4), np.uint8)
+        c = paste(c, left, 0, H - left.shape[0]); c = paste(c, right, W - right.shape[1], H - right.shape[0])
+        out['front-open'] = c
+        P = pillar.shape[0]; span = int(round(SPAN * P)); SW = max(pillar.shape[1], plain.shape[1], bar.shape[1]); SH = span + P
+        def side_piece(pl, doors):
+            c = np.zeros((SH, SW, 4), np.uint8); cx = lambda q: (SW - q.shape[1]) // 2
+            if doors:  # the doors edge-on behind both pillars, one leaf from the upper pillar's foot, the next below it
+                for top in (P - bar.shape[0] // 4, P - bar.shape[0] // 4 + bar.shape[0] // 2):
+                    c = paste(c, bar, cx(bar), top)
+            c = paste(c, pl, cx(pl), P - pl.shape[0])  # the upper pillar, its foot on the upper kerb (y = P)
+            return paste(c, pl, cx(pl), SH - pl.shape[0])  # the lower pillar, its foot on the lower kerb
+        out['side-sealed'] = side_piece(pillar, True); out['side-open'] = side_piece(plain, False)
+        pics[w] = {}
+        for name, rgba in out.items():
+            Image.fromarray(rgba, 'RGBA').save(os.path.join(out_dir, '%s-gate-%s.webp' % (w, name)), quality=92, method=6)
+            pics[w][name] = [rgba.shape[1], rgba.shape[0]]
+        # the road passes between the closed gate's outer pillars: the left half's pillar is the outer pillar's width
+        lp = np.nonzero((left[..., 3] > 200).sum(0) > left.shape[0] * .6)[0]
+        pw = (lp[np.argmax(np.diff(np.r_[lp, 10**6]) > 1)] + 1) if len(lp) else 60
+        opens[w] = round(1 - 2 * pw / W, 3); side[w] = [P, span]
+    print('const GATE_PICS = ' + json.dumps(pics, separators=(',', ':')) + ';')
+    print('const GATE_OPEN = ' + json.dumps(opens, separators=(',', ':')) + ';')
+    print('const GATE_SIDE = ' + json.dumps(side, separators=(',', ':')) + '; // [pillar height, span between the pillars\' feet]')
 
 if __name__ == '__main__':
     main()
