@@ -36,6 +36,7 @@
 #world .enemy-node .wildlife-sprite[style*="/elaris/drowned-heron.png"]{--enemy-fit:1.096} /* painted 0.502 */
 #world .enemy-node .wildlife-sprite[style*="/elaris/dune-scorpion.png"]{--enemy-fit:1.1} /* painted 0.500 */
 #world .enemy-node .wildlife-sprite[style*="/elaris/dust-devil.png"]{--enemy-fit:1.11} /* painted 0.495 */
+#world .enemy-node .wildlife-sprite[style*="/elaris/gale-sovereign.png"]{--enemy-fit:0.983} /* painted 0.560 */
 #world .enemy-node .wildlife-sprite[style*="/elaris/mirage-ibis.png"]{--enemy-fit:1.043} /* painted 0.527 */
 #world .enemy-node .wildlife-sprite[style*="/elaris/noon-toller.png"]{--enemy-fit:1.175} /* painted 0.468 */
 #world .enemy-node .wildlife-sprite[style*="/elaris/solar-scarab.png"]{--enemy-fit:1.064} /* painted 0.517 */
@@ -43,6 +44,7 @@
 #world .enemy-node .wildlife-sprite[style*="/elaris/sun-pharaoh.png"]{--enemy-fit:1.17} /* painted 0.470 */
 #world .enemy-node .wildlife-sprite[style*="/elaris/sun-revenant-walk.png"]{--enemy-fit:0.983} /* painted 0.560 */
 #world .enemy-node .wildlife-sprite[style*="/elaris/sun-revenant.png"]{--enemy-fit:1.022} /* painted 0.538 */
+#world .enemy-node .wildlife-sprite[style*="/elaris/tidebound-warden.png"]{--enemy-fit:1.173} /* painted 0.469 */
 #world .enemy-node .wildlife-sprite[style*="/sky/featherfall-matriarch.png"]{--enemy-fit:1.45} /* painted 0.304 */
 #world .enemy-node .wildlife-sprite[style*="/sky/gale-harpy.png"]{--enemy-fit:1.45} /* painted 0.364 */
 #world .enemy-node .wildlife-sprite[style*="/sky/rain-drone.png"]{--enemy-fit:1.092} /* painted 0.504 */

@@ -3496,6 +3496,16 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 639: Elaris's two mini-bosses get their own art (ChatGPT, work queue job 3)
+
+- PR #424: the Tidebound Warden (a crested heron in teal and cream) and the Gale Sovereign (a moon-marked grey moth) have their
+  own 4-frame walk sheets (`assets/monsters/elaris/tidebound-warden.png`, `gale-sovereign.png`; centred in every frame, the size
+  class of the creatures they are named for). They wore the Drowned Heron's and the Storm Moth's sheets. Wired through two new
+  art keys (`tideboundArt`, `galeSovereignArt` in `assets/tile-worlds.js`); the regular Drowned Heron and Storm Moth keep theirs.
+  `SPRITE_VERSION` 639; `tools/enemy_sizes.py` re-run; sprite audit clean; elaris-wildlife and world-cards pass.
+- Round 637's balance check, now in: the Difficulty lab on Neon Aftermath (30 fights each) gives the same win rates with the
+  side-deck lock as without (every fight within a few percent), so world 1's difficulty is unchanged.
+
 ## Round 638: ChatGPT's mirrored left walk and three steadier creatures (work queue jobs 1 and 2)
 
 - PR #421: the hero's right-to-left walk is now his left-to-right walk mirrored, with the Aetherlink moved to the near wrist
