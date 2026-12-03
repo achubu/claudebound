@@ -24,7 +24,7 @@ function chronoBossDown(i) { return !!state && state.bosses.includes(CHRONO_BOSS
 function chronoToken(t) {
   const gear = gearOf('chronospire');
   return t === 'breaker1' ? chronoBreakerOn(0) : t === 'breaker2' ? chronoBreakerOn(1) : t === 'breaker3' ? chronoBreakerOn(2)
-    : t === 'loot1' ? ownsGear(gear[0]) : t === 'loot2' ? ownsGear(gear[1]) : false;
+    : t === 'loot1' || t === 'loot2' ? bossDoorOpen('chrono:' + t) : false; // Round 645: a puzzle and a quest, not gear (boss-doors.js)
 }
 // What a lock is called on the Map screen and wherever a requirement is named.
 if (typeof relicName === 'function') {
@@ -32,7 +32,7 @@ if (typeof relicName === 'function') {
   relicName = function (id) {
     if (typeof id !== 'string' || !id.startsWith('chrono:')) return relicNameBeforeChronoLocks.apply(this, arguments);
     const t = id.slice(7), gear = gearOf('chronospire');
-    return t === 'loot1' ? GEAR[gear[0]].name : t === 'loot2' ? GEAR[gear[1]].name : 'Breaker ' + t.slice(-1);
+    return t === 'loot1' || t === 'loot2' ? bossDoorName('chrono:' + t) : 'Breaker ' + t.slice(-1);
   };
 }
 const hasRelicBeforeChronoLocks = hasRelic;
@@ -58,8 +58,7 @@ function chronoLockMessage(token) {
   if (token === 'breaker1') return 'A sealed wing door, its gears dead. The breaker in ' + name(R.breaker1) + ' powers it.';
   if (token === 'breaker2') return 'A sealed wing door. The breaker in ' + name(R.breaker2) + ' powers it' + (chronoBossDown(0) ? '.' : ', and that breaker needs the mainspring The Mainspring Colossus carries.');
   if (token === 'breaker3') return 'The last door. The breaker in ' + name(R.breaker3) + ' powers it' + (chronoBossDown(1) ? '.' : ', and that breaker stays dead while The Hollow Hour holds its hour.');
-  const i = token === 'loot1' ? 0 : 1, mini = i ? 'The Paradox Twin' : 'The Clockwarden';
-  return 'This door answers only to the ' + GEAR[gear[i]].name + ', guarded by ' + mini + ' in ' + name(i ? R.mini2 : R.mini1) + '.';
+  return bossDoorMessage('chrono:' + token);
 }
 const transitionBeforeChronoLocks = transition;
 transition = function (dir) {
@@ -79,8 +78,8 @@ const openRelayBeforeChronoLocks = openRelay;
 openRelay = function (p) {
   if (activeRegion === 'chronospire' && p && p.index >= 1 && !chronoBreakerOn(p.index) && !chronoBossDown(p.index - 1)) {
     return relayMenu('⚙ Spire Breaker', p.index === 1
-      ? '<p>The lever swings loose: the breaker\'s mainspring has been torn out.</p><p class="notice">The Mainspring Colossus carries it. Its foundry, ' + rooms[chronoMap.roles.boss1].name + ', opens to whoever holds the ' + GEAR[gearOf('chronospire')[0]].name + '.</p>'
-      : '<p>The dial runs backwards and the lever will not stay thrown: something is holding this hour still.</p><p class="notice">The Hollow Hour keeps it. Its room, ' + rooms[chronoMap.roles.boss2].name + ', opens to whoever holds the ' + GEAR[gearOf('chronospire')[1]].name + '.</p>', []);
+      ? '<p>The lever swings loose: the breaker\'s mainspring has been torn out.</p><p class="notice">The Mainspring Colossus carries it. Its foundry, ' + rooms[chronoMap.roles.boss1].name + ', opens once ' + bossDoorName('chrono:loot1') + ' answer' + (bossDoorLock('chrono:loot1').kind === 'puzzle' ? 's' : '') + '.</p>'
+      : '<p>The dial runs backwards and the lever will not stay thrown: something is holding this hour still.</p><p class="notice">The Hollow Hour keeps it. Its room, ' + rooms[chronoMap.roles.boss2].name + ', opens once ' + bossDoorName('chrono:loot2') + ' are found.</p>', []);
   }
   return openRelayBeforeChronoLocks.apply(this, arguments);
 };
@@ -94,11 +93,11 @@ function chronoNextStep() {
   if (!state || typeof chronoMap === 'undefined' || !chronoMap) return null;
   const R = chronoMap.roles, name = k => rooms[k] ? rooms[k].name : '?', gear = gearOf('chronospire'), g = i => GEAR[gear[i]].name;
   if (!chronoBreakerOn(0)) return ['breaker1', 'Throw the breaker in ' + name(R.breaker1) + ' to open the sealed wing.'];
-  if (!ownsGear(gear[0])) return ['mini1', 'Defeat The Clockwarden in ' + name(R.mini1) + ' for the ' + g(0) + ': it opens ' + name(R.boss1) + '.'];
-  if (!chronoBossDown(0)) return ['boss1', 'The ' + g(0) + ' opens ' + name(R.boss1) + '. Defeat The Mainspring Colossus there.'];
+  if (!bossDoorOpen('chrono:loot1')) return ['lock1', bossDoorStep('chrono:loot1')];
+  if (!chronoBossDown(0)) return ['boss1', name(R.boss1) + ' is open. Defeat The Mainspring Colossus there.'];
   if (!chronoBreakerOn(1)) return ['breaker2', 'With the Colossus\'s mainspring, throw the breaker in ' + name(R.breaker2) + ' to open the second wing.'];
-  if (!ownsGear(gear[1])) return ['mini2', 'Defeat The Paradox Twin in ' + name(R.mini2) + ' for the ' + g(1) + ': it opens ' + name(R.boss2) + '.'];
-  if (!chronoBossDown(1)) return ['boss2', 'The ' + g(1) + ' opens ' + name(R.boss2) + '. Defeat The Hollow Hour there.'];
+  if (!bossDoorOpen('chrono:loot2')) return ['lock2', bossDoorStep('chrono:loot2')];
+  if (!chronoBossDown(1)) return ['boss2', name(R.boss2) + ' is open. Defeat The Hollow Hour there.'];
   if (!chronoBreakerOn(2)) return ['breaker3', 'The hour is freed. Throw the breaker in ' + name(R.breaker3) + ' to open ' + name(R.boss) + '.'];
   return ['boss', name(R.boss) + ' is open. Face The Chronarch.'];
 }

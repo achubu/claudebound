@@ -18,7 +18,7 @@ for(const k of allKeys)for(const [d,raw] of Object.entries(rooms[k].exits)){
 // Crown Sentinel the Briarstep Boots; holding both opens the boss doors.
 const reach=held=>{const seen=new Set(['0,5']),q=['0,5'];while(q.length){const k=q.shift();for(const raw of Object.values(rooms[k].exits)){const to=typeof raw==='string'?raw:raw.to;if(typeof raw==='object'&&raw.requires&&!held.includes(raw.requires))continue;if(!seen.has(to)){seen.add(to);q.push(to)}}}return seen};
 const r0=reach([]);assert(!r0.has('8,4'),"the Warden's Crown starts sealed");assert.equal(r0.size,53,'every other room is open from the start');
-for(const [relic,k] of [['ember','5,7'],['boots','8,9']])assert.equal(rooms[k].relic[0],relic);
+for(const [gear,k] of [['ember','5,7'],['boots','8,9']])assert.equal(rooms[k].gearDrop,gear); // Round 645: the mini-bosses drop their gear
 assert(!Object.values(rooms).some(r=>r.relic&&r.relic[0]==='lens'),'the Moon Lens is retired');
 // Round 176: the hidden Upgrade Crystal is a crystal chest at 4,4, the dead end in the middle of the north edge.
 assert(!Object.values(rooms).some(r=>r.relic&&r.relic[0]==='material'),'no crystal relic any more');assert(chestFor('4,4')&&chestFor('4,4').reward==='crystal'&&r0.has('4,4'),'the crystal chest at 4,4 is reachable from the start');

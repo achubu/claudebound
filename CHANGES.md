@@ -11422,3 +11422,38 @@ the case?", then "enemies should respawn, so should bosses" and "boss respawn ti
   Gear and card upgrades are the big levers; levels help less. Gear itself is fixed (two pieces a world plus a helmet), so
   grinding means XP, card drops and Cardsmith upgrades.
 - `tests/boss-respawn.test.cjs`.
+
+## Round 645: gear is a drop; boss doors open with switches, quests and a puzzle
+
+Owner: "make the gear an item drop instead of showing it in the room with the boss", then "lets remove gear as a requirement to
+open rooms and add doors that need to be open by switches or a relevant new quest"; asked which, "Mix of switches, new quests,
+maybe an in world puzzle?".
+
+- **Gear drops.** Each mini-boss drops its world's gear piece when first beaten (`rooms[k].gearDrop`, `grantGear` in
+  `assets/gear.js`), worn at once when the slot is empty, with a line on the victory screen. Nothing lies in the room any more;
+  a rematch (Round 644) drops nothing more. Saves whose mini-boss was beaten but whose piece still lay there get it on entering
+  the world.
+- **Gear opens no door.** Each boss door has a lock instead (`assets/boss-doors.js`, `BOSS_DOOR_LOCKS`):
+
+  | World | Door | Lock |
+  |---|---|---|
+  | Neon Aftermath | the Thorn Warden's | the three Blackout breakers |
+  | Solaris | the boss's | quest: three Sun-Seal Shards |
+  | Sky Isles | the boss's | puzzle: the Wind Lock |
+  | Elaris | the boss's | the three Spirit Lanterns |
+  | Vespera | the boss's | quest: three Tide Key Fragments |
+  | Chronospire | wing 1 boss (was the Clockwarden's gear) | puzzle: the Gear Lock |
+  | Chronospire | wing 2 boss (was the Paradox Twin's gear) | quest: three Hour Hands |
+
+  - Switches: the world's existing three switches now open the boss door as well as the vault.
+  - Quest: walking into the sealed door tells its story and offers the quest; three pieces then appear in rooms of their own
+    (near, mid-way and far, among rooms you can reach before that door). The quest shows on the Quests screen and in the objective.
+  - Puzzle: a rune lock stands alone in the nearest free room to the door. Four runes in a ring; pressing one flips it and the
+    next. It starts a few presses from solved (always solvable); light all four.
+  - A boss already beaten keeps its door open; saves whose door their gear had opened keep it open (`restoreGame`).
+- The lock rooms are picked after every other object system has placed its own (an early version picked them inside the POI
+  placement and moved quest NPCs onto a merchant and a lore stone on the Sky Isles; the walk caught it).
+- `tests/boss-doors.test.cjs` (new); `tests/relic-quest.test.cjs` rewritten for the drops; `chrono-gen` and `neon-world` tests
+  updated (the Chronospire's chain is breaker 1 → Gear Lock → boss 1 → breaker 2 → Hour Hands → boss 2 → breaker 3 → boss).
+- Checked in the browser: Sky Isles and Chronospire walks clean (same as main, minus the two gear pieces), the Wind Lock's menu
+  and the Solaris door quest.
