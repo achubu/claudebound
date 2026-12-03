@@ -404,7 +404,19 @@ if (typeof winBattle === 'function') { const winBattleBeforeHelmet = winBattle;
 // facing-the-camera frame, assets/items/gear-front/<look>.png from tools/gear_front_art.py; the gear icon where no look exists).
 // Round 658: ChatGPT's clean, uncropped loot pictures (CHATGPT-NOTES.md) go in assets/items/gear-loot/<look>.png and are listed in
 // GEAR_LOOT_PICS; a look listed there is shown from its loot picture instead of the cut-out front frame.
-const GEAR_LOOT_PICS = [];
+const GEAR_LOOT_PICS = [
+  'neon-helm',
+  'sunforged-helm',
+  'galecrest-helm',
+  'thornward-helm',
+  'stormcaller-helm',
+  'chronoguard-helm',
+  'cyber-chest',
+  'cyber-pants',
+  'cyber-boots',
+  'cyber-gloves',
+  'cyber-belt'
+];
 function gearFrontArt(id) {
   const look = typeof HERO_WEAR_DATA === 'object' ? Object.keys(HERO_WEAR_DATA).find(n => (HERO_WEAR_DATA[n].items || []).includes(id)) : null;
   if (look && GEAR_LOOT_PICS.includes(look)) return 'assets/items/gear-loot/' + look + '.png?v=658';
