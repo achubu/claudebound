@@ -12,7 +12,7 @@
 // =====================================================================
 const ENEMY_CARD = {
   // Neon Aftermath
-  emberling: 'cleave', thornling: 'staticShield', vineguard: 'bulwarkBash', burrower: 'breachSpike', shade: 'spark', cryptWisp: 'logicBomb', forgeBeast: 'overclock', crownEye: 'zeroDay',
+  emberling: 'cleave', thornling: 'staticShield', vineguard: 'bulwarkBash', burrower: 'breachSpike', shade: 'zeroDay', cryptWisp: 'logicBomb', forgeBeast: 'overclock', crownEye: 'spark', // Round 643 (owner): Zero Day from the mid-world Phase Shade, so Hack comes together before the hard fights
   // Solaris
   cinderFox: 'scarabSwarm', drownedHeron: 'oasisDraught', blightAntler: 'venom', stormMoth: 'sandVeil', sunRevenant: 'solarLance', // (the Solar Scarab, Mirage Ibis, Dune Scorpion and Dust Devil keep their old ids)
   // Sky Isles

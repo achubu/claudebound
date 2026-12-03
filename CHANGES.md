@@ -3496,6 +3496,32 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 643: world 1's late fights need a build; Zero Day comes earlier
+
+Owner (Dec 3): "can the later fights be won with using hack? that should be the focus, or a proper build"; "hack shouldnt be used
+on its own, it should be combined with talents and other cards if possible"; asked whether Hack should get talent and card
+combos: "it's fine as is"; tougher late fights and an earlier Zero Day: yes.
+
+- **First, a correction to Round 640's playtest.** Its campaign bot spent talent points with `SIM_SPILL`, which is only the tail
+  of the lab's talent plans: it never takes a branch's first talent, so the bot had no talents at all, and "loses every fight from
+  the Reactor Mauler on" was wrong. `tests/world1-campaign.cjs` now follows a whole plan (`SIM_BUILDS['Old·Hybrid']`). The lab
+  itself was right (its plans start with a branch's first talent).
+- **The build test** (`tests/world1-build-test.cjs`, a tool, not in the suite): one city fight at the enemy's own level, the game's
+  rules on (tempers, traits, boss twists, the side deck locked), the gear a player has by then, averaged over six talent builds,
+  played by a player who uses Hack well (crashes the enemy before a hit, doesn't block a crashed turn). Six decks: the starter
+  deck, and five combined decks (a Hack mix, Hack with Block, the lab's deck, Block, aggro). It found every late fight too easy,
+  even for the starter deck (Reactor Mauler 61%, Thorn Warden 47%), and a deck of Hack cards alone the weakest of all (its cards
+  hit softly), which suits the owner's plan: Hack is a support layer.
+- **Tougher late fights** (health only; +2 attack on the Reactor Mauler overshot to 32%): Reactor Mauler x1.45
+  (`BALANCE.perEnemy.forgeBeast`, 94 to 136 HP), Crown Observer x1.1 (107 to 118), Crown Sentinel 0.797 to 0.98 and Thorn
+  Warden 0.477 to 0.62 (`BOSS_TWIST_HP`; 102 to 126 and 81 to 106). Win rates, starter deck / combined decks (target):
+  Reactor Mauler 43 / 57 (58), Crown Observer 33 / 54 (58), Crown Sentinel 20 / 32 (33), Thorn Warden 17 / 30 (33).
+  At three levels above the enemy, where real players usually are, the combined decks still win nearly every time; HP carried
+  between fights is what makes a run hard.
+- **Zero Day earlier** (`ENEMY_CARD`): the Phase Shade (level 5) drops Zero Day and the Crown Observer (level 8) Spark, so a Hack
+  deck comes together before the hard fights.
+- `tests/world1-late-fights.test.cjs` pins the numbers and the drop.
+
 ## Round 642: Chronospire gates fit their doorways; a little more in each room; the art prompts to build it like Neon Aftermath
 
 Owner (Dec 3): "think we need to refresh chronospire to have more buildings and objects and the like, i like the doors we have
