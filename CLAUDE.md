@@ -7,7 +7,7 @@ gallery; `arena.html` is a standalone prototype and is left untouched.
 **`CODEX-NOTES.md`** records Codex's generation review and recommendations for Claude; check its pinned baseline before acting.
 
 **`NOTES.md`** holds the owner's ideas for later (not to build until asked); remind the owner of them when
-relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 648) is
+relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 649) is
 logged there with its reasoning. Add a new `## Round N:` entry for each
 change set.
 
@@ -229,7 +229,7 @@ change set.
   (`rooms[k].gearDrop`, `grantGear`), nothing lies in its room, and **gear opens no door**. The boss doors (`gate:<world>`, the
   Chronospire's `chrono:loot1`/`loot2`) have locks in `assets/boss-doors.js` (`BOSS_DOOR_LOCKS`, owner: a mix): switches (the city's
   Blackout breakers, Elaris's lanterns), a quest given by the sealed door (three pieces in rooms of their own: Solaris, Vespera,
-  Chronospire wing 2) or a rune-ring puzzle near the door (Sky Isles, Chronospire wing 1); `bossDoorOpen(token)`. Round 647: each locked door draws a gate from the owner's sheet (`tools/cut_gate_sheet.py` → `assets/items/poi/<world>-gate-*.webp`, `doorGateBox`): front gates on north/south doors sized so the pillars stand on the kerbs, the narrow side-on piece on east/west doors; Round 648 (owner): an opened gate stays, greyscale at `GATE_OPEN_FADE` (45%) opacity. Its rooms are
+  Chronospire wing 2) or a rune-ring puzzle near the door (Sky Isles, Chronospire wing 1); `bossDoorOpen(token)`. Round 647: each locked door draws a gate from the owner's sheet (`tools/cut_gate_sheet.py` → `assets/items/poi/<world>-gate-*.webp`, `doorGateBox`): front gates on north/south doors sized so the pillars stand on the kerbs, the narrow side-on piece on east/west doors; Round 648-649 (owner): an opened side door keeps its side gate, greyscale at `GATE_OPEN_FADE` (45%) opacity; an opened front door shows its open gate in full colour. Its rooms are
   picked after every other object system has placed its own. Round 644: bosses respawn ten minutes after a win (`state.bossBackAt`). Worn in 6 slots via the Gear screen (Round 629: a World of Warcraft-style character pane, `showGear`: paper-doll slots, quality colours `gearQuality`, tooltips `gearTooltip`, bags, drag to equip; Round 571: a helm per
   world from its final boss, `bossDrop`, or a 6% elite drop; never a door piece).
 - **Interactables** (chests, relics, POIs, merchant, Nexus Waypoints) sit just

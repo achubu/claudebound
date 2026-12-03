@@ -11493,3 +11493,8 @@ now, that's the look im going for" (read as the third column, the narrow side-on
 Owner: "greyscale it when open and reduce opacity". An opened boss door keeps its gate, drawn greyscale at 45% opacity
 (`GATE_OPEN_FADE` in `assets/boss-doors.js`): the front-open piece on north/south doors, and now the side piece on east/west
 doors too (before, an open side door showed nothing). `tests/door-gates.test.cjs` updated; checked by screenshot in all six worlds.
+
+## Round 649: only the side gates fade when open
+
+Owner: "oh no i only wanted that for the side profile doors". An opened north/south door shows its open gate in full colour again
+(as in Round 647); only an opened east/west door's side gate is greyscale at 45% opacity.
