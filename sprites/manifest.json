@@ -2011,7 +2011,12 @@
         {
          "name": "circuit-thornling-v3",
          "src": "assets/monsters/city/circuit-thornling-v3.png",
-         "bytes": 920739
+         "bytes": 921549
+        },
+        {
+         "name": "circuit-thornling-v3-battle",
+         "src": "assets/monsters/city/circuit-thornling-v3-battle.png",
+         "bytes": 646620
         }
        ]
       },
@@ -2071,7 +2076,12 @@
         {
          "name": "lunar-enforcer-v2",
          "src": "assets/monsters/city/lunar-enforcer-v2.png",
-         "bytes": 622551
+         "bytes": 624771
+        },
+        {
+         "name": "lunar-enforcer-v2-battle",
+         "src": "assets/monsters/city/lunar-enforcer-v2-battle.png",
+         "bytes": 562441
         }
        ]
       },
@@ -2132,6 +2142,11 @@
          "name": "riot-sentinel",
          "src": "assets/monsters/city/riot-sentinel.png",
          "bytes": 926333
+        },
+        {
+         "name": "riot-sentinel-battle",
+         "src": "assets/monsters/city/riot-sentinel-battle.png",
+         "bytes": 759488
         }
        ]
       },
@@ -2147,6 +2162,11 @@
          "name": "crown-sentinel-v2",
          "src": "assets/monsters/city/crown-sentinel-v2.png",
          "bytes": 1274429
+        },
+        {
+         "name": "crown-sentinel-v2-battle",
+         "src": "assets/monsters/city/crown-sentinel-v2-battle.png",
+         "bytes": 916964
         }
        ]
       },
@@ -2162,6 +2182,11 @@
          "name": "thorn-warden-v2",
          "src": "assets/monsters/city/thorn-warden-v2.png",
          "bytes": 853961
+        },
+        {
+         "name": "thorn-warden-v2-battle",
+         "src": "assets/monsters/city/thorn-warden-v2-battle.png",
+         "bytes": 601083
         }
        ]
       },
@@ -2177,6 +2202,11 @@
          "name": "tunnel-borehound-v2",
          "src": "assets/monsters/city/tunnel-borehound-v2.png",
          "bytes": 590870
+        },
+        {
+         "name": "tunnel-borehound-v2-battle",
+         "src": "assets/monsters/city/tunnel-borehound-v2-battle.png",
+         "bytes": 461580
         }
        ]
       }

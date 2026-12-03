@@ -3524,6 +3524,9 @@ provide new graphics".
   map never uses; `tests/enemy-sizes.test.cjs`). `tests/item-names.test.cjs` checks that opening an object or taking a relic
   calls `showItemName` instead of reading `openPOI`'s source (it had failed since `quest-npcs.js` wrapped `openPOI` after it).
   A Round 640 comment in `layout-polish.css` named Round 383 and moved `tests/item-size.test.cjs`'s anchor; reworded.
+  `tests/solaris-patrols.test.cjs` skips the third waypoint's room (Round 640 keeps patrols out of it). `sprites/manifest.json`
+  rebuilt for Round 641's art. Still failing, as on main: `tests/wearable-tool.test.cjs` (the legacy Gear Studio base sheet,
+  one pixel off its outline; not used by the game since Round 603).
 
 ## Round 641: ChatGPT's five world helms and seven battle-pose sheets
 
