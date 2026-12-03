@@ -20,6 +20,16 @@
 // shown one turn ahead, so you can pitch now and answer it next turn.
 // =====================================================================
 const STATIC_CLEANSE_COST = 2, AETHER_START = 2, AETHER_MAX = 8, SIDE_DRAW_COST = 4, SIDE_HAND_MAX = 2, SIDE_DECK_MAX = 6, SIDE_COPIES = 2, MIN_CYCLE = 4;
+// Round 637 (owner: "can we introduce the side deck as a reward for clearing world 1 and opening the portal to world 2"; the
+// owner chose that all three wait): until Neon Aftermath's final boss (the Thorn Warden, whose defeat opens the portal to Solaris)
+// is beaten, there is no side deck, no Pitch or Aether and no enemy afflictions. Beating it unlocks them together, with a guide.
+// Saves already past the city (and any battle outside it) count as unlocked.
+const SIDE_UNLOCK_BOSS = 'thornWarden';
+function sideUnlocked(s = state) {
+  if (!s || typeof NO_SIDE_LOCK !== 'undefined' || (typeof window !== 'undefined' && window.NO_SIDE_LOCK)) return true; // (the test harness, unless SIDE_LOCK=1; browser tests set window.NO_SIDE_LOCK)
+  if (Array.isArray(s.bosses) && s.bosses.includes(SIDE_UNLOCK_BOSS)) return true;
+  return (s.region || (typeof activeRegion === 'string' ? activeRegion : 'city')) !== 'city';
+}
 // Round 175: the world's place in WORLD_ORDER (city 0, Solaris 1, Sky Isles 2, Elaris 3, Vespera 4, Chronospire 5).
 const regionIndex = () => Math.max(0, WORLD_ORDER.indexOf(typeof activeRegion === 'string' ? activeRegion : 'city'));
 
@@ -67,6 +77,7 @@ function riderStart(b, every) {
   return !b.enemy.boss && list.length === 1 && AFFLICTIONS[list[0]].type === 'strike' ? every + 1 : 2;
 }
 function scheduledRider(b, turn) {
+  if (!sideUnlocked()) return null; // (Round 637: no afflictions before the side deck)
   const list = ENEMY_AFFLICTIONS[b.id]; if (!list || !list.length || turn < 1) return null;
   const every = afflictionCadence(b);
   if (every === 1) return list[(turn - 1) % list.length];
@@ -196,6 +207,7 @@ function aetherInit(b) {
 function pitchValue(c) { return isJunk(c) ? 0 : defs[c.id]?.pitchAether ?? ((defs[c.id]?.cost ?? 1) + 1); }
 function cycleCount(b) { return [...b.draw, ...b.discard, ...b.hand].filter(c => !isJunk(c)).length; }
 function canPitch(b, c) {
+  if (!sideUnlocked()) return false;
   if (!c || b.savedUid === c.uid) return false;
   if (isJunk(c)) return false;
   const marked = b.hand.filter(h => b.pitch.includes(h.uid) && !isJunk(h)).length;
@@ -203,6 +215,7 @@ function canPitch(b, c) {
 }
 function pendingAether(b) { return b.hand.filter(c => b.pitch.includes(c.uid)).reduce((n, c) => n + pitchValue(c), 0); }
 function togglePitch(uid) {
+  if (!sideUnlocked()) return;
   const b = state.battle; if (!b || b.phase !== 'fight') return; aetherInit(b);
   const c = b.hand.find(h => h.uid === uid); if (!c) return;
   if (b.pitch.includes(uid)) b.pitch = b.pitch.filter(u => u !== uid);
@@ -340,7 +353,7 @@ endTurn = function () {
   const b = state.battle; if (!b || b.phase !== 'fight') return;
   aetherInit(b);
   // Round 49: up to 1 unspent energy turns into Aether.
-  if (b.energy > 0 && b.aether < AETHER_MAX) { const gain = Math.min(b.energy, AETHER_MAX - b.aether); b.aether += gain; b.logs.push('Unspent energy: +' + gain + ' Aether.'); }
+  if (sideUnlocked() && b.energy > 0 && b.aether < AETHER_MAX) { const gain = Math.min(b.energy, AETHER_MAX - b.aether); b.aether += gain; b.logs.push('Unspent energy: +' + gain + ' Aether.'); }
   resolvePitch(b);
   if (b.bleed > 0) { const loss = Math.max(0, Math.min(b.bleed, state.hp - 1)); state.hp -= loss; b.logs.push('Bleed: ' + loss + ' HP.'); b.bleed--; }
   if (b.frail > 0) b.frail--;
@@ -389,6 +402,7 @@ startBattle = function (spawnId) {
 // ---------------------------------------------------------------------
 const SIDE_DROP_MINI = .25, SIDE_DROP_REGULAR = .02;
 function rollSideDrop(b, roll = Math.random()) {
+  if (!sideUnlocked()) return null;
   const final = b.enemy.boss && !(enemies[b.id] || {}).miniBoss;
   // Round 202: far fewer side cards. Final bosses always drop one; mini-bosses (who already give
   // gear) 25%; regular and elite enemies 2% (was every boss and 5%).
@@ -406,8 +420,10 @@ function rollSideDrop(b, roll = Math.random()) {
 const winBattleBeforeAether = winBattle;
 winBattle = function () {
   const b = state.battle; if (!b || b.phase !== 'fight') return;
+  const locked = !sideUnlocked();
   winBattleBeforeAether();
   if (b.phase !== 'reward') return;
+  if (locked && sideUnlocked()) { ensureSide(); state.sideIntro = 'pending'; b.special = b.special || []; b.special.push('✦ Side deck unlocked: ' + state.side.deck.map(u => (state.side.pool.find(c => c.uid === u) || {}).id).filter(Boolean).map(id => SIDE_CARDS[id].name).join(', ') + '. Pitch and Aether are open, and enemies now bring afflictions.'); }
   const card = rollSideDrop(b);
   if (card) { b.sideDrop = card.uid; b.special = b.special || []; b.special.push('✦ Side deck card: ' + SIDE_CARDS[card.id].name + (state.side.deck.includes(card.uid) ? ' — added to your side deck.' : '. Add it in the Deck Workshop.')); }
 };
@@ -479,8 +495,9 @@ renderBattle = function () {
   const tag = (cls, text, title) => '<b class="' + cls + '" title="' + title + '">' + text + '</b>';
   if (youTags) addHTML(youTags, (b.anchor ? tag('ward-tag', '⚓ Anchor', 'The next affliction will be prevented.') : '') + (b.veil ? tag('ward-tag', '◌ Veil', 'The next damaging action is negated.') : '') + (b.mirror ? tag('ward-tag', '◐ Mirror', 'The next damaging action is mirrored.') : '') + (b.rendProof ? tag('ward-tag', '⛨ Rend-proof', 'Rend cannot bypass your Block this turn.') : ''));
   if (foeTags) addHTML(foeTags, (b.empower ? tag('buff-tag', '▲ +' + b.empower + ' attack', 'Empowered. Dispel Lance strips it.') : '') + (b.enemy.barrier ? tag('buff-tag', '⬡ Barrier ' + b.enemy.barrier, 'Absorbs damage from your cards. Dispel Lance strips it.') : ''));
+  const locked = !sideUnlocked(); // (Round 637: no Pitch, Aether or side deck yet; the panel stays, hidden, as the layout's anchor)
   // Pitch toggles on hand cards.
-  document.querySelectorAll('#hand .card-wrap').forEach((wrap, i) => {
+  if (!locked) document.querySelectorAll('#hand .card-wrap').forEach((wrap, i) => {
     const c = b.hand[i]; if (!c) return;
     if (isJunk(c)) { const card = wrap.querySelector('.card'); if (card) { card.classList.add('junk'); const own = card.querySelector('.ownership'); if (own) own.textContent = '≈ STATIC · JUNK'; const cost = card.querySelector('.cost'); if (cost) cost.textContent = '✕'; card.querySelector('.mastery-label')?.remove(); card.querySelector('.track')?.remove(); } }
     if (isJunk(c)) {
@@ -500,7 +517,7 @@ renderBattle = function () {
     wrap.append(btn);
   });
   // Aether panel and side hand.
-  const panel = document.createElement('div'); panel.className = 'aether-panel';
+  const panel = document.createElement('div'); panel.className = 'aether-panel'; if (locked) panel.hidden = true;
   const energyBonus = Math.max(0, b.energy), pend = pendingAether(b) + energyBonus, pips = Array.from({ length: AETHER_MAX }, (_, k) => '<i class="' + (k < b.aether ? 'on' : k < Math.min(AETHER_MAX, b.aether + pend) ? 'pending' : '') + '"></i>').join('');
   const avail = sideAvailable(b).slice().sort((x, y) => sideAetherCost(x.id) - sideAetherCost(y.id) || SIDE_CARDS[x.id].name.localeCompare(SIDE_CARDS[y.id].name));
   panel.innerHTML = '<div class="aether-row"><b>✦ Aether ' + b.aether + '/' + AETHER_MAX + '</b><span class="aether-pips" aria-hidden="true">' + pips + '</span>' + (pend ? '<small>+' + Math.min(pend, AETHER_MAX - b.aether) + ' at end of turn' + (energyBonus ? ' (incl. +' + energyBonus + ' from unspent energy)' : '') + '</small>' : '<small>Pitch cards or end the turn with energy left to gain Aether</small>') + '</div>';
@@ -515,6 +532,7 @@ renderBattle = function () {
   const col = document.createElement('aside'); col.className = 'side-column'; col.setAttribute('aria-label', 'Side deck');
   const ready = avail.filter(c => b.aether >= sideAetherCost(c.id) && sideUsable(b, c.id)).length;
   col.innerHTML = '<div class="side-col-head"><b>✦ Side deck</b><small>' + (avail.length ? avail.length + ' left · ' + ready + ' playable' : 'used up this fight') + '</small></div><div class="side-col-list" id="sideHand"></div>';
+  if (locked) return;
   row.prepend(col); // Round 134: the side deck sits on the left of your hand
   const host = $('sideHand');
   if (host && host.append) avail.forEach(card => {
@@ -531,6 +549,7 @@ showDeck = function () {
   showDeckBeforeAether(); ensureSide();
   const host = document.querySelector('#menuModal .workshop'); if (!host) return;
   const panel = document.createElement('div'); panel.className = 'panel side-workshop';
+  if (!sideUnlocked()) { panel.innerHTML = '<div class="eyebrow">SIDE DECK · AETHER</div><b>🔒 Side deck</b><p class="muted">Beat ' + (enemies[SIDE_UNLOCK_BOSS] ? enemies[SIDE_UNLOCK_BOSS].name : 'the boss') + ', the boss of ' + (WORLD_NAMES.city || 'Neon Aftermath') + ', to open the portal and unlock your side deck, Aether and Pitch.</p>'; host.append(panel); return; }
   panel.innerHTML = '<div class="eyebrow">SIDE DECK · AETHER</div><b>Side deck ' + state.side.deck.length + '/' + sideDeckMax() + '</b><p class="muted">Room for ' + sideDeckMax() + ' of ' + SIDE_DECK_MAX + ' cards. ' + (sideDeckMax() < SIDE_DECK_MAX ? 'Next slot: beat ' + SIDE_GROWTH_BOSSES.filter(id => !state.bosses.includes(id)).map(id => enemies[id] ? enemies[id].name : id)[0] + '. ' : 'Fully expanded. ') + '</p><p class="muted">In battle, pitch cards from your hand at the end of your turn: each burns away for that encounter and gives Aether equal to its cost + 1. Your whole side deck is open in every fight: play any side card once per encounter for Aether (4 minimum, shown on the card). Unspent energy turns into Aether 1 for 1. Up to ' + SIDE_COPIES + ' copies of each. Side cards are rare: every final boss drops one, mini-bosses sometimes do, other enemies seldom; the merchant always sells one.</p><div class="cards" id="sidePoolCards"></div>';
   host.append(panel);
   const list = $('sidePoolCards');
@@ -562,3 +581,19 @@ winBattle = function () {
   const after = sideDeckMax();
   if (after > before && state.side) { if (b && Array.isArray(b.special)) b.special.push('✦ Side deck expanded: room for ' + after + ' of ' + SIDE_DECK_MAX + ' side cards.'); save(); }
 };
+
+// Round 637: the guide, once, when the battle that unlocked the side deck closes
+function showSideIntro() {
+  if (!state || state.sideIntro !== 'pending' || state.battle || typeof openMenu !== 'function') return;
+  state.sideIntro = 'shown'; ensureSide();
+  const cards = state.side.deck.map(u => state.side.pool.find(c => c.uid === u)).filter(Boolean).map(c => '<li><b>' + SIDE_CARDS[c.id].name + '</b>: ' + SIDE_CARDS[c.id].text + '</li>').join('');
+  openMenu('<div class="eyebrow">NEW · SIDE DECK</div><h1>✦ The side deck is yours</h1><p>The portal to ' + (WORLD_NAMES.elaris || 'Solaris') + ' is open, and from here on enemies fight dirty: their moves carry <b>afflictions</b> (Bleed, Frail, Static, armour-piercing strikes…), shown a turn ahead.</p>'
+    + '<p><b>Pitch</b> a card from your hand: at the end of your turn it burns away for the fight and gives <b>Aether</b> equal to its cost + 1. Energy you leave unspent turns into Aether too.</p>'
+    + '<p>Spend Aether on your <b>side deck</b>: counters you can play once each per fight, beside your hand. Yours to start:</p><ul>' + cards + '</ul>'
+    + '<p class="muted">Build it in Deck → Side deck. More side cards come from bosses, mini-bosses and the merchant.</p><p><button id="sideIntroOk" class="primary">Got it</button></p>');
+  const ok = $('sideIntroOk'); if (ok) ok.onclick = closeMenu; save();
+}
+// (it waits its turn: another pop-up opened after the same battle, such as a world's first-win gift, goes first, and the guide
+// follows when that one closes; it counts as shown only once it is on screen)
+function sideIntroDue() { return !!(state && state.sideIntro === 'pending' && !state.battle && typeof document !== 'undefined' && $('menuOverlay') && $('menuOverlay').classList && $('menuOverlay').classList.contains('hidden')); }
+if (typeof renderWorld === 'function') { const renderWorldBeforeSideIntro = renderWorld; renderWorld = function () { const r = renderWorldBeforeSideIntro.apply(this, arguments); if (state && state.sideIntro === 'pending' && typeof setTimeout === 'function') setTimeout(() => { if (sideIntroDue()) showSideIntro(); }, 0); return r; }; }

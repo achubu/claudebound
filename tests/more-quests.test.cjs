@@ -5,7 +5,7 @@ process.env.HARNESS_ONLY = '1';
 const { run } = require('./expansion.test.cjs');
 const r = JSON.parse(run(`(() => { const out = { worlds: {} }; newGame();
   for (const w of WORLD_ORDER) { state.region = w; configureRegion(w); ensureExplore(); ensureQuests(); const W = out.worlds[w] = {};
-    const givers = questGivers(), pois = Object.values(worldPOIs()), giverOf = k => pois.find(p => givers[p.id] === k);
+    const givers = questGivers(), pois = questGiverObjects() /* (Round 637: the quest NPCs since Round 613) */, giverOf = k => pois.find(p => givers[p.id] === k);
     W.kinds = Object.values(givers).sort().join(); const offers = {}; for (const k of QUEST_ORDER) offers[k] = questOffer(giverOf(k));
     W.offered = Object.values(offers).filter(Boolean).length; W.cards = Object.values(offers).map(q => q && q.card);
     W.lootOnly = W.cards.every(c => c && worldLootPool(w).includes(c)); W.distinct = new Set(W.cards).size;
@@ -17,7 +17,7 @@ const r = JSON.parse(run(`(() => { const out = { worlds: {} }; newGame();
     W.chestsReach = chests.every(k => regionRoomDistances(w)[k] != null);
   }
   // Counting: an elite quest counts elites only; a species quest counts its enemy only.
-  state.region = 'city'; configureRegion('city'); const pois = Object.values(worldPOIs()), givers = questGivers(), giverOf = k => pois.find(p => givers[p.id] === k);
+  state.region = 'city'; configureRegion('city'); const pois = questGiverObjects() /* (Round 637: the quest NPCs since Round 613) */, givers = questGivers(), giverOf = k => pois.find(p => givers[p.id] === k);
   const eq = questOffer(giverOf('elite')), sq = questOffer(giverOf('species')); takeQuest(eq); takeQuest(sq);
   const fight = (pick) => { for (const k of Object.keys(rooms)) { const s = roomSpawns(k).find(pick); if (s) { state.room = k; state.cooldowns = {}; state.battle = null; startBattle(s.uid); winBattle(); state.battle = null; return true; } } return false; };
   const other = enemyDropSpecies('city').find(t => t !== sq.target);

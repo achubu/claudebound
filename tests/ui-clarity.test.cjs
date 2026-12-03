@@ -15,7 +15,7 @@ server.listen(0, async () => {
   const url = 'http://localhost:' + server.address().port + '/index.html';
   const browser = await chromium.launch();
   try {
-    const start = async (page) => { const errs = []; page.on('pageerror', e => errs.push(e.message)); await page.goto(url); await page.waitForFunction(() => typeof startBattle === 'function');
+    const start = async (page) => { const errs = []; page.on('pageerror', e => errs.push(e.message)); await page.goto(url); await page.waitForFunction(() => typeof startBattle === 'function'); await page.evaluate(() => { window.NO_SIDE_LOCK = 1; }); /* (Round 637: the Pitch checks need the side deck's systems, locked in world 1 until the Thorn Warden falls) */
       await page.evaluate(() => { newGame(); if (state.tutorialPending && typeof tutorialFinish === 'function') tutorialFinish(state.pool.slice(0, 6)); closeMenu(); document.getElementById('startOverlay').classList.add('hidden'); }); return errs; };
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } }); const errs = await start(page);
     const nav = await page.evaluate(() => [...document.querySelectorAll('#nav button')].filter(b => b.offsetParent).map(b => b.textContent.trim()));

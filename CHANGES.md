@@ -3496,6 +3496,24 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 637: the side deck is the reward for clearing world 1 (owner: "can we introduce the side deck as a reward for clearing world 1 and opening the portal to world 2")
+
+- The owner chose that all three wait: until Neon Aftermath's final boss, the Thorn Warden (whose defeat opens the portal to
+  Solaris), is beaten, there is no side deck, no Pitch or Aether and no enemy afflictions (`sideUnlocked`,
+  `SIDE_UNLOCK_BOSS` in `assets/aether-deck.js`). Afflictions stop at `scheduledRider`; no Pitch buttons and no unspent-energy
+  Aether; the Aether panel stays in the battle screen hidden (the layout places the log and the turn bar round it) and the
+  side column isn't built; no side-card drops and none at the merchant (`merchantStock`, `assets/exploration.js`); the Deck
+  screen shows a locked panel saying how to unlock it.
+- Beating the Thorn Warden unlocks them: the reward screen says so, naming the three starter side cards, and a guide (Pitch,
+  Aether, the side deck, afflictions) opens once the battle closes, after any other pop-up that battle brought (it waits until
+  the screen is free, and counts as seen only once shown). Saves past the city, and any fight outside it, are unlocked.
+- The test harness keeps the old behaviour unless `SIDE_LOCK=1` (`NO_SIDE_LOCK`, like `TEMPER`), so tests written for
+  afflictions in the city still hold; `tests/side-unlock.test.cjs` covers the lock, the unlock and the guide (harness and
+  browser). `ui-clarity` sets it on its page.
+- Also fixed three tests already failing on `main`: `more-quests` and `save-progress-bugs` still looked for quest givers among
+  the world's objects (quests come from NPCs since Round 613: `questGiverObjects`), and `sprites/manifest.json` was rebuilt for
+  this week's new art.
+
 ## Round 636: pull requests are Claude's to handle; every graphics job queued for ChatGPT (owner)
 
 - Owner: "you can handle that moving forward, i don't use PRs or read them". Written into `CLAUDE.md` (Working conventions):
