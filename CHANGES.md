@@ -11516,3 +11516,12 @@ between them); side-open (the plain pillars alone). It prints `GATE_PICS`, `GATE
 A side door's lower pillar stands on the road's lower kerb and its upper pillar on the upper kerb; an opened side door shows its own
 picture, so Rounds 648-649's grey fade is gone. The owner liked the city, desert and sky side pieces; the forest, storm coast and
 clockwork side pieces (their edge-on doors carry caps that repeat) are to be redone. `tests/door-gates.test.cjs` updated.
+
+## Round 652: clean side doors in the forest, on the coast and in the Chronospire
+
+Owner: the city, desert and sky side gates look good, "we need to re prompt the rest"; Gemini kept adding pillars, so "can you
+create these yourself in canva". Canva's pieces were unusable (bars about 30 times taller than wide, a line a pixel or two thick in
+the game, and only small previews could be downloaded). The real fault was the stacking: Elaris's, Vespera's and the Chronospire's
+edge-on doors carry end caps, which repeated in the gap. For those three (`ONE_LEAF` in `tools/cut_gate_sheet.py`) the side gate
+now uses one copy of the door, scaled by one factor so both caps sit behind the pillars; the other three are unchanged.
+`GATE_ART_VERSION` 652.
