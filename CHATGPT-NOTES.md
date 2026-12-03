@@ -26,6 +26,16 @@ look as nice". Redraw `cyber-pants`, `cyber-boots`, `cyber-gloves`, `cyber-belt`
 36-frame grid (`assets/characters/looks/README.md`, `tools/hero_look_add.py`). Follow the two rules below (shoulder pads on the
 shoulder, no jagged edges). When a look changes, redo its loot picture from Job A to match.
 
+**Gloves are gauntlets from now on (owner, Round 659):** "future gloves should be gauntlets that incorporate the aetherlink in
+their design and cover both arms fully up to the shirt sleeve, that way nothing needs to be cut jaggedly just overlaid". So every
+gloves look, `cyber-gloves` included when it is redrawn, is a pair of gauntlets that:
+- covers each whole forearm and hand, from the fingertips up to where the shirt sleeve ends, with no bare skin between;
+- builds the Aetherlink (the cyan device on the hero's arm) into the gauntlet on that arm as part of its design, in the same
+  place, so the gauntlet sits over it rather than the device being painted out;
+- is drawn wholly on top of the hero (an overlay only): nothing of the hero's own arm is cut, erased or patched, so no edge can
+  come out jagged. Its top edge tucks under or meets the sleeve's hem cleanly in every frame and facing.
+The loot picture (Job A) shows the pair of gauntlets side by side, the Aetherlink on its one.
+
 ## Round 657 (Dec 3): owner's rules for every hero look, from now on
 
 - **Shoulder pads sit ON the shoulder.** Owner, on `cyber-chest`: "shoulderpads are a bit below the shoulder top, need to fix that
