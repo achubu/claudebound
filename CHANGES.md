@@ -3496,6 +3496,20 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 638: ChatGPT's mirrored left walk and three steadier creatures (work queue jobs 1 and 2)
+
+- PR #421: the hero's right-to-left walk is now his left-to-right walk mirrored, with the Aetherlink moved to the near wrist
+  (owner, Rounds 634-635). Checked: only the left row changed; the feet stay on one line; each frame's body sits where the mirrored
+  right frame's does; at game size the gait matches the right walk. The six looks' left rows were refitted to it (with all six
+  worn, 0-2% of the khaki shows; only row 2 of each changed). One small flaw: the far forearm, where the gauntlet was painted
+  out, is a flat skin-coloured patch with a dark mark, barely visible at game size; queued for ChatGPT to tidy.
+- PR #422: one frame each re-placed for the Circuit Thornling (frame 1, partly: further would clip it), the Lunar Enforcer and
+  the Hollow Hour (frame 2), so they no longer jump sideways. The Hollow Hour's frame 4 still sits a little left (minor).
+- The pictures changed under the same names, so the versions are raised: `HERO_WEAR_VERSION` and `SPRITE_VERSION` (638), each
+  look's `v` (`tools/hero_look_add.py --rebuild`; `--check` passes), the hero sheet's and the scripts' tags. Proofs in
+  `tools/art-refresh/reviews/hero-left-walk-r634/` and `creature-registration-r636/`. hero-walk, hero-wear, hero-wear-renderer,
+  helmets, gear-sheet, circuit-thornling and the sprite audit pass.
+
 ## Round 637: the side deck is the reward for clearing world 1 (owner: "can we introduce the side deck as a reward for clearing world 1 and opening the portal to world 2")
 
 - The owner chose that all three wait: until Neon Aftermath's final boss, the Thorn Warden (whose defeat opens the portal to

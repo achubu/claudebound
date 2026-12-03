@@ -12,7 +12,7 @@ const HERO_WEAR_DATA = {
    "hourglassBelt"
   ],
   "overlay": "assets/characters/looks/cyber-belt/overlay.png",
-  "v": 1
+  "v": 2
  },
  "cyber-boots": {
   "slot": "boots",
@@ -21,7 +21,7 @@ const HERO_WEAR_DATA = {
    "cloudstepBoots"
   ],
   "overlay": "assets/characters/looks/cyber-boots/overlay.png",
-  "v": 1
+  "v": 2
  },
  "cyber-chest": {
   "slot": "shirt",
@@ -30,7 +30,7 @@ const HERO_WEAR_DATA = {
    "timewornShirt"
   ],
   "overlay": "assets/characters/looks/cyber-chest/overlay.png",
-  "v": 1
+  "v": 2
  },
  "cyber-gloves": {
   "slot": "gloves",
@@ -40,7 +40,7 @@ const HERO_WEAR_DATA = {
    "tempestGloves"
   ],
   "overlay": "assets/characters/looks/cyber-gloves/overlay.png",
-  "v": 1
+  "v": 2
  },
  "cyber-pants": {
   "slot": "pants",
@@ -49,7 +49,7 @@ const HERO_WEAR_DATA = {
    "mossweavePants"
   ],
   "overlay": "assets/characters/looks/cyber-pants/overlay.png",
-  "v": 1
+  "v": 2
  },
  "neon-helm": {
   "slot": "helmet",
@@ -57,6 +57,6 @@ const HERO_WEAR_DATA = {
    "neonVisor"
   ],
   "overlay": "assets/characters/looks/neon-helm/overlay.png",
-  "v": 1
+  "v": 2
  }
 };

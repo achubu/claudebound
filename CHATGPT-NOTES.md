@@ -8,9 +8,11 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 Claude checked every enemy sheet (frame by frame), the hero, the looks, the quest NPCs and the card art on Dec 3. Card art,
 NPCs and the six cyber looks are done. What is left, most important first:
 
-1. **The hero's right-to-left walk** (the NEXT JOB section below): the right walk mirrored, the Aetherlink moved back to the
-   near arm, then the six looks' row 2 refitted.
-2. **Three creatures that jerk sideways in one frame** (the body drawn off-centre in that cell, so it jumps when the walk
+1. ~~The hero's right-to-left walk~~: **done, PR #421, in the game (Round 638).** One tidy-up left: on the far forearm, where
+   the gauntlet was painted out, there is a flat, square skin-coloured patch with a dark mark (frames 11-18). Paint it as a
+   plain forearm, shaded like the rest of the arm; only those pixels, nothing else moves.
+2. ~~Three creatures that jerk sideways~~: **done, PR #422, in the game (Round 638).** Small leftover: the Hollow Hour's frame 4
+   sits a little left of frames 1-3; move it right to match if you are in that file again. The original job was: **Three creatures that jerk sideways in one frame** (the body drawn off-centre in that cell, so it jumps when the walk
    plays). Re-place that frame so the body's centre and the feet line match the other three; don't redraw the poses:
    - Circuit Thornling, `assets/monsters/city/circuit-thornling-v3.png`, frame 1 (about 12% of the cell to the left).
    - Lunar Enforcer (a mini-boss), `assets/monsters/city/lunar-enforcer-v2.png`, frame 2 (about 25% to the right).
