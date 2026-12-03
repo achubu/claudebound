@@ -265,11 +265,12 @@ restoreGame = function (s) {
 // side-on gate (owner: "just use the 3rd [column] for doors on the sides for now, that's the look im going for"). The front
 // gate is scaled so the opening between its pillars is the road's width at the doorway (its pillars stand on the kerbs); the
 // side gate's length spans the road. Open doors show the front gate open; a side gate is gone once its door opens.
-const GATE_ART_VERSION = 647;
-const GATE_PICS = {city: {'front-sealed': [412, 159], 'front-open': [424, 159], 'side-sealed': [44, 156]}, elaris: {'front-sealed': [414, 158], 'front-open': [425, 158], 'side-sealed': [44, 148]}, sky: {'front-sealed': [409, 146], 'front-open': [404, 146], 'side-sealed': [44, 146]}, wilds: {'front-sealed': [419, 150], 'front-open': [419, 150], 'side-sealed': [44, 144]}, vespera: {'front-sealed': [419, 146], 'front-open': [418, 145], 'side-sealed': [43, 144]}, chronospire: {'front-sealed': [410, 149], 'front-open': [419, 149], 'side-sealed': [43, 146]}};
+const GATE_ART_VERSION = 651;
+// Round 651: the owner's second gate sheet, cut and assembled by tools/cut_gate_sheet.py (which prints these three tables).
+const GATE_PICS = {"city":{"front-sealed":[377,215],"front-open":[377,215],"side-sealed":[58,602],"side-open":[58,602]},"elaris":{"front-sealed":[378,219],"front-open":[378,219],"side-sealed":[61,613],"side-open":[61,613]},"sky":{"front-sealed":[377,212],"front-open":[377,212],"side-sealed":[60,594],"side-open":[60,594]},"wilds":{"front-sealed":[375,216],"front-open":[375,216],"side-sealed":[59,602],"side-open":[59,602]},"vespera":{"front-sealed":[380,217],"front-open":[380,217],"side-sealed":[64,608],"side-open":[64,608]},"chronospire":{"front-sealed":[380,217],"front-open":[380,217],"side-sealed":[62,582],"side-open":[62,582]}};
 // the share of a front gate's width between its pillars' inner faces (measured on the sheet)
-const GATE_OPEN = { city: 0.78, elaris: 0.70, sky: 0.78, wilds: 0.76, vespera: 0.76, chronospire: 0.78 };
-const GATE_SIDE_SPAN = 1.05; // a side gate is this many times the road's width (kerbs included) long
+const GATE_OPEN = {"city":0.719,"elaris":0.72,"sky":0.719,"wilds":0.712,"vespera":0.7,"chronospire":0.695};
+const GATE_SIDE = {"city":[215,387],"elaris":[219,394],"sky":[212,382],"wilds":[215,387],"vespera":[217,391],"chronospire":[208,374]}; // [pillar height, span between the pillars' feet]
 function doorGateToken(raw) { return raw && typeof raw === 'object' && typeof raw.requires === 'string' && /^(gate|chrono):/.test(raw.requires) ? raw.requires : null; }
 // The road at a doorway: its middle and width along the room's edge. In the generated worlds it is the run of street cells
 // (25px) on the room's edge row or column of the world's street plan, plus a kerb (GATE_KERB) on each side, so the pillars
@@ -296,8 +297,10 @@ function doorRoadAt(key, dir) {
 function doorGateBox(key, dir, sealed = true, world = activeRegion) {
   const pics = GATE_PICS[world], road = pics && doorRoadAt(key, dir); if (!road) return null;
   if (dir === 'e' || dir === 'w') {
-    const [pw, ph] = pics['side-sealed'], h = Math.round(road.width * GATE_SIDE_SPAN), w = Math.round(pw * h / ph);
-    return { pic: 'side-sealed', x: dir === 'w' ? 2 : 798 - w, y: Math.round(road.mid - h / 2), w, h };
+    // one pillar stands on each kerb of the road, the lower one's foot on the lower kerb, the doors between them
+    const name = sealed ? 'side-sealed' : 'side-open', [pw, ph] = pics[name], k = road.width / GATE_SIDE[world][1];
+    const w = Math.round(pw * k), h = Math.round(ph * k);
+    return { pic: name, x: dir === 'w' ? 2 : 798 - w, y: Math.round(road.mid + road.width / 2 - h), w, h };
   }
   const name = sealed ? 'front-sealed' : 'front-open', s = road.width / GATE_OPEN[world] / pics['front-sealed'][0], [pw, ph] = pics[name];
   const w = Math.round(pw * s), h = Math.round(ph * s), x = Math.round(road.mid - w / 2);
@@ -305,9 +308,7 @@ function doorGateBox(key, dir, sealed = true, world = activeRegion) {
   const foot = dir === 's' ? 500 : road.stub ? 112 : h + 4;
   return { pic: name, x, y: foot - h, w, h };
 }
-// Round 648 (owner: "greyscale it when open and reduce opacity"; Round 649: "i only wanted that for the side profile doors"):
-// an opened side door keeps its side gate, grey and faded; an opened front door shows its open gate in full colour.
-const GATE_OPEN_FADE = 0.45;
+// Round 651: an opened side door shows its own picture (the two pillars alone), so Round 648's grey fade is gone.
 function doorGateSrc(pic, world = activeRegion) { return 'assets/items/poi/' + world + '-gate-' + pic + '.webp?v=' + GATE_ART_VERSION; }
 const renderWorldBeforeGates = renderWorld;
 renderWorld = function () {
@@ -319,7 +320,7 @@ renderWorld = function () {
     const sealed = doorLocked(raw), g = doorGateBox(state.room, dir, sealed); if (!g) continue;
     const el = document.createElement('img'); el.className = 'door-gate'; el.alt = ''; el.dataset.dir = dir; el.dataset.pic = g.pic;
     el.src = doorGateSrc(g.pic);
-    el.style.cssText = 'position:absolute;left:' + g.x + 'px;top:' + g.y + 'px;width:' + g.w + 'px;height:' + g.h + 'px;pointer-events:none;z-index:1' + (sealed || g.pic !== 'side-sealed' ? '' : ';filter:grayscale(1);opacity:' + GATE_OPEN_FADE);
+    el.style.cssText = 'position:absolute;left:' + g.x + 'px;top:' + g.y + 'px;width:' + g.w + 'px;height:' + g.h + 'px;pointer-events:none;z-index:1' + '';
     el.classList.toggle('open', !sealed);
     world.append(el);
     doorGateClearLabel(world, raw, dir, g);
