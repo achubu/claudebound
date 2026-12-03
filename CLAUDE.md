@@ -7,7 +7,7 @@ gallery; `arena.html` is a standalone prototype and is left untouched.
 **`CODEX-NOTES.md`** records Codex's generation review and recommendations for Claude; check its pinned baseline before acting.
 
 **`NOTES.md`** holds the owner's ideas for later (not to build until asked); remind the owner of them when
-relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 635) is
+relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 636) is
 logged there with its reasoning. Add a new `## Round N:` entry for each
 change set.
 
@@ -340,6 +340,10 @@ A playtest flagged these and the owner confirmed they are intended:
   is worked on by ChatGPT; use it only as a source of up-to-date image assets
   and don't push code there. The repo keeps its old name; the game is
   Aethercede.
+- **Pull requests are Claude's to handle (owner, Round 636: "you can handle that moving forward, i don't use PRs or read
+  them").** Review ChatGPT's PRs, bring in what passes (Claude can't merge them; copy their files into a round of its own),
+  and close every PR once its work is in the game or replaced, with a one-line comment saying where it went. Never leave the
+  owner a PR to close or read; tell them in plain words what came in.
 - **Who does what (owner, Round 537): ChatGPT/Codex fixes sprite animations and redraws art; Claude handles everything
   non-graphical** (code, rules, generation, balance, tests, saves). Claude still integrates art the owner hands over and writes
   prompts when asked. Round 538 (owner): when ChatGPT makes mistakes, write them in **`CHATGPT-NOTES.md`** (newest first, with

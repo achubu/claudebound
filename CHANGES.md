@@ -3496,6 +3496,19 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 636: pull requests are Claude's to handle; every graphics job queued for ChatGPT (owner)
+
+- Owner: "you can handle that moving forward, i don't use PRs or read them". Written into `CLAUDE.md` (Working conventions):
+  Claude reviews ChatGPT's PRs, brings in what passes and closes each once its work is in, with a one-line comment saying
+  where it went. The 25 open PRs were closed: #393-#411 (all in the game, Rounds 618-628, or replaced) and #318-#365 (the
+  layered-hero gear approach rolled back in Round 603).
+- Owner: "re check all of the graphics from gpt and make sure it has work to do". Every enemy sheet the game uses (56) was
+  checked frame by frame; `tools/sprite_audit.py` is clean. Found: three creatures that jump sideways in one frame (the Circuit
+  Thornling, the Lunar Enforcer, the Hollow Hour); two mini-bosses with no art of their own (the Tidebound Warden wears the
+  Drowned Heron's sheet, the Gale Sovereign the Storm Moth's); only the Sunwrapped Revenant has battle poses (attack, recoil),
+  none of the 20 bosses; five helms with no look. With the hero's left walk, `CHATGPT-NOTES.md` now starts with a WORK QUEUE
+  of the five jobs in order, each with its files.
+
 ## Round 635: the left-walk note made plainer (owner: "we need it mirrored but with the aetherlink")
 
 - `CHATGPT-NOTES.md`: the left walk is the right walk mirrored in full, with the one correction that the Aetherlink gauntlet
