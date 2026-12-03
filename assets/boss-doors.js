@@ -215,7 +215,9 @@ transition = function (dir) {
 };
 // The objective's step for a shut door.
 function bossDoorStep(token) {
-  const l = bossDoorLock(token), behind = bossDoorBehind(token); if (!l) return '';
+  const l = bossDoorLock(token), boss = bossDoorBoss(token), foe = boss && enemies[boss] ? enemies[boss].name : '';
+  let behind = bossDoorBehind(token); if (!l) return '';
+  if (foe && l.world !== 'chronospire') behind += ' (' + foe + ')';
   if (l.kind === 'switches') return 'Set all three ' + bossDoorSwitchName(l.world) + 'es (' + bossDoorSwitchesOn(l.world) + '/3) to open ' + behind + '.';
   if (l.kind === 'puzzle') return 'Light the runes on the ' + l.lock.name + ' in ' + (bossDoorWhere(token)[0] || '?') + ' to open ' + behind + '.';
   const s = bossDoorState(token);
@@ -247,11 +249,12 @@ restoreGame = function (s) {
   const out = restoreGameBeforeBossDoors.apply(this, arguments);
   try {
     if (state && !state.bossDoors && typeof gearOf === 'function' && Array.isArray(state.relics)) {
-      state.bossDoors = {};
+      const kept = {};
       for (const list of Object.values(BOSS_DOOR_LOCKS)) for (const l of list) {
         const w = bossDoorLock(l.token).world, gear = gearOf(w), need = l.token === 'chrono:loot1' ? gear.slice(0, 1) : l.token === 'chrono:loot2' ? gear.slice(1, 2) : gear;
-        if (need.length && need.every(g => state.relics.includes(g))) state.bossDoors[l.token] = { taken: true, got: [0, 1, 2], lit: null, open: true };
+        if (need.length && need.every(g => state.relics.includes(g))) kept[l.token] = { taken: true, got: [0, 1, 2], lit: null, open: true };
       }
+      if (Object.keys(kept).length) state.bossDoors = kept; // (nothing written when no door needs keeping open)
     }
   } catch (e) {}
   return out;

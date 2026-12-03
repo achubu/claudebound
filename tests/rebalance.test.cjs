@@ -400,7 +400,7 @@ assert.equal(cityChests.filter(c=>c.reward==='crystal').length,3,'the three olde
 // if it's a mini-boss's own room (a dead-end you choose to detour into),
 // not the start or any room on the main through-corridor.
 assert(!chestFor('5,7')&&chestFor('3,7')&&chestFor('3,7').reward==='crystal','Round 168: the Moon Temple keeps only its relic; its crystal chest is in Pagoda Court, a dead end nearby');
-assert(!chestFor('8,9')&&rooms['8,9'].relic[0]==='boots'&&chestFor('5,4')&&chestFor('5,4').reward==='crystal'&&chestFor('5,4').id==='city:8,9','Round 176: the Crown Sentinel\\'s room holds the Briarstep Boots; its crystal chest moved to the Billboard Steps (a dead end) under its old id');
+assert(!chestFor('8,9')&&rooms['8,9'].gearDrop==='boots'&&!rooms['8,9'].relic&&chestFor('5,4')&&chestFor('5,4').reward==='crystal'&&chestFor('5,4').id==='city:8,9','Round 176 (Round 645: as a drop): the Crown Sentinel carries the Briarstep Boots; its crystal chest moved to the Billboard Steps (a dead end) under its old id');
 const cityChestKeys=Object.keys(rooms).filter(k=>chestFor(k));
 assert(cityChestKeys.every(k=>(rooms[k].enemy&&enemies[rooms[k].enemy[0]]&&enemies[rooms[k].enemy[0]].boss)||Object.keys(rooms[k].exits).length===1),'every city chest sits in a boss room or a dead end (a real optional detour), not a through-route room');
 assert(!chestFor('0,5'),'no chest sits in the start room');
@@ -584,7 +584,7 @@ assert(bossKey&&roomTag(bossKey)===null,'an unexplored boss room is not tagged o
 // precedence over Relic regardless of collection state, so a boss room
 // with an uncollected relic still correctly shows "Boss", not "Relic".
 // Round 176: gear sits with a mini-boss, and boss rooms always read Boss.
-const relicKey=Object.keys(rooms).find(k=>rooms[k].relic&&rooms[k].relic[0]==='boots');
+const relicKey=Object.keys(rooms).find(k=>rooms[k].gearDrop==='boots'); // Round 645: the mini-boss carries it
 state.visited.push(relicKey);assert(relicKey&&roomTag(relicKey).label==='Boss','the gear room shows Boss while its mini-boss stands');
 
 state.relics=['boots'];

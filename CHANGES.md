@@ -11457,3 +11457,7 @@ maybe an in world puzzle?".
   updated (the Chronospire's chain is breaker 1 → Gear Lock → boss 1 → breaker 2 → Hour Hands → boss 2 → breaker 3 → boss).
 - Checked in the browser: Sky Isles and Chronospire walks clean (same as main, minus the two gear pieces), the Wind Lock's menu
   and the Solaris door quest.
+- The objective names the boss behind the sealed door; the city's start room keeps its "Head east into the city." Saves are
+  written unchanged on load unless a door needs keeping open (`save-roundtrip`). Tests updated: `neon-world`,
+  `neon-world-migrate` (an old save whose Lunar Enforcer was beaten gets its Ember Gloves), `rebalance`. Full suite run:
+  `sprite-audit`, `sprite-aspect` and `wearable-tool` fail on main too (art checks), nothing else fails.
