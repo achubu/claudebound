@@ -2,7 +2,7 @@
 // Round 647 (owner's gate sheet: "just use the 3rd row for doors on the sides for now, that's the look im going for"): every
 // world's locked boss doors (and the Chronospire's wing doors) draw a gate from tools/cut_gate_sheet.py's pieces. A front gate
 // (north or south door) is scaled by one factor so the gap between its pillars is the road at the doorway, kerbs included, and
-// centred on it; a side gate (east or west) is the narrow side-on piece, as long as the road is wide, only while sealed.
+// centred on it; a side gate (east or west) is the narrow side-on piece, as long as the road is wide. Round 648: an open gate stays, greyscale and faded (GATE_OPEN_FADE).
 const assert = require('assert'), fs = require('fs'), path = require('path');
 process.env.HARNESS_ONLY = '1';
 const { run } = require('./expansion.test.cjs');
@@ -27,7 +27,7 @@ for (const x of r) {
     assert.equal(x.s.pic, 'side-sealed', 'the side piece on a side door: ' + tag);
     assert(Math.abs(x.s.y + x.s.h / 2 - x.road.mid) <= 1, 'centred on the road: ' + tag);
     assert(x.s.x >= 0 && x.s.x + x.s.w <= 800 && (x.d === 'w' ? x.s.x < 10 : x.s.x + x.s.w > 790), 'on the room edge: ' + tag);
-    assert.equal(x.o, null, 'an open side door shows nothing: ' + tag);
+    assert(x.o && x.o.pic === 'side-sealed' && x.o.h === x.s.h, 'an open side door keeps its gate (drawn grey and faded): ' + tag);
   } else {
     assert(Math.abs(x.s.x + x.s.w / 2 - x.road.mid) <= 1, 'centred on the road: ' + tag);
     assert(Math.abs(x.s.w * x.open - x.road.width) < 3, 'the gap between the pillars is the road: ' + tag);
