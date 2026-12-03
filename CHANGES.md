@@ -11525,3 +11525,10 @@ the game, and only small previews could be downloaded). The real fault was the s
 edge-on doors carry end caps, which repeated in the gap. For those three (`ONE_LEAF` in `tools/cut_gate_sheet.py`) the side gate
 now uses one copy of the door, scaled by one factor so both caps sit behind the pillars; the other three are unchanged.
 `GATE_ART_VERSION` 652.
+
+## Round 653: one-picture prompts for the three edge-on doors
+
+Owner: "give me prompts that you think will get you what you need 1 at a time". Three prompts in
+`tools/art-refresh/door-prompts.md`, one picture each: the closed door seen edge-on for the forest, the storm coast and the
+clockwork tower (the only pieces still wanted), each a plain upright strip about six times taller than wide, flat ends, its lock
+halfway up, nothing else. No game change.
