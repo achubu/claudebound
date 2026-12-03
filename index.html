@@ -536,8 +536,9 @@ let heroFacing=0,heroWalkTime=0,heroWalkSteps=0,heroLast=null,heroStill=0;/* Rou
    at this size: he skated. Now one step every HERO_STEP_PX he moves (a cycle of 72px, 0.41s at full speed), so his feet stay on
    the ground at any speed (diagonals, sliding along a wall, tap routes); a short stop picks the stride up where it left off.
    Round 633 (owner: "up and down seems too fast can that be a little slower"): walking up or down the screen takes longer steps,
-   HERO_STEP_PX_VERTICAL (13px, about 30% slower). Poses are counted as he goes (heroWalkSteps), so turning never jumps the stride. */
-const HERO_STEP_PX=9,HERO_STEP_PX_VERTICAL=13,HERO_SPEED=175;
+   HERO_STEP_PX_VERTICAL (13px, about 30% slower). Poses are counted as he goes (heroWalkSteps), so turning never jumps the stride.
+   Round 655 (owner: "can we slow down both the up and down and horizontal walk animation speed"): both about 30% slower, 12px and 17px. */
+const HERO_STEP_PX=12,HERO_STEP_PX_VERTICAL=17,HERO_SPEED=175;
 function heroStepPx(facing=heroFacing){return facing===0||facing===3?HERO_STEP_PX_VERTICAL:HERO_STEP_PX}
 function animateHero(dt,moved){
  const p=$('player');if(!p)return;
