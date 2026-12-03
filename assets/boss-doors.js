@@ -225,7 +225,7 @@ function bossDoorStep(token) {
 const objectiveBeforeBossDoors = objective;
 objective = function () {
   const l = state && activeRegion !== 'chronospire' && bossDoorLocks()[0];
-  if (l && !bossDoorOpen(l.token)) return bossDoorStep(l.token);
+  if (l && !bossDoorOpen(l.token)) return (activeRegion === 'city' && state.room === regionStartRoom() ? 'Head east into the city. ' : '') + bossDoorStep(l.token);
   return objectiveBeforeBossDoors.apply(this, arguments);
 };
 // The Quests screen lists a door quest while it is open.
