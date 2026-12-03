@@ -408,7 +408,13 @@ function roomSpawns(key){
  }
  return spawnCatalog[cache]=list;
 }
-function spawnAvailable(s){return s.boss?!state.bosses.includes(s.type):!(state.cooldowns[s.uid]>0)}
+// Round 644 (owner: "enemies should respawn, so should bosses"; "boss respawn timer should be like 10 minutes"): a beaten
+// boss or mini-boss comes back BOSS_RESPAWN_MS after its defeat (regular patrols after 3 room moves). state.bosses still
+// means "beaten at least once" (portals, gates, deck slots, quests); state.bossBackAt[id] is when it returns.
+// First-kill rewards stay one-time.
+const BOSS_RESPAWN_MS=10*60*1000;
+function bossBackAt(id){return (state&&state.bossBackAt&&state.bossBackAt[id])||0}
+function spawnAvailable(s){return s.boss?(!state.bosses.includes(s.type)||Date.now()>=bossBackAt(s.type)):!(state.cooldowns[s.uid]>0)}
 enemyAvailable=function(id){const s=roomSpawns(state.room).find(s=>s.uid===id||s.type===id);return s?spawnAvailable(s):false};
 roomCleared=function(key){return roomSpawns(key).every(s=>!spawnAvailable(s))};
 function patrolFor(s){return patrolCatalog[s.uid]||(patrolCatalog[s.uid]={x:s.x,y:s.y,angle:hashSeed(s.uid)%628/100,turn:2})}
@@ -527,7 +533,7 @@ function rollLootChest(){const r=Math.random();return r<LOOT_CHEST_ODDS.soulboun
 const XP_BASE={regular:25,elite:40,boss:50},XP_GAP_MULT=[1,.8,.6,.4,.25,.1];
 function xpMultiplier(enemyLevel,playerLevel=state.playerLevel){const gap=playerLevel-(Number(enemyLevel)||playerLevel);return gap<=0?1:XP_GAP_MULT[Math.min(gap,XP_GAP_MULT.length-1)]}
 function xpReward(b){const base=b.enemy.boss?XP_BASE.boss:b.enemy.elite?XP_BASE.elite:XP_BASE.regular;return Math.max(1,Math.round(base*xpMultiplier(b.enemy.level)))}
-winBattle=function(){const b=state.battle;if(b.phase!=='fight')return;b.phase='reward';state.wins++;const levels=gainXP(b.xpGain=xpReward(b));if(b.enemy.boss){if(!state.bosses.includes(b.id))state.bosses.push(b.id)}else state.cooldowns[b.spawnId]=3;
+winBattle=function(){const b=state.battle;if(b.phase!=='fight')return;b.phase='reward';state.wins++;const levels=gainXP(b.xpGain=xpReward(b));const rematch=!!(b.enemy.boss&&state.bosses.includes(b.id));b.rematch=rematch;if(b.enemy.boss){if(!rematch)state.bosses.push(b.id);state.bossBackAt=state.bossBackAt||{};state.bossBackAt[b.id]=Date.now()+BOSS_RESPAWN_MS}else state.cooldowns[b.spawnId]=3;
 const isMiniBoss=b.enemy.boss&&enemies[b.id]&&enemies[b.id].miniBoss;
 b.lootType=rollLootChest();
 // Round 76: elites always leave a card choice (rare crystals and Soulbound drops still win).
@@ -555,7 +561,7 @@ if(b.id==='stormTyrant')b.special.push('The Tempest Colossus falls and Vespera\'
 // chest roll above already can't also land on 'crystal' for a mini-boss,
 // so this is genuinely the only source of it for this kill — exactly one,
 // never two.
-if(isMiniBoss){setMaterials(materials()+1);b.special.push('Mini-boss defeated: guaranteed Upgrade Crystal! ('+materials()+' total)')}
+if(isMiniBoss&&!rematch){setMaterials(materials()+1);b.special.push('Mini-boss defeated: guaranteed Upgrade Crystal! ('+materials()+' total)')}
 if(b.enemy.elite&&Math.random()<ELITE_AETHERLINK_ODDS){const type=Object.keys(CRYSTALS)[Math.floor(Math.random()*3)],crystal=rollUpgradeCrystal(type);state.device.crystals.push(crystal);b.crystalDrop=crystal.uid;b.special.push(crystalLabel(crystal)+' crystal found! Slot it into the Aetherlink.')}b.levels=levels;b.logs.push(b.lootType==='soulbound'?'Loot chest: Soulbound card!':b.lootType==='potion'?'Loot chest: small healing potion.':b.lootType==='crystal'?'Loot chest: an Upgrade Crystal! ('+materials()+' total)':b.lootType==='empty'?'Loot chest: empty — '+b.thief+' bolted off with everything inside.':'Loot chest: one random card added to your collection.')};
 const baseLoseBattle=loseBattle;
 loseBattle=function(){const b=state.battle;baseLoseBattle();state.hp=state.maxHp;state.room=regionStartRoom();state.pos={x:400,y:300};b.lastRegion=activeRegion;if(!active().length&&state.pool.length)state.deck=[state.pool[0].uid];b.defeatSummary={hp:state.hp,maxHp:state.maxHp,location:room()?.name||'safe zone',deckCount:state.deck.length}};
@@ -731,3 +737,9 @@ const fileInput=document.createElement('input');fileInput.type='file';fileInput.
 const importButton=document.createElement('button');importButton.textContent='Import save file';importButton.onclick=()=>fileInput.click();$('startOverlay').querySelector('section').append(importButton);
 $('newBtn').onclick=()=>newGame();$('resumeBtn').onclick=()=>load();$('mapBtn').onclick=showMap;$('charBtn').onclick=showCharacter;
 $('resumeBtn').classList.toggle('hidden',!localStorage.getItem('aethercede-expansion-v3'));
+
+// Round 644: a boss that has come back never jumps you the moment you step into its room (a portal back from the
+// next world lands you in the old boss room): a rematch starts only after REMATCH_ARRIVAL_MS in the room.
+const REMATCH_ARRIVAL_MS=1500;let rematchRoomSeen=null,rematchRoomAt=0;
+const renderWorldBeforeRematch=renderWorld;renderWorld=function(){if(state&&state.room!==rematchRoomSeen){rematchRoomSeen=state.room;rematchRoomAt=Date.now()}return renderWorldBeforeRematch.apply(this,arguments)};
+const startBattleBeforeRematch=startBattle;startBattle=function(spawnId){const s=state&&!state.battle&&typeof roomSpawns==='function'?roomSpawns(state.room).find(x=>x.uid===spawnId):null;if(s&&s.boss&&state.bosses.includes(s.type)&&Date.now()-rematchRoomAt<REMATCH_ARRIVAL_MS)return;return startBattleBeforeRematch.apply(this,arguments)};

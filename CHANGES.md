@@ -11395,3 +11395,30 @@ before the reward-choice check) and `card-variety` (52 world reward cards) updat
   countered" (with the element it answers; hover for the effect), the same way Frozen shows
   (`assets/battle-hud.js`). The enemy-move bubble for that charged strike reads "countered · no
   damage" instead of its damage (`assets/aether-deck.js`).
+
+## Round 644: bosses respawn after ten minutes
+
+Owner: "everything should be hard but beatable, you should need to grind for gear and cards to beat harder enemies, is that
+the case?", then "enemies should respawn, so should bosses" and "boss respawn timer should be like 10 minutes".
+
+- Regular patrols already came back (3 room moves after a win). Bosses and mini-bosses never did, so nothing tough could be
+  farmed. Now a beaten boss or mini-boss returns `BOSS_RESPAWN_MS` (10 minutes, real time) after its defeat
+  (`state.bossBackAt`, `spawnAvailable` in `assets/expansion.js`).
+- `state.bosses` still means "beaten at least once", so portals, the gear gate, deck slots, quests and the side-deck unlock
+  are unchanged. A rematch (`b.rematch`) gives XP, the loot chest roll, the boss Soulbound roll and the helmet if you
+  still lack it; first-kill rewards stay one-time (the mini-boss's Upgrade Crystal, its unique card, the covenant gifts).
+- A boss that has come back never starts a fight the moment you enter its room (the portal back from the next world lands
+  you in the old boss room): a rematch starts only after 1.5 s in the room (`REMATCH_ARRIVAL_MS`).
+- `tests/world1-build-test.cjs` takes `LVUP=<n>`, `NOGEAR=1` and `CARDLV=<n>`. What moves world 1's late fights (combined
+  decks, average win %):
+
+  | | Thorn Warden | Reactor Mauler |
+  |---|---|---|
+  | as played (gear, card level 1) | 32 | 58 |
+  | no gear | 7 | 58 (no gear yet there) |
+  | cards at level 0 / 2 | 4 / 83 | 23 / 93 |
+  | +1 / +2 / +3 player levels | 35 / 46 / 57 | 65 / 68 / 72 |
+
+  Gear and card upgrades are the big levers; levels help less. Gear itself is fixed (two pieces a world plus a helmet), so
+  grinding means XP, card drops and Cardsmith upgrades.
+- `tests/boss-respawn.test.cjs`.

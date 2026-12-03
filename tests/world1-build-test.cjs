@@ -39,7 +39,8 @@ function botTurnSmart(){
 }
 const botTurnPlain=botTurn; botTurn=function(){return globalThis.SMART?botTurnSmart():botTurnPlain()};
 `);
-const ENC = process.env.ENC, N = +(process.env.N || 8);
+const ENC = process.env.ENC, N = +(process.env.N || 8), LVUP = +(process.env.LVUP || 0), NOGEAR = !!process.env.NOGEAR, CARDLV = process.env.CARDLV;
+// Round 644: LVUP=<n> plays at the enemy's level + n, NOGEAR=1 without gear, CARDLV=<n> with every card at that level.
 if (process.env.HP) run(`BALANCE.perEnemy.${ENC}={...(BALANCE.perEnemy.${ENC}||{}),hp:${+process.env.HP}}`);
 if (process.env.ATK) run(`BALANCE.perEnemy.${ENC}={...(BALANCE.perEnemy.${ENC}||{}),attack:${+process.env.ATK}}`);
 run(`globalThis.__e=simEncounters('city').find(e=>e.type==='${ENC}'&&e.kind!=='zone'||e.type==='${ENC}'&&e.level===Math.max(...simEncounters('city').filter(x=>x.type==='${ENC}').map(x=>x.level)))`);
@@ -58,16 +59,16 @@ const stats = run(`JSON.stringify(enemyStats('${ENC}',{region:'city',level:__e.l
 const out = {};
 for (const [dn, deck] of Object.entries(DECKS)) { let w = 0, n = 0;
   for (const bd of BUILDS) { w += +run(`(()=>{globalThis.SMART=1;const enc=__e;let w=0;
-    for(let i=0;i<${N};i++){const [room,uid,lv]=enc.pool[i%enc.pool.length],level=lv;globalThis.POLICY='careful';
+    for(let i=0;i<${N};i++){const [room,uid,lv]=enc.pool[i%enc.pool.length],level=lv+${LVUP};globalThis.POLICY='careful';
       let seed=(i+1)*48271+lv*7+${BUILDS.indexOf(bd)}*131;Math.random=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
       newGame();configureRegion('city');state.region='city';state.playerLevel=level;allocate(SIM_BUILDS[${JSON.stringify(bd)}]);syncTalentVitals(false);
       state.bosses=${JSON.stringify(beaten)};
-      state.pool=${JSON.stringify(deck)}.map(id=>{const c=make(id);c.level=simCardLevelFor(level);return c});
+      state.pool=${JSON.stringify(deck)}.map(id=>{const c=make(id);c.level=${CARDLV===undefined?'simCardLevelFor(level)':+CARDLV};return c});
       state.deck=[];for(const c of state.pool){if(state.deck.length>=maxDeckSize())break;state.deck.push(c.uid)}state.cooldowns={};
-      state.relics=[...(enc.gear||[])];if(typeof ensureGear==='function'){ensureGear();for(const slot of GEAR_SLOTS)state.gear[slot]=state.relics.filter(g=>GEAR[g]&&GEAR[g].slot===slot).sort((a,b)=>GEAR[b].value-GEAR[a].value)[0]||null}
+      state.relics=${NOGEAR?'[]':'[...(enc.gear||[])]'};if(typeof ensureGear==='function'){ensureGear();for(const slot of GEAR_SLOTS)state.gear[slot]=state.relics.filter(g=>GEAR[g]&&GEAR[g].slot===slot).sort((a,b)=>GEAR[b].value-GEAR[a].value)[0]||null}
       syncTalentVitals(false);state.hp=state.maxHp;state.cleared=[];state.room=room;state.pos={x:400,y:300};startBattle(uid);
       if(state.battle&&playOutBattle(60).won)w++}
     return w})()`); n += N; }
   out[dn] = Math.round(w / n * 100); }
 const combined = ['hackMix', 'hackBlock', 'lab', 'block', 'aggro'], avg = Math.round(combined.reduce((s, d) => s + out[d], 0) / combined.length);
-console.log(ENC, kind, 'HP', process.env.HP || '-', 'ATK', process.env.ATK || '-', stats, JSON.stringify(out), 'combined avg', avg);
+console.log(ENC, kind, 'LVUP', LVUP, NOGEAR ? 'nogear' : 'gear', 'cardLv', CARDLV ?? 'auto', 'HP', process.env.HP || '-', 'ATK', process.env.ATK || '-', stats, JSON.stringify(out), 'combined avg', avg);
