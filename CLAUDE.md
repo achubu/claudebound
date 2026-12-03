@@ -7,7 +7,7 @@ gallery; `arena.html` is a standalone prototype and is left untouched.
 **`CODEX-NOTES.md`** records Codex's generation review and recommendations for Claude; check its pinned baseline before acting.
 
 **`NOTES.md`** holds the owner's ideas for later (not to build until asked); remind the owner of them when
-relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 636) is
+relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 637) is
 logged there with its reasoning. Add a new `## Round N:` entry for each
 change set.
 
@@ -18,7 +18,8 @@ change set.
     `aethercede-`), then `neon-city.js`, then `cards.js`, then the inline game script, which holds
     the `rooms` literal for Neon Aftermath.
   - Then `elaris-wildlife`, `expansion`, `encounter-depth`, `talent-matrix`,
-    `aether-deck`, `card-variety`, `battle-hud`, `sun-revenant`.
+    `aether-deck` (Round 637: the side deck, Pitch/Aether and enemy afflictions are locked in Neon Aftermath until the Thorn
+    Warden falls, `sideUnlocked`; the harness unlocks them unless `SIDE_LOCK=1`), `card-variety`, `battle-hud`, `sun-revenant`.
   - Then `combined-rooms`, `diagonals`, `city-paintings`, `organic-paths`, `plazas` (Round 232),
     `organic-areas`, `exploration`, `neon-world`, `solaris`, `chronospire`,
     `sky-data`, `wilds-data`, `vespera-data`, `chronospire-data`, `tile-worlds`, `chrono-gen` (Round 377: the Chronospire's rooms are generated from `state.seed`), `world-cards`, `world-mechanics`, `stagger`, `card-mechanics`, `chain` (Round 261: ⛓ Chain N bonuses after N cards played this turn), `pressure`, `pickups`, `cardsmith`, `gear`, `armor-scale` (Round 262: your Armor grows with the world), `gear-rules` (Round 284: each gear piece also changes a rule; bosses a little tougher while you wear gear), `waypoints` (Round 229: each world's first Nexus Waypoint stands three rooms in, alone in its room), `deck-choice` (Round 233: new cards wait in the collection; +1 deck slot per boss), `deck-presets` (Round 256: three favorite decks), `room-preload`, `item-reach` (Round 275: walkable pads around every item, for player movement only), `npc-greetings` (Round 281: the merchant and Cardsmith greet you once), `bounty-plan` (Round 286: each patrol's bounty is fixed before the fight and shown on its map label; bounties pay XP), `quests` (Round 287: quests from shrines, campfires and caches; **Round 613: where a world has a drawn cast (every world since Round 617), its six quests come from NPCs instead** (`assets/quest-npcs.js`, `QUEST_NPC_WORLDS`, art in `assets/characters/npcs/`, cut with `tools/cut_npc_sheet.py`), each alone in a room near the start, holding only quests (owner: rewards stay on the objects), each with a short half-funny, half-serious story; the Quests screen, one log per world since Round 289; Round 381: six per world, each paying a loot card; Round 522: the quest mark is a drawn gold "!", `questMarkSVG`), `city-nights` (Round 298: Neon Aftermath only: the Wanted Board and three rogues, the Blackout breakers and the Afterlight Vault, four more city events), `world-relays` (Round 345: the Blackout puzzle themed for every other world: three switches open a vault; Round 350: each start-room object moved to its own room near the start, `quietItemRooms`, so no room holds more than one object and no first room any), `spot-fixes`, `chrono-locks` (Round 379). (`solaris-data.js` loads just before `expansion.js`.)
@@ -287,7 +288,7 @@ change set.
   scripts in order. `HARNESS_ONLY=1` exports `{run, context}` without running
   its own checks. `run(code)` returns the value of the code it runs. It turns enemy tempers off
   unless `TEMPER=1` (Round 253), so tests see exact numbers; Difficulty lab runs should set it. Enemy traits and species patterns
-  (Round 265) are off the same way unless `TRAITS=1`, and so are the merchant/Cardsmith greetings (Round 281) unless `NPC_GREET=1`.
+  (Round 265) are off the same way unless `TRAITS=1`, and so are the merchant/Cardsmith greetings (Round 281) unless `NPC_GREET=1`, and the side deck's world 1 lock (Round 637) unless `SIDE_LOCK=1`.
 - Round 488: the harness gives every journey the same seed (`FIXED_SEED`: 77, or `SEED=<n>`; `RANDOM_SEEDS=1` for fresh
   ones), so each generated world is built once per test file. A new seed costs seconds (a whole city or Solaris): in a test,
   sweep a few seeds at most, and vary `Math.random` instead of the journey seed when only a roll should change.

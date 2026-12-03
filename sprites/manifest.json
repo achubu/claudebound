@@ -2054,9 +2054,9 @@
        "scale": null,
        "files": [
         {
-         "name": "ember-jackal-v3",
-         "src": "assets/monsters/city/ember-jackal-v3.png",
-         "bytes": 653009
+         "name": "ember-jackal-walk12",
+         "src": "assets/monsters/city/ember-jackal-walk12.png",
+         "bytes": 282802
         }
        ]
       },
@@ -2131,7 +2131,7 @@
         {
          "name": "riot-sentinel",
          "src": "assets/monsters/city/riot-sentinel.png",
-         "bytes": 850600
+         "bytes": 926333
         }
        ]
       },

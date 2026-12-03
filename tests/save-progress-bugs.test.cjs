@@ -77,7 +77,7 @@ assert(r6b.added === 1 && r6b.intro && !r6b.pending, 'the picked card joins and 
 // 7. Every world's species quest targets a species that patrols there.
 const r7 = JSON.parse(run(`(()=>{ newGame(); const res = {}; for (const w of WORLD_ORDER) { state.region = w; configureRegion(w); const seen = {};
   for (const k of Object.keys(rooms)) for (const s of roomSpawns(k)) { seen[s.type] = 1; const m = typeof pairMateFor === 'function' && pairMateFor(k, s); if (m) seen[m] = 1; }
-  const g = questGivers(), pid = Object.keys(g).find(id => g[id] === 'species'), p = Object.values(worldPOIs()).find(p => p.id === pid), q = p && questOffer(p);
+  const g = questGivers(), pid = Object.keys(g).find(id => g[id] === 'species'), p = questGiverObjects().find(p => p.id === pid) /* (Round 637: the quest NPCs since Round 613) */, q = p && questOffer(p);
   res[w] = q ? { target: q.target, ok: !!seen[q.target] } : null; } return JSON.stringify(res); })()`));
 for (const [w, q] of Object.entries(r7)) if (q) assert(q.ok, w + ': the species quest targets ' + q.target + ', which never spawns');
 assert(r7.chronospire, 'the Chronospire offers a species quest');

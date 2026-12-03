@@ -128,7 +128,8 @@ function merchantStock() {
   // The merchant never sells Soulbound cards or Upgrade Crystals. Round 227: card upgrades moved to
   // the Cardsmith only.
   const others = ['upgraded', 'pick', 'bless'];
-  return ['side', 'potion', others[Math.floor(rand() * others.length)]];
+  const pick = others[Math.floor(rand() * others.length)];
+  return typeof sideUnlocked === 'function' && !sideUnlocked() ? ['potion', pick] : ['side', 'potion', pick]; // (Round 637: no side cards before the side deck)
 }
 function poiDisplay(p) {
   if (p.type === 'lore') { const [icon, name] = LORE_NAMES[activeRegion] || LORE_NAMES.city; return { icon, name }; }
