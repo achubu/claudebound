@@ -136,7 +136,7 @@ const checkWorldInteractionsBeforeNpc = checkWorldInteractions;
 checkWorldInteractions = function () {
   checkWorldInteractionsBeforeNpc.apply(this, arguments);
   if (!state || state.battle || !$('menuOverlay').classList.contains('hidden')) return;
-  const near = questNpcItems().find(n => Math.hypot(state.pos.x - n.x, state.pos.y - n.y) < 40);
+  const near = questNpcItems().find(n => nearObject(n, 'npc'));
   if (!near) { questNpcArmed = null; return; }
   if (questNpcArmed === near.id) return;
   if (typeof touchPassingBy === 'function' && touchPassingBy(near)) return; // only a tap on one opens it while passing (Round 184)

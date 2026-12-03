@@ -54,7 +54,7 @@ server.listen(0, async () => {
       for (const f of ['showMap', 'showDeck', 'showCharacter', 'showGear', 'showQuests', 'showMainMenu', 'showDevice']) { closeMenu(); window[f](); const x = document.querySelector('#menuModal .menu-x'); out.x[f] = !!x; if (x) x.click(); out.x[f] = out.x[f] && document.getElementById('menuOverlay').classList.contains('hidden'); }
       state.playerLevel = 8; showCharacter(); const m = document.getElementById('menuModal');
       out.hero = !m.querySelector('.sheet-portrait') && /Level/.test((m.querySelector('h2') || {}).textContent || ''); out.cols = m.querySelectorAll('.char-stats tr').length; out.oldBoxes = !!m.querySelector('.sheet-grid');
-      out.nodeH = Math.round(m.querySelector('.talent-node').getBoundingClientRect().height); out.charH = m.scrollHeight;
+      out.nodeH = Math.round(m.querySelector('.tt-node').getBoundingClientRect().height); out.charH = m.scrollHeight;
       const wires = [...m.querySelectorAll('.talent-connectors .connector-wire')].map(p => p.getAttribute('d')); out.wires = wires.length; out.curved = wires.filter(d => /[CcQqSsAa]/.test(d)).length;
       const pop = m.querySelector('.char-stats-pop'), btn = m.querySelector('.char-stats-btn'); out.statsHidden = !!pop && pop.classList.contains('hidden') && !m.querySelector('.char-stats-panel .char-stats');
       if (btn) btn.click(); out.statsOpen = !!pop && !pop.classList.contains('hidden') && pop.getBoundingClientRect().width > 0;

@@ -3496,6 +3496,54 @@ Playtest of Neon Aftermath's three relics (Moon Lens 5,4; Ember Sigil 5,7; Briar
 - Talent descriptions list the per-rank values. Tests updated: round76, chronospire,
   talent-matrix, card-variety, plating-armor.
 
+## Round 640: world 1 playtest; a compact talent tree; scroll-wheel map zoom; one glow and one reach for objects; a third waypoint by each boss
+
+- **World 1 playtest** (owner: "playtest world 1 for issues, gameplay, pathing, errors, enemy design"):
+  - Pathing: `tests/playtest-walk.cjs city` on seeds 1, 2, 9, 77 and 4242: every door (387 crossings) and every object reached,
+    no walk-past pop-ups, no page errors. One flag, seed 77: the Cardsmith stands on the pavement in room 2,7. Its large picture
+    has no open ground clear of buildings there, so `cityFixSpot` falls back to the street as designed.
+  - Two real bugs found on the way, both fixed. The Cardsmith's spot and room caches had no journey seed in their key, so a
+    second journey in one session (or loading another save) kept the last city's spot. Its five preferred spots also asked
+    for 110px from patrols and then checked for 120px, so on some maps all five failed and the fallback search (which didn't
+    avoid streets) was used. Both caches now carry the seed; the spots ask for 120px; the fallback skips streets.
+  - `tests/world1-campaign.cjs` (new, not in the suite): a whole world 1 journey in a real browser, as shipped (side deck locked,
+    tempers, traits and boss twists on), with the Difficulty lab's bot. No page errors, no stuck or NaN fights. The balance
+    findings are reported to the owner, with no changes made yet: the late world goes from winnable to unwinnable at the
+    Reactor Mauler, and the final boss is weaker than the regular enemies around it.
+- **Talent tree** (owner: "make the talent tree easier to navigate, more compact and clearer and easier to use"; then "placement
+  of momentum could be off to the side on the same level"). New `assets/talent-tree.js` (after `ui-clarity`) rebuilds the
+  Character page's talent section:
+  - One header with the points to spend, the points spent and Reset (Reset now asks first).
+  - A tab per branch with its points and how many talents are ready; only that branch's tree shows.
+  - Small icon tiles with their rank, a green + on any you can learn now, and locked ones greyed.
+  - Each row labelled with the branch points it needs (🔒 until reached), with straight lit lines.
+  - A details panel beside the tree (pinned to the bottom on phones) with what the talent does, a ✔/✖ checklist of what it
+    needs, and Learn. Hovering previews a talent; tapping a glowing talent a second time learns it.
+  - A talent needing the same points as the one it follows sits beside it on that row: Momentum by Edge Calibration, Overdrive
+    Pulse by Twin Overcharge, Echo Protocol by Recovery Protocol. Each branch is two rows shorter and fits on a laptop screen.
+  - The old big banner and path chips are gone. `inspectTalent`, `#talentDetail`, `#learnTalent` and `#resetTalents` keep their
+    names. `tests/talent-tree.test.cjs` (desktop and phone); `ui-clarity` reads `.tt-node`.
+- **Map zoom** (owner: "zoom in and out on the map using the scroll wheel"): the wheel zooms the Map screen round the cursor (it
+  used to need Ctrl). Shift + wheel and sideways trackpad swipes still scroll; dragging with the mouse moves the map, and a drag
+  never clicks. `tests/map-wheel.test.cjs`.
+- **Objects** (owner: "add a very light opaque glow to interactable objects and make the area consistent as to where you can
+  interact with each object"):
+  - Every object not yet used wears one soft pale halo (`layout-polish.css`, last rule). The Round 383 tint was too faint to
+    see, and chests had lost theirs. Waypoints keep their pulse.
+  - Interaction is one rule, `nearObject` in `assets/item-reach.js`: an object opens when the hero's body comes within
+    `INTERACT_GAP` (10px) of its picture box (`cityItemBox` in the generated worlds, 56/76px elsewhere). It replaces the
+    old 38/40/48px circles round each centre, so a big merchant no longer needs you inside its picture and a small chest no
+    longer opens from far off. Used by relics, chests, points of interest, the merchant, the Cardsmith, the city's board,
+    breakers and vault, the relay switches, quest NPCs and quest givers. `tests/interact-reach.test.cjs`.
+- **A third Nexus Waypoint** (owner: "lets add a 3rd waypoint, try to add waypoints within a few rooms of a boss"): new
+  `assets/boss-waypoints.js` (right after `waypoints.js`).
+  - Every world gets a waypoint two rooms from its final boss (three or one when no room two away is free), alone in its room:
+    no point of interest, merchant, Cardsmith, chest, relic, switch, quest NPC or patrol.
+  - After a loss sends you to the world's start, you can teleport straight back to the boss.
+  - The room comes from the room map and the journey's seed (`lateWaypointRoom`, `NEXUS_POINTS[world].late`, `nexusKeys`).
+    The waypoint lists, discovery, travel and god mode use all three.
+  - `tests/boss-waypoints.test.cjs` checks six worlds on three seeds.
+
 ## Round 639: Elaris's two mini-bosses get their own art (ChatGPT, work queue job 3)
 
 - PR #424: the Tidebound Warden (a crested heron in teal and cream) and the Gale Sovereign (a moon-marked grey moth) have their

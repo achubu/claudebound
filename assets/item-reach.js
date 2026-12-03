@@ -37,3 +37,21 @@ function itemPadAt(key, x, y) {
 }
 const collidesBeforeItemPads = collides;
 collides = function (x, y) { return collidesBeforeItemPads(x, y) && !itemPadAt(state.room, x, y); };
+// Round 640 (owner: "make the area consistent as to where you can interact with each object"): every object opens when the
+// hero comes within INTERACT_GAP px of the object's picture (its box, cityItemBox: big pictures reach further, small ones
+// less), measured from the hero's body (about 24px wide and 54px tall round its position). Before, each kind had its own
+// radius round its centre (chests 38px, relics 48px, the rest 40px), so a large merchant opened only once you stood inside
+// its picture and a small chest from well away.
+const INTERACT_GAP = 10;
+function interactBox(o, kind) {
+  const k = kind || (o && o.type) || 'chest';
+  if (typeof cityItemBox === 'function' && typeof genLive === 'function' && genLive()) return cityItemBox(o, k); // the generated worlds' sizes (CITY_ITEM_PX)
+  const w = k === 'merchant' || k === 'cardsmith' ? 76 : 56, mid = k === 'chest' || k === 'relic';
+  return mid ? { x0: o.x - w / 2, y0: o.y - w / 2, x1: o.x + w / 2, y1: o.y + w / 2 } : { x0: o.x - w / 2, y0: o.y - w * 0.8, x1: o.x + w / 2, y1: o.y + w * 0.22 };
+}
+function interactGap(o, kind, pos = state && state.pos) {
+  if (!o || !pos || typeof o.x !== 'number') return Infinity;
+  const b = interactBox(o, kind), h = { x0: pos.x - 12, y0: pos.y - 28, x1: pos.x + 12, y1: pos.y + 26 };
+  return Math.hypot(Math.max(0, b.x0 - h.x1, h.x0 - b.x1), Math.max(0, b.y0 - h.y1, h.y0 - b.y1));
+}
+function nearObject(o, kind, pos) { return interactGap(o, kind, pos) <= INTERACT_GAP; }

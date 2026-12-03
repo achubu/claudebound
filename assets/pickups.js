@@ -136,7 +136,7 @@ const checkWorldInteractionsBeforeGuardedRelic = checkWorldInteractions;
 checkWorldInteractions = function () {
   checkWorldInteractionsBeforeGuardedRelic();
   if (!state || state.battle || !relicGuarded(state.room)) return;
-  const q = room().relic, near = Math.hypot(state.pos.x - q[3], state.pos.y - q[4]) < 48, key = state.room + ':' + relicGuards(state.room);
+  const q = room().relic, near = nearObject({ x: q[3], y: q[4] }, 'relic'), key = state.room + ':' + relicGuards(state.room);
   if (!near) { if (guardedRelicWarned && guardedRelicWarned.startsWith(state.room + ':')) guardedRelicWarned = null; return; }
   if (guardedRelicWarned === key) return; guardedRelicWarned = key;
   const n = relicGuards(state.room);

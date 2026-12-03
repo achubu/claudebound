@@ -405,3 +405,8 @@ body.hint-learned #game .hint,body.hint-learned .hint{display:none!important}
    from room centre to room centre (and their stubs) are gone in every world; the roads drawn on the map are the routes, and a
    locked door still shows its 🔒 note on the room's label. */
 .map-canvas .map-link, .map-canvas .map-links .map-link { display: none !important; }
+/* Round 640 (owner: "add a very light opaque glow to interactable objects"): every object you can still use (points of
+   interest, quest NPCs, the merchant, the Cardsmith, relics, switches, vaults and hidden chests) wears one soft, pale halo,
+   the same on all of them and in every world; the Round 383 tint was too faint to see and chests had lost theirs. Waypoints
+   keep their pulse; used objects stay dim with none. */
+#world#world#world#world .poi-node:not(.used):not(.poi-nexus),#world#world#world#world .relic:not(.hidden-crystal),#world#world#world#world .map-chest{animation:none!important;filter:drop-shadow(0 0 1px #000c) drop-shadow(0 0 3px rgba(255,252,235,.55)) drop-shadow(0 0 9px rgba(255,248,225,.32))!important}

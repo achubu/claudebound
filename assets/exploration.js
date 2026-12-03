@@ -196,7 +196,7 @@ checkWorldInteractions = function () {
   if (!state || state.battle || !$('menuOverlay').classList.contains('hidden')) return;
   ensureExplore();
   const shop = merchantRoom(), here = [poiAt(state.room), shop && shop.key === state.room ? shop : null].filter(Boolean);
-  const near = here.find(p => Math.hypot(state.pos.x - p.x, state.pos.y - p.y) < 40);
+  const near = here.find(p => nearObject(p));
   if (!near) { poiArmed = null; return; }
   if (poiArmed === near.id) return; // already opened; step away to re-open
   // Round 184: walking past on a tap route to somewhere else doesn't stop you here.
