@@ -3,6 +3,29 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## NEW JOBS (Round 658, Dec 3): loot pictures for all gear, and every look up to the chest's standard
+
+**Job A: loot pictures, uncropped, for all gear.** Owner: "have chatgpt create loot based uncropped images for all gear". The
+victory screen shows each gear piece won on a card-sized tile (`gearCardElement` in `assets/gear.js`). Today the picture inside is
+cut out of the hero's worn look (`assets/items/gear-front/`), so it shows cut edges, half-hidden parts and the gloves as two
+separate hands. Draw one clean loot picture per look, the item on its own as you would see it lying in a loot chest:
+- one per look, 11 in all: `neon-helm`, `sunforged-helm`, `galecrest-helm`, `thornward-helm`, `stormcaller-helm`,
+  `chronoguard-helm`, `cyber-chest`, `cyber-pants`, `cyber-boots`, `cyber-gloves`, `cyber-belt` (the items that share a look
+  share its picture: `HERO_WEAR_DATA` in `assets/hero-wear-looks.js`);
+- the whole item, front facing, nothing cropped or hidden: pants with both legs and the waist, the pair of boots side by side,
+  the pair of gloves side by side, the whole belt with its buckle, the chest piece with both shoulder pads, the helm whole;
+- it must look like the same piece the hero wears (same shapes, colours, trim and glow), drawn at the quality of `cyber-chest`;
+- 512 x 512 PNG, transparent background, the item centred filling about 80% of the square, smooth anti-aliased edges, no
+  shadow, no glow spilling onto the background, no text;
+- save as `assets/items/gear-loot/<look>.png` and add the look's name to `GEAR_LOOT_PICS` in `assets/gear.js`; the tile then
+  uses it at once. One PR for all 11 is fine.
+
+**Job B: every worn look as good as the chest.** Owner: "the chest armor looks very good in game, all the other pieces need to
+look as nice". Redraw `cyber-pants`, `cyber-boots`, `cyber-gloves`, `cyber-belt` and the six helms to `cyber-chest`'s standard
+(detail, shading, clean outline, the same graphite-and-cyan finish for the cyber set), keeping each look's slot area and the
+36-frame grid (`assets/characters/looks/README.md`, `tools/hero_look_add.py`). Follow the two rules below (shoulder pads on the
+shoulder, no jagged edges). When a look changes, redo its loot picture from Job A to match.
+
 ## Round 657 (Dec 3): owner's rules for every hero look, from now on
 
 - **Shoulder pads sit ON the shoulder.** Owner, on `cyber-chest`: "shoulderpads are a bit below the shoulder top, need to fix that
