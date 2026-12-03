@@ -18,6 +18,8 @@ import numpy as np
 from PIL import Image
 
 WORLDS = ['city', 'elaris', 'sky', 'wilds', 'vespera', 'chronospire']
+# Round 652: their edge-on doors have end caps, which repeat when stacked (owner: city, desert and sky look right as they are)
+ONE_LEAF = {'wilds', 'vespera', 'chronospire'}
 SPAN = 1.8  # the distance between the two side pillars' feet, in pillar heights (so the doors show between them)
 
 def key(cell):
@@ -70,7 +72,11 @@ def main():
         P = pillar.shape[0]; span = int(round(SPAN * P)); SW = max(pillar.shape[1], plain.shape[1], bar.shape[1]); SH = span + P
         def side_piece(pl, doors):
             c = np.zeros((SH, SW, 4), np.uint8); cx = lambda q: (SW - q.shape[1]) // 2
-            if doors:  # the doors edge-on behind both pillars, one leaf from the upper pillar's foot, the next below it
+            if doors and w in ONE_LEAF:  # one copy, scaled by one factor so both its end caps hide behind the pillars
+                k = 1.3 * P / bar.shape[0]
+                b1 = np.asarray(Image.fromarray(bar, 'RGBA').resize((max(1, round(bar.shape[1] * k)), round(bar.shape[0] * k)), Image.LANCZOS))
+                c = paste(c, b1, cx(b1), P - round(.2 * P))
+            elif doors:  # the doors edge-on behind both pillars, one leaf from the upper pillar's foot, the next below it
                 for top in (P - bar.shape[0] // 4, P - bar.shape[0] // 4 + bar.shape[0] // 2):
                     c = paste(c, bar, cx(bar), top)
             c = paste(c, pl, cx(pl), P - pl.shape[0])  # the upper pillar, its foot on the upper kerb (y = P)

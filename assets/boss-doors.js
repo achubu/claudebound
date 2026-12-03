@@ -265,7 +265,7 @@ restoreGame = function (s) {
 // side-on gate (owner: "just use the 3rd [column] for doors on the sides for now, that's the look im going for"). The front
 // gate is scaled so the opening between its pillars is the road's width at the doorway (its pillars stand on the kerbs); the
 // side gate's length spans the road. Open doors show the front gate open; a side gate is gone once its door opens.
-const GATE_ART_VERSION = 651;
+const GATE_ART_VERSION = 652;
 // Round 651: the owner's second gate sheet, cut and assembled by tools/cut_gate_sheet.py (which prints these three tables).
 const GATE_PICS = {"city":{"front-sealed":[377,215],"front-open":[377,215],"side-sealed":[58,602],"side-open":[58,602]},"elaris":{"front-sealed":[378,219],"front-open":[378,219],"side-sealed":[61,613],"side-open":[61,613]},"sky":{"front-sealed":[377,212],"front-open":[377,212],"side-sealed":[60,594],"side-open":[60,594]},"wilds":{"front-sealed":[375,216],"front-open":[375,216],"side-sealed":[59,602],"side-open":[59,602]},"vespera":{"front-sealed":[380,217],"front-open":[380,217],"side-sealed":[64,608],"side-open":[64,608]},"chronospire":{"front-sealed":[380,217],"front-open":[380,217],"side-sealed":[62,582],"side-open":[62,582]}};
 // the share of a front gate's width between its pillars' inner faces (measured on the sheet)
