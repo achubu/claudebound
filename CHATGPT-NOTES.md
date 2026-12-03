@@ -19,7 +19,7 @@ NPCs and the six cyber looks are done. What is left, most important first:
    - The Hollow Hour (a boss), `assets/monsters/chronospire/hollow-hour.png`, frame 2 (about 24% to the left).
    Same file names and sizes; Claude bumps `SPRITE_VERSION`. (The moths, the Lag Wraith, the Featherfall Matriarch and the
    Zenith Roc move a lot too, but that is their flapping and floating: leave them.)
-3. **Two mini-bosses with no art of their own**: the Tidebound Warden (`tideboundWarden`) wears the Drowned Heron's sheet
+3. ~~Two mini-bosses with no art of their own~~: **done, PR #424, in the game (Round 639).** The original job was: **Two mini-bosses with no art of their own**: the Tidebound Warden (`tideboundWarden`) wears the Drowned Heron's sheet
    and the Gale Sovereign (`galeSovereignElaris`) the Storm Moth's, so they look like ordinary enemies. Each needs its own
    4-frame walk sheet (four frames in one row, 3:4 cells, facing right, on transparent ground, the same size class as the
    other mini-bosses, e.g. `assets/monsters/elaris/sun-revenant-walk.png`): a bigger, grander version of the creature it is named

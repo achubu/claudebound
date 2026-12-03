@@ -27,7 +27,10 @@ Object.assign(WILDLIFE_ART, {
   skyRamArt:    { name: 'Thunderhorn Ram', sheet: 'sky/thunderhorn-ram', cycle: '.8s' }, // Round 301: the owner's eight-frame walk
   stormbellArt: { name: 'The Stormbell Warden', sheet: 'sky/stormbell-warden', cycle: '.8s' }, // Round 302: the owner's eight-frame walk
   matriarchArt: { name: 'The Featherfall Matriarch', sheet: 'sky/featherfall-matriarch', cycle: '.8s' }, // Round 302: the owner's eight-frame flight
-  zenithRocArt: { name: 'The Zenith Roc', sheet: 'sky/zenith-roc', cycle: '.8s', big: true }
+  zenithRocArt: { name: 'The Zenith Roc', sheet: 'sky/zenith-roc', cycle: '.8s', big: true },
+  // Round 639: ChatGPT's own sheets for Elaris's two mini-bosses (they wore the Drowned Heron's and the Storm Moth's)
+  tideboundArt: { name: 'The Tidebound Warden', sheet: 'elaris/tidebound-warden', cycle: '1.4s' },
+  galeSovereignArt: { name: 'The Gale Sovereign', sheet: 'elaris/gale-sovereign', cycle: '.8s' }
 });
 const SKY_ENEMIES = {
   skyDrake:   { name: 'Sunfeather Drake', icon: '☀', hp: 44, attack: 9, element: 'fire', art: 'skyDrakeArt', tint: 'none' },
@@ -44,8 +47,8 @@ const WILDS_ENEMIES = {
   elarisHeron:  { name: 'Drowned Heron', icon: '≈', hp: 55, attack: 9, element: 'water', art: 'forestHeron', tint: 'none' },
   elarisAntler: { name: 'Blight Antler', icon: '◆', hp: 44, attack: 8, element: 'earth', art: 'forestStag', tint: 'none' },
   elarisMoth:   { name: 'Storm Moth', icon: '≋', hp: 52, attack: 9, element: 'air', art: 'forestMoth', tint: 'none' },
-  tideboundWarden: { name: 'The Tidebound Warden', icon: '≈', hp: 70, attack: 11, armor: 3, boss: true, miniBoss: true, element: 'water', art: 'forestHeron', tint: 'none' },
-  galeSovereignElaris: { name: 'The Gale Sovereign', icon: '≋', hp: 66, attack: 11, armor: 3, boss: true, miniBoss: true, element: 'air', art: 'forestMoth', tint: 'none' },
+  tideboundWarden: { name: 'The Tidebound Warden', icon: '≈', hp: 70, attack: 11, armor: 3, boss: true, miniBoss: true, element: 'water', art: 'tideboundArt', tint: 'none' },
+  galeSovereignElaris: { name: 'The Gale Sovereign', icon: '≋', hp: 66, attack: 11, armor: 3, boss: true, miniBoss: true, element: 'air', art: 'galeSovereignArt', tint: 'none' },
   elarisTyrant: { name: 'The Bloom Tyrant', icon: '❃', hp: 150, attack: 10, boss: true, element: 'earth', shift: ['earth', 'air'], shiftEvery: 3, art: 'forestTyrant', tint: 'none' }
 };
 Object.assign(enemies, SKY_ENEMIES, WILDS_ENEMIES);
