@@ -11461,3 +11461,11 @@ maybe an in world puzzle?".
   written unchanged on load unless a door needs keeping open (`save-roundtrip`). Tests updated: `neon-world`,
   `neon-world-migrate` (an old save whose Lunar Enforcer was beaten gets its Ember Gloves), `rebalance`. Full suite run:
   `sprite-audit`, `sprite-aspect` and `wearable-tool` fail on main too (art checks), nothing else fails.
+
+## Round 646: one prompt for every world's sealed doors
+
+Owner: "lets get a single prompt to generate doors for every world at once, we want them to look nice and look like part of the
+world at the seam". `tools/art-refresh/door-prompts.md`: one prompt, a 6 x 4 sheet on magenta (Elaris's art is green): per world
+a gate across the road at the room's edge, front (north and south doors) and side (east and west doors), sealed and open, with
+pillars on the kerbs and nothing drawn under them so the street shows through. Notes on checking and cutting the sheet. Waiting
+on the owner's sheet; today only the Chronospire draws a gate.
