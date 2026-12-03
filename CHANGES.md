@@ -11559,3 +11559,17 @@ Owner: "why do cards you find show up greyed out sometimes as reward?" Cards alr
 card, a chest's or point of interest's cards) are drawn as unclickable cards, and every unclickable card was greyed like one you
 can't afford. In `#randomReward`, `#poiRewards` and `#chestCardHost` they now show in full colour with a "✓ Yours" tag
 (`assets/pickups.js`).
+
+## Round 657: gear shows on the victory screen as a card-sized tile
+
+Owner: "gear should show up next to cards when aquired as loot, put a card sized border around it and place the gear front facing
+graphic inside". Each piece a battle gives (a mini-boss's piece, a boss's or an elite's helm: `b.gearWon` in `assets/gear.js`)
+shows as a tile the size of a card, bordered in its quality colour (the Gear screen's colours), with its slot, name, front view,
+what it does, and whether it is worn or in your bags. Beside the loot cards once the chest is open; before that, in a row of its
+own above the Open Chest button (`#gearReward`). The front view is the worn look's idle, facing-the-camera frame
+(`tools/gear_front_art.py` cuts `assets/items/gear-front/<look>.png`; the old placeholder icon where an item has no look), scaled
+by one factor to fill its box. Owner: "we will probably need to generate new images without the cuts for loot": these frames are
+stand-ins (the pants' cut edges and the gloves' two separate hands show), prompts follow.
+
+Owner's rules for the hero looks, written into `CHATGPT-NOTES.md`: shoulder pads sit on top of the shoulder (`cyber-chest`'s sit a
+little low), and no jagged edges anywhere (`cyber-pants`).

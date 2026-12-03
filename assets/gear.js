@@ -389,11 +389,63 @@ if (typeof winBattle === 'function') { const winBattleBeforeHelmet = winBattle;
       // (owner: "if we need more bosses add small chance for elite enemy to drop gear"): an elite has a small chance to drop its
       // world's helmet early; never a door piece, so the mini-bosses stay the way to the boss door
       // Round 645: a mini-boss drops its gear piece (first win only; a rematch finds it owned)
-      if (b && b.enemy && b.enemy.boss && b.phase === 'reward') { const gid = gearDropOf(b.id), line = gid && grantGear(gid); if (line) { b.gearDrop = gid; (b.special = b.special || []).push('⚙ ' + line); toast(line); save(); } }
+      if (b && b.enemy && b.enemy.boss && b.phase === 'reward') { const gid = gearDropOf(b.id), line = gid && grantGear(gid); if (line) { b.gearDrop = gid; (b.gearWon = b.gearWon || []).push(gid); (b.special = b.special || []).push('⚙ ' + line); toast(line); save(); } }
       if (b && b.enemy && b.enemy.elite && !b.enemy.boss && Math.random() < GEAR_ELITE_DROP) { const w = typeof activeRegion === 'string' ? activeRegion : state.region, id = giveHelmet(w);
-        if (id) { state.relics.push(id); ensureGear(); const wear = !state.gear.helmet; if (wear) state.gear.helmet = id; syncTalentVitals(false); toast('The elite dropped the ' + GEAR[id].name + ': ' + gearText(id) + '. ' + (wear ? 'You put it on.' : 'Open Gear to wear it.')); save(); } }
+        if (id) { state.relics.push(id); (b.gearWon = b.gearWon || []).push(id); ensureGear(); const wear = !state.gear.helmet; if (wear) state.gear.helmet = id; syncTalentVitals(false); toast('The elite dropped the ' + GEAR[id].name + ': ' + gearText(id) + '. ' + (wear ? 'You put it on.' : 'Open Gear to wear it.')); save(); } }
       if (b && b.enemy && b.enemy.boss && typeof WORLD_BOSS_ROOMS === 'object') for (const [w, room] of Object.entries(WORLD_BOSS_ROOMS)) if (room && room[1] === b.id) {
       const id = giveHelmet(w);
-      if (id) { state.relics.push(id); ensureGear(); const wear = !state.gear.helmet; if (wear) state.gear.helmet = id; syncTalentVitals(false);
+      if (id) { state.relics.push(id); (b.gearWon = b.gearWon || []).push(id); ensureGear(); const wear = !state.gear.helmet; if (wear) state.gear.helmet = id; syncTalentVitals(false);
         toast(GEAR[id].name + ' won: ' + gearText(id) + '. ' + (wear ? 'You put it on.' : 'Open Gear to wear it.')); save(); } } } catch (e) {}
     return r; }; }
+
+// Round 657 (owner: "gear should show up next to cards when aquired as loot, put a card sized border around it and place the gear
+// front facing graphic inside"): each piece a battle gave (b.gearWon: a mini-boss's piece, a boss's or an elite's helm) shows on the
+// victory screen beside the loot cards, as a card-sized tile in its quality colour with its front view (the worn look's idle,
+// facing-the-camera frame, assets/items/gear-front/<look>.png from tools/gear_front_art.py; the gear icon where no look exists).
+function gearFrontArt(id) {
+  const look = typeof HERO_WEAR_DATA === 'object' ? Object.keys(HERO_WEAR_DATA).find(n => (HERO_WEAR_DATA[n].items || []).includes(id)) : null;
+  return look ? 'assets/items/gear-front/' + look + '.png?v=657' : gearArtPath(id);
+}
+function gearCardElement(id) {
+  const g = GEAR[id], wrap = document.createElement('div'); wrap.className = 'card-wrap gear-card-wrap';
+  const b = document.createElement('button'); b.className = 'card gear-card q-' + gearQuality(id); b.disabled = true;
+  b.setAttribute('aria-label', g.name + ', ' + GEAR_SLOT_NAMES[g.slot]);
+  b.innerHTML = '<div class="gear-card-slot">' + GEAR_SLOT_ICONS[g.slot] + ' ' + GEAR_SLOT_NAMES[g.slot].toUpperCase() + '</div><h3>' + gearEsc(g.name) + '</h3>'
+    + '<div class="gear-card-art"><img src="' + gearFrontArt(id) + '" alt=""></div><p class="gear-card-text">' + gearEsc(gearText(id)) + '</p>'
+    + '<div class="gear-card-foot">' + (state.gear && state.gear[g.slot] === id ? 'Worn' : 'In your bags') + '</div>';
+  wrap.append(b); return wrap;
+}
+if (typeof renderBattle === 'function') {
+  const renderBattleBeforeGearCards = renderBattle;
+  renderBattle = function () {
+    const r = renderBattleBeforeGearCards.apply(this, arguments);
+    try {
+      const b = state && state.battle, won = b && b.phase === 'reward' ? (b.gearWon || []).filter(id => GEAR[id]) : [];
+      if (!won.length || typeof document === 'undefined' || !document.createElement) return r;
+      // beside the loot cards once there are any; before the chest is opened, in a row of its own above its button
+      let host = $('randomReward') || $('gearReward');
+      if (!host) {
+        const m = $('battleModal'), offers = $('cardOffers'), chest = $('openChest'), at = chest && chest.closest ? chest.closest('p') || chest : null;
+        host = document.createElement('div'); host.id = 'gearReward'; host.className = 'cards';
+        if (offers && offers.after) offers.after(host); else if (at && at.before) at.before(host); else if (m && m.append) m.append(host); else return r;
+      }
+      if (host.querySelector && host.querySelector('.gear-card')) return r;
+      for (const id of won) host.append(gearCardElement(id));
+    } catch (e) { /* cosmetic only */ }
+    return r;
+  };
+}
+if (typeof document !== 'undefined' && document.createElement && document.head) {
+  const st = document.createElement('style');
+  st.textContent = '.card.gear-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 10px 10px;background:linear-gradient(160deg,#1b2f40,#0d1823);color:#e9f2f5}'
+    + '.card.gear-card .gear-card-slot{font-size:10px;letter-spacing:.08em;color:#9fc6d4;align-self:flex-start}'
+    + '.card.gear-card h3{margin:4px 0 6px;font-size:16px;line-height:1.15}'
+    + '.card.gear-card .gear-card-art{flex:1;width:100%;min-height:130px;display:grid;place-items:center;border-radius:8px;background:radial-gradient(circle at 50% 45%,#2c4a5e,#0b151e 70%)}'
+    + '.card.gear-card .gear-card-art img{width:84%;height:118px;object-fit:contain;filter:drop-shadow(0 3px 6px #000a)}'
+    + '.card.gear-card .gear-card-text{margin:8px 0 4px;font-size:12px;line-height:1.3}'
+    + '.card.gear-card .gear-card-foot{font-size:11px;color:#9fc6d4}#gearReward{display:flex;justify-content:center;gap:14px;margin:10px 0 16px}'
+    + '#gearReward .card.gear-card:disabled,#randomReward .card.gear-card:disabled{opacity:1;cursor:default;filter:none}'
+    + '.card.gear-card.q-uncommon{border-color:#1eff00}.card.gear-card.q-rare{border-color:#2f8fff}.card.gear-card.q-epic{border-color:#b65cff}.card.gear-card.q-legendary{border-color:#ff8000}'
+    + '.card.gear-card.q-uncommon h3{color:#1eff00}.card.gear-card.q-rare h3{color:#2f8fff}.card.gear-card.q-epic h3{color:#b65cff}.card.gear-card.q-legendary h3{color:#ff8000}';
+  document.head.append(st);
+}
