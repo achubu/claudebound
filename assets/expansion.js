@@ -57,7 +57,10 @@ const BALANCE={
   tidewardenElaris:{hp:0.957,attack:7},galeSovereign:{hp:0.65},bloomTyrant:{hp:0.447},/* Round 250: Noon Toller and Sun Pharaoh to about 30% (owner) */
   arcSentinel:{hp:1.59},resonantPhantom:{hp:2.69},stormTyrant:{hp:0.759},
   // Round 51: the Drowned Heron (water, Siphon) was the worst early Elaris fight.
-  drownedHeron:{hp:0.85},stormMoth:{hp:0.9}
+  drownedHeron:{hp:0.85},stormMoth:{hp:0.9},
+  // Round 643 (owner: the later fights should be won with Hack or a proper build): Neon Aftermath's last two regular enemies,
+  // to about 58% for decks combining Hack, talents and other cards; the starter deck loses most of them.
+  forgeBeast:{hp:1.45},crownEye:{hp:1.1}
  }
 };
 

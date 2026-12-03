@@ -49,7 +49,7 @@ const BOSS_TWISTS = {
   hollowHour:          { kind: 'mirror', icon: '⏳', name: 'Stolen Hour' }
 };
 // Round 283: boss health re-tuned for the twists, to about 40% for the average build in the Difficulty lab.
-const BOSS_TWIST_HP = {moonKnight:  0.465,  crownSentinel:  0.797,  thornWarden:  0.477,  tidewardenElaris:  0.878,  galeSovereign:  0.66,  bloomTyrant:  0.43,  arcSentinel:  1.126,  resonantPhantom:  1.488,  stormTyrant:  0.727,  clockwarden:  1.51,  paradoxTwin:  1.005,  chronarch:  0.476,  stormbellWarden:  1.278,  featherMatriarch:  1.54,  zenithRoc:  0.6,  tideboundWarden:  3.445,  galeSovereignElaris:  1.868,  elarisTyrant:  1.263,
+const BOSS_TWIST_HP = {moonKnight:  0.465,  crownSentinel:  0.98,  thornWarden:  0.62, /* Round 643 (owner): world 1's late fights need a build: 0.797 / 0.477 → about 33% for builds combining Hack, talents and other cards */  tidewardenElaris:  0.878,  galeSovereign:  0.66,  bloomTyrant:  0.43,  arcSentinel:  1.126,  resonantPhantom:  1.488,  stormTyrant:  0.727,  clockwarden:  1.51,  paradoxTwin:  1.005,  chronarch:  0.476,  stormbellWarden:  1.278,  featherMatriarch:  1.54,  zenithRoc:  0.6,  tideboundWarden:  3.445,  galeSovereignElaris:  1.868,  elarisTyrant:  1.263,
   mainspringColossus: 0.78, hollowHour: 0.58}; // Round 379: the Chronospire's two bosses, tuned in the lab to about a third of fights won
 if (typeof BALANCE === 'object' && BALANCE.perEnemy && !globalThis.NO_BOSS_TWISTS) for (const [id, h] of Object.entries(BOSS_TWIST_HP)) BALANCE.perEnemy[id] = { ...(BALANCE.perEnemy[id] || {}), hp: h };
 function bossTwist(b = state && state.battle) {

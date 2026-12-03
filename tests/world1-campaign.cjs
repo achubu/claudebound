@@ -3,7 +3,7 @@
 //   python3 -m http.server 8123 &   then   SEED=<n> node tests/world1-campaign.cjs
 // It starts a journey, picks the first six cards the tutorial offers, then fights every patrol, mini-boss and the
 // Thorn Warden in order of level, with the Difficulty lab's bot (assets/sim/bot.js). HP carries over; a potion is
-// drunk below half HP; talent points go to the lab's spread; new cards fill free deck slots. It reports each fight,
+// drunk below half HP; talent points follow one of the lab's talent plans; new cards fill free deck slots. It reports each fight,
 // losses, page errors and anything odd (NaN, a fight that never ends, an enemy that never hurts).
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -14,8 +14,10 @@ const SEED = +(process.env.SEED || 77);
   const errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
   await page.goto('http://localhost:8123/index.html'); await page.waitForFunction(() => typeof startBattle === 'function');
   await page.addScriptTag({ content: fs.readFileSync(path.join(__dirname, '../assets/sim/bot.js'), 'utf8') });
+  await page.addScriptTag({ content: fs.readFileSync(path.join(__dirname, '../assets/sim/lab.js'), 'utf8') });
   const out = await page.evaluate(seed => {
-    const PLAN = [['plating', 5], ['jammer', 5], ['amplifier', 5], ['vitality', 5], ['edge', 5], ['quickdraw', 2], ['capacitor', 1], ['overcharge', 1], ['recovery', 3], ['deckMatrix', 4]];
+    // Round 643: a whole talent plan from the lab (SIM_SPILL alone is only a plan's tail: it never takes a branch's first talent, so it spent nothing)
+    const PLAN = SIM_BUILDS['Old·Hybrid'];
     newGame(); state.seed = seed; if (typeof cityGenEnsure === 'function') cityGenEnsure(); configureRegion('city'); state.region = 'city';
     tutorialFinish(state.pool.slice(0, TUTORIAL_PICK)); closeMenu();
     const fights = [];
