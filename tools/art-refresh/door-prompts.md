@@ -83,3 +83,24 @@ Every picture upright, never upside down. The pillars are exactly the same in th
 
 If Gemini still mixes them up, make it one row at a time: keep the prompt as it is, delete five of the six rows, and change
 "24 gate pictures" to "4 gate pictures" and "6 rows and 4 columns" to "1 row of 4".
+
+## Round 653: one picture per prompt (owner: "give me prompts that you think will get you what you need 1 at a time")
+
+Gemini added pillars when asked for several pieces at once. The only pieces still wanted are the closed doors seen edge-on for
+Elaris (forest), Vespera (storm coast) and the Chronospire (clockwork); their pillars are fine. One prompt, one picture, nothing
+else in it. Cut each with `tools/cut_gate_sheet.py` support for a single bar (to be added when the pictures arrive).
+
+### Forest
+```
+One single picture on a flat, solid pure magenta (#FF00FF) background, for a 2D game. In the middle stands ONE closed door seen from its thin edge, as if you were looking at a closed door from the side: a tall, narrow, upright strip about six times taller than it is wide. The door is made of woven honey-brown branches, and halfway up its edge is a small glowing blue flower rune lock. The strip is the same width from top to bottom and ends flat at the top and at the bottom. Only this one door edge: no pillars, no posts, no frame, no caps, no moss clumps, no leaves sticking out, no second piece, no ground, no shadow, no text. Crisp 2D game art with thin dark outlines and simple shading. No pink or magenta in the door.
+```
+
+### Storm coast
+```
+One single picture on a flat, solid pure magenta (#FF00FF) background, for a 2D game. In the middle stands ONE closed door seen from its thin edge, as if you were looking at a closed door from the side: a tall, narrow, upright strip about six times taller than it is wide. The door is dark tarred wood with green copper bands, and halfway up its edge is a small glowing violet lock. The strip is the same width from top to bottom and ends flat at the top and at the bottom. Only this one door edge: no pillars, no posts, no frame, no caps, no pointed tops, no second piece, no ground, no shadow, no text. Crisp 2D game art with thin dark outlines and simple shading. No pink or magenta in the door.
+```
+
+### Clockwork tower
+```
+One single picture on a flat, solid pure magenta (#FF00FF) background, for a 2D game. In the middle stands ONE closed door seen from its thin edge, as if you were looking at a closed door from the side: a tall, narrow, upright strip about six times taller than it is wide. The door is polished riveted brass, and halfway up its edge is a small glowing amber clock-face lock. The strip is the same width from top to bottom and ends flat at the top and at the bottom. Only this one door edge: no pillars, no posts, no frame, no caps, no gears sticking out, no second piece, no ground, no shadow, no text. Crisp 2D game art with thin dark outlines and simple shading. No pink or magenta in the door.
+```
