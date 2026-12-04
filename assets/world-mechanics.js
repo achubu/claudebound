@@ -314,16 +314,8 @@ function showPendingMechIntro() {
   const p = state && !state.battle && state.pendingMechIntro;
   if (p) { state.pendingMechIntro = null; save(); mechanicIntro(p.region, p.placed); }
 }
-// Neon Aftermath: the Hack cards come with your first win.
-const winBattleBeforeMechanics = winBattle;
-winBattle = function () {
-  const b = state.battle, fresh = b && b.phase === 'fight';
-  winBattleBeforeMechanics();
-  if (fresh && activeRegion === 'city' && !(state.mechGifts || {}).city && state.battle === b && b.phase === 'reward') {
-    mechanicGift('city', false);
-    b.logs.push('⌁ You found Packet Sniff and Ghost Protocol, two Hack cards. They are in your collection: open Deck to add them.');
-  }
-};
+// Neon Aftermath: until Round 664 the Hack cards came with your first win. Since Round 665 Patch, the Refuge's hacker, gives
+// them and explains Hack (assets/hack-guide.js).
 // Saves already past a world's entrance get its cards when they next load there.
 const restoreGameBeforeMechanics = restoreGame;
 restoreGame = function (s) {

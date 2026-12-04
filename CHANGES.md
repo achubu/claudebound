@@ -11728,3 +11728,26 @@ is closed with a note.
     today's hero and never reads the old base sheet.
 - `tests/combat-balance.test.cjs`'s one failure in Round 663 did not come back in 12 runs; it happened while the reward code was
   being edited during a run.
+
+## Round 665: Patch, the Refuge's hacker, gives the first Hack cards and explains Hack
+
+Owner: "add a quest NPC that introduces the character to neon city and also is the source of the first hack cards instead of getting
+them in battle, have the NPC explain how hack works".
+
+- **`assets/hack-guide.js`** (after `boss-doors`): Patch, the Afterlight Refuge's hacker, stands alone in the third quiet room from
+  the start (`hackGuideRoom()`: the first two hold the Wanted Board and the Afterlight Vault), with the gold quest mark until you
+  have talked to her. The objective sends a new journey to her first.
+- The first talk tells you where you are (Neon Aftermath, the Refuge, the Wardens, the Thorn Warden at the gate, the people with a
+  gold mark), hands over **Packet Sniff and Ghost Protocol** into the collection and explains Hack in her voice (Glitch, the crash,
+  each crash needing one more Glitch, Firewall), with the Hack guide panel under it. Later talks repeat the explanation and give
+  nothing. The first win no longer gives the Hack cards (`world-mechanics.js`); saves that already have them keep them.
+- Her room is listed in `roomObjects` (`guide`), so no other object shares it; the city's quest givers start one quiet room later
+  (`quest-npcs.js`) and the boss-door quest pieces skip her room (`boss-doors.js`).
+- **Her picture:** until `assets/characters/npcs/city/hacker.webp` exists she borrows the scout's (`HACK_GUIDE_ART = false`). The
+  owner turned down a first Canva draft with rainbow hair ("we want a conservative look for our characters"); the redraw
+  (natural dark hair, dark greys, small cyan accents) is the look to use. The rule and a complete one-picture prompt for her are in
+  `tools/art-refresh/quest-npc-prompts.md`.
+- `.claude/settings.json` allows the Canva tools, so cloud sessions stop asking before each Canva call (a session reads it from
+  the committed file, not `settings.local.json`).
+- Tests: `tests/hack-guide.test.cjs` (her room, alone, walkable, the gift once, the explanation, the objective, walking up to her);
+  `world-mechanics` and `layout-polish` now expect no Hack cards from the first win.
