@@ -270,6 +270,10 @@ const GATE_ART_VERSION = 654;
 const GATE_PICS = {"city":{"front-sealed":[377,215],"front-open":[377,215],"side-sealed":[58,602],"side-open":[58,602]},"elaris":{"front-sealed":[378,219],"front-open":[378,219],"side-sealed":[61,613],"side-open":[61,613]},"sky":{"front-sealed":[377,212],"front-open":[377,212],"side-sealed":[60,594],"side-open":[60,594]},"wilds":{"front-sealed":[375,216],"front-open":[375,216],"side-sealed":[59,602],"side-open":[59,602]},"vespera":{"front-sealed":[380,217],"front-open":[380,217],"side-sealed":[64,608],"side-open":[64,608]},"chronospire":{"front-sealed":[380,217],"front-open":[380,217],"side-sealed":[62,582],"side-open":[62,582]}};
 // the share of a front gate's width between its pillars' inner faces (measured on the sheet)
 const GATE_OPEN = {"city":0.719,"elaris":0.72,"sky":0.719,"wilds":0.712,"vespera":0.7,"chronospire":0.695};
+// Round 662 (owner: "i want the road not to be visible behind it at the top, that can be a rule"): the share of a front gate's height,
+// from its top, down to the lowest first solid row over its road (between its outer pillars; see-through slits and glass aside). A north
+// gate is raised at least this far past the room's edge, so above it only the gate's own picture meets the edge (tools/cut_gate_sheet.py).
+const GATE_TOP = {"city":0.112,"elaris":0.315,"sky":0.189,"wilds":0.347,"vespera":0.327,"chronospire":0.373};
 const GATE_SIDE = {"city":[215,387],"elaris":[219,394],"sky":[212,382],"wilds":[215,387],"vespera":[217,391],"chronospire":[208,374]}; // [pillar height, span between the pillars' feet]
 function doorGateToken(raw) { return raw && typeof raw === 'object' && typeof raw.requires === 'string' && /^(gate|chrono):/.test(raw.requires) ? raw.requires : null; }
 // The road at a doorway: its middle and width along the room's edge. In the generated worlds it is the run of street cells
@@ -304,9 +308,24 @@ function doorGateBox(key, dir, sealed = true, world = activeRegion) {
   }
   const name = sealed ? 'front-sealed' : 'front-open', s = road.width / GATE_OPEN[world] / pics['front-sealed'][0], [pw, ph] = pics[name];
   const w = Math.round(pw * s), h = Math.round(ph * s), x = Math.round(road.mid - w / 2);
-  // a south gate stands on the room's edge; a north gate just inside it (in the Chronospire, at the mouth of its door stub)
-  const foot = dir === 's' ? 500 : road.stub ? 112 : h + 4;
-  return { pic: name, x, y: foot - h, w, h };
+  // a south gate stands on the room's edge; a north gate's top is the room's edge (Round 662, owner: "we want the top of the door
+  // to be right at the edge, its okay if it's cut off"); in the Chronospire, at the mouth of its door stub
+  let y = dir === 's' ? 500 - h : road.stub ? 112 - h : 0;
+  if (dir === 'n') y = Math.min(y, -Math.ceil((GATE_TOP[world] || 0) * h)); // no road showing above it (rule above)
+  // Round 662 (owner: "door must not overlap with other graphics"): where the gate's picture would lie over a building, yard piece,
+  // car, landmark or any other sprite of the room (citySpriteBoxes; kerbs and rims aside, the pillars stand on them), it is moved
+  // out past the room's edge, a pixel at a time, until it is clear; the edge cuts it off. Never scaled or moved sideways (it
+  // stays on its road).
+  const boxes = doorGateSprites(key, world), hit = yy => boxes.some(b => x + 2 < b.x1 && x + w - 2 > b.x0 && yy + 2 < b.y1 && yy + h - 2 > b.y0);
+  for (let t = 0; t < h * 0.75 && hit(y); t++) y += dir === 's' ? 1 : -1;
+  return { pic: name, x, y, w, h };
+}
+const doorGateSpriteCache = {};
+function doorGateSprites(key, world) {
+  if (typeof genLive !== 'function' || !genLive(world) || typeof citySpriteBoxes !== 'function') return [];
+  try { const th = genTheme(), sd = genWith(th, () => chronoSeed()), ck = th + ':' + sd + ':' + key; if (doorGateSpriteCache[ck]) return doorGateSpriteCache[ck];
+    return doorGateSpriteCache[ck] = genWith(th, () => citySpriteBoxes(sd, key, cityGenPlan(key))).filter(b => !String(b.kind).startsWith('edge:')); }
+  catch (e) { return []; }
 }
 // Round 651: an opened side door shows its own picture (the two pillars alone), so Round 648's grey fade is gone.
 function doorGateSrc(pic, world = activeRegion) { return 'assets/items/poi/' + world + '-gate-' + pic + '.webp?v=' + GATE_ART_VERSION; }

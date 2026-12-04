@@ -63,7 +63,7 @@ def main():
     solid = (np.minimum(a[..., 0], a[..., 2]) - a[..., 1]) < 120
     rows = segs(solid.sum(1) > 3, 8)
     assert len(rows) == 6, rows
-    pics, opens, side = {}, {}, {}
+    pics, opens, side, tops = {}, {}, {}, {}
     for w, (y0, y1) in zip(WORLDS, rows):
         cols = segs(solid[y0:y1 + 1].sum(0) > 2, 10)
         assert len(cols) == 7, (w, cols)
@@ -96,8 +96,14 @@ def main():
         lp = np.nonzero((left[..., 3] > 200).sum(0) > left.shape[0] * .6)[0]
         pw = (lp[np.argmax(np.diff(np.r_[lp, 10**6]) > 1)] + 1) if len(lp) else 60
         opens[w] = round(1 - 2 * pw / W, 3); side[w] = [P, span]
+        # Round 662: how far down the closed gate's top the road would show between its outer pillars (columns solid for 40%+ of
+        # the height; slits and glass aside); a north gate is raised that far past the room's edge
+        a = out['front-sealed'][..., 3] >= 128; Hh = a.shape[0]
+        firsts = [int(np.argmax(a[:, x])) for x in range(int(pw), W - int(pw)) if a[:, x].sum() >= .4 * Hh]
+        tops[w] = round(max(firsts) / Hh, 3) if firsts else 0
     print('const GATE_PICS = ' + json.dumps(pics, separators=(',', ':')) + ';')
     print('const GATE_OPEN = ' + json.dumps(opens, separators=(',', ':')) + ';')
+    print('const GATE_TOP = ' + json.dumps(tops, separators=(',', ':')) + ';')
     print('const GATE_SIDE = ' + json.dumps(side, separators=(',', ':')) + '; // [pillar height, span between the pillars\' feet]')
 
 if __name__ == '__main__':

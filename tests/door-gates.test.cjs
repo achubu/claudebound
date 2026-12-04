@@ -12,7 +12,7 @@ const r = JSON.parse(run(`(() => { const out = [];
     for (const k of Object.keys(rooms)) for (const [d, v] of Object.entries(rooms[k].exits || {})) {
       if (!doorGateToken(v)) continue;
       const road = doorRoadAt(k, d), s = doorGateBox(k, d, true), o = doorGateBox(k, d, false);
-      out.push({ w, k, d, road, s, o, open: GATE_OPEN[w], pics: GATE_PICS[w], side: GATE_SIDE[w], src: s && doorGateSrc(s.pic) });
+      out.push({ w, k, d, road, s, o, open: GATE_OPEN[w], pics: GATE_PICS[w], side: GATE_SIDE[w], src: s && doorGateSrc(s.pic), sprites: doorGateSprites(k, w), top: GATE_TOP[w] });
     } }
   return JSON.stringify(out); })()`));
 const worlds = new Set(r.map(x => x.w));
@@ -34,8 +34,13 @@ for (const x of r) {
     assert(Math.abs(x.s.x + x.s.w / 2 - x.road.mid) <= 1, 'centred on the road: ' + tag);
     assert(Math.abs(x.s.w * x.open - x.road.width) < 3, 'the gap between the pillars is the road: ' + tag);
     assert(x.o && x.o.pic === 'front-open' && Math.abs(x.o.h - x.s.h) <= 1, 'the open gate keeps the same pillars: ' + tag);
-    if (x.d === 's') assert.equal(x.s.y + x.s.h, 500, 'a south gate stands on the room edge: ' + tag);
-    else assert(x.s.y >= 0 || x.road.stub, 'a north gate stands inside the room: ' + tag);
+    // Round 662 (owner): a north gate's top is the room's edge, a south gate's foot; either moves out past it (cut off) until its
+    // picture is clear of every sprite of the room
+    const hit = g => x.sprites.filter(b => g.x + 2 < b.x1 && g.x + g.w - 2 > b.x0 && g.y + 2 < b.y1 && g.y + g.h - 2 > b.y0);
+    if (x.d === 's') assert(x.s.y + x.s.h >= 500, 'a south gate stands on the room edge or past it: ' + tag);
+    else assert(x.s.y <= -Math.ceil(x.top * x.s.h), 'a north gate is raised past the edge so no road shows above it: ' + tag);
+    if (!x.road.stub) assert(!hit(x.s).length || Math.abs(x.d === 's' ? x.s.y + x.s.h - 500 : x.s.y) >= x.s.h * 0.74, 'clear of every sprite: ' + tag + ' ' + JSON.stringify(hit(x.s)));
+    if (!x.road.stub && x.d === 'n' && x.s.y < -Math.ceil(x.top * x.s.h)) assert(hit({ ...x.s, y: x.s.y + 1 }).length, 'moved out no further than it must: ' + tag);
   }
 }
-console.log('door-gates ok (' + r.length + ' gates in ' + worlds.size + ' worlds)');
+console.log('door-gates ok (' + r.length + ' gates in ' + worlds.size + ' worlds; ' + r.filter(x => x.d !== 'e' && x.d !== 'w' && (x.d === 's' ? x.s.y + x.s.h > 500 : x.s.y < -Math.ceil(x.top * x.s.h))).length + ' moved past the edge to clear a sprite)');
