@@ -11616,3 +11616,18 @@ worlds?", "fix the edge not touching the bridge there ... find a fix that perman
   item reached (the city's one "item on the path" has no river or bridge in it). Solaris-gen, gen-theme-contract, sky-bridges,
   wilds-gen, city-layout, coast-wall, sprite-overlap, item-placement, city-buildings pass. Seam check, Solaris 77: 36 cut stretches
   (26 before); they are buildings and props at room edges on lots that moved with the rivers, the same kind as before.
+
+## Round 661: ChatGPT's gear loot pictures and three battle-pose sheets
+
+ChatGPT's PRs #458-466, reviewed (owner: "check on gpt"). Claude can't merge them, so the accepted files come in here and every PR
+is closed with a note.
+
+- **Loot pictures** (#458, Round 658's Job A): eleven clean, uncropped 512px pictures in `assets/items/gear-loot/`, listed in
+  `GEAR_LOOT_PICS`; all 18 gear items now show one on the victory screen's gear tile instead of the cut-out front frame.
+- **Battle poses**: the Zenith Roc (#461), the Hollow Hour (#465; its walk sheet's fourth frame, 100px off-centre, re-centred) and the
+  Cistern Warden (#466), wired as `poses: { attack: 1, hurt: 3, walk: ... }` (`zenithRocArt` in `tile-worlds.js`, `hollowHourArt` and
+  `tidewardenElaris` in `elaris-wildlife.js`); `SPRITE_VERSION` 661; `tools/enemy_sizes.py` re-run (no change). Checked in the
+  browser: the battle art reads the pose sheets and every file loads.
+- **Sent back** (`CHATGPT-NOTES.md`, Round 661): the Sun Pharaoh, Mainspring Colossus, Bloom Tyrant, Phase Shade and Arc Sentinel
+  sheets draw the creature smaller in its attack and hurt frames (Arc Sentinel's hurt frame about half size), and the Phase Shade's
+  was built on the old, unused sheet.

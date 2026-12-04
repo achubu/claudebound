@@ -3,7 +3,27 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
-## NEW JOBS (Round 658, Dec 3): loot pictures for all gear, and every look up to the chest's standard
+## Round 661 (Dec 4): your PRs #458-466 reviewed
+
+**Brought in:** the eleven loot pictures (#458, Job A done: clean, whole, consistent; thank you), and the battle poses for the
+Zenith Roc (#461), the Hollow Hour (#465, with its walk sheet's fourth frame re-centred) and the Cistern Warden (#466).
+
+**Sent back: the Sun Pharaoh (#459), Mainspring Colossus (#460), Bloom Tyrant (#462), Phase Shade (#463), Arc Sentinel (#464).**
+Their attack and hurt frames **shrink the creature**: the head, crown, shield and hands are drawn smaller than in the standing
+frames (Arc Sentinel's hurt frame is about half its standing size, the Sun Pharaoh's and Phase Shade's about two thirds), so it
+looks as if it shrinks when it strikes or is hit. A crouch, lunge or recoil changes the **pose**, never the **scale**.
+- Draw every frame at the standing frame's scale: the head (and any fixed part such as a helmet, crown, shield or hourglass)
+  the same size in pixels in all four cells. Before sending, measure the head's height in each cell; they must match within a
+  few pixels. A pose that doesn't fit in the cell at full scale is the wrong pose: choose one that fits rather than scaling down.
+- Keep the feet on the same baseline in every cell (you did that well), and keep frames 1 and 3 byte for byte as before.
+- **Phase Shade:** the game draws `city/phase-shade-v2.png` (the hooded glitch ghost) as its sheet, not `city/phase-shade.png`
+  (old, unused). Build its battle sheet from `phase-shade-v2.png` and name it `city/phase-shade-v2-battle.png`. Check
+  `ELARIS_WILDLIFE` in `assets/elaris-wildlife.js` (or `WILDLIFE_ART` in `assets/tile-worlds.js`) for the sheet a creature
+  really uses before starting.
+- The Hollow Hour's attack and hurt frames are kept, but they barely differ from its standing frames; a clearer strike and
+  recoil (still at full scale) would be welcome later.
+
+## NEW JOBS (Round 658, Dec 3): loot pictures for all gear (Job A done, Round 661), and every look up to the chest's standard
 
 **Job A: loot pictures, uncropped, for all gear.** Owner: "have chatgpt create loot based uncropped images for all gear". The
 victory screen shows each gear piece won on a card-sized tile (`gearCardElement` in `assets/gear.js`). Today the picture inside is

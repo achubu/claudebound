@@ -9,7 +9,7 @@ const ELARIS_WILDLIFE={
  blightAntler:{name:'Dune Scorpion',icon:'◆',hp:44,attack:8,element:'earth',sheet:'dune-scorpion',cycle:'.8s'}, // Round 271: the owner's eight-frame walk (four frames used)
  stormMoth:{name:'Dust Devil',icon:'≋',hp:52,attack:9,element:'air',sheet:'dust-devil',cycle:'.8s'}, // Round 272: the owner's eight-frame spin (four frames used)
  // Round 22 mini-bosses (own sheets since Round 195).
- tidewardenElaris:{name:'The Cistern Warden',icon:'≈',hp:70,attack:11,armor:3,element:'water',sheet:'cistern-warden',cycle:'1.4s',boss:true,miniBoss:true},
+ tidewardenElaris:{name:'The Cistern Warden',icon:'≈',hp:70,attack:11,armor:3,element:'water',sheet:'cistern-warden-battle',poses:{attack:1,hurt:3,walk:'cistern-warden'},cycle:'1.4s',boss:true,miniBoss:true} /* Round 661: ChatGPT's battle poses (PR #466) */,
  galeSovereign:{name:'The Noon Toller',icon:'🔔',hp:66,attack:11,armor:3,element:'air',sheet:'noon-toller',cycle:'.8s',boss:true,miniBoss:true} // Round 274: the owner's eight-frame walk (four frames used)
 };
 Object.assign(enemies,ELARIS_WILDLIFE);
@@ -31,7 +31,7 @@ const WILDLIFE_ART={
  tempestColossus:{name:'The Tempest Colossus',sheet:'vespera/tempest-colossus-battle',poses:{attack:1,hurt:3,walk:'vespera/tempest-colossus'},cycle:'.8s',big:true},
  gearhound:{name:'Gearhound',sheet:'chronospire/gearhound',cycle:'.8s'},
  tickMoth:{name:'Tick Moth',sheet:'chronospire/tick-moth',cycle:'.8s'},
- mainspringColossusArt:{name:'The Mainspring Colossus',sheet:'chronospire/mainspring-colossus',cycle:'.9s',big:true}, hollowHourArt:{name:'The Hollow Hour',sheet:'chronospire/hollow-hour',cycle:'.9s',big:true}, // Round 379: the owner's sheets
+ mainspringColossusArt:{name:'The Mainspring Colossus',sheet:'chronospire/mainspring-colossus',cycle:'.9s',big:true}, hollowHourArt:{name:'The Hollow Hour',sheet:'chronospire/hollow-hour-battle',poses:{attack:1,hurt:3,walk:'chronospire/hollow-hour'},cycle:'.9s',big:true} /* Round 661: ChatGPT's battle poses (PR #465) */, // Round 379: the owner's sheets
  clockwardenArt:{name:'The Clockwarden',sheet:'chronospire/clockwarden',cycle:'.8s'}, // Round 353: Chronospire's mini-boss hovers on its own sheet (drawn from the Crown Observer)
  chronarchArt:{name:'The Chronarch',sheet:'chronospire/chronarch',cycle:'.8s',big:true}, // Round 353: Chronospire's boss walks on its own sheet (drawn from the Bloom Tyrant)
  rustWispArt:{name:'Rust Wisp',sheet:'chronospire/rust-wisp',cycle:'.8s'}, // Round 365: Chronospire's own wisp of rusted clockwork (the owner's detailed 2x2 grid)
@@ -89,7 +89,7 @@ const cityMonsterArt=monsterArt;
 // Round 196: a sheet name with a folder ('sky/zenith-roc') is read from assets/monsters/<folder>/;
 // big:true draws it in the larger boss box.
 // Round 200: bump SPRITE_VERSION when sheets are re-cut, so browsers fetch the new images.
-const SPRITE_VERSION='641';
+const SPRITE_VERSION='661';
 function wildlifeSheetUrl(sheet){return 'assets/monsters/'+(sheet.includes('/')?sheet:'elaris/'+sheet)+'.png?v='+SPRITE_VERSION}
 monsterArt=function(id){const animal=ELARIS_WILDLIFE[id]||WILDLIFE_ART[id];if(!animal)return cityMonsterArt(id);return '<span class="monster-sprite wildlife-sprite'+(animal.frames===12?' walk-twelve':'')+(animal.big?' bloom-tyrant':'')+'" role="img" aria-label="'+animal.name+'" style="background-image:url('+wildlifeSheetUrl(animal.sheet)+');--wildlife-cycle:'+animal.cycle+'"></span>'};
 // Round 249: a boss node's sprite box was square (142px, sized for Neon Aftermath's boss pictures), which
