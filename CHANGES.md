@@ -11751,3 +11751,8 @@ them in battle, have the NPC explain how hack works".
   the committed file, not `settings.local.json`).
 - Tests: `tests/hack-guide.test.cjs` (her room, alone, walkable, the gift once, the explanation, the objective, walking up to her);
   `world-mechanics` and `layout-polish` now expect no Hack cards from the first win.
+- **Full-size Canva pictures:** the Canva connector only shows a small preview of a generated image. A design of the picture's own
+  shape (2:3, `Pinterest Pin`) exported as PNG gives the full 1024x1536 picture; `tools/canva_fetch.py` downloads the export's pages
+  and keeps the one with the picture (a first try with a page of the wrong shape cut the picture to 1024x1325, which `--expect`
+  now catches). Checked on Patch: the export matches the owner's upload to within Canva's ~1% fill zoom.
+- `tests/review-fixes.test.cjs`: a new journey's objective names Patch first, then the exit.
