@@ -11591,3 +11591,28 @@ look (cyber-gloves when redrawn) is a pair of gauntlets covering each forearm an
 into its arm's gauntlet, drawn purely as an overlay so nothing of the hero is cut; its loot picture shows the pair. Owner: "we would essentially be replacing
 the entirety of each arm with the new designs": the gauntlet covers every pixel of the hero's arm below the sleeve, in every frame.
 No game change.
+
+## Round 660: Solaris's rivers laid after the roads; bridges reach the kerbs
+
+Owner: "this area doesn't have proper edges between tiles", "your solaris edges are no good, why aren't they working like other
+worlds?", "fix the edge not touching the bridge there ... find a fix that permanently fixes this procedurally".
+
+- **Why Solaris was different.** Elaris's lakes and Vespera's inlets are placed after the roads (Round 552): water is kept only
+  where every road over it is a straight crossing a bridge can carry. Round 514's Solaris rivers were laid blind from the seed, so
+  roads cut them off with no bridge, ran along them and met them at junctions, and the water and bank met the paving in straight cuts.
+- **Now** (`GEN_THEMES.solaris.rivers`): each river's course is chosen row by row (the branch column by column) through the room
+  plans' roads, within a column of the last row, kept off roads that run along it, junctions beside it and corners it would only
+  graze, with no sideways step where a road crosses; it still winds after Round 514's curves where the roads allow. A step keeps
+  the water joined (no string of pools). Up to four courses are tried from the seed; the first whose every crossing passes
+  Elaris's rule is kept (`riverCache.bad` counts the rest). Seeds 1, 2, 5, 6, 9, 21, 77 and 4242: no bad crossing.
+- **Bridges reach the kerb, in every world** (`genBridgeFit`, `genBridgeInset`). The street's kerb leaves off one whole cell past the
+  water (the span's box), but a bridge had to land only 20px onto each bank, and its end picture starts a few px in on the kerb's rows
+  (rounded pylons), so a sliver of road edge showed with neither. A bridge now lands at least that cell (25px), and its east-west
+  pieces are laid out further by the inset read from the picture's own alpha on the kerb rows, so any new bridge art meets its kerb.
+- Tried and dropped: the city's sea wall on Solaris's banks (its 100px coast blocks paved the narrow rivers over) and a grid wall laid
+  per 50px river cell (a staircase on every diagonal).
+- `tests/solaris-rivers.test.cjs` (new): every crossing bridgeable and one joined river on four seeds. `tests/sky-isles.test.cjs`: the
+  landing is a cell. Playtest walk: Solaris seeds 77, 9, 1, and the Sky Isles, Elaris, Vespera and the city on 77: every door and
+  item reached (the city's one "item on the path" has no river or bridge in it). Solaris-gen, gen-theme-contract, sky-bridges,
+  wilds-gen, city-layout, coast-wall, sprite-overlap, item-placement, city-buildings pass. Seam check, Solaris 77: 36 cut stretches
+  (26 before); they are buildings and props at room edges on lots that moved with the rivers, the same kind as before.

@@ -420,16 +420,55 @@ GEN_THEMES.solaris = Object.assign({}, GEN_THEMES.city, { id: 'solaris', art: 'a
   // blocks, nothing is built on its banks, and a road crossing it stays as a bridge)
   hole: (seed, gx, gy) => GEN_THEMES.solaris.rivers(seed).has(gx + ',' + gy), riverCache: null,
   rivers: seed => { const T = GEN_THEMES.solaris, ck = String(seed); if (T.riverCache && T.riverCache.ck === ck) return T.riverCache.set;
-    const keys = typeof SOLARIS_LAYOUT !== 'undefined' ? Object.keys(SOLARIS_LAYOUT) : [], set = new Set(), h = t => chronoHash(ck + ':river:' + t) / 4294967296;
+    const keys = typeof SOLARIS_LAYOUT !== 'undefined' ? Object.keys(SOLARIS_LAYOUT) : [];
     let mx = 0, my = 0; for (const k of keys) { const [x, y] = k.split(',').map(Number); mx = Math.max(mx, x); my = Math.max(my, y); }
-    const NXc = (mx + 1) * CG_COLS, NYc = (my + 1) * CG_ROWS, X0 = NXc * (0.3 + 0.4 * h('x')), p1 = 6.283 * h('p1'), p2 = 6.283 * h('p2'), p3 = 6.283 * h('p3');
-    const mainX = y => X0 + 7 * Math.sin(y / 8 + p1) + 3 * Math.sin(y / 3.3 + p2);
-    for (let y = -3; y < NYc + 3; y++) { const c = mainX(y), hw = 1.15 + 0.35 * Math.sin(y / 5 + p3); for (let x = Math.floor(c - hw - 1); x <= Math.ceil(c + hw + 1); x++) if (Math.abs(x + 0.5 - c) <= hw) set.add(x + ',' + y); }
-    const Y0 = NYc * (0.3 + 0.4 * h('y')), west = h('side') < 0.5, q1 = 6.283 * h('q1'), q2 = 6.283 * h('q2');
-    for (let x = west ? -3 : NXc + 2; west ? x < NXc : x >= 0; x += west ? 1 : -1) { const c = Y0 + 4 * Math.sin(x / 7 + q1) + 1.5 * Math.sin(x / 2.9 + q2), hw = 0.9;
-      for (let y = Math.floor(c - hw - 1); y <= Math.ceil(c + hw + 1); y++) if (Math.abs(y + 0.5 - c) <= hw) set.add(x + ',' + y);
-      if (Math.abs(x + 0.5 - mainX(c)) < 1.5) break; } // (it ends where it meets the main river)
-    T.riverCache = { ck, set }; return set; },
+    const NXc = (mx + 1) * CG_COLS, NYc = (my + 1) * CG_ROWS;
+    // Round 660 (owner: "your solaris edges are no good, why aren't they working like other worlds?"): as Elaris's lakes and
+    // Vespera's inlets (Round 552), the roads come first. A river is kept only where every road over it is a straight crossing
+    // a bridge can carry: the road's whole width, on past the water at both ends, no junction or bend on the water, no road
+    // grazing it. Round 514's rivers were laid blind, so roads cut them off with no bridge and ran along them, and the water
+    // met the paving in straight cuts. Each river is tried in turn from the seed; the main river's first fit is kept (the
+    // fewest bad crossings if none fits), then the branch's, joined to it.
+    const plans = {}, road = (X, Y) => { const k = Math.floor(X / FG_COLS) + ',' + Math.floor(Y / FG_ROWS); if (!(k in plans)) plans[k] = keys.includes(k) ? genWith('solaris', () => chronoRoomPlan(seed, k, { roadsOnly: true })) : null;
+      const pl = plans[k]; return !!(pl && pl.floor[(Y - Math.floor(Y / FG_ROWS) * FG_ROWS) * FG_COLS + X - Math.floor(X / FG_COLS) * FG_COLS]); };
+    const bad = set => { const wet = new Set(); for (const c of set) { const [x, y] = c.split(',').map(Number); for (let b = 0; b < 2; b++) for (let a = 0; a < 2; a++) if (road(x * 2 + a, y * 2 + b)) wet.add((x * 2 + a) + ',' + (y * 2 + b)); }
+      const seen = new Set(), boxes = []; let n = 0; const on = (x, y) => road(x, y) && !wet.has(x + ',' + y);
+      for (const k0 of wet) { if (seen.has(k0)) continue; const q = [k0], g = []; seen.add(k0);
+        while (q.length) { const k = q.pop(), [x, y] = k.split(',').map(Number); g.push([x, y]); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const m = (x + dx) + ',' + (y + dy); if (wet.has(m) && !seen.has(m)) { seen.add(m); q.push(m); } } }
+        const x0 = Math.min(...g.map(c => c[0])), x1 = Math.max(...g.map(c => c[0])), y0 = Math.min(...g.map(c => c[1])), y1 = Math.max(...g.map(c => c[1])), w = x1 - x0 + 1, hh = y1 - y0 + 1;
+        const sides = { ew: 0, ns: 0 }; for (const [x, y] of g) { if (on(x - 1, y) || on(x + 1, y)) sides.ew++; if (on(x, y - 1) || on(x, y + 1)) sides.ns++; }
+        const ends = sides.ew ? [x0 - 1, x1 + 1].map(x => g.some(([, y]) => on(x, y))) : [y0 - 1, y1 + 1].map(y => g.some(([x]) => on(x, y)));
+        if (Math.min(w, hh) > 4 || Math.max(w, hh) > 18 || (sides.ew && sides.ns) || !ends.every(Boolean) || boxes.some(b => x0 <= b[2] + 6 && x1 >= b[0] - 6 && y0 <= b[3] + 6 && y1 >= b[1] - 6)) n++;
+        boxes.push([x0, y0, x1, y1]); }
+      return n; };
+    // the river's course: from north to south row by row (the branch: from its side towards the main river), each row's
+    // middle within one column of the last, kept off roads that run along it (an N-S road under the main river, an E-W one
+    // under the branch, or a junction): a road may only cross it. It winds as Round 514's did where the roads allow.
+    const runMemo = new Map(), run = (X, Y, dx, dy) => { const k = X + ',' + Y + ',' + dx; if (runMemo.has(k)) return runMemo.get(k); let n = 1; for (let t = 1; t < 8 && road(X + dx * t, Y + dy * t); t++) n++; for (let t = 1; t < 8 && road(X - dx * t, Y - dy * t); t++) n++; runMemo.set(k, n); return n; };
+    const along = (x, y, vert) => { let p = 0; if (x < -1 || y < -1 || x > NXc || y > NYc) return 0;
+      for (let b = -1; b <= 2; b++) for (let a = -1; a <= 2; a++) { const X = x * 2 + a, Y = y * 2 + b, core = a >= 0 && a <= 1 && b >= 0 && b <= 1; if (!road(X, Y)) continue;
+        const hr = run(X, Y, 1, 0), vr = run(X, Y, 0, 1); // (a road running along the river or meeting another beside it, or a corner or stub it would only graze)
+        if ((vert ? vr : hr) >= 7 || (core && hr < 7 && vr < 7)) p += 100; else if (core) p += 1; } return p; };
+    const cellRoad = (x, y) => road(x * 2, y * 2) || road(x * 2 + 1, y * 2) || road(x * 2, y * 2 + 1) || road(x * 2 + 1, y * 2 + 1);
+    const course = (L, lo, hi, want, hw, pen, has) => { const W = hi - lo, cost = new Float64Array(L * W), from = new Int32Array(L * W);
+      const touch = (i, m) => { const c = m + 0.5, h = hw(i); for (let k = Math.floor(c - h - 2); k <= Math.ceil(c + h + 2); k++) if (has(i, k)) return true; return false; };
+      const rowCost = (i, m) => { const c = m + 0.5, h = hw(i); let p = 0.15 * Math.abs(c - want(i)); for (let k = Math.floor(c - h - 1); k <= Math.ceil(c + h + 1); k++) if (Math.abs(k + 0.5 - c) <= h) p += pen(i, k); return p; };
+      for (let m = 0; m < W; m++) cost[m] = rowCost(0, lo + m);
+      for (let i = 1; i < L; i++) for (let m = 0; m < W; m++) { let best = 1e18, bf = m; for (let d = -1; d <= 1; d++) { const q = m + d; if (q < 0 || q >= W) continue; const v = cost[(i - 1) * W + q] + (d ? 0.3 + (touch(i, m) || touch(i - 1, q) ? 60 : 0) : 0); /* (no jog where a road crosses: the water would cover only part of its width) */ if (v < best) { best = v; bf = q; } } cost[i * W + m] = best + rowCost(i, lo + m); from[i * W + m] = bf; }
+      let m = 0; for (let q = 1; q < W; q++) if (cost[(L - 1) * W + q] < cost[(L - 1) * W + m]) m = q; const out = new Array(L); for (let i = L - 1; i >= 0; i--) { out[i] = lo + m + 0.5; m = from[i * W + m]; } return out; };
+    const lay = tr => { const h = t => chronoHash(ck + ':river:' + (tr ? tr + ':' : '') + t) / 4294967296, set = new Set();
+    const X0 = NXc * (0.3 + 0.4 * h('x')), p1 = 6.283 * h('p1'), p2 = 6.283 * h('p2'), p3 = 6.283 * h('p3');
+    const mainX = y => X0 + 7 * Math.sin(y / 8 + p1) + 3 * Math.sin(y / 3.3 + p2), mainHw = y => 1.15 + 0.35 * Math.sin(y / 5 + p3);
+    const mc = course(NYc + 6, 2, NXc - 2, i => mainX(i - 3), i => mainHw(i - 3), (i, k) => along(k, i - 3, true), (i, k) => cellRoad(k, i - 3)), mAt = y => mc[Math.max(0, Math.min(mc.length - 1, Math.round(y) + 3))];
+    for (let y = -3; y < NYc + 3; y++) { const c = mc[y + 3], c0 = y > -3 ? mc[y + 2] : c, hw = mainHw(y), lo = Math.min(c, c0) - hw, hi = Math.max(c, c0) + hw; for (let x = Math.floor(lo - 1); x <= Math.ceil(hi + 1); x++) if (x + 0.5 >= lo && x + 0.5 <= hi) set.add(x + ',' + y); } // (a step sideways keeps the water joined: the row spans both middles)
+    { const Y0 = NYc * (0.3 + 0.4 * h('y')), west = h('side') < 0.5, q1 = 6.283 * h('q1'), q2 = 6.283 * h('q2'), wantY = x => Y0 + 4 * Math.sin(x / 7 + q1) + 1.5 * Math.sin(x / 2.9 + q2);
+      const xs = []; for (let x = west ? -3 : NXc + 2; west ? x < NXc : x >= 0; x += west ? 1 : -1) xs.push(x);
+      const tc = course(xs.length, 2, NYc - 2, i => wantY(xs[i]), () => 0.9, (i, k) => along(xs[i], k, false), (i, k) => cellRoad(xs[i], k)); // (row i of its course is the column xs[i])
+      for (let i = 0; i < xs.length; i++) { const x = xs[i], c = tc[i], c0 = i ? tc[i - 1] : c, lo = Math.min(c, c0) - 0.9, hi = Math.max(c, c0) + 0.9; for (let y = Math.floor(lo - 1); y <= Math.ceil(hi + 1); y++) if (y + 0.5 >= lo && y + 0.5 <= hi) set.add(x + ',' + y); if (Math.abs(x + 0.5 - mAt(c)) < 1.5) break; } }
+      return set; };
+    // (a few courses from the seed, the first with every crossing clean, or the one with fewest bad)
+    let set = null, bn = 1e9; for (let tr = 0; tr < 4 && bn; tr++) { const s2 = lay(tr), n = bad(s2); if (n < bn) { set = s2; bn = n; } }
+    T.riverCache = { ck, set, bad: bad(set) /* (crossings no bridge can carry: tests/solaris-gen.test.cjs) */ }; return set; },
   mall: false, coastWall: false, coastLip: false, softBanks: true /* Round 514: the rivers' banks are plain sand, no sea wall or lip */, noParks: false /* (Solaris keeps its oases) */, mainsCache: null, alleyVerge: true, oasis: true, lampGlow: .1, parkDim: 'rgba(0,10,8,.08)', floorRange: [1, 2], landmarkLot: 380, landmarkW: 360, landmarkSpan: 420, noLanes: true, roadDim: 'rgba(120,70,20,.16)', groundDim: 'rgba(90,50,10,.06)', pavingDim: 'rgba(90,50,10,.06)',
   // Round 516: the owner's desert ground sheet (src/ground-sheet.jpeg): dune sand for the open ground, packed earth beside the
   // roads, sandstone slabs for the roads (Round 514), market tiles for squares and market yards, a threshing floor for caravan
@@ -1392,7 +1431,10 @@ function genBridgeFit(water, ends, half, b) { const RR = GEN.bridgeReach != null
   const rA = b && b.runA != null ? Math.min(RR, b.runA * C) : RR, rB = b && b.runB != null ? Math.min(RR, b.runB * C) : RR, max = Math.max(0, water) + rA + rB;
   // Round 587 (owner: "bridge needs to go over that edge"): it always lands at least GEN.bridgeLand px (default 20: the island rim's
   // 16 and a little) onto each bank, where its road goes on that far, so it covers the edge it crosses instead of stopping at it
-  const LAND = GEN.bridgeLand != null ? GEN.bridgeLand : 20, mA = Math.min(rA, LAND), mB = Math.min(rB, LAND);
+  // Round 660 (owner: "fix the edge not touching the bridge there ... find a fix that permanently fixes this procedurally"): the
+  // street's kerb leaves off one whole cell past the water at each end (the span's box, cityBridgeSpans), as that seam is the
+  // bridge's; so the bridge lands at least that cell (FG_CELL) onto each bank, or a few px of road edge showed with neither
+  const LAND = Math.max(C, GEN.bridgeLand != null ? GEN.bridgeLand : 20), mA = Math.min(rA, LAND), mB = Math.min(rB, LAND);
   const len = Math.max(Math.max(0, water) + mA + mB, ends + half <= max ? ends + half : ends <= max ? Math.max(ends, Math.min(max, ends + half)) : max);
   // where it lies: over the water, then on past each bank as evenly as the two reaches allow, never less than its landing
   const extra = Math.max(0, len - Math.max(0, water)); let eA = Math.max(mA, Math.min(rA, extra / 2)), eB = Math.max(mB, Math.min(rB, extra - eA)); eA = Math.max(mA, Math.min(rA, extra - eB));
@@ -1429,6 +1471,14 @@ function cityBridgeGrandV(ctx, b, ox, oy, K, [N, M, S]) { const C = FG_CELL, V =
   ctx.save(); ctx.beginPath(); ctx.rect(-1e4, RY(sCut), 2e4, 2e4); ctx.clip(); // (Round 608: from where its trimmed deck begins)
   if (V.south.clip) { ctx.beginPath(); ctx.rect(-1e4, -1e4, 2e4, (a1 - oy) * K + 1e4); ctx.clip(); }
   D(S, deckX - V.south.deckL * kS, sTop, kS); ctx.restore(); }
+// Round 660 (owner: "fix the edge not touching the bridge there ... find a fix that permanently fixes this procedurally"): how far
+// in from a bridge end piece's outer end its picture starts on the rows where the street's kerbs meet it (source px, the largest
+// over those rows), read from the picture's own alpha; the bridge is laid that much further out, so the kerb runs into it
+const genBridgeInsetMemo = new Map();
+function genBridgeInset(img, rows, fromRight) { const ck = (img.src || '') + '|' + rows.map(r => r.map(Math.round).join('-')).join(',') + '|' + !!fromRight; if (genBridgeInsetMemo.has(ck)) return genBridgeInsetMemo.get(ck);
+  let out = 0; try { const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(img, 0, 0); const d = g.getImageData(0, 0, w, h).data;
+    for (const [r0, r1] of rows) for (let y = Math.max(0, Math.round(r0)); y <= Math.min(h - 1, Math.round(r1)); y++) { let x = 0; while (x < w && d[(y * w + (fromRight ? w - 1 - x : x)) * 4 + 3] < 128) x++; if (x < w) out = Math.max(out, x); } } catch (e) { out = 0; }
+  out = Math.min(out, (img.naturalWidth || img.width) * 0.25); genBridgeInsetMemo.set(ck, out); return out; }
 function cityBridgeGrand(ctx, b, ox, oy, K, [W, M, E]) { const C = FG_CELL, horiz = b.horiz, CITY_BRIDGE_DECK = GEN.bridgeDeck || CITY_BRIDGE_DECK_BASE; /* Round 548: a theme's own pieces */
   const road = horiz ? (b.y1 - b.y0) * C : (b.x1 - b.x0) * C; let wide = genBridgeWide(road), k = wide / (CITY_BRIDGE_DECK[1] - CITY_BRIDGE_DECK[0]);
   let a0 = (horiz ? b.x0 : b.y0) * C, a1 = (horiz ? b.x1 : b.y1) * C;
@@ -1439,7 +1489,11 @@ function cityBridgeGrand(ctx, b, ox, oy, K, [W, M, E]) { const C = FG_CELL, hori
   const reach = genBridgeFit(a1 - a0 - 2 * C, (W.width + E.width) * k, M.width * k * 0.5, b), endsFit = genBridgeEnds(reach, (W.width + E.width) * k, k); reach.f = endsFit.f; k *= reach.f; wide *= reach.f;
   // (Round 608: the trim, in source px, is taken from each end alike: the landing plate first, then the plain deck inside the pylons)
   const TR = GEN.bridgeTrim || { out: 0, inner: 0 }, cutEach = endsFit.trim / 2 / k, cutOut = Math.min(TR.out, cutEach), cutIn = Math.min(TR.inner, cutEach - cutOut);
-  const grow = (wide - road) / 2, ew = (W.width - cutOut - cutIn) * k, eeW = (E.width - cutOut - cutIn) * k, mw = M.width * k, ph = W.height * k; { const w0 = a0 + C, w1 = a1 - C; a0 = w0 - reach.eA; a1 = w1 + reach.eB; if (a1 - a0 < reach.len) { const c = (a0 + a1) / 2; a0 = c - reach.len / 2; a1 = c + reach.len / 2; } }
+  const grow = (wide - road) / 2, ew = (W.width - cutOut - cutIn) * k, eeW = (E.width - cutOut - cutIn) * k, mw = M.width * k, ph = W.height * k; { const w0 = a0 + C, w1 = a1 - C; a0 = w0 - reach.eA; a1 = w1 + reach.eB; if (a1 - a0 < reach.len) { const c = (a0 + a1) / 2; a0 = c - reach.len / 2; a1 = c + reach.len / 2; }
+    // (Round 660: the kerb stops a cell past the water, at the span's box; the picture, from where it shows on the kerb rows, reaches it)
+    const kr = 8 / k, e0 = CITY_BRIDGE_DECK[0] + grow / k, e1 = CITY_BRIDGE_DECK[1] - grow / k, rows = [[e0 - kr, e0 + kr], [e1 - kr, e1 + kr]];
+    const inA = Math.max(0, genBridgeInset(W, rows, false) - cutOut) * k, inB = Math.max(0, genBridgeInset(E, rows, true) - cutOut) * k;
+    a0 = Math.min(a0, w0 - C - inA); a1 = Math.max(a1, w1 + C + inB); }
   const L = a1 - a0, top = -CITY_BRIDGE_DECK[0] * k; if (GEN_BRIDGE_LOG) GEN_BRIDGE_LOG.push(horiz ? { horiz, x0: a0, x1: a1, y0: b.y0 * C - grow, y1: b.y1 * C + grow } : { horiz, x0: b.x0 * C - grow, x1: b.x1 * C + grow, y0: a0, y1: a1 }); ctx.save();
   if (horiz) ctx.translate((a0 - ox) * K, (b.y0 * C - grow - oy) * K); else { ctx.translate((b.x1 * C + grow - ox) * K, (a0 - oy) * K); ctx.rotate(Math.PI / 2); }
   // (turned, the deck's top edge lies on the east side: local v runs from x1 back to x0)
