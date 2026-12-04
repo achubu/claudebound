@@ -11698,3 +11698,61 @@ is closed with a note.
 - The Gear screen's hint no longer says the two pieces open the boss door (Round 645 gave the doors their own locks).
 - Fixed `tests/rebalance.test.cjs` for Round 661's Cistern Warden battle sheet. Tests updated for the one-card reward. New tests:
   `tests/gen-world-contract.test.cjs`, `tests/radiant-gear.test.cjs` and a quest-giver distance check in `tests/quest-npcs.test.cjs`.
+
+## Round 664: worlds built from their own data; the failing art tests fixed
+
+- **A world's theme plans its own rooms** (the second half of the Round 663 review: "creating a new world should be simple ... i
+  don't want to run into any edge issues or collision issues"). The Sky Isles, Elaris and Vespera each carried their own copy of the
+  room hooks (`exits`, `extraLinks`, `bossRooms`, `landing`, `keys`, `startKey`, `span`, `mains`, `alley`, `hole`), each naming its
+  world inside. A new world made by copying one and missing a hook would have quietly planned the other world's rooms.
+  - They are now one factory, `genTileRooms(id)` (`assets/chrono-gen.js`), which reads only `TILE_WORLD_DATA[id]`; the start
+    room comes from `roles.start` (it matched in all three).
+  - Each world gets fresh caches. `genTileExtraLinks`'s cache is kept per layout, because `tile-worlds.js` swaps tables in place.
+  - Every world's layout is unchanged: the same streets, lots and exits on seeds 77 and 9.
+- **No hand-written world lists in the generator** (`assets/city-gen.js`). `GEN_REGIONS` says where each world's rooms come from
+  (`rooms: 'city' | 'solaris' | 'tile'`), and the code asks it (`genOpenRegion`, `genTileRegion`, `genLiveKey`) instead of naming worlds
+  in five places. Switching a new world on is one line there.
+- **Contract rule 8**: `tests/gen-world-contract.test.cjs` checks that every live world's theme plans its own world (its keys, start,
+  boss rooms and extra links from its own data) and shares no cache with another. Giving Vespera the forest's hooks fails it.
+- **`tools/new-world-checklist.md`**: the steps and checks for adding a world.
+- `tests/sky-bridges.cjs` read the Sky Isles' room list whatever world it was given (`WORLD=vespera` checked Vespera's piers in the
+  Sky Isles' rooms); it reads the world's own rooms now.
+- **The three art tests that had been failing on `main`:**
+  - `tests/sprite-aspect.test.cjs` measured every sheet as 4 frames. The Ember Jackal's walk has 12 (`walk-twelve`, Round 358), so
+    it looked stretched to the test while the game drew it right. The test now reads the frame count.
+  - `tests/sprite-audit.test.cjs` flagged the Riot Sentinel's battle sheet (Round 661) for magenta at its edges. That magenta is its
+    glowing blade and see-through hex shield, checked by eye, so the sheet is on the audit's allow list.
+  - `tests/wearable-tool.test.cjs` failed because Round 638 gave the hero a new left walk while the legacy Gear Studio tool's base
+    sheet, default layers and fitted looks were all made on the hero before it. The tool now keeps that earlier hero
+    (`tools/art-refresh/wearable/hero-pre638.png`). The game is not affected: it draws looks with `tools/hero_look_add.py` on
+    today's hero and never reads the old base sheet.
+- `tests/combat-balance.test.cjs`'s one failure in Round 663 did not come back in 12 runs; it happened while the reward code was
+  being edited during a run.
+
+## Round 665: Patch, the Refuge's hacker, gives the first Hack cards and explains Hack
+
+Owner: "add a quest NPC that introduces the character to neon city and also is the source of the first hack cards instead of getting
+them in battle, have the NPC explain how hack works".
+
+- **`assets/hack-guide.js`** (after `boss-doors`): Patch, the Afterlight Refuge's hacker, stands alone in the third quiet room from
+  the start (`hackGuideRoom()`: the first two hold the Wanted Board and the Afterlight Vault), with the gold quest mark until you
+  have talked to her. The objective sends a new journey to her first.
+- The first talk tells you where you are (Neon Aftermath, the Refuge, the Wardens, the Thorn Warden at the gate, the people with a
+  gold mark), hands over **Packet Sniff and Ghost Protocol** into the collection and explains Hack in her voice (Glitch, the crash,
+  each crash needing one more Glitch, Firewall), with the Hack guide panel under it. Later talks repeat the explanation and give
+  nothing. The first win no longer gives the Hack cards (`world-mechanics.js`); saves that already have them keep them.
+- Her room is listed in `roomObjects` (`guide`), so no other object shares it; the city's quest givers start one quiet room later
+  (`quest-npcs.js`) and the boss-door quest pieces skip her room (`boss-doors.js`).
+- **Her picture** is the owner's, `assets/characters/npcs/city/hacker.webp` (keyed with `tools/key_object.py --max=300
+  --clear-enclosed`, 164x300 like the city cast; `HACK_GUIDE_ART`). The owner turned down a first Canva draft with rainbow hair ("we want a conservative look for our characters"); the redraw
+  (natural dark hair, dark greys, small cyan accents) is the look to use. The rule and a complete one-picture prompt for her are in
+  `tools/art-refresh/quest-npc-prompts.md`.
+- `.claude/settings.json` allows the Canva tools, so cloud sessions stop asking before each Canva call (a session reads it from
+  the committed file, not `settings.local.json`).
+- Tests: `tests/hack-guide.test.cjs` (her room, alone, walkable, the gift once, the explanation, the objective, walking up to her);
+  `world-mechanics` and `layout-polish` now expect no Hack cards from the first win.
+- **Full-size Canva pictures:** the Canva connector only shows a small preview of a generated image. A design of the picture's own
+  shape (2:3, `Pinterest Pin`) exported as PNG gives the full 1024x1536 picture; `tools/canva_fetch.py` downloads the export's pages
+  and keeps the one with the picture (a first try with a page of the wrong shape cut the picture to 1024x1325, which `--expect`
+  now catches). Checked on Patch: the export matches the owner's upload to within Canva's ~1% fill zoom.
+- `tests/review-fixes.test.cjs`: a new journey's objective names Patch first, then the exit.

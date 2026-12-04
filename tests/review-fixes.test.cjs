@@ -2,7 +2,9 @@ const {run}=require('./expansion.test.cjs');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 run(`
 newGame();
-assert(objective().includes('east'),'fresh journey directs player to the actual exit');
+assert(/Find Patch/.test(objective()),'Round 665: a fresh journey is sent to Patch for its first Hack cards');
+state.mechGifts={city:true};
+assert(objective().includes('east'),'then directs player to the actual exit');
 assert.equal(cardArtPath('stormglass',2),'assets/cards/level2/stormglass.jpeg');
 state.room='1,5';startBattle(roomSpawns(state.room)[0].uid);
 const original=active().find(c=>c.id==='strike'),battleCopy={...original};

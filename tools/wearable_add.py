@@ -22,7 +22,11 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HERO = os.path.join(ROOT, 'assets/characters/protagonist-walk9.png')  # the hero as he is with nothing worn
+# the hero as he is with nothing worn, as this legacy process knew him. Round 664: Round 638 gave the game's hero (assets/characters/
+# protagonist-walk9.png) a new left walk (row 1), but this process's base, default layers and fitted looks were all made on the
+# hero before it, so it keeps that sheet (tools/art-refresh/wearable/hero-pre638.png); the game draws looks with
+# tools/hero_look_add.py, not this tool (Round 603).
+HERO = os.path.join(ROOT, 'tools/art-refresh/wearable/hero-pre638.png')
 # Round 559: the base every look is fitted on: the hero without his brown tool belt and pouch (same outline). The brown belt is
 # the belt slot's default look (wearable/default-belt/patch.png), drawn whenever no belt with a look is worn, so base + it is
 # the hero exactly

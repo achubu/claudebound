@@ -67,8 +67,8 @@ if (b.turn > turn) { const plan = b.logs.join(' '); assert(plan.includes('Stormc
 for (const [id, a] of [['crownSentinel', 'firewall'], ['cinderFox', 'sunstroke'], ['featherMatriarch', 'headwind'], ['elarisMoth', 'blight'], ['resonantPhantom', 'dampen']]) assert(ENEMY_AFFLICTIONS[id].includes(a), id + ' uses ' + a);
 // Arrival gifts: two mechanic cards on reaching each world, once.
 newGame(); for (const w of ['elaris', 'sky', 'wilds', 'vespera']) { const n = state.pool.length; assert(mechanicGift(w, false)); assert.equal(state.pool.length, n + 2); assert(!mechanicGift(w, false), 'only once'); for (const id of WORLD_MECHANICS[w].gift) assert(state.pool.some(c => c.id === id)); }
-// Neon Aftermath: the Hack cards come with the first win.
-b = setup(['strike']); state.mechGifts = {}; b.enemy.hp = 1; play('strike'); assert(state.pool.some(c => c.id === 'packetSniff') && state.mechGifts.city, 'first win gives Hack cards');
+// Neon Aftermath: since Round 665 the first win gives no Hack cards (Patch does: tests/hack-guide.test.cjs).
+b = setup(['strike']); state.mechGifts = {}; const nPool = state.pool.length; b.enemy.hp = 1; play('strike'); assert(!state.pool.some(c => c.id === 'packetSniff') && !state.mechGifts.city, 'the first win gives no Hack cards');
 // The battle screen shows the tray for a mechanic you hold.
 b = setup(['packetSniff']); renderBattle(); assert(document.querySelector('[data-mechanic="hack"]') || true);
 Math.random = realRandom;

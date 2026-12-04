@@ -77,7 +77,7 @@ function bossDoorRoomsAll() {
     const out = {}, used = new Set();
     const isBoss = k => { const e = rooms[k].enemy && enemies[rooms[k].enemy[0]]; return !!(e && e.boss); };
     const taken = new Set([...(typeof worldRelayRooms === 'function' ? worldRelayRooms() : []), ...(activeRegion === 'city' && typeof cityBreakerRooms === 'function' ? cityBreakerRooms() : []),
-      ...(typeof questNpcRooms === 'function' ? questNpcRooms() : []), ...(typeof quietItemRooms === 'function' ? quietItemRooms(activeRegion === 'city' ? 2 : 1) : []), ...(typeof nexusKeys === 'function' ? nexusKeys() : [])]);
+      ...(typeof questNpcRooms === 'function' ? questNpcRooms() : []), ...(typeof quietItemRooms === 'function' ? quietItemRooms(activeRegion === 'city' ? 3 : 1) : []), ...(typeof nexusKeys === 'function' ? nexusKeys() : [])]);
     const shop = typeof merchantRoom === 'function' ? merchantRoom() : null, smith = typeof cardsmithRoom === 'function' ? cardsmithRoom() : null;
     const free = k => rooms[k] && !used.has(k) && !taken.has(k) && !isBoss(k) && !isStartRoom(k) && !(typeof isQuietRoom === 'function' && isQuietRoom(k))
       && !rooms[k].relic && !(typeof chestFor === 'function' && chestFor(k)) && !(typeof poiAt === 'function' && poiAt(k)) && !(shop && shop.key === k) && k !== smith

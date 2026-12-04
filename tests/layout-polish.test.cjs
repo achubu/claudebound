@@ -7,21 +7,11 @@ const { run } = require('./expansion.test.cjs');
 run(fs.readFileSync(path.join(__dirname, '../assets/layout-polish.js'), 'utf8'));
 run(`{
 const realRandom = Math.random; Math.random = () => 0.99;
-// 1. First win in Neon Aftermath: the Hack cards go to the collection (Round 233: always), and it says so.
+// 1. (Rounds 233-664: the first win in Neon Aftermath gave the Hack cards and opened their guide. Since Round 665 Patch gives
+// them: tests/hack-guide.test.cjs.) The first win opens no Hack intro.
 newGame(); state.room = Object.keys(rooms).find(k => roomSpawns(k).some(s => !s.boss && !s.elite)); state.cooldowns = {};
 startBattle(roomSpawns(state.room).find(s => !s.boss && !s.elite).uid);
-let b = state.battle; assert.equal(state.deck.length, maxDeckSize(), 'the starting deck is full');
-b.enemy.hp = 0; winBattle();
-assert.equal(b.phase, 'reward');
-assert(b.logs.some(l => l.includes('They are in your collection: open Deck to add them')), 'the log says where the Hack cards went');
-assert(!state.deck.some(u => ['packetSniff', 'ghostProtocol'].includes(state.pool.find(c => c.uid === u).id)), 'not in the deck');
-assert(!(state.tips || {}).hack, 'the Hack guide is not marked as seen yet');
-assert(state.pendingMechIntro && state.pendingMechIntro.region === 'city');
-finishBattle();
-assert(!$('menuOverlay').classList.contains('hidden'), 'closing the rewards opens the Hack intro');
-assert($('menuModal').innerHTML.includes('New mechanic: Hack') && $('menuModal').innerHTML.includes('They are in your collection'), 'and it explains where the cards are');
-assert(state.tips.hack && !state.pendingMechIntro, 'shown once');
-closeMenu();
+let b = state.battle; b.enemy.hp = 0; winBattle(); assert(!state.pendingMechIntro, 'no Hack intro after the first win'); finishBattle(); closeMenu();
 // Round 233: even with room in the deck the gift waits in the collection; the player adds it.
 newGame(); state.deck = state.deck.slice(0, 4); const g = mechanicGift('elaris', false);
 assert.equal(g.placed, 0); assert.equal(state.deck.length, 4); assert(giftPlacement(WORLD_MECHANICS.elaris).includes('in your collection'));

@@ -80,7 +80,7 @@ const QUEST_NPC_REACH = 3, questNpcRoomCache = {};
 function questNpcRooms() {
   if (!questNpcWorld() || typeof quietItemRooms !== 'function' || !state) return [];
   const ck = activeRegion + ':' + state.seed + ':' + Object.keys(rooms).length; if (questNpcRoomCache[ck]) return questNpcRoomCache[ck];
-  const k = activeRegion === 'city' ? 2 : (typeof WORLD_RELAYS !== 'undefined' && WORLD_RELAYS[activeRegion] ? 1 : 0);
+  const k = activeRegion === 'city' ? 3 /* (the Wanted Board, the Afterlight Vault and Patch, Round 665) */ : (typeof WORLD_RELAYS !== 'undefined' && WORLD_RELAYS[activeRegion] ? 1 : 0);
   const quiet = quietItemRooms(Object.keys(rooms).length).slice(k); if (quiet.length < QUEST_ORDER.length) return quiet.slice(0, QUEST_ORDER.length);
   const out = new Array(QUEST_ORDER.length).fill(null), used = new Set(), place = questNpcTargets();
   const exitsOf = key => Object.values(rooms[key].exits || {}).map(raw => ({ to: typeof raw === 'string' ? raw : raw && raw.to, locked: !!(raw && typeof raw === 'object' && raw.requires) })).filter(e => rooms[e.to]);

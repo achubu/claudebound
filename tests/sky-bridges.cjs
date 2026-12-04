@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
   for (const seed of seeds) {
     const r = await page.evaluate(async ([seed, W]) => {
       newGame(); state.seed = +seed; state.region = W; configureRegion(W);
-      const out = [], keys = Object.keys(TILE_WORLD_DATA.sky.layout);
+      const out = [], keys = Object.keys(rooms); /* (Round 664: this world's rooms; it read the Sky Isles' whatever W was) */
       for (const key of keys) { const c = document.createElement('canvas'); if (chronoPainted.clear) chronoPainted.clear(); GEN_BRIDGE_LOG = [];
         for (let t = 0; t < 200; t++) { if (genWith(W, () => paintChronoRoom(c, key))) break; GEN_BRIDGE_LOG = []; await new Promise(r => setTimeout(r, 30)); }
         const boxes = GEN_BRIDGE_LOG; GEN_BRIDGE_LOG = null; out.boxes = (out.boxes || 0) + boxes.length;

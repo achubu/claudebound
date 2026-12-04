@@ -19,11 +19,11 @@ server.listen(0, async () => {
     await page.goto(url); await page.waitForFunction(() => typeof startBattle === 'function');
     const rows = await page.evaluate(async () => {
       newGame(); startBattle = function () {}; const rows = [], imgs = {};
-      const ratio = u => new Promise(res => { if (imgs[u]) return res(imgs[u]); const im = new Image(); im.onload = () => res(imgs[u] = im.naturalWidth / 4 / im.naturalHeight); im.onerror = () => res(0); im.src = u; });
+      const ratio = (u, n) => new Promise(res => { const key = u + '#' + n; if (imgs[key]) return res(imgs[key]); const im = new Image(); im.onload = () => res(imgs[key] = im.naturalWidth / n / im.naturalHeight); im.onerror = () => res(0); im.src = u; }); // (n frames: 12 for a walk-twelve sheet, Round 358)
       for (const w of WORLD_ORDER) { state.region = w; configureRegion(w);
         for (const k of Object.keys(rooms)) { state.room = k; state.pos = { x: 5, y: 5 }; renderWorld();
           for (const el of document.querySelectorAll('#world .enemy-node .wildlife-sprite')) { const r = el.getBoundingClientRect(); if (!r.width) continue;
-            const m = /url\("?([^")]+)/.exec(getComputedStyle(el).backgroundImage); const f = m ? await ratio(m[1]) : 0; if (!f) continue;
+            const m = /url\("?([^")]+)/.exec(getComputedStyle(el).backgroundImage); const f = m ? await ratio(m[1], el.classList.contains('walk-twelve') ? 12 : 4) : 0; if (!f) continue;
             rows.push({ who: w + ' ' + el.closest('.enemy-node').dataset.name + (el.closest('.pair-ghost') ? ' (partner)' : ''), stretch: (r.width / r.height) / f }); } } }
       return rows; });
     const bad = rows.filter(r => Math.abs(r.stretch - 1) > 0.06);

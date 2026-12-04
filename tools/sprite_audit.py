@@ -19,6 +19,7 @@ ALLOW = {
     ('elaris/bloom-tyrant.png', 'fringe'),       # violet blossoms and green leaves at its edges
     ('elaris/blight-antler.png', 'fringe'),      # green moss and crystals along its back
     ('elaris/mirage-ibis.png', 'fringe'),
+    ('city/riot-sentinel-battle.png', 'fringe'),  # Round 664: its glowing magenta blade and see-through hex shield (checked by eye)
     ('city/phase-shade-v2.png', 'fragment'),
     ('city/data-wisp-v2.png', 'fragment'),
     ('chronospire/lag-wraith.png', 'fragment'),

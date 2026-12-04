@@ -15,7 +15,7 @@ function roomObjects(key) {
   const rel = rooms[key].relic; if (rel) add('relic', { x: rel[3], y: rel[4] }, 'relic');
   if (typeof merchantRoom === 'function') { const m = merchantRoom(); if (m && m.key === key) add('merchant', m, 'merchant'); }
   if (typeof cardsmithFor === 'function') { const c = cardsmithFor(); if (c && c.key === key) add('cardsmith', c, 'cardsmith'); }
-  for (const [src, fn] of [['night', typeof cityNightsItems === 'function' && cityNightsItems], ['relay', typeof worldRelayItems === 'function' && worldRelayItems], ['npc', typeof questNpcItems === 'function' && questNpcItems]])
+  for (const [src, fn] of [['night', typeof cityNightsItems === 'function' && cityNightsItems], ['relay', typeof worldRelayItems === 'function' && worldRelayItems], ['npc', typeof questNpcItems === 'function' && questNpcItems], ['guide', typeof hackGuideItems === 'function' && hackGuideItems]])
     if (fn) for (const it of fn(key) || []) add(src, it);
   if (typeof bossDoorRoomsAll === 'function' && typeof bossDoorLocks === 'function' && typeof bossDoorSpot === 'function') {
     const all = bossDoorRoomsAll(); for (const l of bossDoorLocks()) { const i = (all[l.token] || []).indexOf(key); if (i >= 0 && (l.kind === 'quest' || l.kind === 'puzzle')) add('bossDoor', bossDoorSpot(key, l.token + ':' + i), 'relic'); } }

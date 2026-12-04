@@ -6,6 +6,29 @@ in that order: a bounty hunter (defeat 10 enemies), a scout (the first mini-boss
 (elites), a tracker (one species) and a messenger (the second mini-boss). Still pictures (one pose), standing, facing the viewer,
 the hero's height. Each prompt is complete on its own. Elaris's sheet is on magenta (green clothes and leaves); the rest on green.
 
+**Owner, Round 665: "we want a conservative look for our characters."** Natural hair colours and ordinary haircuts (no rainbow,
+dyed or neon hair, no mohawks), practical clothes in muted colours with the world's glow kept to small accents, and no uniforms
+or insignia that read as a political movement. Say so in every character prompt.
+
+## Patch, the Refuge's hacker (Round 665, one picture)
+
+Save as `assets/characters/npcs/city/hacker.webp` (keyed, trimmed, about 300px tall) and set `HACK_GUIDE_ART = true` in
+`assets/hack-guide.js`. In place since Round 665 (the owner's Canva picture, natural dark hair, dark greys, small cyan accents).
+
+```
+One standing character (a non-player character) for a top-down 2D game set in a ruined neon cyberpunk city at night, on a flat solid pure green (#00FF00) background, with no gradient, pattern or texture in the background. The whole picture is a tall rectangle, 2 units wide by 3 units tall; the character is centred, full body, feet on the bottom, filling about four fifths of the height, with clear background on every side. No labels, letters, speech bubbles or text anywhere.
+
+CHARACTER: PATCH, a friendly young woman who is the hacker of a survivors' refuge. Natural dark brown hair in a neat, ordinary short cut (not dyed, no bright colours). Thin glasses with a faint cyan glow. A dark grey padded jacket over a black top, dark practical trousers, sturdy boots; a small cyan light on her collar. She raises one hand in a friendly wave and holds a slim keyboard or data-pad in the other, its keys glowing softly cyan. A conservative, practical look: muted dark greys and blacks, with the glow kept to small cyan accents; no rainbow or neon hair, no uniform, badges or insignia.
+
+POSE: standing still, facing the viewer, relaxed and welcoming. Both feet on the ground.
+
+VIEW: seen from the front and a little from above (tilted about 30 degrees from straight down, like a top-down role-playing game), orthographic, no perspective. A 1-pixel dark outline round her whole shape.
+
+STYLE: detailed painted 2D game art like a top-down role-playing game hero sprite: crisp clean shapes, thin dark line work, flat colours with soft simple shading, realistic proportions (not chibi).
+
+NOT IN THE PICTURE: no ground, no floor, no shadow under the feet, no base or pedestal; no glow spilling onto the background; no other people, animals or objects floating around her.
+```
+
 ## 1. Neon Aftermath
 
 ```
