@@ -11778,3 +11778,10 @@ them in battle, have the NPC explain how hack works".
   Sniff and Ghost Protocol show under her lines as the game's own cards at 60% size (`hackGuideCards`, `zoom: .6`), on every talk.
   Checked by screenshot at desktop and phone widths; `tests/hack-guide.test.cjs` checks the two small cards and the length.
 - Owner kept Patch two rooms from the start (asked: the first room stays empty).
+- **Owner: "lets remove the puzzles from the locked doors, i did not enjoy the way they work".** The Sky Isles' Wind Lock and the
+  Chronospire's Gear Lock (rune rings) are gone: both doors are quests for three pieces now, like Solaris's and Vespera's (three
+  Compass Needles across the isles; three Gear Cogs in the spire's first wing). A door its puzzle already opened stays open.
+  `tests/boss-doors.test.cjs` checks no door has a puzzle; `tests/chrono-gen.test.cjs` reads the new lock name.
+- The harness's own check that a journey holds one Counter card failed twice under load ("2 !== 1", once in combat-balance, once in
+  defeat-report) and never alone. Rewards don't give one (swept); its message now lists the cards held, so the next failure shows
+  where the second comes from. save-stable ran past its 300s only under a four-at-a-time run; alone it passes.

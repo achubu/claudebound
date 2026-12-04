@@ -12,14 +12,17 @@
 // state.bossDoors[token] = { taken, got: [piece indexes], lit: [4 booleans], open }. A boss already beaten keeps its door
 // open. Loads last but god-mode; its rooms are picked after every other object system has placed its own, from what is left.
 // =====================================================================
+// Round 666 (owner: "lets remove the puzzles from the locked doors, i did not enjoy the way they work"): the Sky Isles' Wind Lock and the
+// Chronospire's Gear Lock (rune rings) are gone; both doors are quests for three pieces now, like Solaris's and Vespera's. A door
+// already opened by its puzzle stays open (bossDoorState(token).open). The 'puzzle' kind is still read below but no door uses it.
 const BOSS_DOOR_LOCKS = {
   city: [{ token: 'gate:city', kind: 'switches' }],
   elaris: [{ token: 'gate:elaris', kind: 'quest', piece: { icon: '🔆', name: 'Sun-Seal Shard' }, story: 'A sun-disc of beaten gold seals this door. Someone broke it into three shards and scattered them across the desert.' }],
-  sky: [{ token: 'gate:sky', kind: 'puzzle', lock: { icon: '🧭', name: 'Wind Lock' }, runes: ['N', 'E', 'S', 'W'], story: 'A brass compass rose is set into the door, its four wind-runes dark. Its lock stands nearby.' }],
+  sky: [{ token: 'gate:sky', kind: 'quest', piece: { icon: '🪶', name: 'Compass Needle' }, story: 'A brass compass rose is set into this door, its four wind-runes dark. A gale tore off its three needles and scattered them across the isles; bring them back and the rose will turn.' }],
   wilds: [{ token: 'gate:wilds', kind: 'switches' }],
   vespera: [{ token: 'gate:vespera', kind: 'quest', piece: { icon: '⚓', name: 'Tide Key Fragment' }, story: 'A storm-lock of green bronze holds this door. Its key was snapped in three and lost along the coast.' }],
   chronospire: [
-    { token: 'chrono:loot1', kind: 'puzzle', before: ['chrono:breaker1'], lock: { icon: '⚙', name: 'Gear Lock' }, runes: ['I', 'III', 'VI', 'IX'], story: 'The door\'s gears are jammed. A gear lock nearby turns them: four dials, each catching the next.' },
+    { token: 'chrono:loot1', kind: 'quest', before: ['chrono:breaker1'], piece: { icon: '⚙', name: 'Gear Cog' }, story: 'The door\'s gears are jammed: three cogs sheared off and rolled away through the spire\'s halls. Fit them back and the gears will turn.' },
     { token: 'chrono:loot2', kind: 'quest', before: ['chrono:breaker1', 'chrono:loot1', 'chrono:breaker2'], piece: { icon: '🕐', name: 'Hour Hand' }, story: 'A great clock face is the lock, and its three hands are missing, carried off into the wing.' }
   ]
 };
