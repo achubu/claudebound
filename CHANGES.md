@@ -11785,3 +11785,32 @@ them in battle, have the NPC explain how hack works".
 - The harness's own check that a journey holds one Counter card failed twice under load ("2 !== 1", once in combat-balance, once in
   defeat-report) and never alone. Rewards don't give one (swept); its message now lists the cards held, so the next failure shows
   where the second comes from. save-stable ran past its 300s only under a four-at-a-time run; alone it passes.
+
+## Round 667: every world's own shrine, campfire and caches; relay objects at their proper size
+
+Owner: "look for blurry or mis-sized objects or ones that don't fit the theme or colour scheme". An audit of every map object's
+picture against the size it is drawn at, per world, found:
+
+- **Off theme:** only the city had its own shrine, campfire, supply cache and sealed cache. The other five worlds used the shared,
+  city-looking pictures. Each now has its own set, painted in Canva (one 2x2 sheet per world) and listed in `WORLD_POI_ART`
+  (`assets/cardsmith.js`):
+  - Solaris: sandstone and gold.
+  - Sky Isles: white marble, steel and blue (no pink).
+  - Elaris: mossy standing stone, a vine-wrapped chest. Its first sealed chest came with stray text painted on it and was
+    redrawn.
+  - Vespera: storm-iron, chains, a blue lock.
+  - Chronospire: brass clockwork.
+- **Mis-sized:** the worlds' relay switches and vaults (Sun Mirror, Wind Vane, Spirit Lantern, Lightning Rod; Sun Vault, Gale
+  Strongbox, Heart Hollow, Storm Strongroom) had no entry in `CITY_ITEM_PX`, so they were drawn at the generic 42px. They now
+  have the city breaker's (60) and vault's (92) sizes. Placement reads the same table, so the bigger pictures still keep clear of
+  sprites.
+- **Blurry:** nothing badly. The merchants are drawn at about 0.9 of their picture's pixels on a 2x screen.
+- **Chronospire:** its sizes are mixed rather than small (campfire 56 vs the city's 46, merchant 76 vs 96). They are left as they
+  are until it moves onto the city's generator, which brings the shared size table.
+
+New tool: `tools/cut_object_sheet.py` cuts a grid of objects on green, `KEY=magenta`, or `KEY=auto` (any flat colour, read from
+the border, with that colour taken back out of the edges).
+
+Also:
+- `.claude/settings.json` lists every Canva tool by name as well as `mcp__Canva`, since the owner was still being asked.
+- New test: `tests/world-objects.test.cjs`.
