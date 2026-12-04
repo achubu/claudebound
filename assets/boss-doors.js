@@ -274,6 +274,8 @@ const GATE_OPEN = {"city":0.719,"elaris":0.72,"sky":0.719,"wilds":0.712,"vespera
 // from its top, down to the lowest first solid row over its road (between its outer pillars; see-through slits and glass aside). A north
 // gate is raised at least this far past the room's edge, so above it only the gate's own picture meets the edge (tools/cut_gate_sheet.py).
 const GATE_TOP = {"city":0.112,"elaris":0.315,"sky":0.189,"wilds":0.347,"vespera":0.327,"chronospire":0.373};
+const GATE_GAP = 6; // px clear between a front gate's picture and any other sprite
+const GATE_MIN_SCALE = 0.7; // a front gate shrinks no further than this to keep its gap (then it moves out past the edge instead)
 const GATE_SIDE = {"city":[215,387],"elaris":[219,394],"sky":[212,382],"wilds":[215,387],"vespera":[217,391],"chronospire":[208,374]}; // [pillar height, span between the pillars' feet]
 function doorGateToken(raw) { return raw && typeof raw === 'object' && typeof raw.requires === 'string' && /^(gate|chrono):/.test(raw.requires) ? raw.requires : null; }
 // The road at a doorway: its middle and width along the room's edge. In the generated worlds it is the run of street cells
@@ -306,19 +308,25 @@ function doorGateBox(key, dir, sealed = true, world = activeRegion) {
     const w = Math.round(pw * k), h = Math.round(ph * k);
     return { pic: name, x: dir === 'w' ? 2 : 798 - w, y: Math.round(road.mid + road.width / 2 - h), w, h };
   }
-  const name = sealed ? 'front-sealed' : 'front-open', s = road.width / GATE_OPEN[world] / pics['front-sealed'][0], [pw, ph] = pics[name];
-  const w = Math.round(pw * s), h = Math.round(ph * s), x = Math.round(road.mid - w / 2);
-  // a south gate stands on the room's edge; a north gate's top is the room's edge (Round 662, owner: "we want the top of the door
-  // to be right at the edge, its okay if it's cut off"); in the Chronospire, at the mouth of its door stub
-  let y = dir === 's' ? 500 - h : road.stub ? 112 - h : 0;
-  if (dir === 'n') y = Math.min(y, -Math.ceil((GATE_TOP[world] || 0) * h)); // no road showing above it (rule above)
-  // Round 662 (owner: "door must not overlap with other graphics"): where the gate's picture would lie over a building, yard piece,
-  // car, landmark or any other sprite of the room (citySpriteBoxes; kerbs and rims aside, the pillars stand on them), it is moved
-  // out past the room's edge, a pixel at a time, until it is clear; the edge cuts it off. Never scaled or moved sideways (it
-  // stays on its road).
-  const boxes = doorGateSprites(key, world), hit = yy => boxes.some(b => x + 2 < b.x1 && x + w - 2 > b.x0 && yy + 2 < b.y1 && yy + h - 2 > b.y0);
-  for (let t = 0; t < h * 0.75 && hit(y); t++) y += dir === 's' ? 1 : -1;
-  return { pic: name, x, y, w, h };
+  const name = sealed ? 'front-sealed' : 'front-open', s0 = road.width / GATE_OPEN[world] / pics['front-sealed'][0], [pw, ph] = pics[name];
+  const boxes = doorGateSprites(key, world), G = GATE_GAP;
+  // the gate at scale f of its full size: a south gate stands on the room's edge; a north gate's top is the room's edge (Round 662,
+  // owner: "we want the top of the door to be right at the edge, its okay if it's cut off"), raised by GATE_TOP so no road shows above
+  // it (owner: "that can be a rule"); in the Chronospire, no lower than the mouth of its door stub
+  const at = f => { const w = Math.round(pw * s0 * f), h = Math.round(ph * s0 * f), x = Math.round(road.mid - w / 2);
+    let y = dir === 's' ? 500 - h : road.stub ? 112 - h : 0;
+    if (dir === 'n') y = Math.min(y, -Math.ceil((GATE_TOP[world] || 0) * h));
+    return { pic: name, x, y, w, h }; };
+  // Round 662 (owner: "door must not overlap with other graphics", "it needs to have spacing between it and the surrounding graphics"):
+  // the gate's picture keeps GATE_GAP px from every sprite of the room (buildings, yard pieces, cars, landmarks...: citySpriteBoxes;
+  // kerbs and rims aside, the pillars stand on them). It keeps its place and shrinks by one factor (never below GATE_MIN_SCALE) until
+  // it is clear; only if even that overlaps does the full-size gate move out past the room's edge, a pixel at a time (the edge cuts it
+  // off). Never distorted or moved sideways (it stays on its road).
+  const hit = g => boxes.some(b => g.x - G < b.x1 && g.x + g.w + G > b.x0 && g.y - G < b.y1 && g.y + g.h + G > b.y0);
+  for (let f = 1; f >= GATE_MIN_SCALE - 1e-9; f -= 0.02) { const g = at(f); if (!hit(g)) return g; }
+  const g = at(1);
+  for (let t = 0; t < g.h * 0.75 && hit(g); t++) g.y += dir === 's' ? 1 : -1;
+  return g;
 }
 const doorGateSpriteCache = {};
 function doorGateSprites(key, world) {
