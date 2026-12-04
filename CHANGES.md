@@ -11698,3 +11698,33 @@ is closed with a note.
 - The Gear screen's hint no longer says the two pieces open the boss door (Round 645 gave the doors their own locks).
 - Fixed `tests/rebalance.test.cjs` for Round 661's Cistern Warden battle sheet. Tests updated for the one-card reward. New tests:
   `tests/gen-world-contract.test.cjs`, `tests/radiant-gear.test.cjs` and a quest-giver distance check in `tests/quest-npcs.test.cjs`.
+
+## Round 664: worlds built from their own data; the failing art tests fixed
+
+- **A world's theme plans its own rooms** (the second half of the Round 663 review: "creating a new world should be simple ... i
+  don't want to run into any edge issues or collision issues"). The Sky Isles, Elaris and Vespera each carried their own copy of the
+  room hooks (`exits`, `extraLinks`, `bossRooms`, `landing`, `keys`, `startKey`, `span`, `mains`, `alley`, `hole`), each naming its
+  world inside. A new world made by copying one and missing a hook would have quietly planned the other world's rooms.
+  - They are now one factory, `genTileRooms(id)` (`assets/chrono-gen.js`), which reads only `TILE_WORLD_DATA[id]`; the start
+    room comes from `roles.start` (it matched in all three).
+  - Each world gets fresh caches. `genTileExtraLinks`'s cache is kept per layout, because `tile-worlds.js` swaps tables in place.
+  - Every world's layout is unchanged: the same streets, lots and exits on seeds 77 and 9.
+- **No hand-written world lists in the generator** (`assets/city-gen.js`). `GEN_REGIONS` says where each world's rooms come from
+  (`rooms: 'city' | 'solaris' | 'tile'`), and the code asks it (`genOpenRegion`, `genTileRegion`, `genLiveKey`) instead of naming worlds
+  in five places. Switching a new world on is one line there.
+- **Contract rule 8**: `tests/gen-world-contract.test.cjs` checks that every live world's theme plans its own world (its keys, start,
+  boss rooms and extra links from its own data) and shares no cache with another. Giving Vespera the forest's hooks fails it.
+- **`tools/new-world-checklist.md`**: the steps and checks for adding a world.
+- `tests/sky-bridges.cjs` read the Sky Isles' room list whatever world it was given (`WORLD=vespera` checked Vespera's piers in the
+  Sky Isles' rooms); it reads the world's own rooms now.
+- **The three art tests that had been failing on `main`:**
+  - `tests/sprite-aspect.test.cjs` measured every sheet as 4 frames. The Ember Jackal's walk has 12 (`walk-twelve`, Round 358), so
+    it looked stretched to the test while the game drew it right. The test now reads the frame count.
+  - `tests/sprite-audit.test.cjs` flagged the Riot Sentinel's battle sheet (Round 661) for magenta at its edges. That magenta is its
+    glowing blade and see-through hex shield, checked by eye, so the sheet is on the audit's allow list.
+  - `tests/wearable-tool.test.cjs` failed because Round 638 gave the hero a new left walk while the legacy Gear Studio tool's base
+    sheet, default layers and fitted looks were all made on the hero before it. The tool now keeps that earlier hero
+    (`tools/art-refresh/wearable/hero-pre638.png`). The game is not affected: it draws looks with `tools/hero_look_add.py` on
+    today's hero and never reads the old base sheet.
+- `tests/combat-balance.test.cjs`'s one failure in Round 663 did not come back in 12 runs; it happened while the reward code was
+  being edited during a run.

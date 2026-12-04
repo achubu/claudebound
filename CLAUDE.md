@@ -7,7 +7,7 @@ gallery; `arena.html` is a standalone prototype and is left untouched.
 **`CODEX-NOTES.md`** records Codex's generation review and recommendations for Claude; check its pinned baseline before acting.
 
 **`NOTES.md`** holds the owner's ideas for later (not to build until asked); remind the owner of them when
-relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 663) is
+relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 664) is
 logged there with its reasoning. Add a new `## Round N:` entry for each
 change set.
 
@@ -124,7 +124,7 @@ change set.
   Round 447: landmarks (`use: 'landmark'`, about 1 room in 4, `cityLandmarkBox`), street clutter on the main roads' sidewalks
   (`cityStreetFurniture`, `CITY_CLUTTER_H`), a lot's quarter from smooth noise at its own place (neighbourhoods), `l.south`
   looks past the sidewalk; soft edge bands on roads (gutters), parks, yards and building shadows.
-  **Round 663: `tests/gen-world-contract.test.cjs` holds every live generated world (read from `GEN_REGIONS`) to one contract (objects, doors, borders, trees, clutter, bridges, cars and furniture) on several seeds (`SEEDS=`): run it for any generator change and for any new world.** Round 448: **a new journey's seed is random, so check city changes on several seeds**: `SEED=<n> node
+  **Round 664: adding a world is `tools/new-world-checklist.md`: a tile world's room hooks come only from `genTileRooms(id)` (never copied by hand), and `GEN_REGIONS` (`rooms: 'city' | 'solaris' | 'tile'`) is the one list of generated worlds; nothing else names them.** **Round 663: `tests/gen-world-contract.test.cjs` holds every live generated world (read from `GEN_REGIONS`) to one contract (objects, doors, borders, trees, clutter, bridges, cars and furniture) on several seeds (`SEEDS=`): run it for any generator change and for any new world.** Round 448: **a new journey's seed is random, so check city changes on several seeds**: `SEED=<n> node
   tests/playtest-walk.cjs city` (seeds 1, 2, 9 and 77 found bugs before) and `tests/city-layout.test.cjs` (six seeds). Walkable
   ground must be joined to the streets through the part of the room that can be walked (not the edge strips); object squares
   keep clear of room edges and of where doors set you down.

@@ -505,7 +505,33 @@ GEN_THEMES.solaris = Object.assign({}, GEN_THEMES.city, { id: 'solaris', furnitu
 // Round 552: the straight links that stand in for a tile world's diagonal walkways (the generated worlds have none): where
 // dropping one would cut rooms off from the start, a straight link round the corner takes its place, both ways (Round 548's
 // Sky Isles code, shared with Elaris)
-function genTileExtraLinks(id) { const T = GEN_THEMES[id]; if (T.linksCache) return T.linksCache; const L = TILE_WORLD_DATA[id].layout, links = [], OPP = { n: 's', s: 'n', e: 'w', w: 'e' };
+// Round 664 (owner: "creating a new world should be simple ... i don't want to run into any edge issues or collision issues"):
+// a tile world's room hooks, all from its own data (TILE_WORLD_DATA[id]: layout, roles), never from another world's. Before, each
+// world carried its own copy of these, each naming its world inside, so a new world made by copying a theme and missing one would
+// silently plan another world's rooms. A tile world's theme is Object.assign({}, <a theme to borrow its look from>, genTileRooms(id),
+// { id, art, rivers, ... }); tests/gen-world-contract.test.cjs checks that every live theme answers for its own world.
+function genTileRooms(id) {
+  const data = () => typeof TILE_WORLD_DATA !== 'undefined' && TILE_WORLD_DATA[id], T = () => GEN_THEMES[id];
+  return {
+    exits: key => { const r = data() && data().layout[key]; if (!r) return null;
+      const out = Object.fromEntries(Object.entries(r.exits).filter(([d]) => d.length === 1)); for (const [a, d, b] of T().extraLinks()) if (a === key && !out[d]) out[d] = b; return out; },
+    // no diagonal walkways on the generator; where dropping one would cut rooms off from the start, a straight link round the
+    // corner takes its place, both ways
+    extraLinks: () => genTileExtraLinks(id), linksCache: null,
+    world: key => key.split(',').map(Number),
+    bossRooms: () => { const R = data() ? data().roles : {}; return [R.boss, R.mini1, R.mini2].filter(Boolean); },
+    landing: () => [T().startKey, ...T().bossRooms()],
+    keys: () => Object.keys(data().layout), startKey: data() && data().roles.start,
+    span: (wx, wy, seed) => data() && data().layout[wx + ',' + wy] ? genPlan(id, wx + ',' + wy, seed) : null,
+    // the main roads' rows and columns, from the seed (the hash names the world, so worlds differ)
+    mains: seed => { const t = T(), ck = String(seed); if (t.mainsCache && t.mainsCache.ck === ck) return t.mainsCache; const h = x => chronoHash(ck + ':' + id + '-mains:' + x);
+      return t.mainsCache = { ck, rows: [1 + h('r1') % 2, 3 + h('r2') % 2], cols: [h('c1') % 3, 3 + h('c2') % 3, 6 + h('c3') % 3] }; }, mainsCache: null,
+    alley: (key, d) => { const t = T(), [wx, wy] = t.world(key), m = t.mains(t.seedNow != null ? t.seedNow : chronoSeed()); return d === 'e' || d === 'w' ? !m.rows.includes(wy) : !m.cols.includes(wx); },
+    // the world's water or open sky: its own rivers(seed), which each theme draws its own way
+    hole: (seed, gx, gy) => T().rivers(seed).has(gx + ',' + gy), riverCache: null
+  };
+}
+function genTileExtraLinks(id) { const T = GEN_THEMES[id], L0 = TILE_WORLD_DATA[id].layout; if (T.linksCache && T.linksCache.layout === L0) return T.linksCache.links; /* (Round 664: kept per layout: tile-worlds swaps tables in place) */ const L = TILE_WORLD_DATA[id].layout, links = [], OPP = { n: 's', s: 'n', e: 'w', w: 'e' };
   const has = (a, d) => (L[a].exits[d] && d.length === 1) || links.some(([x, y]) => x === a && y === d);
   const reach = () => { const seen = new Set([T.startKey]), q = [T.startKey]; while (q.length) { const k = q.pop(); const ex = Object.entries(L[k].exits).filter(([d]) => d.length === 1).map(([, t]) => t).concat(links.filter(l => l[0] === k).map(l => l[2])); for (const t of ex) if (L[t] && !seen.has(t)) { seen.add(t); q.push(t); } } return seen; };
   for (const a of Object.keys(L)) for (const [d, b] of Object.entries(L[a].exits)) { if (d.length === 1 || !L[b] || reach().has(a) === reach().has(b)) continue;
@@ -513,29 +539,14 @@ function genTileExtraLinks(id) { const T = GEN_THEMES[id]; if (T.linksCache) ret
     for (const c of [bx + ',' + ay, ax + ',' + by]) { if (!L[c]) continue;
       const dir = (p, q) => { const [px, py] = p.split(',').map(Number), [qx, qy] = q.split(',').map(Number); return qx > px ? 'e' : qx < px ? 'w' : qy > py ? 's' : 'n'; };
       for (const [p, q] of [[a, c], [c, b]]) { const d1 = dir(p, q); if (!has(p, d1)) { links.push([p, d1, q]); links.push([q, OPP[d1], p]); } } break; } }
-  return T.linksCache = links; }
+  T.linksCache = { layout: L0, links }; return links; }
 // =====================================================================
 // Round 548 (owner: "lets do whatever will yield us consistent results across worlds when using our procedural algorithm"):
 // the Sky Isles on the generator, Solaris's theme with the Sky Isles' own rooms (TILE_WORLD_DATA.sky.layout) and art
 // (assets/environment/sky-gen/, Rounds 545-547). Open sky takes the place of Solaris's rivers (the same machinery: nothing is
 // built beside it, a walkway crossing it is a glass bridge); no grass parks (roof gardens are pictures); glass walkways.
 // =====================================================================
-GEN_THEMES.sky = Object.assign({}, GEN_THEMES.solaris, { id: 'sky', furnitureAspect: { lamp: 0.22, 'traffic-light': 0.3, 'sign-traffic': 0.41 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/sky-gen/', version: () => '583', shoreGap: 1, buildD: 6, plainSea: true, isleShare: 0.06, isletChance: 0.75, buildFit: { min: 0.6 }, yardsBuild: true /* Round 581 */, samePics: [['surfaces/ground/deck', 'surfaces/sidewalk/deck']] /* Round 583: one deck picture in two files */, skyEdge: true /* Round 583: islands end at their rail, no beach */, noDocks: true /* (every lot on an island is near the sky: no cargo docks) */, isleEdge: ['waterfront-edge', 'deck-rim'] /* Round 584 (owner: the glass rail looked ridiculous): the flat steel lip made for deck meeting open sky */, isleEdgeT: 16 /* Round 553: floating islands (rivers) */,
-  exits: key => { const r = typeof TILE_WORLD_DATA !== 'undefined' && TILE_WORLD_DATA.sky && TILE_WORLD_DATA.sky.layout[key]; if (!r) return null;
-    const out = Object.fromEntries(Object.entries(r.exits).filter(([d]) => d.length === 1)); for (const [a, d, b] of GEN_THEMES.sky.extraLinks()) if (a === key && !out[d]) out[d] = b; return out; },
-  // the generated Sky Isles have no diagonal walkways; where dropping one would cut rooms off from the start (1,5 to 2,4 joins
-  // the second mini-boss's corner), a straight link round the corner takes its place, both ways
-  extraLinks: () => genTileExtraLinks('sky'), linksCache: null,
-  world: key => key.split(',').map(Number),
-  bossRooms: () => { const R = typeof TILE_WORLD_DATA !== 'undefined' && TILE_WORLD_DATA.sky ? TILE_WORLD_DATA.sky.roles : {}; return [R.boss, R.mini1, R.mini2].filter(Boolean); },
-  landing: () => [GEN_THEMES.sky.startKey, ...GEN_THEMES.sky.bossRooms()],
-  keys: () => Object.keys(TILE_WORLD_DATA.sky.layout), startKey: '8,1',
-  span: (wx, wy, seed) => typeof TILE_WORLD_DATA !== 'undefined' && TILE_WORLD_DATA.sky && TILE_WORLD_DATA.sky.layout[wx + ',' + wy] ? genPlan('sky', wx + ',' + wy, seed) : null,
-  mains: seed => { const T = GEN_THEMES.sky, ck = String(seed); if (T.mainsCache && T.mainsCache.ck === ck) return T.mainsCache; const h = t => chronoHash(ck + ':sky-mains:' + t);
-    return T.mainsCache = { ck, rows: [1 + h('r1') % 2, 3 + h('r2') % 2], cols: [h('c1') % 3, 3 + h('c2') % 3, 6 + h('c3') % 3] }; }, mainsCache: null,
-  alley: (key, d) => { const T = GEN_THEMES.sky, [wx, wy] = T.world(key), m = T.mains(T.seedNow != null ? T.seedNow : chronoSeed()); return d === 'e' || d === 'w' ? !m.rows.includes(wy) : !m.cols.includes(wx); },
-  // open sky between the islands: Solaris's two rivers (a long one north to south, a short one meeting it), from the seed
-  hole: (seed, gx, gy) => GEN_THEMES.sky.rivers(seed).has(gx + ',' + gy), riverCache: null,
+GEN_THEMES.sky = Object.assign({}, GEN_THEMES.solaris, genTileRooms('sky'), { id: 'sky', furnitureAspect: { lamp: 0.22, 'traffic-light': 0.3, 'sign-traffic': 0.41 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/sky-gen/', version: () => '583', shoreGap: 1, buildD: 6, plainSea: true, isleShare: 0.06, isletChance: 0.75, buildFit: { min: 0.6 }, yardsBuild: true /* Round 581 */, samePics: [['surfaces/ground/deck', 'surfaces/sidewalk/deck']] /* Round 583: one deck picture in two files */, skyEdge: true /* Round 583: islands end at their rail, no beach */, noDocks: true /* (every lot on an island is near the sky: no cargo docks) */, isleEdge: ['waterfront-edge', 'deck-rim'] /* Round 584 (owner: the glass rail looked ridiculous): the flat steel lip made for deck meeting open sky */, isleEdgeT: 16 /* Round 553: floating islands (rivers) */,
   // Round 553 (owner: "sky isles needs to be more sky than land ... buildings need to be floating in the clouds with land
   // bridges and some open areas and space for interactable objects"): open sky everywhere but floating islands. The roads are
   // planned first (they never read the terrain). The ground they enclose, room by room, is cut into blocks; about one block in
@@ -646,20 +657,9 @@ GEN_THEMES.sky = Object.assign({}, GEN_THEMES.solaris, { id: 'sky', furnitureAsp
 // owner's forest art (assets/environment/wilds-gen/, Rounds 549-550). Three lakes from the journey's seed take the place of the
 // rivers (the same machinery: nothing is built on their muddy banks, a road crossing one is the boardwalk bridge).
 // =====================================================================
-GEN_THEMES.wilds = Object.assign({}, GEN_THEMES.sky, { id: 'wilds', furnitureAspect: { lamp: 0.44, 'traffic-light': 0.75, 'sign-traffic': 0.78 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/wilds-gen/', version: () => '552', shoreGap: 3, plainSea: false, noDocks: false, buildFit: null, yardsBuild: false, samePics: null, skyEdge: false, isleEdge: null /* (not the Sky Isles' settings) */,
-  exits: key => { const r = typeof TILE_WORLD_DATA !== 'undefined' && TILE_WORLD_DATA.wilds && TILE_WORLD_DATA.wilds.layout[key]; if (!r) return null;
-    const out = Object.fromEntries(Object.entries(r.exits).filter(([d]) => d.length === 1)); for (const [a, d, b] of GEN_THEMES.wilds.extraLinks()) if (a === key && !out[d]) out[d] = b; return out; },
-  extraLinks: () => genTileExtraLinks('wilds'), linksCache: null,
-  bossRooms: () => { const R = typeof TILE_WORLD_DATA !== 'undefined' && TILE_WORLD_DATA.wilds ? TILE_WORLD_DATA.wilds.roles : {}; return [R.boss, R.mini1, R.mini2].filter(Boolean); },
-  landing: () => [GEN_THEMES.wilds.startKey, ...GEN_THEMES.wilds.bossRooms()],
-  keys: () => Object.keys(TILE_WORLD_DATA.wilds.layout), startKey: '8,4',
-  span: (wx, wy, seed) => typeof TILE_WORLD_DATA !== 'undefined' && TILE_WORLD_DATA.wilds && TILE_WORLD_DATA.wilds.layout[wx + ',' + wy] ? genPlan('wilds', wx + ',' + wy, seed) : null,
-  mains: seed => { const T = GEN_THEMES.wilds, ck = String(seed); if (T.mainsCache && T.mainsCache.ck === ck) return T.mainsCache; const h = t => chronoHash(ck + ':wilds-mains:' + t);
-    return T.mainsCache = { ck, rows: [1 + h('r1') % 2, 3 + h('r2') % 2], cols: [h('c1') % 3, 3 + h('c2') % 3, 6 + h('c3') % 3] }; }, mainsCache: null,
-  alley: (key, d) => { const T = GEN_THEMES.wilds, [wx, wy] = T.world(key), m = T.mains(T.seedNow != null ? T.seedNow : chronoSeed()); return d === 'e' || d === 'w' ? !m.rows.includes(wy) : !m.cols.includes(wx); },
+GEN_THEMES.wilds = Object.assign({}, GEN_THEMES.sky, genTileRooms('wilds'), { id: 'wilds', furnitureAspect: { lamp: 0.44, 'traffic-light': 0.75, 'sign-traffic': 0.78 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/wilds-gen/', version: () => '552', shoreGap: 3, plainSea: false, noDocks: false, buildFit: null, yardsBuild: false, samePics: null, skyEdge: false, isleEdge: null /* (not the Sky Isles' settings) */,
   // three lakes (50px world cells), one in each third of the forest from west to east, each a rounded shape with a wavy
   // shore, kept small enough that a road crossing one is a bridge (cityBridgeSpans takes crossings of up to 20 cells of 25px)
-  hole: (seed, gx, gy) => GEN_THEMES.wilds.rivers(seed).has(gx + ',' + gy), riverCache: null,
   rivers: seed => { const T = GEN_THEMES.wilds, ck = String(seed); if (T.riverCache && T.riverCache.ck === ck) return T.riverCache.set;
     const keys = T.keys(), set = new Set(), rnd = chronoRng(ck + ':lakes'); // (seeded: chronoHash of keys that differ only in their last letter comes out almost the same)
     let mx = 0, my = 0; for (const k of keys) { const [x, y] = k.split(',').map(Number); mx = Math.max(mx, x); my = Math.max(my, y); }
@@ -719,20 +719,9 @@ GEN_THEMES.wilds = Object.assign({}, GEN_THEMES.sky, { id: 'wilds', furnitureAsp
   // the east-west pieces; north to south, the deck between the side railings' outer edges (the north piece's far railing and the
   // south piece's near one were taken out in Round 552, so the bridge is open where it meets the road)
   bridgeDeck: [244, 468], bridgeV: { north: { deckL: 30, w: 602, start: 197, cut: 804 }, mid: { deckL: 6, w: 602, top: 0, bottom: 583 }, south: { deckL: 26, w: 603, top: 0, end: 755 } } });
-GEN_THEMES.vespera = Object.assign({}, GEN_THEMES.sky, { id: 'vespera', furnitureAspect: { lamp: 0.36, 'traffic-light': 0.41, 'sign-traffic': 0.58 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/vespera-gen/', version: () => '610', shoreGap: 3, plainSea: false, noDocks: false, buildFit: null, yardsBuild: false, samePics: null, skyEdge: false, isleEdge: null /* (not the Sky Isles' settings) */,
-  exits: key => { const r = typeof TILE_WORLD_DATA !== 'undefined' && TILE_WORLD_DATA.vespera && TILE_WORLD_DATA.vespera.layout[key]; if (!r) return null;
-    const out = Object.fromEntries(Object.entries(r.exits).filter(([d]) => d.length === 1)); for (const [a, d, b] of GEN_THEMES.vespera.extraLinks()) if (a === key && !out[d]) out[d] = b; return out; },
-  extraLinks: () => genTileExtraLinks('vespera'), linksCache: null,
-  bossRooms: () => { const R = typeof TILE_WORLD_DATA !== 'undefined' && TILE_WORLD_DATA.vespera ? TILE_WORLD_DATA.vespera.roles : {}; return [R.boss, R.mini1, R.mini2].filter(Boolean); },
-  landing: () => [GEN_THEMES.vespera.startKey, ...GEN_THEMES.vespera.bossRooms()],
-  keys: () => Object.keys(TILE_WORLD_DATA.vespera.layout), startKey: '0,1',
-  span: (wx, wy, seed) => typeof TILE_WORLD_DATA !== 'undefined' && TILE_WORLD_DATA.vespera && TILE_WORLD_DATA.vespera.layout[wx + ',' + wy] ? genPlan('vespera', wx + ',' + wy, seed) : null,
-  mains: seed => { const T = GEN_THEMES.vespera, ck = String(seed); if (T.mainsCache && T.mainsCache.ck === ck) return T.mainsCache; const h = t => chronoHash(ck + ':vespera-mains:' + t);
-    return T.mainsCache = { ck, rows: [1 + h('r1') % 2, 3 + h('r2') % 2], cols: [h('c1') % 3, 3 + h('c2') % 3, 6 + h('c3') % 3] }; }, mainsCache: null,
-  alley: (key, d) => { const T = GEN_THEMES.vespera, [wx, wy] = T.world(key), m = T.mains(T.seedNow != null ? T.seedNow : chronoSeed()); return d === 'e' || d === 'w' ? !m.rows.includes(wy) : !m.cols.includes(wx); },
+GEN_THEMES.vespera = Object.assign({}, GEN_THEMES.sky, genTileRooms('vespera'), { id: 'vespera', furnitureAspect: { lamp: 0.36, 'traffic-light': 0.41, 'sign-traffic': 0.58 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/vespera-gen/', version: () => '610', shoreGap: 3, plainSea: false, noDocks: false, buildFit: null, yardsBuild: false, samePics: null, skyEdge: false, isleEdge: null /* (not the Sky Isles' settings) */,
   // three lakes (50px world cells), one in each third of the forest from west to east, each a rounded shape with a wavy
   // shore, kept small enough that a road crossing one is a bridge (cityBridgeSpans takes crossings of up to 20 cells of 25px)
-  hole: (seed, gx, gy) => GEN_THEMES.vespera.rivers(seed).has(gx + ',' + gy), riverCache: null,
   rivers: seed => { const T = GEN_THEMES.vespera, ck = String(seed); if (T.riverCache && T.riverCache.ck === ck) return T.riverCache.set;
     const keys = T.keys(), set = new Set(), rnd = chronoRng(ck + ':inlets'); // (seeded: chronoHash of keys that differ only in their last letter comes out almost the same)
     let mx = 0, my = 0; for (const k of keys) { const [x, y] = k.split(',').map(Number); mx = Math.max(mx, x); my = Math.max(my, y); }

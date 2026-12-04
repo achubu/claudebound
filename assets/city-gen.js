@@ -18,13 +18,21 @@ let GEN_SOLARIS_LIVE = true;
 let GEN_SKY_LIVE = true; // Round 548: the Sky Isles on the generator (theme GEN_THEMES.sky)
 let GEN_WILDS_LIVE = true; // Round 552: Elaris, the forest, on the generator (theme GEN_THEMES.wilds)
 let GEN_VESPERA_LIVE = true; // Round 610: Vespera, the storm coast, on the generator (theme GEN_THEMES.vespera)
-const GEN_REGIONS = { city: { id: 'city', theme: 'city', dy: 4 }, elaris: { id: 'elaris', theme: 'solaris', dy: 0, live: () => GEN_SOLARIS_LIVE }, sky: { id: 'sky', theme: 'sky', dy: 0, live: () => GEN_SKY_LIVE }, wilds: { id: 'wilds', theme: 'wilds', dy: 0, live: () => GEN_WILDS_LIVE }, vespera: { id: 'vespera', theme: 'vespera', dy: 0, live: () => GEN_VESPERA_LIVE } };
+// Round 664: every generated world is one entry here, and everything else asks this table rather than naming worlds. rooms says
+// where its room map comes from: 'city' (the inline rooms literal), 'solaris' (assets/solaris-data.js) or 'tile' (TILE_WORLD_DATA,
+// assets/<id>-data.js, painted by paintTileWorld). A new world is one line here, plus its GEN_THEMES entry (genTileRooms) and art.
+const GEN_REGIONS = { city: { id: 'city', theme: 'city', dy: 4, rooms: 'city' }, elaris: { id: 'elaris', theme: 'solaris', dy: 0, rooms: 'solaris', live: () => GEN_SOLARIS_LIVE }, sky: { id: 'sky', theme: 'sky', dy: 0, rooms: 'tile', live: () => GEN_SKY_LIVE }, wilds: { id: 'wilds', theme: 'wilds', dy: 0, rooms: 'tile', live: () => GEN_WILDS_LIVE }, vespera: { id: 'vespera', theme: 'vespera', dy: 0, rooms: 'tile', live: () => GEN_VESPERA_LIVE } };
+// which live generated worlds are on: the memo below is kept while this stays the same
+function genLiveKey() { return Object.values(GEN_REGIONS).map(r => !r.live || r.live() ? 1 : 0).join(''); }
+// a live generated world whose rooms are not the city's (no diagonal roads, objects placed as in the city): Solaris and the tile worlds
+function genOpenRegion(region) { const r = GEN_REGIONS[region]; return !!r && r.rooms !== 'city' && genLive(region); }
+function genTileRegion(region) { const r = GEN_REGIONS[region]; return !!r && r.rooms === 'tile' && genLive(region); }
 // Round 488: these run for every walk test (millions while a journey is placed), so the current region's answer is kept
 // until the region or the Solaris switch changes.
 let genRegionMemo = { reg: undefined, live: undefined, r: null };
 function genRegion(region) {
-  if (region === undefined) { const reg = typeof activeRegion !== 'undefined' ? activeRegion : 'city', m = genRegionMemo; if (m.reg === reg && m.live === GEN_SOLARIS_LIVE + ':' + GEN_SKY_LIVE + ':' + GEN_WILDS_LIVE + ':' + GEN_VESPERA_LIVE) return m.r;
-    const r = GEN_REGIONS[reg], out = r && (!r.live || r.live()) ? r : null; genRegionMemo = { reg, live: GEN_SOLARIS_LIVE + ':' + GEN_SKY_LIVE + ':' + GEN_WILDS_LIVE + ':' + GEN_VESPERA_LIVE, r: out }; return out; }
+  if (region === undefined) { const reg = typeof activeRegion !== 'undefined' ? activeRegion : 'city', m = genRegionMemo; const live = genLiveKey(); if (m.reg === reg && m.live === live) return m.r;
+    const r = GEN_REGIONS[reg], out = r && (!r.live || r.live()) ? r : null; genRegionMemo = { reg, live, r: out }; return out; }
   const r = GEN_REGIONS[region]; return r && (!r.live || r.live()) ? r : null; }
 function genLive(region) { return !!genRegion(region); }
 function genTheme() { const r = genRegion(); return r ? r.theme : 'city'; }
@@ -277,8 +285,8 @@ function cityRoomWalk(key, x, y) {
   configureRegion = function (region) { if (genLive(region)) { const was = activeRegion; activeRegion = region; try { cityGenEnsure(); } finally { activeRegion = was; } }
     const out = configureBefore.apply(this, arguments);
     // Round 486: the generated Solaris has no diagonal roads (its rooms stay joined through their straight doors)
-    if ((region === 'elaris' || region === 'sky' || region === 'wilds' || region === 'vespera') && genLive(region)) for (const k of Object.keys(rooms)) for (const d of Object.keys(rooms[k].exits || {})) if (d.length > 1) delete rooms[k].exits[d]; // (Round 548: the Sky Isles too)
-    if ((region === 'sky' || region === 'wilds' || region === 'vespera') && genLive(region) && GEN_THEMES[region].extraLinks) for (const [a, d, b] of GEN_THEMES[region].extraLinks()) if (rooms[a] && rooms[b] && !rooms[a].exits[d]) rooms[a].exits[d] = b; // (the straight links that replace a diagonal walkway)
+    if (genOpenRegion(region)) for (const k of Object.keys(rooms)) for (const d of Object.keys(rooms[k].exits || {})) if (d.length > 1) delete rooms[k].exits[d]; // (Round 548: the Sky Isles too)
+    if (genTileRegion(region) && GEN_THEMES[GEN_REGIONS[region].theme].extraLinks) for (const [a, d, b] of GEN_THEMES[GEN_REGIONS[region].theme].extraLinks()) if (rooms[a] && rooms[b] && !rooms[a].exits[d]) rooms[a].exits[d] = b; // (the straight links that replace a diagonal walkway)
     return out; };
   // A position off the generated roads (an older save, or a fall-back spot) moves to the room's hub.
   const renderBefore = renderWorld;
@@ -331,12 +339,12 @@ function cityRoomWalk(key, x, y) {
   if (typeof paintSolaris === 'function') { const paintSolarisBefore = paintSolaris; paintSolaris = function (canvas, key) { if (activeRegion === 'elaris' && genLive('elaris') && rooms[key]) { cityGenEnsure(); return genWith('solaris', () => paintChronoRoom(canvas, key)); } return paintSolarisBefore.apply(this, arguments); }; }
   if (typeof ORGANIC_AREAS !== 'undefined' && ORGANIC_AREAS['world:elaris']) { const A = ORGANIC_AREAS['world:elaris'], atBefore = A.at;
     A.at = function (o, ax, ay) { if (!genLive('elaris')) return atBefore.apply(this, arguments); if (ay >= 0 && ay < 500) ay = Math.min(ay, 495); return cityGenWalk(o.area.left * 800 + ax, o.area.top * 500 + ay); }; }
-  if (typeof worldDiagTable === 'function') { const diagBefore = worldDiagTable; worldDiagTable = function () { return (activeRegion === 'elaris' || activeRegion === 'sky' || activeRegion === 'wilds' || activeRegion === 'vespera') && genLive(activeRegion) ? {} : diagBefore.apply(this, arguments); }; }
+  if (typeof worldDiagTable === 'function') { const diagBefore = worldDiagTable; worldDiagTable = function () { return genOpenRegion(activeRegion) ? {} : diagBefore.apply(this, arguments); }; }
   // Round 548: the Sky Isles the same way: painted by the generator, walked on its mask, no diagonal walkways
-  if (typeof paintTileWorld === 'function') { const paintTileBefore = paintTileWorld; paintTileWorld = function (canvas, id, key) { if ((id === 'sky' || id === 'wilds' || id === 'vespera') && genLive(id) && rooms[key]) { cityGenEnsure(); return genWith(id, () => paintChronoRoom(canvas, key)); } /* (Round 552: Elaris too) */ return paintTileBefore.apply(this, arguments); }; }
-  for (const W of ['sky', 'wilds', 'vespera']) if (typeof ORGANIC_AREAS !== 'undefined' && ORGANIC_AREAS['world:' + W]) { const A = ORGANIC_AREAS['world:' + W], atBefore = A.at;
+  if (typeof paintTileWorld === 'function') { const paintTileBefore = paintTileWorld; paintTileWorld = function (canvas, id, key) { if (genTileRegion(id) && rooms[key]) { cityGenEnsure(); return genWith(id, () => paintChronoRoom(canvas, key)); } /* (Round 552: Elaris too) */ return paintTileBefore.apply(this, arguments); }; }
+  for (const W of Object.keys(GEN_REGIONS).filter(r => GEN_REGIONS[r].rooms === 'tile')) if (typeof ORGANIC_AREAS !== 'undefined' && ORGANIC_AREAS['world:' + W]) { const A = ORGANIC_AREAS['world:' + W], atBefore = A.at;
     A.at = function (o, ax, ay) { if (!genLive(W)) return atBefore.apply(this, arguments); if (ay >= 0 && ay < 500) ay = Math.min(ay, 495); return cityGenWalk(o.area.left * 800 + ax, o.area.top * 500 + ay); }; }
 }
 // Objects in the generated Solaris are placed as in the city (open ground beside the streets, clear of every sprite), not
 // on the old tile world's "ground 22-40px inside its edge" (Round 212).
-if (typeof itemsOnGround === 'function') { const onGroundBefore = itemsOnGround; itemsOnGround = function () { return (activeRegion === 'elaris' || activeRegion === 'sky' || activeRegion === 'wilds' || activeRegion === 'vespera') && genLive(activeRegion) ? false : onGroundBefore.apply(this, arguments); }; }
+if (typeof itemsOnGround === 'function') { const onGroundBefore = itemsOnGround; itemsOnGround = function () { return genOpenRegion(activeRegion) ? false : onGroundBefore.apply(this, arguments); }; }

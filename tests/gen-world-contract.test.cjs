@@ -16,6 +16,9 @@
 //   6. Bridges: every street cell over water or open sky lies under a bridge's deck; no two bridges' decks overlap; parked cars and
 //      street furniture keep CITY_BRIDGE_CLEAR from every bridge (by their pictures' boxes).
 //   7. Cars and furniture: no street furniture's picture within CITY_SPRITE_GAP of a parked car's.
+//   8. Its own world (Round 664): a world's theme plans its own rooms, never another's (its keys, start, boss rooms, extra links
+//      and main roads come from its own data), and no two worlds share a cache. A new world made by copying a theme cannot
+//      quietly plan the world it was copied from.
 process.env.HARNESS_ONLY = '1';
 const assert = require('assert');
 const { run } = require('./expansion.test.cjs');
@@ -23,8 +26,24 @@ const SEEDS = (process.env.SEEDS || '77,9').split(',').map(Number);
 const regions = JSON.parse(run(`JSON.stringify(Object.keys(GEN_REGIONS).filter(r => genLive(r)))`));
 assert(regions.length >= 5, 'the generated worlds: ' + regions);
 const totals = {}, fails = [];
-// every rule is checked in every world before the test fails, so one run lists all that is wrong
 const check = (ok, msg) => { if (!ok) fails.push(msg); }, none = (list, msg) => check(!list.length, msg);
+// 8. every live world answers for itself (once: it does not depend on the seed's layout)
+{ const own = JSON.parse(run(`(() => { const out = {}, caches = {};
+    for (const region of ${JSON.stringify(regions)}) { newGame(); state.seed = ${SEEDS[0]}; state.region = region; configureRegion(region); cityGenEnsure();
+      const G = GEN_REGIONS[region], T = GEN_THEMES[G.theme], o = out[region] = { bad: [] }, keys = Object.keys(rooms), bad = m => o.bad.push(m);
+      if (T.id !== G.theme) bad('theme id ' + T.id + ' is not ' + G.theme);
+      if (G.rooms === 'tile') { const D = TILE_WORLD_DATA[region], tk = T.keys();
+        if (tk.length !== Object.keys(D.layout).length || tk.some(k => !D.layout[k])) bad('keys() are not its own layout');
+        if (T.startKey !== D.roles.start || regionStartRoom() !== T.startKey) bad('start ' + T.startKey + ' is not its own (' + D.roles.start + ')');
+        if (T.bossRooms().some(k => !Object.values(D.roles).includes(k))) bad('boss rooms are not its own roles');
+        if (T.extraLinks().some(([a, , b]) => !D.layout[a] || !D.layout[b])) bad('extra links outside its own rooms'); }
+      for (const k of keys) { if (!GEN.world(k)) bad('no world cell for room ' + k); }
+      genWith(G.theme, () => { if (T.mains) T.mains(chronoSeed()); if (T.rivers) T.rivers(chronoSeed()); });
+      for (const c of ['mainsCache', 'riverCache', 'linksCache']) if (T[c]) { const at = (caches[c] = caches[c] || new Map()); if (at.has(T[c])) bad(c + ' shared with ' + at.get(T[c])); else at.set(T[c], region); } }
+    return JSON.stringify(out); })()`));
+  for (const [region, o] of Object.entries(own)) none(o.bad, region + ': its theme plans its own world: ' + o.bad.join(', '));
+  console.log('ok every world plans its own rooms (' + Object.keys(own).join(', ') + ')'); }
+// every rule is checked in every world before the test fails, so one run lists all that is wrong
 for (const seed of SEEDS) for (const region of regions) {
   const r = JSON.parse(run(`(() => { newGame(); state.seed = ${seed}; state.region = '${region}'; configureRegion('${region}'); cityGenEnsure();
     const theme = genTheme(), sd = chronoSeed(), keys = Object.keys(rooms), o = { objects: 0, objBad: [], objEdge: [], objWalk: [], doors: [], borders: [], trees: 0, treeBad: [], clutterBad: [], bridges: 0, bridgeMiss: [], bridgeMeet: [], bridgeNear: [], carNear: [] };
