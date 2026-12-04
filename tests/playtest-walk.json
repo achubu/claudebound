@@ -1,10 +1,10 @@
 {
- "chronospire": {
-  "rooms": 54,
+ "elaris": {
+  "rooms": 51,
   "fights": 0,
-  "crossings": 296,
-  "arrivals": 121,
-  "itemRoutes": 69,
+  "crossings": 338,
+  "arrivals": 125,
+  "itemRoutes": 73,
   "problems": [],
   "interruptions": {},
   "unvisited": [],

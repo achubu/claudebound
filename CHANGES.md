@@ -11756,3 +11756,25 @@ them in battle, have the NPC explain how hack works".
   and keeps the one with the picture (a first try with a page of the wrong shape cut the picture to 1024x1325, which `--expect`
   now catches). Checked on Patch: the export matches the owner's upload to within Canva's ~1% fill zoom.
 - `tests/review-fixes.test.cjs`: a new journey's objective names Patch first, then the exit.
+
+## Round 666: objects open on touch; painted gear icons made in Canva
+
+- **Owner: "make it so that you interact with an object when you touch it's edge".** `INTERACT_GAP` (`assets/item-reach.js`) is 0:
+  an object opens the moment the hero's body meets its picture (before, 10px short of it). Measured first: in all six worlds
+  (228 objects, seed 77) every object has ground the hero can stand on touching its picture, so nothing became unreachable.
+  `tests/interact-reach.test.cjs` checks the gap and that every object in the city and Elaris can be touched; the browser walk
+  (`tests/playtest-walk.cjs`, city, Elaris and Solaris) reached every object by tapping it, with no pop-ups from walking past.
+- **Owner: "try to make something you need in canva and implement it yourself".** The 18 gear icons in the Gear screen's slots,
+  bags and tooltips were flat placeholders (`tools/paint_gear_icons.py`). Now:
+  - the 12 body pieces are painted: two Canva sheets of six (3x2 on green, one complete prompt each), fetched at full size
+    (`tools/canva_fetch.py`) and cut by the new **`tools/cut_gear_icons.py`** (splits each row at its emptiest column, keys with
+    `tools/key_object.py`, scales by one factor onto the 128x128 icon square);
+  - the 6 helms' icons are made from their existing loot pictures (`assets/items/gear-loot/`);
+  - icon paths carry `GEAR_ICON_VERSION`, so browsers fetch the new pictures; `tests/gear-icons.test.cjs`.
+- Canva note: the `Postcard (Landscape)` design is not 3:2 (it exported at 1536x1187); the picture was padded with green, not
+  cropped, which `tools/canva_fetch.py --expect` flagged and the cutter handles.
+- **Owner: "shorten patch's intro and show a small version of the two cards she gives you".** Her talk is three short lines (the city,
+  the gift, how Hack works) instead of five long ones, and the Hack guide panel under it is gone (the battle tray keeps it). Packet
+  Sniff and Ghost Protocol show under her lines as the game's own cards at 60% size (`hackGuideCards`, `zoom: .6`), on every talk.
+  Checked by screenshot at desktop and phone widths; `tests/hack-guide.test.cjs` checks the two small cards and the length.
+- Owner kept Patch two rooms from the start (asked: the first room stays empty).
