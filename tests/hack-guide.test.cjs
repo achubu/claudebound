@@ -30,3 +30,7 @@ assert(/Glitch/.test(r.text2), 'but explains Hack again');
 assert(!/Find Patch/.test(r.objective2), 'the objective moves on');
 assert(r.walked, 'walking up to her opens the talk');
 console.log('PASS Patch: the city, the first Hack cards and how Hack works (room ' + r.room + ', ' + r.dist + ' rooms from the start)');
+// her own picture is in place and drawn
+{ const fs = require('fs'), path = require('path');
+  assert(fs.existsSync(path.join(__dirname, '..', 'assets/characters/npcs/city/hacker.webp')), 'Patch has her own picture');
+  assert(/npcs\/city\/hacker\.webp/.test(r.text), 'the talk shows it'); }

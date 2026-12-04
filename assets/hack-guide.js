@@ -5,12 +5,12 @@
 // quiet room nearest the start after the Wanted Board and the Afterlight Vault (hackGuideRoom), with a quest mark until you have
 // talked to her. The first talk tells you where you are and what to do, hands over Packet Sniff and Ghost Protocol (until Round
 // 664 your first win gave them) and explains Hack; later talks repeat the explanation. Saves that already have the cards keep them.
-// Her picture is the owner's to draw (prompt: tools/art-refresh/quest-npc-prompts.md, "Patch"); until it exists she borrows
-// HACK_GUIDE_STANDIN.
+// Her picture is the owner's (prompt: tools/art-refresh/quest-npc-prompts.md, "Patch"); HACK_GUIDE_STANDIN is only for a world
+// without it.
 // =====================================================================
 const HACK_GUIDE = { role: 'hacker', name: 'Patch', title: 'Refuge Hacker' };
 const HACK_GUIDE_STANDIN = 'scout'; // (the city cast's picture she borrows until her own, assets/characters/npcs/city/hacker.webp, is drawn)
-const HACK_GUIDE_ART = false; // set true when hacker.webp is in place
+const HACK_GUIDE_ART = true; // her own picture, assets/characters/npcs/city/hacker.webp (the owner's, keyed with tools/key_object.py)
 function hackGuidePic() { return HACK_GUIDE_ART ? HACK_GUIDE.role : HACK_GUIDE_STANDIN; }
 function hackGuideHas() { return !!(state && state.mechGifts && state.mechGifts.city); }
 // her room: the third quiet room from the start (the first two hold the Wanted Board and the Afterlight Vault, Round 350)

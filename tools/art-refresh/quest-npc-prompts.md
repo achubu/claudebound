@@ -13,7 +13,7 @@ or insignia that read as a political movement. Say so in every character prompt.
 ## Patch, the Refuge's hacker (Round 665, one picture)
 
 Save as `assets/characters/npcs/city/hacker.webp` (keyed, trimmed, about 300px tall) and set `HACK_GUIDE_ART = true` in
-`assets/hack-guide.js`. A first draft from Canva (media MAHcyXln0v0) has the right look.
+`assets/hack-guide.js`. In place since Round 665 (the owner's Canva picture, natural dark hair, dark greys, small cyan accents).
 
 ```
 One standing character (a non-player character) for a top-down 2D game set in a ruined neon cyberpunk city at night, on a flat solid pure green (#00FF00) background, with no gradient, pattern or texture in the background. The whole picture is a tall rectangle, 2 units wide by 3 units tall; the character is centred, full body, feet on the bottom, filling about four fifths of the height, with clear background on every side. No labels, letters, speech bubbles or text anywhere.

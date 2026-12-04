@@ -11743,8 +11743,8 @@ them in battle, have the NPC explain how hack works".
   nothing. The first win no longer gives the Hack cards (`world-mechanics.js`); saves that already have them keep them.
 - Her room is listed in `roomObjects` (`guide`), so no other object shares it; the city's quest givers start one quiet room later
   (`quest-npcs.js`) and the boss-door quest pieces skip her room (`boss-doors.js`).
-- **Her picture:** until `assets/characters/npcs/city/hacker.webp` exists she borrows the scout's (`HACK_GUIDE_ART = false`). The
-  owner turned down a first Canva draft with rainbow hair ("we want a conservative look for our characters"); the redraw
+- **Her picture** is the owner's, `assets/characters/npcs/city/hacker.webp` (keyed with `tools/key_object.py --max=300
+  --clear-enclosed`, 164x300 like the city cast; `HACK_GUIDE_ART`). The owner turned down a first Canva draft with rainbow hair ("we want a conservative look for our characters"); the redraw
   (natural dark hair, dark greys, small cyan accents) is the look to use. The rule and a complete one-picture prompt for her are in
   `tools/art-refresh/quest-npc-prompts.md`.
 - `.claude/settings.json` allows the Canva tools, so cloud sessions stop asking before each Canva call (a session reads it from
