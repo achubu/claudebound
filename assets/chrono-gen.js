@@ -405,7 +405,7 @@ const GEN_THEMES = {
 // water sellers, copper domes). Oases are the parks: oasis grass, palms, the oasis rim. A preview only for now: Solaris
 // is still played on its tile world until the owner has seen it.
 // =====================================================================
-GEN_THEMES.solaris = Object.assign({}, GEN_THEMES.city, { id: 'solaris', art: 'assets/environment/solaris-gen/', version: () => '541' /* Round 541: landmarks re-cut at full size */,
+GEN_THEMES.solaris = Object.assign({}, GEN_THEMES.city, { id: 'solaris', furnitureAspect: { 'sign-traffic': 0.52 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/solaris-gen/', version: () => '541' /* Round 541: landmarks re-cut at full size */,
   exits: key => { const r = typeof SOLARIS_LAYOUT !== 'undefined' && SOLARIS_LAYOUT[key]; return r ? Object.assign({}, r.exits) : null; },
   world: key => key.split(',').map(Number),
   bossRooms: () => ['5,2', '8,0', '8,5'].filter(k => typeof SOLARIS_LAYOUT !== 'undefined' && SOLARIS_LAYOUT[k]),
@@ -520,7 +520,7 @@ function genTileExtraLinks(id) { const T = GEN_THEMES[id]; if (T.linksCache) ret
 // (assets/environment/sky-gen/, Rounds 545-547). Open sky takes the place of Solaris's rivers (the same machinery: nothing is
 // built beside it, a walkway crossing it is a glass bridge); no grass parks (roof gardens are pictures); glass walkways.
 // =====================================================================
-GEN_THEMES.sky = Object.assign({}, GEN_THEMES.solaris, { id: 'sky', art: 'assets/environment/sky-gen/', version: () => '583', shoreGap: 1, buildD: 6, plainSea: true, isleShare: 0.06, isletChance: 0.75, buildFit: { min: 0.6 }, yardsBuild: true /* Round 581 */, samePics: [['surfaces/ground/deck', 'surfaces/sidewalk/deck']] /* Round 583: one deck picture in two files */, skyEdge: true /* Round 583: islands end at their rail, no beach */, noDocks: true /* (every lot on an island is near the sky: no cargo docks) */, isleEdge: ['waterfront-edge', 'deck-rim'] /* Round 584 (owner: the glass rail looked ridiculous): the flat steel lip made for deck meeting open sky */, isleEdgeT: 16 /* Round 553: floating islands (rivers) */,
+GEN_THEMES.sky = Object.assign({}, GEN_THEMES.solaris, { id: 'sky', furnitureAspect: { lamp: 0.22, 'traffic-light': 0.3, 'sign-traffic': 0.41 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/sky-gen/', version: () => '583', shoreGap: 1, buildD: 6, plainSea: true, isleShare: 0.06, isletChance: 0.75, buildFit: { min: 0.6 }, yardsBuild: true /* Round 581 */, samePics: [['surfaces/ground/deck', 'surfaces/sidewalk/deck']] /* Round 583: one deck picture in two files */, skyEdge: true /* Round 583: islands end at their rail, no beach */, noDocks: true /* (every lot on an island is near the sky: no cargo docks) */, isleEdge: ['waterfront-edge', 'deck-rim'] /* Round 584 (owner: the glass rail looked ridiculous): the flat steel lip made for deck meeting open sky */, isleEdgeT: 16 /* Round 553: floating islands (rivers) */,
   exits: key => { const r = typeof TILE_WORLD_DATA !== 'undefined' && TILE_WORLD_DATA.sky && TILE_WORLD_DATA.sky.layout[key]; if (!r) return null;
     const out = Object.fromEntries(Object.entries(r.exits).filter(([d]) => d.length === 1)); for (const [a, d, b] of GEN_THEMES.sky.extraLinks()) if (a === key && !out[d]) out[d] = b; return out; },
   // the generated Sky Isles have no diagonal walkways; where dropping one would cut rooms off from the start (1,5 to 2,4 joins
@@ -646,7 +646,7 @@ GEN_THEMES.sky = Object.assign({}, GEN_THEMES.solaris, { id: 'sky', art: 'assets
 // owner's forest art (assets/environment/wilds-gen/, Rounds 549-550). Three lakes from the journey's seed take the place of the
 // rivers (the same machinery: nothing is built on their muddy banks, a road crossing one is the boardwalk bridge).
 // =====================================================================
-GEN_THEMES.wilds = Object.assign({}, GEN_THEMES.sky, { id: 'wilds', art: 'assets/environment/wilds-gen/', version: () => '552', shoreGap: 3, plainSea: false, noDocks: false, buildFit: null, yardsBuild: false, samePics: null, skyEdge: false, isleEdge: null /* (not the Sky Isles' settings) */,
+GEN_THEMES.wilds = Object.assign({}, GEN_THEMES.sky, { id: 'wilds', furnitureAspect: { lamp: 0.44, 'traffic-light': 0.75, 'sign-traffic': 0.78 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/wilds-gen/', version: () => '552', shoreGap: 3, plainSea: false, noDocks: false, buildFit: null, yardsBuild: false, samePics: null, skyEdge: false, isleEdge: null /* (not the Sky Isles' settings) */,
   exits: key => { const r = typeof TILE_WORLD_DATA !== 'undefined' && TILE_WORLD_DATA.wilds && TILE_WORLD_DATA.wilds.layout[key]; if (!r) return null;
     const out = Object.fromEntries(Object.entries(r.exits).filter(([d]) => d.length === 1)); for (const [a, d, b] of GEN_THEMES.wilds.extraLinks()) if (a === key && !out[d]) out[d] = b; return out; },
   extraLinks: () => genTileExtraLinks('wilds'), linksCache: null,
@@ -719,7 +719,7 @@ GEN_THEMES.wilds = Object.assign({}, GEN_THEMES.sky, { id: 'wilds', art: 'assets
   // the east-west pieces; north to south, the deck between the side railings' outer edges (the north piece's far railing and the
   // south piece's near one were taken out in Round 552, so the bridge is open where it meets the road)
   bridgeDeck: [244, 468], bridgeV: { north: { deckL: 30, w: 602, start: 197, cut: 804 }, mid: { deckL: 6, w: 602, top: 0, bottom: 583 }, south: { deckL: 26, w: 603, top: 0, end: 755 } } });
-GEN_THEMES.vespera = Object.assign({}, GEN_THEMES.sky, { id: 'vespera', art: 'assets/environment/vespera-gen/', version: () => '610', shoreGap: 3, plainSea: false, noDocks: false, buildFit: null, yardsBuild: false, samePics: null, skyEdge: false, isleEdge: null /* (not the Sky Isles' settings) */,
+GEN_THEMES.vespera = Object.assign({}, GEN_THEMES.sky, { id: 'vespera', furnitureAspect: { lamp: 0.36, 'traffic-light': 0.41, 'sign-traffic': 0.58 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/vespera-gen/', version: () => '610', shoreGap: 3, plainSea: false, noDocks: false, buildFit: null, yardsBuild: false, samePics: null, skyEdge: false, isleEdge: null /* (not the Sky Isles' settings) */,
   exits: key => { const r = typeof TILE_WORLD_DATA !== 'undefined' && TILE_WORLD_DATA.vespera && TILE_WORLD_DATA.vespera.layout[key]; if (!r) return null;
     const out = Object.fromEntries(Object.entries(r.exits).filter(([d]) => d.length === 1)); for (const [a, d, b] of GEN_THEMES.vespera.extraLinks()) if (a === key && !out[d]) out[d] = b; return out; },
   extraLinks: () => genTileExtraLinks('vespera'), linksCache: null,
@@ -1563,7 +1563,7 @@ function cityParkedCars(seed, plan) { const out = [];
         const off = hz ? (side < 0 ? rd.w / 2 - 38 : rd.w / 2 - 22) : rd.w / 2 - 40; // Round 425: the larger cars still inside the street // the whole car inside the street (Round 410)
         const px = hz ? cx : cx + side * off, py = hz ? cy + side * off : cy; let skip = Math.hypot(px - plan.hub[0], py - plan.hub[1] - 22) < 110 || px < 70 || px > 730 || py < 70 || py > 430 || (plan.plazas || []).some(([qx, qy]) => Math.hypot(px - qx, py - qy) < 90);
         // Round 415: a car blocks the way, so none at a room's crossing (where the game sets you down), at its doors, or by an object
-        const nearBridge = genBridgeBoxes(seed, plan.key).some(q => px + 31 > q[0] - CITY_BRIDGE_CLEAR && px - 31 < q[2] + CITY_BRIDGE_CLEAR && py + 20 > q[1] - CITY_BRIDGE_CLEAR && py - 20 < q[3] + CITY_BRIDGE_CLEAR); // (Round 608: never under or against a bridge)
+        const nearBridge = genBridgeBoxes(seed, plan.key).some(q => cityBoxesTouch(cityCarBox({ px, py }), q, CITY_BRIDGE_CLEAR)); // (Round 608: never under or against a bridge; Round 663: by the car's picture, CITY_CAR_BOX, not ±31 x ±20)
         const rec = { px, py, hz, col: ['#c9a227', '#8a1c2b', '#2d4f7c', '#d8d8d8', '#1d1d1d', '#3f6b4a'][Math.floor(rr() * 6)], artR: rr(), flip: rr() < 0.5 }; if (!skip && !nearBridge) out.push(rec); } } }
   return out; }
 // Round 424 (owner: "more grass variety to make those grass areas more like park areas with rubble"; "street lights and
@@ -1655,9 +1655,12 @@ const CITY_FURNITURE_H = { lamp: 80, 'traffic-light': 70, 'sign-traffic': 48, cl
 // CITY_SPRITE_GAP of a car's. A car is drawn 61px wide, its foot 0.6 of its height down; the tallest car art reaches 35px above
 // its foot and 24px below. Furniture is drawn h tall at its picture's own proportions (width over height), widest listed here.
 const CITY_CAR_BOX = [-31, -35, 31, 24], CITY_SPRITE_GAP = 4;
-const CITY_FURNITURE_ASPECT = { lamp: 0.57, 'traffic-light': 0.75, 'sign-traffic': 0.78, bags: 1.38, barrel: 0.72, barricade: 0.79, barrier: 1.24, 'bench-led': 1.04, 'blue-lantern': 0.33, bollard: 0.63, bones: 1.44, buoys: 1.35, cactus: 0.43, 'crate-pile': 1.32, 'crystal-cluster': 0.9, 'curved-bench': 1.2, 'driftwood-bench': 1.15, 'driftwood-log': 1.33, 'dry-shrub': 1.24, dumpster: 0.94, fern: 1.18, 'flower-pots': 0.97, 'glow-bollard': 0.37, 'glow-lamp': 0.25, 'kelp-shells': 1.64, 'mini-dish': 0.59, 'mossy-log': 1.45, 'mossy-rocks': 1.41, 'mushroom-ring': 1.38, 'pay-bollard': 0.53, 'planter-cluster': 1.21, 'potted-blossom': 0.62, 'potted-palm': 0.71, pottery: 1.49, 'recycle-bin': 0.78, recycler: 0.91, rocks: 1.36, 'short-stump': 1.37, 'storm-lantern': 0.49, tyres: 1.22, vending: 0.67, 'water-jars': 0.9, 'wet-rocks': 1.36, 'wood-bench': 1.49 };
+const CITY_FURNITURE_ASPECT = { lamp: 0.57, 'traffic-light': 0.51, 'sign-traffic': 0.35 /* Round 663: the city's own pictures (were 0.75 and 0.78) */, bags: 1.38, barrel: 0.72, barricade: 0.79, barrier: 1.24, 'bench-led': 1.04, 'blue-lantern': 0.33, bollard: 0.63, bones: 1.44, buoys: 1.35, cactus: 0.43, 'crate-pile': 1.32, 'crystal-cluster': 0.9, 'curved-bench': 1.2, 'driftwood-bench': 1.15, 'driftwood-log': 1.33, 'dry-shrub': 1.24, dumpster: 0.94, fern: 1.18, 'flower-pots': 0.97, 'glow-bollard': 0.37, 'glow-lamp': 0.25, 'kelp-shells': 1.64, 'mini-dish': 0.59, 'mossy-log': 1.45, 'mossy-rocks': 1.41, 'mushroom-ring': 1.38, 'pay-bollard': 0.53, 'planter-cluster': 1.21, 'potted-blossom': 0.62, 'potted-palm': 0.71, pottery: 1.49, 'recycle-bin': 0.78, recycler: 0.91, rocks: 1.36, 'short-stump': 1.37, 'storm-lantern': 0.49, tyres: 1.22, vending: 0.67, 'water-jars': 0.9, 'wet-rocks': 1.36, 'wood-bench': 1.49 };
 function cityCarBox(c) { return [c.px + CITY_CAR_BOX[0], c.py + CITY_CAR_BOX[1], c.px + CITY_CAR_BOX[2], c.py + CITY_CAR_BOX[3]]; }
-function cityFurnitureBox(f) { const a = CITY_FURNITURE_ASPECT[f.slot === 'clutter' ? f.n : f.slot] || (f.slot === 'clutter' ? 1.64 : 0.8), hw = a * f.h / 2; return [f.x - hw, f.y - f.h, f.x + hw, f.y]; }
+// Round 663: a theme's own furniture (the Sky Isles' lamp is 0.22 wide, the city's 0.57) gives its proportions in GEN.furnitureAspect,
+// over this table; tests/gen-theme-contract.test.cjs checks every picture against the box used here
+function cityFurnitureAspect(k) { return (GEN.furnitureAspect && GEN.furnitureAspect[k]) || CITY_FURNITURE_ASPECT[k]; }
+function cityFurnitureBox(f) { const a = cityFurnitureAspect(f.slot === 'clutter' ? f.n : f.slot) || (f.slot === 'clutter' ? 1.64 : 0.8), hw = a * f.h / 2; return [f.x - hw, f.y - f.h, f.x + hw, f.y]; }
 function cityBoxesTouch(a, b, gap = CITY_SPRITE_GAP) { return a[0] < b[2] + gap && a[2] > b[0] - gap && a[1] < b[3] + gap && a[3] > b[1] - gap; }
 // Round 489 (owner: "missing edges and cut off textures"): street furniture (lamps, lights, signs, clutter) belongs to the room
 // it stands in, but a lamp's light reaches 80px and a post near a room's edge stands over it: the room beside cut them at the
@@ -1685,7 +1688,9 @@ function cityStreetFurniture(seed, plan) {
     if (e - t < 3) return null; const u = Math.min(e - 1, t + Math.min(10, Math.max(3, (e - t) / 2))); return [x + nx * u, y + ny * u]; };
   const carBoxes = cars.map(cityCarBox); // (and the neighbours' cars: a post near a seam reaches into the next room, Round 489)
   if (GEN.span) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const np = GEN.span(wx + dx, wy + dy, seed); if (np) for (const c of cityParkedCars(seed, np)) carBoxes.push(cityCarBox({ px: c.px + dx * 800, py: c.py + dy * 500 })); }
-  const onCar = f => carBoxes.some(c => cityBoxesTouch(cityFurnitureBox(f), c)); // (Round 631: pictures, not feet)
+  // (Round 631: pictures, not feet; Round 663: and CITY_BRIDGE_CLEAR from every bridge's picture, by the piece's own picture: an 80px
+  // lamp whose foot passed the old foot-point margin stood with its globe against a Sky Isles bridge)
+  const onCar = f => { const b = cityFurnitureBox(f); return carBoxes.some(c => cityBoxesTouch(b, c)) || bridgeBoxes.some(q => cityBoxesTouch(b, q, CITY_BRIDGE_CLEAR)); };
   const add = (slot, x, y, hubOk) => { if (x == null || !CITY_HAS(slot) || !ground(x, y, hubOk)) return false; const f = { slot, x, y, h: CITY_FURNITURE_H[slot], artR: rr(), flip: rr() < 0.5 };
     if (slot !== 'clutter' && onCar(f)) return false; out.push(f); return true; }; // (clutter is checked once its piece, and so its size, is chosen)
   // traffic lights first: one on a corner of each crossing where three or more main roads meet (Round 443; was two)
@@ -1746,7 +1751,10 @@ function genBridgeBoxes(seed, key) { const mk = GEN.id + ':' + seed + '#' + key;
       else { const V = GEN.bridgeV || CITY_BRIDGE_V; k = wide / V.north.w; ends = (V.north.cut - V.north.start + V.south.end - V.south.top) * k; half = (V.mid.bottom - V.mid.top) * k * 0.5; side = V.north.deckL * k + (wide - rw) / 2; ahead = V.north.start * k; }
       const fit = genBridgeFit((b.horiz ? b.x1 - b.x0 : b.y1 - b.y0) * C - 2 * C, ends, half, b), f = b.horiz ? genBridgeEnds(fit, ends, k).f : genBridgeEnds(fit, ends, k, ((GEN.bridgeTrim && GEN.bridgeTrim.v) || { north: 0, south: 0 }).north + ((GEN.bridgeTrim && GEN.bridgeTrim.v) || { south: 0 }).south).f, A0 = (b.horiz ? b.x0 : b.y0) * C, A1 = (b.horiz ? b.x1 : b.y1) * C;
       let a0 = A0 + C - fit.eA, a1 = A1 - C + fit.eB; if (a1 - a0 < fit.len) { const c = (a0 + a1) / 2; a0 = c - fit.len / 2; a1 = c + fit.len / 2; }
-      if (b.horiz) out.push([a0 - ox, b.y0 * C - side * f - oy, a1 - ox, b.y1 * C + side * f - oy]); else out.push([b.x0 * C - side * f - ox, a0 - ahead * f - oy, b.x1 * C + side * f - ox, a1 - oy]); } }
+      // (Round 663: each box also carries its deck, the road's own strip from landing to landing, without the pylons and parapets that
+      // stand out past it: two bridges landing on one small island have boxes that meet at a corner while their decks don't)
+      const box = b.horiz ? [a0 - ox, b.y0 * C - side * f - oy, a1 - ox, b.y1 * C + side * f - oy] : [b.x0 * C - side * f - ox, a0 - ahead * f - oy, b.x1 * C + side * f - ox, a1 - oy];
+      box.deck = b.horiz ? [a0 - ox, b.y0 * C - oy, a1 - ox, b.y1 * C - oy] : [b.x0 * C - ox, a0 - oy, b.x1 * C - ox, a1 - oy]; out.push(box); } }
   genBridgeBoxMemo.set(mk, out); return out; }
 function citySpriteBoxes(seed, key, plan) { const wl = genWorld(seed), [wx, wy] = GEN.world(key), ox = wx * 800, oy = wy * 500, out = [], add = (x0, y0, x1, y1, kind) => out.push({ x0, y0, x1, y1, kind });
   for (const l of wl.lotsPx) { const r = [l.r[0] - ox + 4, l.r[1] - oy + 4, l.r[2] - ox - 4, l.r[3] - oy - 4]; if (r[2] < 0 || r[0] > 800 || r[3] < 0 || r[1] > 500) continue;

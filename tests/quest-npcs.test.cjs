@@ -34,4 +34,15 @@ for (const w of ['city', 'elaris', 'wilds', 'sky', 'chronospire', 'vespera']) {
   assert(o.taken && o.after, w + ': a quest taken from an NPC is taken once');
 }
 assert.strictEqual(r.none.count, 0, 'a world without a cast has no NPCs'); assert(r.none.poiQuests > 0, 'and keeps its quests on its objects');
+// Round 663 (owner: "when possible, the quest npc should be placed within 3 rooms of the quest objective"): in every world whose
+// targets can be walked to (all but the Chronospire, whose mini-bosses wait behind its sealed wing doors) the givers of the mini-boss,
+// second mini-boss, final boss and species quests stand within 3 rooms of their targets, in rooms reached without passing a sealed door
+{ const d = JSON.parse(run(`(() => { const out = {}; for (const w of ['city', 'elaris', 'sky', 'wilds', 'vespera']) { newGame(); state.region = w; configureRegion(w);
+    const R = questNpcRooms(), T = questNpcTargets(), ex = (k, open) => Object.values(rooms[k].exits || {}).filter(raw => !(open && raw && typeof raw === 'object' && raw.requires)).map(raw => typeof raw === 'string' ? raw : raw && raw.to).filter(t => rooms[t]);
+    const bfs = (from, open) => { const d = {}, q = [...from]; for (const x of q) d[x] = 0; for (let h = 0; h < q.length; h++) for (const t of ex(q[h], open)) if (!(t in d)) { d[t] = d[q[h]] + 1; q.push(t); } return d; };
+    const reach = bfs([Object.keys(rooms).find(isStartRoom)], true); out[w] = {};
+    for (const kind of ['mini', 'boss', 'species', 'mini2']) { const i = QUEST_ORDER.indexOf(kind); out[w][kind] = T[kind] && T[kind].length ? [bfs(T[kind], false)[R[i]], R[i] in reach] : null; } }
+    return JSON.stringify(out); })()`));
+  for (const [w, o] of Object.entries(d)) for (const [kind, v] of Object.entries(o)) { assert(v, w + ': the ' + kind + ' quest has a place'); assert(v[0] <= 3 && v[1], w + ': the ' + kind + ' giver stands within 3 rooms of it, this side of any sealed door (' + v + ')'); }
+  console.log('quest givers near their targets: ' + Object.entries(d).map(([w, o]) => w + ' ' + Object.values(o).map(v => v[0]).join('/')).join(', ')); }
 console.log('quest-npcs ok');

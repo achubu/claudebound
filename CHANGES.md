@@ -11648,3 +11648,53 @@ is closed with a note.
   north gate, the Chronospire's stub gates too, is raised at least that far past the edge; the edge cuts it off.
 - `tests/door-gates.test.cjs`: south gates stand on or past the edge; north gates are raised past it by `GATE_TOP`; a smaller gate is
   clear of every sprite by `GATE_GAP`, a moved one unless the shift reached its cap; a gate moves no further than it must.
+
+## Round 663: one contract for every generated world; the card reward shown, not chosen; quest givers near their targets; radiant boss gear; Aetherlink and helm options in Gear
+
+- **One contract for every generated world** (owner: "make sure all world generation is procedural ... creating a new world should
+  be simple, the next time we do it, i don't want to run into any edge issues or collision issues that we see in other worlds"):
+  `tests/gen-world-contract.test.cjs` reads the worlds from `GEN_REGIONS` (every region whose generator is live), so a new world is
+  checked the day it is switched on, on several seeds (`SEEDS`, default 77 and 9). It checks:
+  - objects keep `CITY_ITEM_GAP` from every sprite and from each other, and stand on walkable, reachable ground off the street;
+  - doors land on walkable ground;
+  - every yard and park side has a border;
+  - trees stand inside their parks;
+  - no street clutter sits over a building;
+  - every street over water or sky is under a bridge, and bridge decks don't overlap;
+  - cars and street furniture keep clear of bridges and of each other.
+
+  Before this, most of these rules were tested on the city only. All five generated worlds pass on seeds 77, 9, 1, 2, 21 and 4242.
+- **One list of a room's objects**: `roomObjects(key)` in the new `assets/room-objects.js` collects every system that places an
+  object: points of interest, chests, relics, the merchant, the Cardsmith, the city's night objects, world relays, quest NPCs, boss-door
+  pieces and the portal. A new kind of object is added there once and is then held to every rule. `roomFits(key, type)` (with
+  `cityCleanSpot` in `assets/city-gen.js`) says whether a room has a spot that breaks no rule. The Cardsmith and the merchant now take
+  the first room in their order that fits. Before, on seed 77 the Cardsmith had to stand on a street in the city.
+- **Street furniture measured by its pictures**: `cityFurnitureAspect` reads each theme's own lamp, traffic-light and sign widths
+  (`furnitureAspect`), so the boxes hold the real pictures (checked in `tests/gen-theme-contract.test.cjs`).
+  - Furniture and parked cars keep `CITY_BRIDGE_CLEAR` from bridges by their picture boxes. Before, a foot-point margin let tall lamps
+    reach onto Sky Isles bridges.
+  - Each bridge also records its bare deck (`box.deck`), for the overlap check.
+- **The card reward is shown, not chosen** (owner: "remove the extra step of selecting a card reward, just show it, then the player
+  can close the reward page with esc or the button"): a regular win's chest shows the one card it gives (the enemy's own card, Round
+  380, or one of the world's loot cards), already in your collection, with Continue (or Esc).
+- **Quest givers near their quests** (owner: "when possible, the quest npc should be placed within 3 rooms of the quest objective"):
+  `questNpcRooms` (`assets/quest-npcs.js`) puts each NPC whose quest has a place (a mini-boss, the boss, a species' patrol) in the
+  nearest free quiet room within `QUEST_NPC_REACH` (3) rooms of it. The room must be reachable from the start without passing a sealed
+  door. The rest fill the quiet rooms as before. Distances on seed 77 are 0-2 rooms in every world. The Chronospire's mini-bosses are
+  behind its sealed doors, so its givers stay near the start.
+- **Radiant gear** (owner: "bosses should have a chance to drop a recolored version of gear with a cool glow effect and slightly
+  boosted stats"): every piece has a radiant copy (`assets/radiant-gear.js`, id + `Radiant`).
+  - About a quarter stronger (at least +1), one quality step up, with the same slot, world and rule.
+  - Drawn violet-steel with a pulsing cyan glow on the hero (a canvas filter on its look), in the Gear screen and on its icons.
+  - A mini-boss or final boss fought again (Round 644) drops the radiant copy of the piece it guards 15% of the time
+    (`RADIANT_GEAR_ODDS`), once you own the plain piece. A first win never does.
+  - Radiant copies are never door pieces (`gearOf`) or a world's helm drop.
+- **The Aetherlink has its own tab in Gear** (owner: "i dont see a place to use my aetherlink crystals, add the aetherlink to the gear
+  section"). It was already part of the Gear screen (Round 295), but below the bags, out of sight. The screen now opens with two tabs,
+  🛡 Equipment and ⌚ Aetherlink, and the Aetherlink tab shows how many crystals wait for a socket. Socketing a crystal stays on its tab.
+- **Show helm** (owner: "add a show/hide helm option in gear for players that dont want the helm visible while equipped and prefer to
+  see the characters face"): a checkbox under the hero in Gear (`setHelmShown`, `state.hideHelm`). The helm stays worn and its
+  stats count; only its look isn't drawn.
+- The Gear screen's hint no longer says the two pieces open the boss door (Round 645 gave the doors their own locks).
+- Fixed `tests/rebalance.test.cjs` for Round 661's Cistern Warden battle sheet. Tests updated for the one-card reward. New tests:
+  `tests/gen-world-contract.test.cjs`, `tests/radiant-gear.test.cjs` and a quest-giver distance check in `tests/quest-npcs.test.cjs`.

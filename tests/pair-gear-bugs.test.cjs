@@ -71,7 +71,7 @@ o.cloudFrozen = !!b.gearCloudUsed; atk(b); b.block = 0; { const p = enemyPlan(b)
 // Round 537: a won pair fight's chest, when it rolls a card, offers the card of the enemy that fell last (one chest a fight)
 b = pairSetup(); { const R = Math.random; Math.random = () => 0.999; try { const mate = b.pair.other.id;
   b.enemy.hp = 1; b.hand = [make('strike')]; b.energy = 3; playCard(0); b.enemy.hp = 1; b.hand = [make('strike')]; b.energy = 3; playCard(0);
-  o.drop = { phase: b.phase, offers: (b.offers || []).map(c => c.id), want: ENEMY_CARD[mate] }; } finally { Math.random = R; } }
+  o.drop = { phase: b.phase, reward: b.reward && b.reward.id, owned: state.pool.includes(b.reward), want: ENEMY_CARD[mate] }; /* Round 663: the card is given, not chosen */ } finally { Math.random = R; } }
 return JSON.stringify(o); })()`));
 
 assert.deepStrictEqual(r.dot, { turn: 1, phase: 'fight', energy: r.dot.energy, hand: r.dot.hand }, 'target killed by Poison: the turn advances ' + JSON.stringify(r.dot));
@@ -94,5 +94,5 @@ assert.strictEqual(r.riotFrozen, 0, 'Riot Guard: no damage to a frozen enemy tha
 assert(r.riotHit > 0, 'Riot Guard still answers a blocked hit');
 assert.strictEqual(r.cloudFrozen, false, 'Cloudstep is not used up by a frozen enemy');
 assert(r.cloudNext.used && r.cloudNext.lost < r.cloudNext.plan, 'Cloudstep halves the next real hit ' + JSON.stringify(r.cloudNext));
-assert(r.drop.phase === 'reward' && r.drop.offers.length === 1 && r.drop.offers[0] === r.drop.want, 'a pair fight drops the last enemy’s card ' + JSON.stringify(r.drop));
+assert(r.drop.phase === 'reward' && r.drop.reward === r.drop.want && r.drop.owned, 'a pair fight drops the last enemy’s card ' + JSON.stringify(r.drop));
 console.log('pair-gear-bugs ok');

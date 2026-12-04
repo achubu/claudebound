@@ -9,7 +9,7 @@ function fight(opts = {}) {
 // Elites: a card choice instead of an empty chest or a potion, and 6 Shards.
 for (const r of [.1, .5]) {
   let b = fight({ elite: true }); b.bounty = null; Math.random = () => r; b.enemy.hp = 0; winBattle(); Math.random = realRandom;
-  assert.equal(b.lootType, 'choice', 'elite: ' + (r < .25 ? 'empty' : 'potion') + ' roll becomes a card choice');
+  assert.equal(b.lootType, 'card', 'elite: ' + (r < .25 ? 'empty' : 'potion') + ' roll becomes a card'); // (Round 663: given, not chosen)
   b = fight(); b.bounty = null; Math.random = () => r; b.enemy.hp = 0; winBattle(); Math.random = realRandom; assert.equal(b.lootType, r < .25 ? 'empty' : 'potion', 'regular enemies keep the normal roll');
 }
 assert.equal(shardDrop({ enemy: { elite: true, boss: false }, id: 'x' }), 6, 'elites drop 6 Shards');

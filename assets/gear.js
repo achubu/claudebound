@@ -45,8 +45,8 @@ const GEAR = {
   stormcallerHelm: { name: 'Stormcaller Helm', slot: 'helmet', world: 'vespera', stat: 'health', value: 11, bossDrop: true },
   chronoguardHelm: { name: 'Chronoguard Helm', slot: 'helmet', world: 'chronospire', stat: 'health', value: 14, bossDrop: true }
 };
-const gearOf = world => Object.keys(GEAR).filter(id => GEAR[id].world === world && !GEAR[id].bossDrop); // (the two door pieces; helmets drop from the boss)
-const gearArtPath = id => 'assets/items/gear/' + id + '.png';
+const gearOf = world => Object.keys(GEAR).filter(id => GEAR[id].world === world && !GEAR[id].bossDrop && !GEAR[id].radiant); // (Round 663: never a radiant copy) // (the two door pieces; helmets drop from the boss)
+const gearArtPath = id => 'assets/items/gear/' + ((GEAR[id] && GEAR[id].base) || id) + '.png'; // (Round 663: a radiant piece shows its own piece's picture, recoloured by CSS)
 function gearText(id) { const g = GEAR[id]; return GEAR_STATS[g.stat](g.value); }
 
 // --- Owning and wearing ---
@@ -67,6 +67,9 @@ function equipGear(slot, id) {
   syncTalentVitals(false); save();
 }
 
+// Round 663 (owner: "add a show/hide helm option in gear for players that dont want the helm visible while equipped and prefer to see
+// the characters face"): the helm is still worn (its stats count), only its look is not drawn on the hero.
+function setHelmShown(on) { if (!state) return; if (on) delete state.hideHelm; else state.hideHelm = true; save(); if (typeof heroWearApply === 'function') heroWearApply(); }
 // --- The boss doors: a world's final boss room opens with both of its pieces ---
 function gateOpen(world) {
   const boss = WORLD_BOSS_ROOMS[world];
@@ -238,12 +241,12 @@ const GEAR_QUALITY = ['uncommon', 'rare', 'epic', 'legendary'];
 const GEAR_WORLD_TIER = { city: 0, elaris: 0, sky: 1, wilds: 1, vespera: 2, chronospire: 2 };
 const GEAR_BAG_SLOTS = 16;
 let gearFacing = 0; // 0 down, 1 left, 2 right, 3 up (the hero sheet's rows)
-function gearQuality(id) { const g = GEAR[id]; return GEAR_QUALITY[Math.min(3, (GEAR_WORLD_TIER[g.world] || 0) + (g.bossDrop ? 1 : 0))]; }
+function gearQuality(id) { const g = GEAR[id]; return GEAR_QUALITY[Math.min(3, (GEAR_WORLD_TIER[g.world] || 0) + (g.bossDrop ? 1 : 0) + (g.radiant ? 1 : 0))]; }
 function gearEsc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
 // a WoW-style tooltip for one piece (compare: a heading above it, "Currently equipped")
 function gearTooltip(id, heading) {
   const g = GEAR[id], rule = typeof GEAR_RULES === 'object' && GEAR_RULES[id], q = gearQuality(id);
-  const set = g.bossDrop ? '' : (() => { const pair = gearOf(g.world), have = pair.filter(ownsGear).length;
+  const set = g.bossDrop || g.radiant ? (g.radiant ? '<div class="wt-radiant">Radiant: a recoloured, glowing copy of the ' + gearEsc(GEAR[g.base].name) + ' with stronger stats.</div>' : '') : (() => { const pair = gearOf(g.world), have = pair.filter(ownsGear).length;
     return '<div class="wt-set">' + gearEsc(WORLD_NAMES[g.world]) + ' set (' + have + '/' + pair.length + ')</div>'
       + pair.map(p => '<div class="wt-set-piece' + (ownsGear(p) ? ' have' : '') + '">' + gearEsc(GEAR[p].name) + '</div>').join('')
       + '<div class="wt-set-bonus' + (have === pair.length ? ' on' : '') + '">(' + pair.length + ') Set: opens ' + gearEsc(WORLD_NAMES[g.world]) + '\'s final boss room.</div>'; })();
@@ -260,8 +263,8 @@ function gearTooltip(id, heading) {
 function gearModel() {
   const base = typeof HERO_BASE_SHEET === 'string' ? HERO_BASE_SHEET : 'assets/characters/protagonist-walk9.png';
   const looks = typeof heroWearLooks === 'function' ? heroWearLooks() : [];
-  const layers = [base].concat(looks.map(l => HERO_WEAR_LOOKS[l].overlay + '?v=' + (typeof HERO_WEAR_VERSION !== 'undefined' ? HERO_WEAR_VERSION : 1) + '.' + (HERO_WEAR_LOOKS[l].v || 1)));
-  return layers.map(src => '<div class="wow-layer" style="background-image:url(\'' + gearEsc(src) + '\');background-position:0 ' + (gearFacing * 100 / 3) + '%"></div>').join('');
+  const layers = [[base]].concat(looks.map(l => [HERO_WEAR_LOOKS[l].overlay + '?v=' + (typeof HERO_WEAR_VERSION !== 'undefined' ? HERO_WEAR_VERSION : 1) + '.' + (HERO_WEAR_LOOKS[l].v || 1), HERO_WEAR_LOOKS[l].filter]));
+  return layers.map(([src, f]) => '<div class="wow-layer' + (f ? ' radiant' : '') + '" style="background-image:url(\'' + gearEsc(src) + '\');background-position:0 ' + (gearFacing * 100 / 3) + '%' + (f ? ';filter:' + f : '') + '"></div>').join(''); // (Round 663: a radiant look as on the map)
 }
 function gearSlotButton(slot) {
   const id = state.gear[slot];
@@ -288,10 +291,11 @@ function showGear() {
     + '<div class="wow-sheet"><div class="wow-paper">' + side('left')
     + '<div class="wow-model"><div class="wow-hero" role="img" aria-label="Your hero as he is dressed">' + gearModel() + '</div>'
     + '<div class="wow-turn"><button type="button" data-gear-turn="1" aria-label="Turn left">⟲</button><button type="button" data-gear-turn="-1" aria-label="Turn right">⟳</button></div>'
-    + '<div class="wow-level">Level ' + (state.playerLevel || 1) + ' · ' + worn.length + ' / ' + GEAR_SLOTS.length + ' worn</div></div>'
+    + '<div class="wow-level">Level ' + (state.playerLevel || 1) + ' · ' + worn.length + ' / ' + GEAR_SLOTS.length + ' worn</div>'
+    + '<label class="wow-helm-toggle"><input type="checkbox" id="gearShowHelm"' + (state.hideHelm ? '' : ' checked') + '> Show helm</label></div>'
     + side('right') + '</div>' + stats + '</div>'
-    + '<p class="wow-hint">Each world has two pieces, one with each mini-boss; holding both opens its final boss room. Click a slot to choose what to wear.</p>'
-    + '<h2>Gear collection</h2><div class="wow-bags" id="gearBags">' + cells.join('') + '</div><p class="wow-bag-note">' + bagNote + '</p>'
+    + '<p class="wow-hint">Each world has two pieces, one with each mini-boss, and a helm from its final boss; bosses fought again sometimes drop a radiant copy. Click a slot to choose what to wear.</p>'
+    + '<h2 class="wow-bags-h">Gear collection</h2><div class="wow-bags" id="gearBags">' + cells.join('') + '</div><p class="wow-bag-note">' + bagNote + '</p>'
     + '<div id="gearTip" class="wow-tip" hidden></div><div id="gearFlyout" class="wow-flyout" hidden></div>'
     + '<p><button id="gearClose" class="primary">Close</button></p>');
   gearWire();
@@ -327,6 +331,7 @@ function gearWire() {
     el.ondragleave = () => el.classList.remove('drop');
     el.ondrop = e => { e.preventDefault(); el.classList.remove('drop'); const id = e.dataTransfer.getData('text/plain'); if (GEAR[id] && GEAR[id].slot === slot) equip(slot, id); else toast('That piece goes in the ' + (GEAR[id] ? GEAR_SLOT_NAMES[GEAR[id].slot] : '') + ' slot.'); };
   });
+  const helm = $('gearShowHelm'); if (helm) helm.onchange = () => { setHelmShown(helm.checked); showGear(); }; // (Round 663)
   const bags = $('gearBags'); if (bags) { bags.ondragover = e => e.preventDefault();
     bags.ondrop = e => { e.preventDefault(); const id = e.dataTransfer.getData('text/plain'); if (GEAR[id] && state.gear[GEAR[id].slot] === id) equip(GEAR[id].slot, ''); }; }
   document.querySelectorAll('#menuModal [data-gear-turn]').forEach(b => { b.onclick = () => {
@@ -385,7 +390,7 @@ ensureGear();
 const GEAR_ELITE_DROP = 0.06;
 if (typeof winBattle === 'function') { const winBattleBeforeHelmet = winBattle;
   winBattle = function () { const b = state && state.battle, r = winBattleBeforeHelmet.apply(this, arguments);
-    try { const giveHelmet = w => { const id = Object.keys(GEAR).find(g => GEAR[g].bossDrop && GEAR[g].world === w); if (!id || state.relics.includes(id)) return; return id; };
+    try { const giveHelmet = w => { const id = Object.keys(GEAR).find(g => GEAR[g].bossDrop && !GEAR[g].radiant && GEAR[g].world === w); if (!id || state.relics.includes(id)) return; return id; };
       // (owner: "if we need more bosses add small chance for elite enemy to drop gear"): an elite has a small chance to drop its
       // world's helmet early; never a door piece, so the mini-bosses stay the way to the boss door
       // Round 645: a mini-boss drops its gear piece (first win only; a rematch finds it owned)

@@ -39,17 +39,17 @@ assert(r3.k && !r3.before, 'the seed has a room the default map lacks: ' + JSON.
 assert.strictEqual(r3.ok, true, 'the Chronospire save loads: ' + JSON.stringify(r3));
 assert.strictEqual(r3.room, r3.k, 'and resumes in its room');
 
-// 4. Reloading on a card-choice victory screen: no duplicate uids afterwards.
+// 4. Reloading on a card victory screen: no duplicate uids afterwards (Round 663: the card is given, not chosen).
 const r4 = JSON.parse(run(`(()=>{ newGame(); state.room = '3,7'; state.pos = { x: 400, y: 280 }; let tries = 0;
   while (tries++ < 80) { state.cooldowns = {}; const sp = roomSpawns(state.room).find(s => !s.boss && spawnAvailable(s)); if (!sp) return JSON.stringify({ err: 'no spawn' });
-    startBattle(sp.uid); const b = state.battle; b.enemy.hp = 0; winBattle(); if (b.lootType === 'choice') break; finishBattle(); }
-  const b = state.battle; if (!b || b.lootType !== 'choice') return JSON.stringify({ err: 'no choice screen' });
+    startBattle(sp.uid); const b = state.battle; b.enemy.hp = 0; winBattle(); if (b.lootType === 'card') break; finishBattle(); }
+  const b = state.battle; if (!b || b.lootType !== 'card') return JSON.stringify({ err: 'no card screen' });
   b.chestOpened = true; save(); state = null; load();
-  chooseCardReward(0); finishBattle(); for (let i = 0; i < 6; i++) state.pool.push(make('strike'));
+  finishBattle(); for (let i = 0; i < 6; i++) state.pool.push(make('strike'));
   const dups = state.pool.map(c => c.uid).filter((u, i, a) => a.indexOf(u) !== i); save(); state = null; const ok = load();
   return JSON.stringify({ dups, ok }); })()`));
 assert(!r4.err, r4.err);
-assert.deepStrictEqual(r4.dups, [], 'no duplicate card uids after reloading on a choice screen');
+assert.deepStrictEqual(r4.dups, [], 'no duplicate card uids after reloading on a card screen');
 assert.strictEqual(r4.ok, true, 'the save still loads');
 
 // 5. Taking a health gear piece off and on heals nothing.

@@ -59,8 +59,8 @@ assert.equal(lootRoll(.005).lootType,'soulbound','under 1% rolls the Soulbound j
 assert.equal(lootRoll(.15).lootType,'empty','5%-25% rolls an empty (looted) chest');
 assert.equal(lootRoll(.40).lootType,'potion','25%-60% rolls a potion');
 assert.equal(lootRoll(.40).potionDrop,true);
-assert.equal(lootRoll(.75).lootType,'choice','60%+ (40% of chests) rolls a card choice');
-{const lr=lootRoll(.75);assert(lr.offers&&lr.offers.length===3,'a card roll offers three cards to choose from');}
+assert.equal(lootRoll(.75).lootType,'card','60%+ (40% of chests) rolls a card choice');
+{const lr=lootRoll(.75);assert(lr.reward&&!lr.offers,'a card roll gives one card (Round 663: no choosing)');}
 
 const legacy={pool:[],deck:[],battle:null};
 for(const element of ELEMENTS){const card=make('counter');card.id='counter_'+element;legacy.pool.push(card);legacy.deck.push(card.uid)} // Round 188: the Reversal cards are gone; old saves can still hold them

@@ -30,13 +30,14 @@ const themes = JSON.parse(run(`(() => { newGame(); const out = {};
     const files = []; for (const [slot, names] of Object.entries(CITY_TD_ART)) for (const n of names || []) files.push({ slot, n, path: T.art + cityArtPath(slot, n) + '.webp' });
     const pics = []; for (const [slot, names] of Object.entries(CITY_TD_ART)) if (/^(building|ruinpic|parkpic)-/.test(slot)) for (const n of names || []) pics.push({ slot, n, px: CITY_BUILDING_PX[n] || null });
     const lm = (CITY_TD_ART.landmark || []).map(n => ({ n, asp: CITY_LANDMARK_ASPECT[n] || null, px: T.landmarkPx ? T.landmarkPx[n] || null : null, path: T.art + cityArtPath('landmark', n) + '.webp' }));
+    const furn = []; for (const slot of ['lamp', 'traffic-light', 'sign-traffic', 'clutter']) for (const n of CITY_TD_ART[slot] || []) furn.push({ slot, n, asp: cityFurnitureAspect(slot === 'clutter' ? n : slot) || null, path: T.art + cityArtPath(slot, n) + '.webp' }); // Round 663
     const cargo = (CITY_TD_ART.cargo || []).map(n => ({ n, size: CITY_CARGO_SIZE[n] || null })), clutter = (CITY_TD_ART.clutter || []).map(n => ({ n, h: CITY_CLUTTER_H[n] || null }));
     const sc = n => genTexScale(n) /* (the painter's own answer: Round 583) */, src = n => String(chronoArtImage(n).src).split('?')[0];
     const sw = (CITY_TD_ART.sidewalk || []).map(n => cityArtPath('sidewalk', n)), groundSlots = [...(T.topdown ? (sw.length ? sw : ['pavement-old']) : ['ground']), 'floor', ...(T.plazaTex ? [T.plazaTex] : []), ...(T.beach ? ['sand'] : [])];
     const ground = groundSlots.map(n => ({ n, scale: sc(n), path: src(n) }));
     const names = T.districtNames || Object.keys(CITY_DISTRICT_ART);
     return { ground, hooks: ['exits', 'world', 'keys', 'bossRooms'].filter(h => typeof T[h] !== 'function'), startKey: T.startKey || null, rooms: typeof T.keys === 'function' ? T.keys().length : 0,
-      districts: names, districtSlots: names.filter(d => !(CITY_TD_ART['building-' + d] || []).length) /* (Round 501: buildings are whole pictures, by quarter) */, files, pics, lm, cargo, clutter }; });
+      districts: names, districtSlots: names.filter(d => !(CITY_TD_ART['building-' + d] || []).length) /* (Round 501: buildings are whole pictures, by quarter) */, files, pics, lm, cargo, clutter, furn }; });
   return JSON.stringify(out); })()`));
 let checked = 0;
 for (const [id, t] of Object.entries(themes)) {
@@ -53,6 +54,12 @@ for (const [id, t] of Object.entries(themes)) {
   for (const l of t.lm) { const [w, h] = pngSize(path.join(ROOT, l.path));
     assert(l.asp && Math.abs(l.asp / (w / h) - 1) < 0.01, id + ': landmark ' + l.n + ' aspect ' + l.asp + ' is its picture\'s ' + (w / h).toFixed(4));
     assert.strictEqual(l.px, w, id + ': landmark ' + l.n + ' has its picture\'s width in landmarkPx'); }
+  // Round 663: the box the overlap rules give each piece of street furniture (cityFurnitureBox: its height times this aspect) holds its
+  // picture, and is no more than 15% wider (a box much wider than the art keeps things apart that never touch)
+  { const bad = []; for (const f of t.furn) { const [w, h] = pngSize(path.join(ROOT, f.path)), a = w / h; if (!f.asp || f.asp < a - 0.01 || f.asp > a * 1.15 + 0.01) bad.push(f.slot + '/' + f.n + ' is ' + a.toFixed(2) + ', box ' + f.asp); }
+    // (one aspect per slot for lamps, lights and signs: the widest of the theme's pictures counts)
+    const slotOk = bad.filter(b => { const [slot] = b.split('/'); if (slot === 'clutter') return true; const all = t.furn.filter(f => f.slot === slot).map(f => { const [w, h] = pngSize(path.join(ROOT, f.path)); return w / h; }), widest = Math.max(...all), asp = t.furn.find(f => f.slot === slot).asp; return !asp || asp < widest - 0.01 || asp > widest * 1.15 + 0.01; });
+    assert.deepStrictEqual(slotOk, [], id + ': every piece of street furniture fits its box, and the box fits it (GEN.furnitureAspect)'); }
   assert.deepStrictEqual(t.cargo.filter(c => !c.size).map(c => c.n), [], id + ': every cargo piece has a size');
   assert.deepStrictEqual(t.clutter.filter(c => !c.h).map(c => c.n), [], id + ': every clutter piece has a height');
   { const crypto = require('crypto'), byPic = {}; // (6) one picture, one size

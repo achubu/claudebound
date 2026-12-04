@@ -91,7 +91,7 @@ assert.equal(forceRoll(.02).lootType,'empty','exactly 2% rolls over into the emp
 assert.equal(forceRoll(.2199).lootType,'empty','just under 22% is still empty');
 assert.equal(forceRoll(.22).lootType,'potion','exactly 22% rolls over into potion');
 assert.equal(forceRoll(.7499).lootType,'potion','just under 75% is still potion');
-assert.equal(forceRoll(.75).lootType,'choice','exactly 75% rolls over into a card choice (25% of chests, Round 140)');
+assert.equal(forceRoll(.75).lootType,'card','exactly 75% rolls over into a card choice (25% of chests, Round 140)');
 assert.equal(ELITE_CARD_ODDS,.7,'elites leave a card choice 70% of the time');
 assert.equal(ELITE_AETHERLINK_ODDS,.064,'elites drop an Aetherlink crystal 6.4% of the time (Round 145, was 8%)');
 forceRoll(0);assert(state.pool.some(c=>['phoenix','oath','verdict'].includes(c.id)),'Soulbound jackpot actually grants a Soulbound card');
@@ -514,7 +514,7 @@ run(`
 // not just copy-pasting the city approach.
 assert(enemies.tidewardenElaris&&enemies.tidewardenElaris.boss&&enemies.tidewardenElaris.miniBoss,'The Tidebound Warden is a real boss-tier mini-boss');
 assert(enemies.galeSovereign&&enemies.galeSovereign.boss&&enemies.galeSovereign.miniBoss,'The Gale Sovereign is a real boss-tier mini-boss');
-assert.equal(enemies.tidewardenElaris.sheet,'cistern-warden','Round 195: the Cistern Warden has its own sheet');
+assert.equal(enemies.tidewardenElaris.sheet,'cistern-warden-battle','Round 195: the Cistern Warden has its own sheet (Round 661: its battle poses)');assert.equal(enemies.tidewardenElaris.poses.walk,'cistern-warden','and walks on its own sheet');
 assert.equal(enemies.galeSovereign.sheet,'noon-toller','Round 195: the Noon Toller has its own sheet');
 newGame();configureRegion('elaris');
 const twSpawn=roomSpawns('5,2').find(s=>s.boss),gsSpawn=roomSpawns('8,0').find(s=>s.boss);

@@ -52,7 +52,7 @@ function heroWearRecipeFor(id, slot) {
 function heroWearLooks() {
   if (typeof state === 'undefined' || !state || typeof ensureGear !== 'function') return [];
   ensureGear(); const out = [], order = typeof HERO_WEAR_SLOTS !== 'undefined' ? HERO_WEAR_SLOTS : Object.keys(HERO_WEAR_ART);
-  for (const slot of order) { const id = state.gear && state.gear[slot]; if (!id) continue; const look = HERO_WEAR_ART[slot] && HERO_WEAR_ART[slot][id];
+  for (const slot of order) { const id = state.gear && state.gear[slot]; if (!id || (slot === 'helmet' && state.hideHelm)) continue; /* (Round 663: a hidden helm is worn, not drawn) */ const look = HERO_WEAR_ART[slot] && HERO_WEAR_ART[slot][id];
     if (look && HERO_WEAR_LOOKS[look]) out.push(look); } // (Round 598: recipes were fitted to the old 36-frame sheet: not drawn)
   return out;
 }
@@ -79,7 +79,7 @@ function heroWearApply() {
       if (odd.length) throw new Error('not on the hero\'s ' + HERO_SHEET_W + ' x ' + HERO_SHEET_H + ' grid: ' + odd.join(', ')); // (a misplaced picture would cache a misregistered outfit)
       if (key !== heroWearKey) { heroWearPending.delete(key); return; } // (no longer wanted: not encoded)
       const c = document.createElement('canvas'); c.width = HERO_SHEET_W; c.height = HERO_SHEET_H; const g = c.getContext('2d');
-      for (const im of imgs) g.drawImage(im, 0, 0);
+      imgs.forEach((im, i) => { const L = i && HERO_WEAR_LOOKS[looks[i - 1]], f = L && L.filter; if (f) g.filter = f; g.drawImage(im, 0, 0); if (f) g.filter = 'none'; }); // (Round 663: a radiant piece is recoloured and glows)
       c.toBlob(b => { try {
         if (!b) return heroWearFail(key, 'no image from the canvas');
         heroWearPending.delete(key); heroWearFailed.delete(key); const url = URL.createObjectURL(b); heroWearStore(key, url);

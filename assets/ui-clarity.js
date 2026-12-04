@@ -112,14 +112,36 @@ function uiEmbedDevice() {
   const close = $('gearClose'), at = close && close.closest ? close.closest('p') : null;
   if (at && at.before) at.before(section); else modal.append(section);
 }
+// Round 663 (owner: "i dont see a place to use my aetherlink crystals, add the aetherlink to the gear section"): the gauntlet sat
+// below the bags, out of sight. The Gear screen now has two tabs at the top, Equipment and Aetherlink (with how many crystals are
+// waiting for a socket); anything that opens the Aetherlink (socketing a crystal, a crystal's pop-up) opens its tab.
+let gearTab = 'gear';
+function uiFreeCrystals() { const d = state && state.device; if (!d || !Array.isArray(d.crystals)) return 0; const on = new Set((d.slots || []).filter(Boolean)); return d.crystals.filter(c => !on.has(c.uid)).length; }
+function uiGearTabs() {
+  const modal = $('menuModal'), h1 = modal && modal.querySelector && modal.querySelector('h1'), aether = modal && modal.querySelector('.gear-aetherlink'); if (!h1 || !aether) return;
+  const free = uiFreeCrystals(), bar = document.createElement('div'); bar.className = 'gear-tabs'; bar.setAttribute('role', 'tablist');
+  bar.innerHTML = '<button type="button" role="tab" data-gear-tab="gear">🛡 Equipment</button><button type="button" role="tab" data-gear-tab="aether">⌚ Aetherlink'
+    + (free ? ' <span class="gear-tab-badge">' + free + ' crystal' + (free > 1 ? 's' : '') + '</span>' : '') + '</button>';
+  h1.after(bar);
+  const equip = [...modal.querySelectorAll('.wow-sheet, .wow-hint, .wow-bags-h, #gearBags, .wow-bag-note')];
+  const apply = () => { equip.forEach(n => { n.style.display = gearTab === 'gear' ? '' : 'none'; }); aether.style.display = gearTab === 'aether' ? '' : 'none'; // (style: the pane's own display rules beat [hidden])
+    bar.querySelectorAll('[data-gear-tab]').forEach(t => { const on = t.dataset.gearTab === gearTab; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); }); };
+  bar.querySelectorAll('[data-gear-tab]').forEach(t => { t.onclick = () => { gearTab = t.dataset.gearTab; apply(); modal.scrollTop = 0; }; });
+  apply();
+}
 showGear = function () {
   const modal = typeof $ === 'function' && $('menuModal'), keep = modal && modal.querySelector && modal.querySelector('.gear-aetherlink') ? modal.scrollTop : null;
   const out = showGearAlone.apply(this, arguments);
-  try { uiEmbedDevice(); } catch (e) { /* the test harness has no real DOM */ }
+  try { uiEmbedDevice(); uiGearTabs(); } catch (e) { /* the test harness has no real DOM */ }
   if (keep != null && modal) modal.scrollTop = keep;
   return out;
 };
-showDevice = function () { return showGear(); };
+showDevice = function () { gearTab = 'aether'; return showGear(); };
+{ const st = typeof document !== 'undefined' && document.createElement && document.createElement('style');
+  if (st && document.head) { st.textContent = '.gear-tabs{display:flex;gap:8px;margin:6px 0 12px}.gear-tabs button{background:#101826;border:1px solid #3b5a6a;color:#cfe;padding:7px 14px;border-radius:8px;cursor:pointer;font-weight:600}'
+    + '.gear-tabs button.on{background:#1d3a4a;border-color:#6fe3ff;color:#fff;box-shadow:0 0 8px rgba(111,227,255,.35)}.gear-tab-badge{background:#c9a24a;color:#1a1206;border-radius:10px;padding:1px 7px;font-size:11px;margin-left:4px}'
+    + '.gear-aetherlink{border-top:none!important;margin-top:0!important;padding-top:0!important}.wow-helm-toggle{display:block;margin-top:6px;font-size:12px;color:#cfd8e0;cursor:pointer}';
+    document.head.append(st); } }
 // Round 296 (owner: "We don't need all the extra character info there either, just break down ability boosts from talents
 // and gear, damage, armor penetration, health, armor, etc"). The Character page's four boxes become one table: each stat,
 // its total, and where it comes from (base, level, talents, gear, Aetherlink, world).

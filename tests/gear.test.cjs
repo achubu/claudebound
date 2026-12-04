@@ -3,7 +3,7 @@ process.env.HARNESS_ONLY = '1';
 const assert = require('assert'), fs = require('fs'), path = require('path');
 const { run } = require('./expansion.test.cjs');
 const r = JSON.parse(run(`(()=>{const o={};newGame();
- o.ids=Object.keys(GEAR).filter(g=>!GEAR[g].bossDrop);o.helmets=Object.keys(GEAR).filter(g=>GEAR[g].bossDrop).length;o.perWorld=WORLD_ORDER.map(w=>gearOf(w).length);o.slots=[...new Set(Object.values(GEAR).map(g=>g.slot))].sort();
+ o.ids=Object.keys(GEAR).filter(g=>!GEAR[g].bossDrop&&!GEAR[g].radiant);o.helmets=Object.keys(GEAR).filter(g=>GEAR[g].bossDrop&&!GEAR[g].radiant).length;/* (Round 663: radiant copies aside) */o.perWorld=WORLD_ORDER.map(w=>gearOf(w).length);o.slots=[...new Set(Object.values(GEAR).map(g=>g.slot))].sort();
  o.stats=[...new Set(Object.values(GEAR).map(g=>g.stat))].sort();
  // Boosts
  const base=JSON.parse(JSON.stringify(state));
