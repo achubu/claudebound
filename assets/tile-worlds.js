@@ -27,7 +27,7 @@ Object.assign(WILDLIFE_ART, {
   skyRamArt:    { name: 'Thunderhorn Ram', sheet: 'sky/thunderhorn-ram', cycle: '.8s' }, // Round 301: the owner's eight-frame walk
   stormbellArt: { name: 'The Stormbell Warden', sheet: 'sky/stormbell-warden', cycle: '.8s' }, // Round 302: the owner's eight-frame walk
   matriarchArt: { name: 'The Featherfall Matriarch', sheet: 'sky/featherfall-matriarch', cycle: '.8s' }, // Round 302: the owner's eight-frame flight
-  zenithRocArt: { name: 'The Zenith Roc', sheet: 'sky/zenith-roc', cycle: '.8s', big: true },
+  zenithRocArt: { name: 'The Zenith Roc', sheet: 'sky/zenith-roc-battle', poses: { attack: 1, hurt: 3, walk: 'sky/zenith-roc' }, cycle: '.8s', big: true }, // Round 661: ChatGPT's battle poses (PR #461)
   // Round 639: ChatGPT's own sheets for Elaris's two mini-bosses (they wore the Drowned Heron's and the Storm Moth's)
   tideboundArt: { name: 'The Tidebound Warden', sheet: 'elaris/tidebound-warden', cycle: '1.4s' },
   galeSovereignArt: { name: 'The Gale Sovereign', sheet: 'elaris/gale-sovereign', cycle: '.8s' }
