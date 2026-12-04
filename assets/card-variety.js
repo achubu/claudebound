@@ -189,9 +189,9 @@ renderBattle = function () {
   if (b && b.phase === 'reward' && b.chestOpened && (b.lootType === 'choice' || b.lootType === 'skipped')) {
     const m = $('battleModal');
     if (b.lootType === 'choice') {
-      m.innerHTML = '<div class="eyebrow">VICTORY · LOOT CHEST</div><h2>Choose a card</h2><p class="muted">The chest holds three cards. Take one into your collection, or leave them all.</p><div id="cardOffers" class="cards card-offers"></div>' + rewardExtrasHTML(b) + '<p><button id="skipCards">Leave them</button></p>';
+      m.innerHTML = '<div class="eyebrow">VICTORY · LOOT CHEST</div><h2>Choose a card</h2><p class="muted">The chest holds three cards. Take one into your collection.</p><div id="cardOffers" class="cards card-offers"></div>' + rewardExtrasHTML(b);
+      // Round 662 (owner: "don't give the option to leave cards after battle, a user can always scrap it for shards"): no Leave button
       b.offers.forEach((c, i) => { const el = cardElement(c, () => chooseCardReward(i)); el.classList.add('offer'); $('cardOffers').append(el); });
-      $('skipCards').onclick = () => chooseCardReward(null);
     } else {
       m.innerHTML = '<div class="eyebrow">VICTORY · LOOT CHEST</div><h2>Cards left behind</h2><p>You leave the cards in the chest.</p><div id="randomReward" class="cards"></div>' + rewardExtrasHTML(b) + '<button id="continueReward" class="primary">Continue</button>';
       $('continueReward').onclick = finishBattle;

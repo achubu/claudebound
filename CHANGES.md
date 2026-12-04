@@ -11631,3 +11631,20 @@ is closed with a note.
 - **Sent back** (`CHATGPT-NOTES.md`, Round 661): the Sun Pharaoh, Mainspring Colossus, Bloom Tyrant, Phase Shade and Arc Sentinel
   sheets draw the creature smaller in its attack and hurt frames (Arc Sentinel's hurt frame about half size), and the Phase Shade's
   was built on the old, unused sheet.
+
+## Round 662: no leaving cards after a battle; boss gates clear of other art, no road above a north gate
+
+- **No "Skip reward" / "Leave the cards"** (owner: "a user can always scrap it for shards so that makes no sense"): the battle
+  reward, the chest's three cards and an enemy's card drop now only offer taking a card. Removed from `index.html`,
+  `assets/card-variety.js`, `assets/enemy-drops.js` and Esc in `assets/battle-recap.js`.
+- **Front gates keep clear of other graphics** (owner: "door must not overlap with other graphics", then "it needs to have spacing
+  between it and the surrounding graphics"): `doorGateBox` (`assets/boss-doors.js`) keeps the gate's picture `GATE_GAP` (6px) from
+  every sprite of the room (`doorGateSprites`: `citySpriteBoxes` without kerbs and rims, which the pillars stand on). The gate keeps its
+  place and shrinks by one factor (never below `GATE_MIN_SCALE`, 0.7) until it is clear; only if even that overlaps does the full-size
+  gate move out past the room's edge (at most 3/4 of its height). Never distorted or moved sideways.
+- **A north gate's top is the room's edge, and no road shows above it** (owner: "i want the road not to be visible behind it at the
+  top, that can be a rule"): `GATE_TOP[world]` is how far down the closed gate's top the road would show between its outer pillars
+  (the lowest first solid row over the road; see-through slits and glass aside), now printed by `tools/cut_gate_sheet.py`. Every
+  north gate, the Chronospire's stub gates too, is raised at least that far past the edge; the edge cuts it off.
+- `tests/door-gates.test.cjs`: south gates stand on or past the edge; north gates are raised past it by `GATE_TOP`; a smaller gate is
+  clear of every sprite by `GATE_GAP`, a moved one unless the shift reached its cap; a gate moves no further than it must.

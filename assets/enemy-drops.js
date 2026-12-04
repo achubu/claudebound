@@ -62,8 +62,8 @@ renderBattle = function () {
   const out = renderBattleBeforeEnemyDrops.apply(this, arguments), b = state && state.battle;
   if (b && b.phase === 'reward' && b.chestOpened && b.lootType === 'choice' && b.dropFrom && typeof document !== 'undefined' && document.querySelector) {
     const p = document.querySelector('#battleModal p.muted'), h = document.querySelector('#battleModal h2'), skip = document.getElementById('skipCards');
-    if (p) p.textContent = 'The ' + b.dropFrom + ' carried this card. Take it into your collection, or leave it.';
-    if (h) h.textContent = 'A card'; if (skip) skip.textContent = 'Leave it';
+    if (p) p.textContent = 'The ' + b.dropFrom + ' carried this card. Take it into your collection.';
+    if (h) h.textContent = 'A card'; if (skip) skip.remove(); // (Round 662: no leaving cards behind)
   }
   return out;
 };

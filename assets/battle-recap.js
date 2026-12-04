@@ -59,11 +59,11 @@ if (typeof document !== 'undefined' && document.createElement && document.head) 
   document.head.append(st);
 }
 // Round 227: Esc closes the victory screens. It opens the loot chest first if it is still shut (so
-// potions and Shards are kept), skips a card choice as the Skip button does, then continues to the map.
+// potions and Shards are kept), then continues to the map. (Round 662: a card choice is never skipped; pick one, or scrap it later.)
 if (typeof addEventListener === 'function') addEventListener('keydown', e => {
   if (e.key !== 'Escape' || e.repeat) return;
   const b = state && state.battle, ov = typeof $ === 'function' && $('battleOverlay');
   if (!b || b.phase !== 'reward' || !ov || ov.classList.contains('hidden')) return;
   e.preventDefault(); e.stopImmediatePropagation();
-  for (const id of ['openChest', 'skipCards', 'continueReward']) { const el = $(id); if (el && !el.disabled && state.battle) el.click(); }
+  for (const id of ['openChest', 'continueReward']) { const el = $(id); if (el && !el.disabled && state.battle) el.click(); }
 }, true);
