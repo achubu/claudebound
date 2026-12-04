@@ -69,12 +69,39 @@ const QUEST_NPC_WORLDS = {
       messenger: 'The ferry runs in any weather, which is a lie we tell the tourists. This satchel holds a summons for the second guardian, and the ferry will not cross while it guards the strait. Defeat it, and I will deliver this, then lie down.' } },
 };
 function questNpcWorld(region = activeRegion) { return QUEST_NPC_WORLDS[region] || null; }
-// their rooms: the quiet rooms near the start after the ones Round 350 already gives the start-room objects (the city's Wanted
+// their rooms (see Round 663 below): the quiet rooms after the ones Round 350 already gives the start-room objects (the city's Wanted
 // Board and Afterlight Vault, another world's puzzle vault)
+// Round 663 (owner: "when possible, the quest npc should be placed within 3 rooms of the quest objective"): a quest with a place to it
+// (the first and second mini-bosses' rooms, the final boss's room, the rooms its species patrols) has its giver in the quiet room
+// nearest that place, no more than QUEST_NPC_REACH rooms away and reachable from the start without passing a sealed door (so the
+// final boss's giver stands on this side of its gate). The others (hunt, elite), and any with no quiet room that close, keep the
+// quiet rooms nearest the start. Fixed for the journey (the quests' targets are the world's, not which are still standing).
+const QUEST_NPC_REACH = 3, questNpcRoomCache = {};
 function questNpcRooms() {
-  if (!questNpcWorld() || typeof quietItemRooms !== 'function') return [];
+  if (!questNpcWorld() || typeof quietItemRooms !== 'function' || !state) return [];
+  const ck = activeRegion + ':' + state.seed + ':' + Object.keys(rooms).length; if (questNpcRoomCache[ck]) return questNpcRoomCache[ck];
   const k = activeRegion === 'city' ? 2 : (typeof WORLD_RELAYS !== 'undefined' && WORLD_RELAYS[activeRegion] ? 1 : 0);
-  return quietItemRooms(k + QUEST_ORDER.length).slice(k);
+  const quiet = quietItemRooms(Object.keys(rooms).length).slice(k); if (quiet.length < QUEST_ORDER.length) return quiet.slice(0, QUEST_ORDER.length);
+  const out = new Array(QUEST_ORDER.length).fill(null), used = new Set(), place = questNpcTargets();
+  const exitsOf = key => Object.values(rooms[key].exits || {}).map(raw => ({ to: typeof raw === 'string' ? raw : raw && raw.to, locked: !!(raw && typeof raw === 'object' && raw.requires) })).filter(e => rooms[e.to]);
+  const bfs = (from, open) => { const d = {}; let q = from.filter(x => rooms[x]); for (const x of q) d[x] = 0; for (let h = 0; h < q.length; h++) for (const e of exitsOf(q[h])) if ((!open || !e.locked) && !(e.to in d)) { d[e.to] = d[q[h]] + 1; q.push(e.to); } return d; };
+  const start = Object.keys(rooms).find(isStartRoom), reach = bfs([start], true);
+  for (let i = 0; i < QUEST_ORDER.length; i++) { const T = place[QUEST_ORDER[i]]; if (!T || !T.length) continue; const d = bfs(T, false);
+    const pick = quiet.filter(r => !used.has(r) && r in reach && d[r] <= QUEST_NPC_REACH).sort((a, b) => d[a] - d[b] || quiet.indexOf(a) - quiet.indexOf(b))[0];
+    if (pick) { out[i] = pick; used.add(pick); } }
+  for (let i = 0; i < out.length; i++) if (!out[i]) { const r = quiet.find(x => !used.has(x)); out[i] = r; used.add(r); }
+  return questNpcRoomCache[ck] = out;
+}
+// the rooms each quest is about, by kind (as quests.js picks its targets: the world's first and second mini-boss and its final boss,
+// and the species its seed chose); hunt and elite count fights anywhere
+function questNpcTargets() {
+  const rk = t => Object.keys(rooms).filter(k => roomSpawns(k).some(s => s.type === t)), out = {};
+  const B = typeof questBosses === 'function' ? questBosses() : { mini: [], boss: [] }, last = typeof WORLD_BOSS_ROOMS !== 'undefined' && WORLD_BOSS_ROOMS[activeRegion];
+  if (B.mini[0]) out.mini = rk(B.mini[0]); if (B.mini[1]) out.mini2 = rk(B.mini[1]);
+  out.boss = last && rooms[last[0]] ? [last[0]] : B.boss[0] ? rk(B.boss[0]) : [];
+  if (typeof questSpeciesHere === 'function' && typeof enemyDropSpecies === 'function') { const here = questSpeciesHere(), sp = enemyDropSpecies(activeRegion).filter(t => here.has(t));
+    if (sp.length) out.species = rk(sp[hashSeed(state.seed + activeRegion + ':species') % sp.length]); }
+  return out;
 }
 const questNpcSpotCache = {};
 // where one stands: open ground beside the streets that can be walked to, as every object (organicItemSpot, which the generated

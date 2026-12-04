@@ -43,9 +43,12 @@ function worldLootCard(world, slot) {
 const winBattleBeforeEnemyDrops = winBattle;
 winBattle = function () {
   const b = state.battle, out = winBattleBeforeEnemyDrops.apply(this, arguments);
-  if (!b || b.phase !== 'reward' || b.lootType !== 'choice' || !b.enemy || b.enemy.boss) return out;
+  if (!b || b.phase !== 'reward' || b.lootType !== 'card' || !b.reward || !b.enemy || b.enemy.boss) return out;
   const card = enemyDropFor(b.id);
-  if (card) { b.offers = [make(card)]; b.dropFrom = enemies[b.id].name; }
+  // Round 663 (owner: "remove the extra step of selecting a card reward, just show it, then the player can close the reward page
+  // with esc or the button"): the enemy's one card goes straight into the collection; the chest shows it with the Continue button
+  if (card) { const was = b.reward; state.pool = state.pool.filter(c => c.uid !== was.uid); state.deck = state.deck.filter(u => u !== was.uid);
+    const c = make(card); state.pool.push(c); b.reward = c; b.offers = null; b.dropFrom = enemies[b.id].name; } // (the enemy's own card instead of the world's loot card)
   return out;
 };
 // Boss chests and any enemy without a card of its own still offer three, now from the world's loot.
@@ -60,6 +63,8 @@ if (typeof cardOffers === 'function') {
 const renderBattleBeforeEnemyDrops = renderBattle;
 renderBattle = function () {
   const out = renderBattleBeforeEnemyDrops.apply(this, arguments), b = state && state.battle;
+  if (b && b.phase === 'reward' && b.chestOpened && b.lootType === 'card' && b.dropFrom && b.reward && typeof document !== 'undefined' && document.querySelector) { // Round 663: the card is already yours
+    const p = document.querySelector('#battleModal h2 + p'); if (p) p.textContent = 'The ' + b.dropFrom + ' carried this card. It joins your collection.'; }
   if (b && b.phase === 'reward' && b.chestOpened && b.lootType === 'choice' && b.dropFrom && typeof document !== 'undefined' && document.querySelector) {
     const p = document.querySelector('#battleModal p.muted'), h = document.querySelector('#battleModal h2'), skip = document.getElementById('skipCards');
     if (p) p.textContent = 'The ' + b.dropFrom + ' carried this card. Take it into your collection.';

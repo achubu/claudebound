@@ -5,7 +5,7 @@ process.env.HARNESS_ONLY = '1';
 const assert = require('assert'), fs = require('fs'), path = require('path');
 const { run } = require('./expansion.test.cjs');
 const r = JSON.parse(run(`(() => { newGame(); const out = {};
-  out.slots = GEAR_SLOTS.join(','); const helmets = Object.keys(GEAR).filter(id => GEAR[id].slot === 'helmet');
+  out.slots = GEAR_SLOTS.join(','); const helmets = Object.keys(GEAR).filter(id => GEAR[id].slot === 'helmet' && !GEAR[id].radiant);
   out.perWorld = WORLD_ORDER.map(w => helmets.filter(id => GEAR[id].world === w).length);
   out.door = WORLD_ORDER.map(w => gearOf(w).some(id => GEAR[id].slot === 'helmet'));
   out.helmets = helmets;

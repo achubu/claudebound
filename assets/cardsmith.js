@@ -34,7 +34,11 @@ function cardsmithRoom() {
   // Round 382: never a room the Chronospire's map gave a role (its breakers stand alone in theirs).
   const role = k => activeRegion === 'chronospire' && typeof TILE_WORLD_DATA !== 'undefined' && Object.values(TILE_WORLD_DATA.chronospire.roles).includes(k);
   const keys = Object.keys(rooms).filter(k => poiEligibleBeforeCardsmith(k) && !nearNexus(k) && !role(k)).sort((a, b) => Math.abs(frac(a) - .5) - Math.abs(frac(b) - .5) || (a < b ? -1 : 1));
-  return cardsmithRoomCache[rk] = keys[0] || nx || Object.keys(rooms).find(isStartRoom);
+  // Round 663: the first of them with room for the Cardsmith's picture (roomFits); its 88px picture didn't fit seed 77's city room 2,7
+  // anywhere off the street, so it stood on the road
+  const fits = keys.find(k => typeof roomFits !== 'function' || roomFits(k, 'cardsmith'));
+  if (!fits) return keys[0] || nx || Object.keys(rooms).find(isStartRoom); // (not kept: asked while the world is still being set up, no room fits yet)
+  return cardsmithRoomCache[rk] = fits;
 }
 poiEligible = function (key) { return poiEligibleBeforeCardsmith(key) && key !== cardsmithRoom(); };
 function cardsmithFor(region = activeRegion) {

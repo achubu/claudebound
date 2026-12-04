@@ -168,10 +168,13 @@ winBattle = function () {
   const b = state.battle; if (!b || b.phase !== 'fight') return;
   winBattleBeforeVariety();
   if (b.phase !== 'reward' || b.lootType !== 'card' || !b.reward) return;
-  // Take back the random card the chest added and offer a choice instead.
+  // Take back the random card the chest added and give one of the world's loot cards instead. Round 663 (owner: "remove the extra
+  // step of selecting a card reward, just show it, then the player can close the reward page with esc or the button"): no choice of
+  // three any more; the card is yours and the chest shows it with the Continue button. (A saved victory screen from before, still on
+  // its choice, is shown as it was: chooseCardReward below.)
   const rolled = b.reward;
   state.pool = state.pool.filter(c => c.uid !== rolled.uid); state.deck = state.deck.filter(u => u !== rolled.uid);
-  b.offers = cardOffers(); b.reward = null; b.lootType = 'choice';
+  const card = cardOffers(activeRegion, 1)[0]; if (card) { state.pool.push(card); b.reward = card; } else { state.pool.push(rolled); }
 };
 function chooseCardReward(i) {
   const b = state.battle; if (!b || b.lootType !== 'choice') return;

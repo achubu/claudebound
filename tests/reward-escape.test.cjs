@@ -33,7 +33,7 @@ server.listen(0, async () => {
       assert(!after.battle && !after.overlay, 'Esc closes the victory screens and returns to the map (' + after.kind + ')');
       assert(after.opened, 'the chest was opened on the way, so its loot was kept (' + after.kind + ')');
     }
-    assert(kinds.has('skipped'), 'a card-choice chest came up and Esc skipped it (' + [...kinds].join(', ') + ')');
+    assert(kinds.has('card'), 'a card chest came up and Esc closed it, the card kept (' + [...kinds].join(', ') + ')'); // Round 663: no choice screen
     assert(errors.length === 0, 'no page errors ' + errors.join('; '));
   } finally { await browser.close(); server.close(); }
 });

@@ -118,7 +118,11 @@ function findMerchantRoom() {
   // spot in every room first (to pick from those) took most of a new journey's start in the generated worlds.
   const pois = worldPOIs(), tag = state.seed + activeRegion + 'merchant' + state.poi.merchantMoves;
   const keys = Object.keys(rooms).filter(k => poiEligible(k) && !pois[k]).sort((a, b) => hashSeed(tag + ':' + a) - hashSeed(tag + ':' + b) || (a < b ? -1 : 1));
-  for (const key of keys) { const spot = poiSpot(key); if (spot) return { key, x: spot[0], y: spot[1], type: 'merchant', id: activeRegion + ':merchant:' + state.poi.merchantMoves }; }
+  // Round 663: the first room with a spot where the merchant's 96px picture breaks no rule (roomFits), else the first with any spot
+  let first = null;
+  for (const key of keys) { const spot = poiSpot(key); if (!spot) continue; const m = { key, x: spot[0], y: spot[1], type: 'merchant', id: activeRegion + ':merchant:' + state.poi.merchantMoves };
+    if (typeof roomFits !== 'function' || roomFits(key, 'merchant')) return m; if (!first) first = m; }
+  if (first) return first;
   // Every world always has a store: if no ordinary room is free, the merchant sets up at the safe start room.
   const start = Object.keys(rooms).find(isStartRoom); return { key: start, x: 560, y: 250, type: 'merchant', id: activeRegion + ':merchant:' + state.poi.merchantMoves };
 }

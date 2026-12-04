@@ -44,11 +44,12 @@ b = setup(['tempestSurge'], { energy: 3 }); assert.equal(stat(b.hand[0]).damage,
 b = setup(['tempestSurge'], { energy: 0 }); playCard(0); assert.equal(b.hand.length, 1, 'needs at least 1 energy');
 b = setup(['prismLance'], { enemy: { armor: 5 } }); b.enemy.barrier = 10; assert.equal(dealt(b), 12, 'Prism Lance pierces Armor and ignores Barrier'); assert.equal(b.enemy.barrier, 10);
 
-// Card rewards: choose 1 of 3, or leave them.
-b = setup([]); b.enemy.hp = 0; Math.random = () => 0.9; winBattle(); Math.random = () => 0.99;
-// Round 380: the chest holds the defeated enemy's one card, not three from the whole world's pool.
-assert.equal(b.lootType, 'choice'); assert.deepStrictEqual(b.offers.map(c => c.id), [enemyDropFor(b.id)], 'the one card of the enemy');
-assert(VARIETY_POOLS.city.includes(b.offers[0].id), 'from the current world');
+// Card rewards. Round 380: the chest holds the defeated enemy's one card, not three from the whole world's pool.
+// Round 663 (owner: "remove the extra step of selecting a card reward, just show it"): it is yours at once; the chest only shows it.
+{ const n0 = state.pool.length; b = setup([]); const p0 = state.pool.length; b.enemy.hp = 0; Math.random = () => 0.9; winBattle(); Math.random = () => 0.99;
+  assert.equal(b.lootType, 'card'); assert.equal(b.reward.id, enemyDropFor(b.id), 'the one card of the enemy'); assert(state.pool.length > p0 && state.pool.includes(b.reward), 'already in the collection'); /* (the first win also gives the world's two arrival cards) */
+  assert.equal(state.pool.filter(c => c.uid === b.reward.uid).length, 1, 'once'); assert(!b.offers, 'nothing to choose'); }
+assert(VARIETY_POOLS.city.includes(b.reward.id), 'from the current world');
 { const seen = {}, carried = new Set(Object.values(ENEMY_CARD)); let n = 0;
   for (const w of WORLD_ORDER) { const sp = enemyDropSpecies(w); assert(sp.length >= 4, w + ' has its enemies');
     for (const e of sp) { const c = enemyDropFor(e); n++; assert(c, enemies[e].name + ' carries a card'); assert(!seen[c], defs[c].name + ' is on two enemies'); seen[c] = e;
@@ -65,9 +66,8 @@ assert(VARIETY_POOLS.city.includes(b.offers[0].id), 'from the current world');
     assert(state.chests.includes(ch.id) && state.pool.length === had + 1 && worldLootPool('city').includes(got.id) && state.pool.filter(c => c.id === got.id).length === 1, 'the chest draws a loot card you did not own');
     checkWorldInteractions(); assert.equal(state.pool.length, had + 1, 'once'); state.pool.pop(); Object.assign(state, before); }
   assert(cardOffers('sky').every(c => worldLootPool('sky').includes(c.id)), 'boss chests offer three of the loot of the world'); }
-const n = state.pool.length, pick = b.offers[b.offers.length - 1]; chooseCardReward(b.offers.length - 1); assert.equal(state.pool.length, n + 1); assert(state.pool.includes(pick)); assert.equal(b.lootType, 'card');
-b = setup([]); b.enemy.hp = 0; Math.random = () => 0.9; winBattle(); Math.random = () => 0.99; const n2 = state.pool.length; chooseCardReward(null);
-assert.equal(state.pool.length, n2, 'leaving them adds nothing'); assert.equal(b.lootType, 'skipped');
+// a victory screen saved on its old choice of cards still takes one
+b = setup([]); b.phase = 'reward'; b.lootType = 'choice'; b.offers = [make('cleave'), make('spark')]; { const n = state.pool.length, pick = b.offers[1]; chooseCardReward(1); assert.equal(state.pool.length, n + 1); assert(state.pool.includes(pick)); assert.equal(b.lootType, 'card'); }
 // Elaris: first arrival offers one Elaris card; entry levels ease in.
 newGame(); const offers = offerArrivalCard(); assert.equal(offers.length, 3); assert(offers.every(c => ELARIS_ARRIVAL_POOL.includes(c.id)), 'arrival offers Elaris cards');
 const ramp = lv => enemyStats('stormMoth', { region: 'elaris', level: lv }).hp / (enemies.stormMoth.hp * balanceFor('regionHp', 'elaris') * (1 + (lv - 1) * balanceFor('hpPerLevel', 'elaris')) * BALANCE.perEnemy.stormMoth.hp * balanceFor('normalHp', 'elaris') * (BALANCE.targetHp ? BALANCE.targetHp.regular.elaris : 1)); // Round 288: targetHp

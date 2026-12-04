@@ -243,6 +243,15 @@ function cityRoomWalk(key, x, y) {
     if (skipped) return o;
     cityFixCache[fk] = [o.x, o.y]; o.cityClear = mark(); return o; };
   globalThis.cityFixSpot = cityFixSpot; // (Round 631: for objects added in later files, the quest NPCs)
+  // Round 663: the nearest spot to o where o breaks none of the rules (cityFixSpot's first, strict tier: off the street, clear of
+  // the HUD and the room's margin, CITY_ITEM_GAP from every sprite, edge and object, on reachable ground), or null when the room
+  // has none. Patrols aside: they are placed round the objects. roomFits() asks it before a room is chosen for an object.
+  const cityCleanMemo = {};
+  globalThis.cityCleanSpot = (key, o) => { if (!o || !genLive() || !rooms[key] || !genWorldCell(key) || !cityGenPlan(key)) return null;
+    const ck = genTheme() + ':' + String(state && state.seed) + ':' + key + ':' + (o.type || 'chest') + ':' + Math.round(o.x) + ',' + Math.round(o.y); if (ck in cityCleanMemo) return cityCleanMemo[ck];
+    const ok = (cx, cy) => walkable(key, cx, cy) && !cityItemOnStreet(key, cx, cy) && cityItemSpotClear(key, cx, cy, o) && !(typeof screenCovered === 'function' && [[0, 0], [-12, -12], [12, -12], [-12, 24], [12, 24]].some(([a, b]) => screenCovered(cx + a, cy + b))) && (typeof organicReachableAt !== 'function' || organicReachableAt(key, { x: cx, y: cy }));
+    let best = null, bd = Infinity; for (let cy = 72; cy <= 440; cy += 8) for (let cx = 60; cx <= 740; cx += 8) { const d = Math.hypot(cx - o.x, cy - o.y); if (d < bd && ok(cx, cy)) { bd = d; best = { x: cx, y: cy }; } }
+    return cityCleanMemo[ck] = best; };
   // "beside the street" in the city means: on open ground joined to the streets, off the street itself, clear of every sprite
   const besideStreetBeforeCity = organicBesideStreet;
   organicBesideStreet = function (key, p) { if (genLive() && rooms[key] && genWorldCell(key) && cityGenPlan(key)) return walkable(key, p.x, p.y) && !cityItemOnStreet(key, p.x, p.y) && cityItemSpotClear(key, p.x, p.y, p) && (typeof organicReachableAt !== 'function' || organicReachableAt(key, p)); return besideStreetBeforeCity.apply(this, arguments); };
