@@ -10,7 +10,8 @@
 //   damage) and cleanse (one free Purifying Light per fight).
 // Gear ids live in state.relics like the old relics, so the city's Ember Sigil
 // (now the Ember Gloves) and Briarstep Boots carry over in old saves.
-// Icons: assets/items/gear/<id>.png (placeholders from tools/paint_gear_icons.py).
+// Icons: assets/items/gear/<id>.png (Round 666: painted in Canva and cut with tools/cut_gear_icons.py; the helms' are made from
+// their loot pictures in assets/items/gear-loot/; tools/paint_gear_icons.py's placeholders are retired). Bump GEAR_ICON_VERSION when they change.
 // =====================================================================
 const GEAR_SLOTS = ['boots', 'shirt', 'pants', 'belt', 'gloves', 'helmet']; // (Round 571: the helmet)
 const GEAR_SLOT_NAMES = { boots: 'Boots', shirt: 'Shirt', pants: 'Pants', belt: 'Belt', gloves: 'Gloves', helmet: 'Helm' }; // (Round 580, owner: "We will call it a helm"; the save key stays helmet)
@@ -46,7 +47,8 @@ const GEAR = {
   chronoguardHelm: { name: 'Chronoguard Helm', slot: 'helmet', world: 'chronospire', stat: 'health', value: 14, bossDrop: true }
 };
 const gearOf = world => Object.keys(GEAR).filter(id => GEAR[id].world === world && !GEAR[id].bossDrop && !GEAR[id].radiant); // (Round 663: never a radiant copy) // (the two door pieces; helmets drop from the boss)
-const gearArtPath = id => 'assets/items/gear/' + ((GEAR[id] && GEAR[id].base) || id) + '.png'; // (Round 663: a radiant piece shows its own piece's picture, recoloured by CSS)
+const GEAR_ICON_VERSION = '666';
+const gearArtPath = id => 'assets/items/gear/' + ((GEAR[id] && GEAR[id].base) || id) + '.png?v=' + GEAR_ICON_VERSION; // (Round 663: a radiant piece shows its own piece's picture, recoloured by CSS)
 function gearText(id) { const g = GEAR[id]; return GEAR_STATS[g.stat](g.value); }
 
 // --- Owning and wearing ---

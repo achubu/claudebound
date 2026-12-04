@@ -48,5 +48,6 @@ for (const [w, W] of Object.entries(r)) { if (w === 'drop' || w === 'dropLine' |
 assert(r.drop && r.dropLine, 'a mini-boss drops its gear piece');
 assert(r.oldSaveOpen, 'a save whose door its gear had opened keeps it open');
 const kinds = Object.values(r).filter(W => W && W.locks).flatMap(W => W.locks.map(o => o.kind));
-assert(['switches', 'quest', 'puzzle'].every(k => kinds.includes(k)), 'a mix of switches, quests and puzzles');
+assert(['switches', 'quest'].every(k => kinds.includes(k)), 'a mix of switches and quests');
+assert(!kinds.includes('puzzle'), 'Round 666 (owner: remove the puzzles from the locked doors): no door has a rune puzzle');
 console.log('boss-doors ok', JSON.stringify(Object.fromEntries(Object.entries(r).filter(([k, W]) => W && W.locks).map(([k, W]) => [k, W.locks.map(o => o.kind + ':' + o.rooms)]))));

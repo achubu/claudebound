@@ -42,7 +42,10 @@ collides = function (x, y) { return collidesBeforeItemPads(x, y) && !itemPadAt(s
 // less), measured from the hero's body (about 24px wide and 54px tall round its position). Before, each kind had its own
 // radius round its centre (chests 38px, relics 48px, the rest 40px), so a large merchant opened only once you stood inside
 // its picture and a small chest from well away.
-const INTERACT_GAP = 10;
+// Round 666 (owner: "make it so that you interact with an object when you touch it's edge"): the gap is 0, so an object opens the
+// moment the hero's body touches its picture's edge (before, 10px short of it). Every object in every world can be touched
+// (tests/interact-reach.test.cjs checks each one).
+const INTERACT_GAP = 0;
 function interactBox(o, kind) {
   const k = kind || (o && o.type) || 'chest';
   if (typeof cityItemBox === 'function' && typeof genLive === 'function' && genLive()) return cityItemBox(o, k); // the generated worlds' sizes (CITY_ITEM_PX)

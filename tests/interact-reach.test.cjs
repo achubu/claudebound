@@ -24,4 +24,14 @@ for (const [k, res] of Object.entries(r.kinds)) for (const dir of ['w', 'e', 'n'
   assert(!res[dir + 'Out'], k + ' does not open from further away (' + dir + ')');
 }
 assert(!r.farOpened && r.nearOpened, 'a chest opens inside the gap and not outside it (' + JSON.stringify(r) + ')');
-console.log('interact-reach ok');
+// Round 666 (owner: interact when you touch an object's edge): the gap is 0, and every object can be touched: somewhere the hero
+// can stand, its body meets the object's picture
+assert.strictEqual(r.gap, 0, 'objects open when the hero touches them');
+const t = JSON.parse(run(`(() => { const out = {}; for (const w of ['city', 'wilds']) { newGame(); configureRegion(w); const bad = [];
+  for (const k of Object.keys(rooms)) { state.room = k; for (const o of roomObjects(k)) { if (typeof o.x !== 'number') continue; let ok = false;
+    for (let dx = -90; dx <= 90 && !ok; dx += 3) for (let dy = -110; dy <= 90 && !ok; dy += 3) { const x = o.x + dx, y = o.y + dy;
+      if (!collides(x, y) && nearObject(o, o.type, { x, y })) ok = true; }
+    if (!ok) bad.push(k + ' ' + (o.type || o.src)); } }
+  out[w] = bad; } return JSON.stringify(out); })()`));
+for (const [w, bad] of Object.entries(t)) assert.deepStrictEqual(bad, [], 'every object in ' + w + ' can be touched');
+console.log('interact-reach ok (objects open on touch; every object in the city and Elaris can be touched)');

@@ -83,7 +83,7 @@ const L = JSON.parse(run(`(() => { const out = { bad: [], sizes: [], starts: new
   const relay = worldRelayState('chronospire', true); log();
   relay.on.push(0); log(); bossDoorState('chrono:loot1', true).open = true; log(); state.bosses.push('mainspringColossus'); log(); relay.on.push(1); log();
   bossDoorState('chrono:loot2', true).open = true; log(); state.bosses.push('hollowHour'); log(); relay.on.push(2); log();
-  out.lockNames = ['chrono:breaker2', 'chrono:loot1'].map(relicName).join('|') === 'Breaker 2|the Gear Lock';
+  out.lockNames = ['chrono:breaker2', 'chrono:loot1'].map(relicName).join('|') === 'Breaker 2|three Gear Cogs';
   out.objective = objective(); out.wingNames = [rooms[R.boss1].name, rooms[R.boss2].name, rooms[R.boss].name, rooms[R.start].name];
   return JSON.stringify(out); })()`));
 assert.deepStrictEqual(L.bad, [], '150 room maps: 54 rooms, three wings joined by two doors, roles in their wings, boss rooms are dead ends, solvable in order');
@@ -93,7 +93,7 @@ assert.strictEqual(L.enemies, 'clockwarden,paradoxTwin,mainspringColossus,hollow
 assert.deepStrictEqual(L.steps.map(s => s.split(':')[0]), ['breaker1', 'lock1', 'boss1', 'breaker2', 'lock2', 'boss2', 'breaker3', 'boss'], 'Round 645: the objective walks the chain in order');
 assert.deepStrictEqual(L.steps.map(s => s.split(':')[1]), ['LLLLL', 'oLLLL', 'oLoLL', 'oLoLL', 'oooLL', 'ooooL', 'ooooL', 'ooooo'], 'each step opens its door (wing A, wing B, boss room 1, boss room 2, the last door)');
 assert.deepStrictEqual(L.steps.map(s => s.split(':')[3]), ['10000000', '11010000', '11110000', '11110000', '11111010', '11111110', '11111110', '11111111'], 'each step\'s room is in reach exactly when its turn comes');
-assert(L.lockNames, 'Round 383: the Map screen names a lock (Breaker 2, the Gear Lock), not its token');
+assert(L.lockNames, 'Round 383: the Map screen names a lock (Breaker 2, three Gear Cogs), not its token');
 assert(/Face The Chronarch/.test(L.objective) && L.wingNames.join('|') === 'Mainspring Foundry|The Hollow Hour|The Last Second|Chronospire Gate');
 // A change of seed in one session gives exactly what a fresh page with that seed gives (no stale caches).
 run('newGame()'); run(SIG + '(31337)');

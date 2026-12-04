@@ -24,32 +24,36 @@ function hackGuideItems(key = state && state.room) {
     if (sure) hackGuideSpotCache[ck] = s; }
   return [{ key, type: 'npc', kind: 'guide', role: hackGuidePic(), name: HACK_GUIDE.name, id: 'city:npc:' + HACK_GUIDE.role, x: s.x, y: s.y }];
 }
-// what she says: the city first, then Hack
-const HACK_GUIDE_HELLO = 'You\'re awake! Good. Half the Refuge bet you wouldn\'t be, and I need the credits. Welcome to Neon Aftermath: the city that '
-  + 'switched off and forgot how to switch back on. The Afterlight Refuge is the last warm room in it. Out there the grid still runs, '
-  + 'badly, and everything it ever built has gone feral. Wardens hold the districts, and the Thorn Warden holds the gate east. The '
-  + 'people round the Refuge all want something done about it; the ones with a gold mark over them will tell you what.';
-const HACK_GUIDE_GIFT = 'You fight with cards, so fight with these. Packet Sniff and Ghost Protocol: Hack cards. I wrote them myself, '
-  + 'mostly at three in the morning, so don\'t read the comments. Everything out there runs on broken code, and broken code crashes.';
-const HACK_GUIDE_AGAIN = 'Back for the lecture? I love the lecture. Nobody else lets me give it.';
+// what she says: the city first, then Hack (Round 666, owner: "shorten patch's intro and show a small version of the two cards she gives
+// you": a few short lines and the two cards at 60% size)
+const HACK_GUIDE_HELLO = 'You\'re awake! Welcome to Neon Aftermath. The grid still runs out there, badly, and everything it built has gone feral. '
+  + 'The Thorn Warden holds the gate east; folk with a gold mark have work for you.';
+const HACK_GUIDE_GIFT = 'You fight with cards, so take these. I wrote them myself.';
+const HACK_GUIDE_AGAIN = 'Back for the lecture? Nobody else lets me give it.';
+function hackGuideCards(ids) {
+  return '<div class="guide-cards">' + ids.map(id => '<div class="guide-card"><div class="card">' + cardHTML(make(id)) + '</div></div>').join('') + '</div>';
+}
 function openHackGuide(n) {
   const m = typeof WORLD_MECHANICS === 'object' && WORLD_MECHANICS.city, first = !hackGuideHas();
   if (first && m) { state.mechGifts = state.mechGifts || {}; state.mechGifts.city = true;
     for (const id of m.gift) { const c = make(id); c.soulbound = false; state.pool.push(c); }
     state.tips = state.tips || {}; state.tips[m.key] = true; save(); }
-  const cards = m ? m.gift.map(id => '<b>' + defs[id].name + '</b>').join(' and ') : '';
-  const how = '<p class="npc-line">"Hack cards put <b>⌁ Glitch</b> on an enemy. Pile up enough and it <b>crashes</b>: it loses its next move. Each crash '
-    + 'makes it a little more stubborn, so the next one takes one more Glitch. And watch for <b>🛡 Firewall</b>: it wipes the Glitch you\'ve built. Crash the '
-    + 'big hitters right before they swing."</p>';
+  const how = '<p class="npc-line">"Hack cards put <b>⌁ Glitch</b> on an enemy. Enough Glitch and it <b>crashes</b>, losing its next move; each crash '
+    + 'takes one more. <b>🛡 Firewall</b> wipes it, so crash the big hitters right before they swing."</p>';
   keys = {};
   openMenu('<div class="eyebrow">NEON AFTERMATH · AFTERLIGHT REFUGE</div><div class="npc-talk"><img src="assets/characters/npcs/city/' + hackGuidePic() + '.webp" alt=""><div><h2>'
-    + HACK_GUIDE.name + ' <small class="muted">' + HACK_GUIDE.title + '</small></h2><p class="npc-line">"' + (first ? HACK_GUIDE_HELLO : HACK_GUIDE_AGAIN) + '"</p>'
-    + (first ? '<p class="npc-line">"' + HACK_GUIDE_GIFT + '"</p>' : '') + '</div></div>' + how
-    + (m ? '<div class="menu-mech" style="--mc:' + m.color + '">' + mechanicGuideHTML(m) + '</div>' : '')
-    + (first ? '<div class="quest-offer"><b>⌁ You got ' + cards + '.</b><span>They are in your collection: open <b>Deck</b> to add them.</span></div>' : '')
+    + HACK_GUIDE.name + ' <small class="muted">' + HACK_GUIDE.title + '</small></h2><p class="npc-line">"' + (first ? HACK_GUIDE_HELLO + ' ' + HACK_GUIDE_GIFT : HACK_GUIDE_AGAIN) + '"</p>'
+    + how + '</div></div>'
+    + (m ? hackGuideCards(m.gift) : '')
+    + (first ? '<p class="guide-note">They are in your <b>collection</b>: open <b>Deck</b> to add them.</p>' : '')
     + '<div class="poi-actions"><button id="guideOk" class="primary">' + (first ? 'Thanks, Patch' : 'Goodbye') + '</button></div>');
   const ok = $('guideOk'); if (ok) ok.onclick = () => { closeMenu(); renderWorld(); };
 }
+{ const st = typeof document !== 'undefined' && document.createElement && document.createElement('style');
+  if (st && document.head) { st.textContent = '.guide-cards{display:flex;gap:12px;justify-content:center;margin:10px 0 4px}'
+    + '.guide-card{flex:0 0 auto}.guide-card .card{zoom:.6;pointer-events:none}'
+    + '.guide-note{text-align:center;margin:4px 0 8px;font-size:13px;color:#d8c9a0}';
+    document.head.append(st); } }
 // talking to her: walking up, or tapping her (on the map or in the room)
 if (typeof openQuestNpc === 'function') { const openQuestNpcBeforeGuide = openQuestNpc; openQuestNpc = function (n) { return n && n.kind === 'guide' ? openHackGuide(n) : openQuestNpcBeforeGuide.apply(this, arguments); }; }
 let hackGuideArmed = null;
