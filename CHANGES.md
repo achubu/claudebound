@@ -11929,3 +11929,11 @@ Owner: "Go ahead" (the Chronospire's move onto the city's generator, Round 642's
   - `SEEDS=77,9,1,2 tests/gen-world-contract.test.cjs` now covers the Chronospire.
   - `SEED=77/9/1/2 node tests/playtest-walk.cjs chronospire`: every door and item reached, no problems or page errors.
 - Removed a stray `undefined/` folder of gate test pictures that a script had written into the repo.
+
+## Round 674: the relay switches and vaults follow the objects' placement rule
+
+Round 673's run of the world contract on four seeds (`SEEDS=77,9,1,2`) found three objects overlapping a sprite: Elaris's Heartwood
+Hollow (seeds 1 and 2) and Vespera's Stormlocked Strongroom (seed 2). The previous version had the same failures, so Round 673
+didn't cause them. The cause: `worldRelayItems` (the Round 345 switches and vaults) was the one object list that never went through
+`cityFixSpot`. A vault is 92px, but its spot was checked as if it were a 56px chest. It now goes through the rule like the city's
+night events. `SEED=2` walk tests of Elaris and Vespera: every door and item reached, no problems.
