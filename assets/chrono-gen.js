@@ -2594,7 +2594,7 @@ function paintChronoRoom(canvas, key) {
   if (done) {
     canvas.width = done.width; canvas.height = done.height; if (canvas.style) { canvas.style.imageRendering = 'auto'; canvas.style.filter = 'none'; }
     const c2 = canvas.getContext('2d'); if (c2) c2.drawImage(done, 0, 0);
-    if (canvas.dataset) delete canvas.dataset.pending; canvas.pendingImage = null; return true;
+    if (canvas.dataset) delete canvas.dataset.pending; canvas.pendingImage = null; canvas.chronoShown = paintKey; return true;
   }
   const props = chronoRoomProps(theme === 'chronospire' ? chronoSeed() : seed, plan);
   const names = ['ground', 'floor', 'pipes', 'chasm', 'yard', ...(GEN.tex && GEN.tex['yard-cargo'] ? ['yard-cargo', 'yard-rubble'] : []), ...(GEN.tex && GEN.tex['yard-market'] ? ['yard-market'] : []), ...(GEN.plazaTex ? [GEN.plazaTex] : []), ...(GEN.beach ? ['sand'] : []), ...(GEN.topdown ? ['pavement-old', ...cityTdArtNames()] : []), ...(GEN.mix || []).map(m => m.tex), ...new Set((GEN.topdown ? [] : props.map(p => p.name)).concat(plan.inlays.map(i => i.name)))], imgs = {};
@@ -2602,6 +2602,10 @@ function paintChronoRoom(canvas, key) {
   const waiting = names.map(n => imgs[n]).find(i => !(i.complete && i.naturalWidth) && !i.chronoFailed);
   if (waiting) {
     if (canvas.dataset) canvas.dataset.pending = '1'; canvas.pendingImage = waiting;
+    // Round 674 (owner: "other worlds show older versions when loading ... you can see it when you teleport"): the room's ground
+    // canvas comes with the old painted world drawn on it; until this room's own textures are in, it shows the world's plain
+    // loading colour instead (room-preload.js), unless it already shows this room
+    if (canvas.chronoShown !== paintKey && typeof blankWhileLoading === 'function') blankWhileLoading(canvas);
     // Round 536: on error too (it used to listen for load only, so one missing picture held the room unpainted)
     const again = () => { if (canvas.isConnected && canvas.pendingImage === waiting) genWith(theme, () => paintChronoRoom(canvas, key)); };
     if (waiting.addEventListener) { waiting.addEventListener('load', again, { once: true }); waiting.addEventListener('error', again, { once: true }); }
@@ -3113,7 +3117,7 @@ function paintChronoRoom(canvas, key) {
   ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
   const keep = document.createElement('canvas'); keep.width = W; keep.height = H; keep.getContext('2d').drawImage(canvas, 0, 0);
   if (!missing) chronoPainted.set(paintKey, keep); while (chronoPainted.size > 6) chronoPainted.delete(chronoPainted.keys().next().value);
-  if (canvas.dataset) delete canvas.dataset.pending; canvas.pendingImage = null;
+  if (canvas.dataset) delete canvas.dataset.pending; canvas.pendingImage = null; canvas.chronoShown = paintKey;
   return true;
 }
 
