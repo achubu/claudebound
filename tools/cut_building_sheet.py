@@ -1,5 +1,5 @@
 # Round 496: cut a sheet of whole buildings (4x4 on green; KEY=magenta for magenta sheets, Round 549) into props/building-<quarter>/<name>.webp; prints each one's size on the sheet.
-# python3 tools/cut_building_sheet.py sheet.jpeg assets/environment/city-gen/props '[[["market","noodle-bar"],...],...]'
+# GRID=2 for a 2x2 sheet. python3 tools/cut_building_sheet.py sheet.jpeg assets/environment/city-gen/props '[[["market","noodle-bar"],...],...]'
 # (a null in the names skips that cell, e.g. a building already cut from another sheet)
 import sys, os, json, numpy as np
 from PIL import Image
@@ -16,11 +16,12 @@ keep = [i + 1 for i, s in enumerate(sizes) if s > sizes.max() * 0.15]
 # the green stay with their building); the 4 x 4 grid comes from the sheet's size
 H, W = alpha.shape; small = [i + 1 for i, s in enumerate(sizes) if s >= 150]
 out = {}
-for ri in range(4):
-    for ci in range(4):
+N = int(os.environ.get('GRID', 4))  # Round 667: GRID=2 for 2x2 sheets (Canva: four buildings a sheet, so each is drawn large)
+for ri in range(N):
+    for ci in range(N):
         if not names[ri][ci]: continue
         q, nm = names[ri][ci]
-        ks = [k for k in small if (lambda c: int(c[0] * 4 // H) == ri and int(c[1] * 4 // W) == ci)(ndimage.center_of_mass(lab == k))]
+        ks = [k for k in small if (lambda c: int(c[0] * N // H) == ri and int(c[1] * N // W) == ci)(ndimage.center_of_mass(lab == k))]
         if not ks: print('nothing in cell', ri, ci); continue
         m = ndimage.binary_fill_holes(np.isin(lab, ks)); ys, xs = np.nonzero(m); y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
         m = m                                                     # green shut inside a building (glass) stays

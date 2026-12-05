@@ -11814,3 +11814,21 @@ the border, with that colour taken back out of the edges).
 Also:
 - `.claude/settings.json` lists every Canva tool by name as well as `mcp__Canva`, since the owner was still being asked.
 - New test: `tests/world-objects.test.cjs`.
+
+## Round 668: the Chronospire's new art set, part 1 (buildings and ground textures, made in Canva)
+
+Owner: "chronospire probably needs a new set of buildings and textures and objects"; "go ahead with your canva work". This is
+the first half of the art for moving the Chronospire onto the city's generator (Round 642's prompts, adapted to Canva).
+Nothing loads it yet: the theme code comes once the set is complete.
+
+- **32 buildings** in `assets/environment/chronospire-gen/props/building-<quarter>/`, eight each for the clock market, homes,
+  foundry and observatory quarters. Canva makes 1024px pictures, so each sheet holds four buildings (2x2) and each building is
+  about 450px, as sharp as the other worlds' (480px) rather than half that from a 4x4 sheet. The first try drew them head-on;
+  the prompt now asks for a view from high above with the roof filling the top half, as the other worlds' buildings are drawn.
+  Sizes in `building-px.json`; `bell-tower` and `observatory` became `chrono-…` (the size table is shared by every world).
+- **7 seamless textures** in `surfaces/` (brass road plates, slate sidewalk, inlaid plaza, iron yard, brass market floor, violet
+  gravel, the gear chasm). The machinery ground and the chasm lip were too busy and will be redrawn.
+- Tools: `tools/cut_texture_sheet.py` (tiles from a sheet, edges cross-faded so they wrap, 512px), `GRID=2` for
+  `tools/cut_building_sheet.py`, `tools/degreen_props.py` (leftover keying green to cyan).
+- Canva lessons in CLAUDE.md: the plain `Instagram Post` format came back 4:5 and once stretched the picture, and one design
+  turned a sheet into a poster with a title; use `Instagram Post (Square)` and a brief that adds nothing.
