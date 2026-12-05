@@ -719,16 +719,16 @@ GEN_THEMES.wilds = Object.assign({}, GEN_THEMES.sky, genTileRooms('wilds'), { id
   // the east-west pieces; north to south, the deck between the side railings' outer edges (the north piece's far railing and the
   // south piece's near one were taken out in Round 552, so the bridge is open where it meets the road)
   bridgeDeck: [244, 468], bridgeV: { north: { deckL: 30, w: 602, start: 197, cut: 804 }, mid: { deckL: 6, w: 602, top: 0, bottom: 583 }, south: { deckL: 26, w: 603, top: 0, end: 755 } } });
-GEN_THEMES.vespera = Object.assign({}, GEN_THEMES.sky, genTileRooms('vespera'), { id: 'vespera', furnitureAspect: { lamp: 0.36, 'traffic-light': 0.41, 'sign-traffic': 0.58 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/vespera-gen/', version: () => '610', shoreGap: 3, plainSea: false, noDocks: false, buildFit: null, yardsBuild: false, samePics: null, skyEdge: false, isleEdge: null /* (not the Sky Isles' settings) */,
-  // three lakes (50px world cells), one in each third of the forest from west to east, each a rounded shape with a wavy
-  // shore, kept small enough that a road crossing one is a bridge (cityBridgeSpans takes crossings of up to 20 cells of 25px)
-  rivers: seed => { const T = GEN_THEMES.vespera, ck = String(seed); if (T.riverCache && T.riverCache.ck === ck) return T.riverCache.set;
-    const keys = T.keys(), set = new Set(), rnd = chronoRng(ck + ':inlets'); // (seeded: chronoHash of keys that differ only in their last letter comes out almost the same)
+// Round 673: the lakes of Vespera's machinery (its three sea inlets, Round 610), shared with the Chronospire's crossed chasms: o.n lakes
+// of radius o.r + o.rv * rnd (50px cells), each kept only where every road over it is a straight crossing a bridge can carry;
+// with o.crossOnly a lake no road crosses is not kept (the Chronospire has its own pits for those)
+function genLakeSet(id, seed, o) { const T = GEN_THEMES[id], ck = String(seed);
+    const keys = T.keys(), set = new Set(), rnd = chronoRng(ck + o.tag); // (seeded: chronoHash of keys that differ only in their last letter comes out almost the same)
     let mx = 0, my = 0; for (const k of keys) { const [x, y] = k.split(',').map(Number); mx = Math.max(mx, x); my = Math.max(my, y); }
     const NXc = (mx + 1) * CG_COLS, NYc = (my + 1) * CG_ROWS;
     // the roads come first (a room's roads never read the terrain): a lake is kept only where every road over it is a
     // straight crossing a bridge can carry (no junction or bend on the water), clear of the middle of the start and boss rooms
-    const plans = {}, road = (X, Y) => { const k = Math.floor(X / FG_COLS) + ',' + Math.floor(Y / FG_ROWS); if (!(k in plans)) plans[k] = keys.includes(k) ? genWith('vespera', () => chronoRoomPlan(seed, k, { roadsOnly: true })) : null;
+    const plans = {}, road = (X, Y) => { const k = Math.floor(X / FG_COLS) + ',' + Math.floor(Y / FG_ROWS); if (!(k in plans)) plans[k] = keys.includes(k) ? genWith(id, () => chronoRoomPlan(seed, k, { roadsOnly: true })) : null;
       const pl = plans[k]; return !!(pl && pl.floor[(Y - Math.floor(Y / FG_ROWS) * FG_ROWS) * FG_COLS + X - Math.floor(X / FG_COLS) * FG_COLS]); };
     const keep = T.landing().map(k => k.split(',').map(Number)).map(([x, y]) => [x * CG_COLS + 4, y * CG_ROWS + 2, x * CG_COLS + 12, y * CG_ROWS + 8]);
     const taken = new Set(), fits = cells => { if (cells.some(c => taken.has(c[0] + ',' + c[1]) || keep.some(r => c[0] >= r[0] && c[0] < r[2] && c[1] >= r[1] && c[1] < r[3]) || !keys.includes(Math.floor(c[0] / CG_COLS) + ',' + Math.floor(c[1] / CG_ROWS)))) return false;
@@ -749,14 +749,19 @@ GEN_THEMES.vespera = Object.assign({}, GEN_THEMES.sky, genTileRooms('vespera'), 
         if (boxes.some(b => x0 <= b[2] + 6 && x1 >= b[0] - 6 && y0 <= b[3] + 6 && y1 >= b[1] - 6)) return false; boxes.push([x0, y0, x1, y1]); }
       return boxes.length + 1; }; // (1 + its crossings; false where it doesn't fit)
     const lake = [];
-    for (let i = 0; i < 3; i++) { for (let t = 0; t < 40; t++) { const cx = NXc * (i + 0.1 + 0.8 * rnd()) / 3, cy = NYc * (0.15 + 0.7 * rnd()), rx = 3 + 0.8 * rnd(), ry = 3 + 0.8 * rnd(), p = 6.283 * rnd(), q = 6.283 * rnd(), cells = [];
+    for (let i = 0; i < o.n; i++) { for (let t = 0; t < 40; t++) { const cx = NXc * (i + 0.1 + 0.8 * rnd()) / o.n, cy = NYc * (0.15 + 0.7 * rnd()), rx = o.r + o.rv * rnd(), ry = o.r + o.rv * rnd(), p = 6.283 * rnd(), q = 6.283 * rnd(), cells = [];
       for (let y = Math.floor(cy - ry * 1.4); y <= Math.ceil(cy + ry * 1.4); y++) for (let x = Math.floor(cx - rx * 1.4); x <= Math.ceil(cx + rx * 1.4); x++) {
         const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry, ang = Math.atan2(dy, dx), wob = 1 + 0.16 * Math.sin(3 * ang + p) + 0.08 * Math.sin(5 * ang + q);
         if (Math.hypot(dx, dy) <= wob) cells.push([x, y]); }
-      const f = fits(cells); if (f && !lake[i]) lake[i] = cells; if (f > 1) { lake[i] = cells; break; } } // (a lake with a boardwalk over it first, as Elaris's lakes always had)
+      const f = fits(cells); if (f && !lake[i] && !o.crossOnly) lake[i] = cells; if (f > 1) { lake[i] = cells; break; } } // (a lake with a boardwalk over it first, as Elaris's lakes always had)
       if (lake[i]) for (const [x, y] of lake[i]) for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) taken.add((x + a) + ',' + (y + b)); }
     for (const cells of lake) if (cells) for (const [x, y] of cells) set.add(x + ',' + y);
-    T.riverCache = { ck, set }; return set; },
+    return set; }
+GEN_THEMES.vespera = Object.assign({}, GEN_THEMES.sky, genTileRooms('vespera'), { id: 'vespera', furnitureAspect: { lamp: 0.36, 'traffic-light': 0.41, 'sign-traffic': 0.58 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/vespera-gen/', version: () => '610', shoreGap: 3, plainSea: false, noDocks: false, buildFit: null, yardsBuild: false, samePics: null, skyEdge: false, isleEdge: null /* (not the Sky Isles' settings) */,
+  // three lakes (50px world cells), one in each third of the forest from west to east, each a rounded shape with a wavy
+  // shore, kept small enough that a road crossing one is a bridge (cityBridgeSpans takes crossings of up to 20 cells of 25px)
+  rivers: seed => { const T = GEN_THEMES.vespera, ck = String(seed); if (T.riverCache && T.riverCache.ck === ck) return T.riverCache.set;
+    const set = genLakeSet('vespera', seed, { tag: ':inlets', n: 3, r: 3, rv: 0.8 }); T.riverCache = { ck, set }; return set; },
   noParks: false /* (crystal and sea-grass gardens) */, squareCells: 5, oasis: false, alleyVerge: false, lampGlow: .06, parkDim: 'rgba(10,0,30,.06)', floorRange: [1, 2], landmarkLot: 380, landmarkW: 320,
   roadDim: 'rgba(40,20,0,.10)', groundDim: 'rgba(10,0,30,.06)', pavingDim: 'rgba(10,0,30,.06)',
   tex: { pipes: 'surfaces/plaza/crystal-gravel', chasm: 'surfaces/water/storm-sea', overgrowth: 'surfaces/plaza/crystal-gravel', water: 'surfaces/water/storm-sea', sand: 'surfaces/sand/wet-shore', floor: 'surfaces/plaza/slate-flags', 'road-wet': 'surfaces/road/golden-sand', gravel: 'surfaces/plaza/crystal-gravel', yard: 'surfaces/lot/dock-gravel', 'yard-cargo': 'surfaces/lot/dock-gravel', 'yard-rubble': 'surfaces/lot/dock-gravel', 'yard-market': 'surfaces/market-floor/sandstone', 'pavement-old': 'surfaces/ground/slate-rock', ground: 'surfaces/ground/slate-rock', 'rubble-big': 'surfaces/ground/slate-rock' },
@@ -791,21 +796,23 @@ GEN_THEMES.vespera = Object.assign({}, GEN_THEMES.sky, genTileRooms('vespera'), 
 // THEME=clockwork node tests/city-atlas.cjs paints it.
 // =====================================================================
 GEN_THEMES.clockwork = Object.assign({}, GEN_THEMES.vespera, genTileRooms('chronospire', 'clockwork'), { id: 'clockwork', tileWorld: 'chronospire',
-  art: 'assets/environment/chronospire-gen/', version: () => '672',
+  art: 'assets/environment/chronospire-gen/', version: () => '673',
   furnitureAspect: { lamp: 0.24, 'traffic-light': 0.24, 'sign-traffic': 0.45, barrel: 0.71, 'bent-pipe': 1.31, bollard: 0.84, 'brass-scrap': 1.28, 'broken-clock': 1.08, 'cog-pile': 1.28, 'crystal-cluster': 1.17, 'gear-bench': 1.69, 'small-hourglass': 0.65 },
   // the main roads for its taller map (8 rooms wide, 11 tall): three rows and three columns from the seed
   mains: seed => { const t = GEN_THEMES.clockwork, ck = String(seed); if (t.mainsCache && t.mainsCache.ck === ck) return t.mainsCache; const h = x => chronoHash(ck + ':clockwork-mains:' + x);
     return t.mainsCache = { ck, rows: [1 + h('r1') % 2, 4 + h('r2') % 3, 8 + h('r3') % 2], cols: [h('c1') % 2, 3 + h('c2') % 2, 6 + h('c3') % 2] }; }, mainsCache: null,
   skyEdge: true, plainSea: true, isleEdge: ['waterfront-edge', 'chasm-lip'], isleEdgeT: 16,
-  // gear chasms: four pits (50px world cells) in the blocks between the roads, never under a road or within a cell of one, clear of
-  // the middle of the start and boss rooms
+  // gear chasms (50px world cells): Round 673, three chasms a road crosses on a catwalk bridge (Vespera's lakes, genLakeSet), then
+  // up to six pits in the blocks between the roads, never under a road or within a cell of one, clear of the middle of the start
+  // and boss rooms and two cells clear of the crossed chasms
   rivers: seed => { const T = GEN_THEMES.clockwork, ck = String(seed); if (T.riverCache && T.riverCache.ck === ck) return T.riverCache.set;
-    const keys = T.keys(), set = new Set(), rnd = chronoRng(ck + ':chasms'); let mx = 0, my = 0; for (const k of keys) { const [x, y] = k.split(',').map(Number); mx = Math.max(mx, x); my = Math.max(my, y); }
+    const keys = T.keys(), set = genLakeSet('clockwork', seed, { tag: ':chasm-cross', n: 3, r: 2.2, rv: 0.8, crossOnly: true }), rnd = chronoRng(ck + ':chasms');
+    const near = new Set(); for (const c of set) { const [x, y] = c.split(',').map(Number); for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) near.add((x + a) + ',' + (y + b)); } let mx = 0, my = 0; for (const k of keys) { const [x, y] = k.split(',').map(Number); mx = Math.max(mx, x); my = Math.max(my, y); }
     const NXc = (mx + 1) * CG_COLS, NYc = (my + 1) * CG_ROWS, plans = {};
     const road = (X, Y) => { const k = Math.floor(X / FG_COLS) + ',' + Math.floor(Y / FG_ROWS); if (!(k in plans)) plans[k] = keys.includes(k) ? genWith('clockwork', () => chronoRoomPlan(seed, k, { roadsOnly: true })) : null;
       const pl = plans[k]; return !!(pl && pl.floor[(Y - Math.floor(Y / FG_ROWS) * FG_ROWS) * FG_COLS + X - Math.floor(X / FG_COLS) * FG_COLS]); };
     const keep = T.landing().map(k => k.split(',').map(Number)).map(([x, y]) => [x * CG_COLS + 3, y * CG_ROWS + 1, x * CG_COLS + 13, y * CG_ROWS + 9]);
-    const fits = cells => cells.every(([x, y]) => keys.includes(Math.floor(x / CG_COLS) + ',' + Math.floor(y / CG_ROWS)) && !keep.some(r => x >= r[0] && x < r[2] && y >= r[1] && y < r[3]) && !set.has(x + ',' + y))
+    const fits = cells => cells.every(([x, y]) => keys.includes(Math.floor(x / CG_COLS) + ',' + Math.floor(y / CG_ROWS)) && !keep.some(r => x >= r[0] && x < r[2] && y >= r[1] && y < r[3]) && !set.has(x + ',' + y) && !near.has(x + ',' + y))
       && cells.every(([x, y]) => { for (let b = -2; b < 4; b++) for (let a = -2; a < 4; a++) if (road(x * 2 + a, y * 2 + b)) return false; return true; });
     for (let i = 0; i < 6; i++) for (let t = 0; t < 60; t++) { const cx = NXc * rnd(), cy = NYc * rnd(), rx = 1.4 + 1.4 * rnd(), ry = 1.2 + 1.2 * rnd(), cells = [];
       for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) if (((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1) cells.push([x, y]);
@@ -818,7 +825,7 @@ GEN_THEMES.clockwork = Object.assign({}, GEN_THEMES.vespera, genTileRooms('chron
   kerb: ['#141420', '#d8b870', '#5a5a70'], yardRim: ['#141420', '#a89060'], groundShade: 'rgba(10,10,30,.05)', lamp: '255,220,160', vignette: '16,12,24',
   slotDir: { 'building-tech': 'building-foundry', 'building-garden': 'building-observatory', 'ruinpic-tech': 'ruinpic-foundry', 'ruinpic-garden': 'ruinpic-observatory', 'parkpic-tech': 'parkpic-foundry', 'parkpic-garden': 'parkpic-observatory', 'prop-tank': 'prop-chimney', 'prop-stairs': 'prop-gear', 'prop-solar': 'prop-vane' },
   tdArt: { wall: [], roof: [], shop: [], 'market-wall': [], 'market-roof': [], 'market-shop': [], 'home-wall': [], 'home-roof': [], 'home-shop': [], 'tech-wall': [], 'tech-roof': [], 'tech-shop': [], 'garden-wall': [], 'garden-roof': [], 'garden-shop': [],
-    curb: ['brass-kerb'], 'park-edge': ['crystal-rim'], 'yard-edge': ['iron-railing'], 'bridge-edge': ['gear-rail'], bridge: [], sidewalk: ['slate-pavers'], park: ['violet-gravel'], 'waterfront-edge': ['chasm-lip'],
+    curb: ['brass-kerb'], 'park-edge': ['crystal-rim'], 'yard-edge': ['iron-railing'], 'bridge-edge': ['gear-rail'], bridge: ['west', 'mid', 'east', 'north', 'vmid', 'south'], sidewalk: ['slate-pavers'], park: ['violet-gravel'], 'waterfront-edge': ['chasm-lip'],
     'mall-wall': [], 'mall-roof': [], 'mall-shop': [], 'roof-hole': [], 'ruin-wall': [], rubble: [], 'traffic-light': ['clock-post'], 'prop-ac': [], 'prop-skylight': [], 'prop-heater': [], 'sign-h': [], 'sign-v': [],
     'prop-vent': ['steam-vent'], 'prop-tank': ['chimney'], 'prop-stairs': ['gear-post'], 'prop-solar': ['clock-vane'], cloud: [],
     car: ['steam-carriage', 'gear-cart'], tree: ['copper-tree', 'amber-tree'], lamp: ['lamp'], 'sign-traffic': ['signpost'],
@@ -833,7 +840,16 @@ GEN_THEMES.clockwork = Object.assign({}, GEN_THEMES.vespera, genTileRooms('chron
   landmarkAspect: { 'clock-tower': 0.4397, 'great-hourglass': 0.5461, 'gear-monument': 0.7055, 'timekeeper-statue': 0.4448 }, landmarkPx: { 'clock-tower': 124, 'great-hourglass': 154, 'gear-monument': 194, 'timekeeper-statue': 125 },
   cargoSize: { 'crate-stack': [70, 0.97], 'spare-gears': [72, 1.14], 'pipe-drum': [64, 1.02], 'steam-engine': [84, 1.23], 'clock-stall': [80, 0.85], 'crystal-stall': [80, 0.95], 'barrel-taps': [70, 0.88], 'watch-rack': [76, 0.85] } /* [longer side px, width / height] against the ~60px hero */,
   yardSets: { cargo: ['crate-stack', 'spare-gears', 'pipe-drum', 'steam-engine', 'barrel-taps'], market: ['clock-stall', 'crystal-stall', 'watch-rack'] },
-  clutterH: { barrel: 30, 'bent-pipe': 22, bollard: 26, 'brass-scrap': 22, 'broken-clock': 22, 'cog-pile': 22, 'crystal-cluster': 28, 'gear-bench': 26, 'small-hourglass': 30 } });
+  clutterH: { barrel: 30, 'bent-pipe': 22, bollard: 26, 'brass-scrap': 22, 'broken-clock': 22, 'cog-pile': 22, 'crystal-cluster': 28, 'gear-bench': 26, 'small-hourglass': 30 },
+  // Round 673: the catwalk bridges (tools/cut_chrono_bridges.py, cut from the two whole bridges where the deck repeats): east to west
+  // the deck's rows 79-171 of the 179px pieces; north to south the deck between the side beams, 122px from column 20. A short
+  // crossing trims plain deck only (inside the lamps; the landings and pylons stay whole)
+  bridgeDeck: [79, 171], bridgePieces: [366, 166, 454], bridgeTrim: { out: 0, inner: 38, v: { north: 115, south: 0 } },
+  bridgeV: { north: { deckL: 20, w: 122, start: 24, cut: 308 }, mid: { deckL: 20, w: 122, top: 0, bottom: 168 }, south: { deckL: 20, w: 122, top: 0, end: 100 } } });
+// Round 673: the Chronospire's room map comes from the seed (chronoGraph), so its start and boss rooms are read when asked for, not
+// copied once when the theme is made (Object.assign copies a value)
+Object.defineProperty(GEN_THEMES.clockwork, 'startKey', { get() { if (typeof chronoEnsure === 'function') chronoEnsure(); const d = TILE_WORLD_DATA.chronospire; return d && d.roles.start; }, enumerable: true, configurable: true });
+GEN_THEMES.clockwork.bossRooms = () => { if (typeof chronoEnsure === 'function') chronoEnsure(); const R = TILE_WORLD_DATA.chronospire.roles; return [R.boss, R.boss1, R.boss2, R.mini1, R.mini2].filter(Boolean); };
 let GEN = GEN_THEMES.chronospire;
 function genWith(id, fn) { const was = GEN; GEN = GEN_THEMES[id]; try { return fn(); } finally { GEN = was; } }
 // A themed world's room plans, kept per seed (the Chronospire keeps its own, with its room map).
@@ -3112,6 +3128,7 @@ const MAP_LOOK = {
   sky: { ground: '#0c1420', block: 'rgba(200,225,255,.035)', road: '#86a0b8', kerb: ['#060a10', '#dcecff'] } /* Round 583: blue steel */,
   solaris: { ground: '#17110b', block: 'rgba(255,214,150,.035)', road: '#9e8a66', kerb: ['#0c0804', '#ecd6a6'] },
   chronospire: { ground: '#120e0a', block: 'rgba(255,200,120,.035)', road: '#937a4a', kerb: ['#0a0705', '#e6c274'] },
+  clockwork: { ground: '#120e0a', block: 'rgba(255,200,120,.035)', road: '#937a4a', kerb: ['#0a0705', '#e6c274'] } /* Round 673: the Chronospire on the city's generator */,
 };
 function chronoMapTile(key, onReady) {
   const plan = GEN.id === 'chronospire' ? chronoPlan(key) : genPlan(GEN.id, key); if (!plan || typeof document === 'undefined' || !document.createElement) return null;

@@ -11902,3 +11902,30 @@ Owner: "Go ahead" (with the Chronospire's move onto the city's generator, Round 
   - `THEME=clockwork node tests/city-atlas.cjs` paints it (the atlas now reads a theme's `tileWorld`, so any tile world works).
 - Not played yet: the Chronospire's locks, breakers and objects still run on the old generator. Next: the catwalk bridges, then
   switching it on (`GEN_REGIONS`) and checking it with the world contract and the browser walk.
+
+## Round 673: the Chronospire is played on the city's generator, with catwalk bridges over its chasms
+
+Owner: "Go ahead" (the Chronospire's move onto the city's generator, Round 642's plan; Round 672 was the preview).
+
+- **Catwalk bridges** (Canva, `chronospire-gen-prompts.md` prompt 8, `src/bridge-sheet.jpeg`): every pylon and lamp stands upright.
+  The sheet's own cut pieces don't line up (its east-west middle has a lamp hanging below the deck), so the new
+  `tools/cut_chrono_bridges.py` cuts the six pieces from the two whole bridges, where a line of pixels matches the one a repeat further
+  on. The middle piece is exactly one repeat, so it tiles with no seam. Measurements go in `GEN_THEMES.clockwork`: `bridgeDeck`,
+  `bridgePieces`, `bridgeV`, and `bridgeTrim` (a short crossing trims only plain deck; the landings and pylons stay whole).
+- **Chasms a road crosses:** Vespera's lake placement is now one function, `genLakeSet(id, seed, o)`. Vespera's inlets come out the
+  same as before. The Chronospire uses it for three chasms that roads cross on the bridges (`crossOnly`: a chasm no road crosses is
+  not kept). Its Round 672 pits follow, two cells clear of the crossed chasms.
+- **Live:**
+  - `GEN_REGIONS.chronospire` (theme `clockwork`, rooms `'tile'`) and the `GEN_CHRONO_LIVE` switch. The room map, room names, roles,
+    locked doors, breakers and objects are all unchanged (`chronoGraph`, `chrono-locks.js`); each room's streets, buildings and
+    chasms now come from the city's generator.
+  - Fix: the tile worlds' painter chose the theme by the region's id (`genWith(id, ...)`), which only worked while every theme
+    shared its region's name. It now uses `GEN_REGIONS[id].theme`.
+  - The Map screen, minimap and room preloader no longer go to the old Chronospire's own drawing while the new one is live.
+    `MAP_LOOK.clockwork` uses the same colours as before.
+- **Tests:**
+  - `tests/chrono-gen.test.cjs` checks the old Round 377-385 generator, so it switches `GEN_CHRONO_LIVE` off, as the tile-built
+    Solaris and Vespera checks already do.
+  - `SEEDS=77,9,1,2 tests/gen-world-contract.test.cjs` now covers the Chronospire.
+  - `SEED=77/9/1/2 node tests/playtest-walk.cjs chronospire`: every door and item reached, no problems or page errors.
+- Removed a stray `undefined/` folder of gate test pictures that a script had written into the repo.

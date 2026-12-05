@@ -267,7 +267,7 @@ function mapObjectSpot(net, o) {
 const MAP_ROAD_STYLE = { shadow: 'rgba(0,0,0,.35)', kerb: '#cfe6ee', asphalt: '#36424f', dash: 'rgba(255,255,255,.9)' };
 function mapRoadTile(key, onReady) {
   // Round 383: the generated Chronospire's map shows each room's real roads.
-  if (activeRegion === 'chronospire' && typeof chronoMapTile === 'function') { const t = chronoMapTile(key, onReady); if (t) return t; }
+  if (activeRegion === 'chronospire' && typeof chronoMapTile === 'function' && !(typeof genLive === 'function' && genLive())) { const t = chronoMapTile(key, onReady); if (t) return t; }
   if (typeof genLive === 'function' && genLive() && typeof cityGenPlan === 'function') { cityGenEnsure(); const t = genWith(genTheme(), () => chronoMapTile(key, onReady)); if (t) return t; } // Round 387
   const r = rooms[key], net = mapRoadNet(key); if (!net) return null;
   const objs = mapRoomObjects(key), sig = objs.map(o => (o.src || o.glyph) + (o.used ? '·u' : '')).join('|');
@@ -669,7 +669,7 @@ document.head.append(mapTerrainStyles);
 // =====================================================================
 function mapLabelRoad(key) {
   let p = null;
-  try { if (activeRegion === 'chronospire' && typeof chronoPlan === 'function') p = chronoPlan(key); else if (typeof genLive === 'function' && genLive() && typeof cityGenPlan === 'function') p = cityGenPlan(key); } catch (e) { p = null; }
+  try { if (activeRegion === 'chronospire' && typeof chronoPlan === 'function' && !(typeof genLive === 'function' && genLive())) p = chronoPlan(key); else if (typeof genLive === 'function' && genLive() && typeof cityGenPlan === 'function') p = cityGenPlan(key); } catch (e) { p = null; }
   if (p && p.floor && typeof FG_CELL !== 'undefined') return { hub: p.hub ? [p.hub[0], p.hub[1]] : [400, 250], at: (x, y) => x >= 0 && y >= 0 && x < 800 && y < 500 && !!p.floor[Math.floor(y / FG_CELL) * FG_COLS + Math.floor(x / FG_CELL)] };
   const net = typeof mapRoadNet === 'function' ? mapRoadNet(key) : null; if (!net || !net.paths || !net.paths.length) return null;
   const half = MAP_ROAD_W / 2 + 4, segs = []; for (const pts of net.paths) for (let i = 1; i < pts.length; i++) segs.push([pts[i - 1], pts[i]]);
