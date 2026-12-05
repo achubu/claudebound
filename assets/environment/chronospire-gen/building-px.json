@@ -1,0 +1,130 @@
+{
+"boiler-tower": [
+102,
+207
+],
+"crane-workshop": [
+120,
+199
+],
+"engine-hall": [
+186,
+195
+],
+"foundry": [
+194,
+201
+],
+"gear-mill": [
+195,
+189
+],
+"pump-house": [
+91,
+207
+],
+"smelter": [
+195,
+194
+],
+"steam-works": [
+94,
+207
+],
+"brass-terrace": [
+195,
+192
+],
+"clockface-inn": [
+206,
+188
+],
+"round-window-house": [
+117,
+196
+],
+"turret-house": [
+104,
+207
+],
+"bookshop": [
+111,
+206
+],
+"brass-arcade": [
+203,
+200
+],
+"clockmaker": [
+177,
+204
+],
+"gear-bakery": [
+109,
+207
+],
+"hourglass-shop": [
+101,
+193
+],
+"market-hall": [
+196,
+206
+],
+"tea-house-chrono": [
+116,
+194
+],
+"watch-repair": [
+189,
+200
+],
+"chime-tower": [
+104,
+207
+],
+"chrono-bell-tower": [
+60,
+207
+],
+"chrono-observatory": [
+171,
+190
+],
+"crystal-shrine-chrono": [
+79,
+207
+],
+"orrery-hall": [
+202,
+194
+],
+"pendulum-tower": [
+63,
+203
+],
+"temple-of-hours": [
+207,
+187
+],
+"time-library": [
+180,
+194
+],
+"pipe-apartments": [
+201,
+195
+],
+"gear-gate-house": [
+200,
+196
+],
+"spiral-stair-house": [
+85,
+207
+],
+"brass-door-cottage": [
+121,
+204
+]
+}
