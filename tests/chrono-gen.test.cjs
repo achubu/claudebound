@@ -2,6 +2,9 @@
 const assert = require('assert'), fs = require('fs'), path = require('path'), cp = require('child_process');
 process.env.HARNESS_ONLY = '1';
 const { run } = require('./expansion.test.cjs');
+// Round 673: the Chronospire is played on the city's generator (GEN_CHRONO_LIVE); this checks its own Round 377-385 generator,
+// so that is switched back on here
+run('GEN_CHRONO_LIVE = false');
 const SIG = `(seed => { state.seed = seed; state.region = 'chronospire'; configureRegion('chronospire'); const o = {};
   for (const key of Object.keys(rooms)) { const p = poiAt(key), c = chestFor(key);
     o[key] = [Object.keys(rooms[key].exits).map(d => { const q = organicDoor(key, d); return q ? d + Math.round(q.x) + ',' + Math.round(q.y) : d + '-'; }).join(' '),

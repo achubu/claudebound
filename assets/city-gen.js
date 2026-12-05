@@ -18,10 +18,11 @@ let GEN_SOLARIS_LIVE = true;
 let GEN_SKY_LIVE = true; // Round 548: the Sky Isles on the generator (theme GEN_THEMES.sky)
 let GEN_WILDS_LIVE = true; // Round 552: Elaris, the forest, on the generator (theme GEN_THEMES.wilds)
 let GEN_VESPERA_LIVE = true; // Round 610: Vespera, the storm coast, on the generator (theme GEN_THEMES.vespera)
+let GEN_CHRONO_LIVE = true; // Round 673: the Chronospire on the city's generator (theme GEN_THEMES.clockwork)
 // Round 664: every generated world is one entry here, and everything else asks this table rather than naming worlds. rooms says
 // where its room map comes from: 'city' (the inline rooms literal), 'solaris' (assets/solaris-data.js) or 'tile' (TILE_WORLD_DATA,
 // assets/<id>-data.js, painted by paintTileWorld). A new world is one line here, plus its GEN_THEMES entry (genTileRooms) and art.
-const GEN_REGIONS = { city: { id: 'city', theme: 'city', dy: 4, rooms: 'city' }, elaris: { id: 'elaris', theme: 'solaris', dy: 0, rooms: 'solaris', live: () => GEN_SOLARIS_LIVE }, sky: { id: 'sky', theme: 'sky', dy: 0, rooms: 'tile', live: () => GEN_SKY_LIVE }, wilds: { id: 'wilds', theme: 'wilds', dy: 0, rooms: 'tile', live: () => GEN_WILDS_LIVE }, vespera: { id: 'vespera', theme: 'vespera', dy: 0, rooms: 'tile', live: () => GEN_VESPERA_LIVE } };
+const GEN_REGIONS = { city: { id: 'city', theme: 'city', dy: 4, rooms: 'city' }, elaris: { id: 'elaris', theme: 'solaris', dy: 0, rooms: 'solaris', live: () => GEN_SOLARIS_LIVE }, sky: { id: 'sky', theme: 'sky', dy: 0, rooms: 'tile', live: () => GEN_SKY_LIVE }, wilds: { id: 'wilds', theme: 'wilds', dy: 0, rooms: 'tile', live: () => GEN_WILDS_LIVE }, vespera: { id: 'vespera', theme: 'vespera', dy: 0, rooms: 'tile', live: () => GEN_VESPERA_LIVE }, chronospire: { id: 'chronospire', theme: 'clockwork', dy: 0, rooms: 'tile', live: () => GEN_CHRONO_LIVE } };
 // which live generated worlds are on: the memo below is kept while this stays the same
 function genLiveKey() { return Object.values(GEN_REGIONS).map(r => !r.live || r.live() ? 1 : 0).join(''); }
 // a live generated world whose rooms are not the city's (no diagonal roads, objects placed as in the city): Solaris and the tile worlds
@@ -341,7 +342,7 @@ function cityRoomWalk(key, x, y) {
     A.at = function (o, ax, ay) { if (!genLive('elaris')) return atBefore.apply(this, arguments); if (ay >= 0 && ay < 500) ay = Math.min(ay, 495); return cityGenWalk(o.area.left * 800 + ax, o.area.top * 500 + ay); }; }
   if (typeof worldDiagTable === 'function') { const diagBefore = worldDiagTable; worldDiagTable = function () { return genOpenRegion(activeRegion) ? {} : diagBefore.apply(this, arguments); }; }
   // Round 548: the Sky Isles the same way: painted by the generator, walked on its mask, no diagonal walkways
-  if (typeof paintTileWorld === 'function') { const paintTileBefore = paintTileWorld; paintTileWorld = function (canvas, id, key) { if (genTileRegion(id) && rooms[key]) { cityGenEnsure(); return genWith(id, () => paintChronoRoom(canvas, key)); } /* (Round 552: Elaris too) */ return paintTileBefore.apply(this, arguments); }; }
+  if (typeof paintTileWorld === 'function') { const paintTileBefore = paintTileWorld; paintTileWorld = function (canvas, id, key) { if (genTileRegion(id) && rooms[key]) { cityGenEnsure(); return genWith(GEN_REGIONS[id].theme, () => paintChronoRoom(canvas, key)); } /* (Round 552: Elaris too; Round 673: by the region's theme, the Chronospire's is 'clockwork') */ return paintTileBefore.apply(this, arguments); }; }
   for (const W of Object.keys(GEN_REGIONS).filter(r => GEN_REGIONS[r].rooms === 'tile')) if (typeof ORGANIC_AREAS !== 'undefined' && ORGANIC_AREAS['world:' + W]) { const A = ORGANIC_AREAS['world:' + W], atBefore = A.at;
     A.at = function (o, ax, ay) { if (!genLive(W)) return atBefore.apply(this, arguments); if (ay >= 0 && ay < 500) ay = Math.min(ay, 495); return cityGenWalk(o.area.left * 800 + ax, o.area.top * 500 + ay); }; }
 }
