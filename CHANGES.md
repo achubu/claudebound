@@ -11937,3 +11937,18 @@ Hollow (seeds 1 and 2) and Vespera's Stormlocked Strongroom (seed 2). The previo
 didn't cause them. The cause: `worldRelayItems` (the Round 345 switches and vaults) was the one object list that never went through
 `cityFixSpot`. A vault is 92px, but its spot was checked as if it were a 56px chest. It now goes through the rule like the city's
 night events. `SEED=2` walk tests of Elaris and Vespera: every door and item reached, no problems.
+
+## Round 675: no old world showing while a room loads (teleports)
+
+Owner: "Other worlds show older versions when loading, maybe check them all when you can ... You can see it when you teleport."
+
+- **Cause:** a room's ground canvas is first drawn with its world's old painted art (Round 192). The generator then waits for
+  its textures before painting over it. Round 192 meant the canvas to go to the world's plain loading colour while waiting
+  (`blankWhileLoading`, room-preload.js), but that wrapper sits inside the generator's own hooks (city-gen.js loads later), so it
+  never ran for a generated world. On a first visit, mostly after a teleport, the old painting showed for a moment. Screenshots
+  every few frames after a teleport caught it in the Sky Isles and the Chronospire (an old forest painting).
+- **Fix:** `paintChronoRoom`, the one painter every generated world goes through, blanks the canvas to the loading colour itself
+  while it waits, unless the canvas already shows this room (`canvas.chronoShown`).
+- The Sky Isles' loading colour was purple (`#2a1f4a`); it is now steel blue (`#1c2a3e`), owner rule Round 583.
+- New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
+  canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
