@@ -11832,3 +11832,21 @@ Nothing loads it yet: the theme code comes once the set is complete.
   `tools/cut_building_sheet.py`, `tools/degreen_props.py` (leftover keying green to cyan).
 - Canva lessons in CLAUDE.md: the plain `Instagram Post` format came back 4:5 and once stretched the picture, and one design
   turned a sheet into a poster with a title; use `Instagram Post (Square)` and a brief that adds nothing.
+
+## Round 669: the Chronospire's new art set, part 2 (landmarks, street kit, yards, ruins and gardens, made in Canva)
+
+All of it waits in `assets/environment/chronospire-gen/props/` for the move onto the generator (`GEN_THEMES.chronospire`);
+nothing in the game loads it yet.
+
+- **Landmarks and street kit** (one 4x4 sheet): clock tower, great hourglass, gear monument, timekeeper statue; steam carriage
+  and gear cart (the Chronospire's cars); copper and amber trees; rooftop kit (steam vent, chimney, gear post, clock vane);
+  lamp, signpost, clock-post (its traffic light).
+- **Yards and clutter** (one 4x4 sheet): eight yard pieces (crate stack, spare gears, cable drum, steam engine, clock stall,
+  crystal stall, barrel taps, watch rack) and nine clutter pieces (cog pile, gear bench, hourglass, barrel, broken clock,
+  crystal cluster, bent pipe, brass scrap, bollard).
+- **Ruins**: nine, by quarter. **Gardens**: eight walkable gardens, two a quarter (the owner preferred the tilted ones; the
+  flat redraws are not used).
+- `tools/cut_object_sheet.py` now finds pieces on the whole sheet and gives each to the cell holding its middle: six cuts had
+  carried a sliver of the object above them.
+- `tools/degreen_props.py` saves losslessly: a lossy re-save brought keying green back along cyan edges.
+- `tests/chrono-art.test.cjs`: every slot has its pictures, each a clean cut-out with no keying green, none a copy.

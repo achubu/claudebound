@@ -3,8 +3,8 @@
 
   python3 tools/cut_object_sheet.py sheet.png name1,name2,...   [COLS=2 ROWS=2 MAX=256 OUT=assets/items/poi]
 
-Cells are read left to right, top to bottom, cut a few px inside their edges; in a cell every piece of the object is kept and
-specks are dropped (pieces under SHARE of the largest, 0.02 by default). Background shut inside an object (under a table, between
+Cells are read left to right, top to bottom; every piece whose middle lies in a cell is that cell's object (so nothing is cut at
+a cell's line), and specks are dropped (pieces under SHARE of the cell's largest, 0.02 by default). Background shut inside an object (under a table, between
 crate legs) is see-through when it is the background's colour. Keying is cut_npc_sheet.py's (green, or KEY=magenta for green art); KEY=auto keys any flat colour (the border's).
 Saved as <OUT>/<name>.webp, MAX px on its longer side at most (the game's object pictures are 256), trimmed to the art.
 """
@@ -32,16 +32,22 @@ else:
     k = g - np.maximum(r, b); alpha = np.clip((70 - k) / 40, 0, 1)
     r2, g2, b2 = r, np.where(alpha < .99, np.minimum(g, np.maximum(r, b) + 12), g), b
 H, W = alpha.shape
+# Round 667: pieces are found on the whole sheet and each goes with the cell that holds its middle, so an object that reaches
+# past its cell's line (a monument's base) is kept whole and never leaves a sliver in the cell below
+solid = alpha > .5
+lab, n = ndimage.label(ndimage.binary_closing(solid, iterations=2)); sizes = ndimage.sum(np.ones_like(alpha), lab, range(1, n + 1))
+coms = ndimage.center_of_mass(solid, lab, range(1, n + 1)); share = float(os.environ.get('SHARE', .02))
+cells = {}
+for j, (cy, cx) in enumerate(coms):
+    if sizes[j] < 120: continue
+    cells.setdefault((int(cy * ROWS // H), int(cx * COLS // W)), []).append(j + 1)
 for i, name in enumerate(names):
-    row, col = divmod(i, COLS)
-    y0, y1, x0, x1 = row * H // ROWS + 8, (row + 1) * H // ROWS - 8, col * W // COLS + 8, (col + 1) * W // COLS - 8
-    al = alpha[y0:y1, x0:x1].copy(); solid = al > .5
-    lab, n = ndimage.label(ndimage.binary_closing(solid, iterations=2)); sizes = ndimage.sum(np.ones_like(al), lab, range(1, n + 1))
-    keep = np.isin(lab, [j + 1 for j, s in enumerate(sizes) if s >= max(200, sizes.max() * float(os.environ.get('SHARE', .02)))])
-    al = np.where(ndimage.binary_dilation(keep, iterations=1), al, 0)
+    row, col = divmod(i, COLS); ks = cells.get((row, col), [])
+    if not ks: print(name, 'NOTHING IN ITS CELL'); continue
+    big = max(sizes[k - 1] for k in ks); ks = [k for k in ks if sizes[k - 1] >= max(120, big * share)]
+    keep = np.isin(lab, ks); al = np.where(ndimage.binary_dilation(keep, iterations=1), alpha, 0)
     ys, xs = np.nonzero(al > .05); t, bt, l, rt = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
-    edge = [t <= 1, bt >= al.shape[0] - 1, l <= 1, rt >= al.shape[1] - 1]
-    rgba = np.dstack([r2[y0:y1, x0:x1], g2[y0:y1, x0:x1], b2[y0:y1, x0:x1], al * 255]).clip(0, 255).astype(np.uint8)[t:bt, l:rt]
+    rgba = np.dstack([r2, g2, b2, al * 255]).clip(0, 255).astype(np.uint8)[t:bt, l:rt]
     im = Image.fromarray(rgba, 'RGBA'); f = min(1, MAX / max(im.size)); im = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS)
     im.save(os.path.join(out, name + '.webp'), quality=92)
-    print(name, im.size, 'TOUCHES ITS CELL EDGE (cut off?)' if any(edge) else '')
+    print(name, im.size, 'TOUCHES THE SHEET EDGE (cut off?)' if t <= 1 or l <= 1 or bt >= H - 1 or rt >= W - 1 else '')

@@ -15,6 +15,7 @@ for f in paths:
     if not m.any(): continue
     if to == 'cyan': nr, ng, nb = r * .6, g * .9, np.maximum(b, g)
     else: nr, ng, nb = g, g * .75, r * .4
-    a[..., 0] = np.where(m, nr, r); a[..., 1] = np.where(m, ng, g); a[..., 2] = np.where(m, nb, b)
-    Image.fromarray(a.clip(0, 255).astype(np.uint8), 'RGBA').save(f, quality=90)
+    solid = m & (al >= 230); edge = m & (al < 230)  # a see-through edge pixel is keying spill: neutral (green down to red/blue), never cyan
+    a[..., 0] = np.where(solid, nr, r); a[..., 1] = np.where(solid, ng, np.where(edge, np.maximum(r, b), g)); a[..., 2] = np.where(solid, nb, b)
+    Image.fromarray(a.clip(0, 255).astype(np.uint8), 'RGBA').save(f, lossless=True)  # Round 669: a lossy save brings green back at the edges
     print(os.path.relpath(f), int(m.sum()))
