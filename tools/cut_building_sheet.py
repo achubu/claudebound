@@ -9,6 +9,9 @@ im = Image.open(src).convert('RGB'); a = np.asarray(im).astype(np.float32); r, g
 gx = g - np.maximum(r, b); alpha = np.clip((70 - gx) / 40, 0, 1)
 if os.environ.get('KEY') == 'magenta':  # Round 549: sheets on flat magenta (Elaris: green art); the same keying with magenta's own measure
     mx = np.minimum(r, b) - g; alpha = np.clip((70 - mx) / 40, 0, 1)
+if os.environ.get('KEY') == 'auto':  # Round 667: any flat background (Canva's mint or teal greens): alpha by distance from the border's colour
+    bd = np.concatenate([a[:6].reshape(-1, 3), a[-6:].reshape(-1, 3), a[:, :6].reshape(-1, 3), a[:, -6:].reshape(-1, 3)]); bgc = np.median(bd, axis=0)
+    alpha = np.clip((np.sqrt(((a - bgc) ** 2).sum(-1)) - 45) / 45, 0, 1)
 solid = ndimage.binary_closing(alpha > 0.5, iterations=3)
 lab, n = ndimage.label(solid); sizes = ndimage.sum(np.ones_like(alpha), lab, range(1, n + 1))
 keep = [i + 1 for i, s in enumerate(sizes) if s > sizes.max() * 0.15]
