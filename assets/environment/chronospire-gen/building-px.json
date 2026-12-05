@@ -126,5 +126,69 @@
 "brass-door-cottage": [
 121,
 204
+],
+"brass-stepping-stones": [
+122,
+202
+],
+"crystal-stream": [
+131,
+200
+],
+"clockflower-walk": [
+194,
+137
+],
+"lotus-gear-garden": [
+204,
+152
+],
+"gear-fountain-court": [
+203,
+158
+],
+"lamp-walk": [
+123,
+202
+],
+"lantern-bench-court": [
+131,
+202
+],
+"sundial-court": [
+194,
+137
+],
+"burnt-foundry": [
+201,
+168
+],
+"cracked-gear-mill": [
+127,
+204
+],
+"fallen-townhouse": [
+90,
+207
+],
+"gear-crashed-hall": [
+207,
+184
+],
+"wrecked-clock-hall": [
+201,
+168
+],
+"clock-tower-stump": [
+102,
+207
+],
+"pillared-temple-ruin": [
+205,
+187
+],
+"shattered-pendulum-tower": [
+121,
+207
 ]
 }
