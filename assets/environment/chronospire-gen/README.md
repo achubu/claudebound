@@ -1,6 +1,6 @@
 # The Chronospire on the generator: art (Round 667, made in Canva)
 
-Waiting for `GEN_THEMES.chronospire` (the move onto the city's generator, Round 642's plan); nothing loads these yet.
+Used by the preview theme `GEN_THEMES.clockwork` (Round 672; `THEME=clockwork node tests/city-atlas.cjs`); the world still plays on the old generator.
 
 - `src/`: the Canva sheets (2x2 building sheets, one quarter each, and the 3x3 ground sheet).
 - `props/building-<quarter>/`: 32 buildings in four quarters (market, homes, foundry, observatory), cut with
@@ -20,4 +20,6 @@ Waiting for `GEN_THEMES.chronospire` (the move onto the city's generator, Round 
     brass-scrap, bollard) (src `yard.jpeg`).
   - `ruinpic-<quarter>/`: nine ruins.
   - `parkpic-<quarter>/`: eight walkable gardens, two a quarter (the owner chose these tilted ones; src `garden1/2.jpeg`).
-- Still to make: edges (kerb, rim, chasm wall), the catwalk bridges, a calmer machinery ground and chasm lip.
+- Round 672, edges (`tools/cut_edge_strips.py`, src `edges.jpeg`): `curb/brass-kerb`, `yard-edge/iron-railing`, `park-edge/crystal-rim`,
+  `bridge-edge/gear-rail`, `waterfront-edge/chasm-lip`. `water/gear-chasm` had its contrast raised (the original was almost black).
+- Still to make: the catwalk bridges; a calmer machinery ground.

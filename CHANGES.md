@@ -11881,3 +11881,24 @@ Owner, on Round 670's two open sizes: "Go with your gut on those sizes".
   three to six at most), and a tree that would crowd one already there is left out. Palms round an oasis pool grow the same way.
   `GEN_SCALE.tree` is now 0.8-1.8.
 - **Cars stay at 61px**: the owner set that size in Round 442 ("reduce car size 15%"), so it is kept.
+
+## Round 672: the Chronospire on the generator, as a preview (edges made, the whole new art set in use)
+
+Owner: "Go ahead" (with the Chronospire's move onto the city's generator, Round 642's plan).
+
+- **Edges** (one Canva sheet): `curb/brass-kerb`, `yard-edge/iron-railing` (see-through between its bars), `park-edge/crystal-rim`,
+  `bridge-edge/gear-rail`, `waterfront-edge/chasm-lip`. New `tools/cut_edge_strips.py`: it measures each strip's own repeat and cuts
+  a whole number of repeats from its middle, so a strip joins end to end exactly (a cross-fade left ghosted doubles of posts and
+  gems), and keys the background out by its own colour (no mint fringe).
+- **`GEN_THEMES.clockwork`** (`assets/chrono-gen.js`): the Chronospire's own generated room map on the city's generator, with the
+  Round 668-672 art: 32 buildings in four quarters (market, homes, foundry, observatory, read through `slotDir` as the generator's
+  market/homes/tech/garden), the eight gardens, nine ruins, landmarks, cars, trees, lamps, yard pieces and clutter, all sized by the
+  scale rule. Its id is not `chronospire`, which still names the old generator the world plays on.
+  - Main roads for its taller map (8 x 11 rooms): three rows and three columns from the seed.
+  - **Gear chasms** take the place of the sea: up to six pits in the blocks between the roads, never under a road or within a cell
+    of one (no catwalk bridges are drawn yet), clear of the start and boss rooms' middles, each ringed by the riveted chasm lip the
+    way the Sky Isles' islands end at their rail (`skyEdge`). The chasm texture's contrast was raised so its gears show.
+  - `genTileRooms(id, themeId)`: a world's room hooks can serve a theme with another id.
+  - `THEME=clockwork node tests/city-atlas.cjs` paints it (the atlas now reads a theme's `tileWorld`, so any tile world works).
+- Not played yet: the Chronospire's locks, breakers and objects still run on the old generator. Next: the catwalk bridges, then
+  switching it on (`GEN_REGIONS`) and checking it with the world contract and the browser walk.

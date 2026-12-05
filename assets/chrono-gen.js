@@ -510,19 +510,19 @@ GEN_THEMES.solaris = Object.assign({}, GEN_THEMES.city, { id: 'solaris', furnitu
 // world carried its own copy of these, each naming its world inside, so a new world made by copying a theme and missing one would
 // silently plan another world's rooms. A tile world's theme is Object.assign({}, <a theme to borrow its look from>, genTileRooms(id),
 // { id, art, rivers, ... }); tests/gen-world-contract.test.cjs checks that every live theme answers for its own world.
-function genTileRooms(id) {
-  const data = () => typeof TILE_WORLD_DATA !== 'undefined' && TILE_WORLD_DATA[id], T = () => GEN_THEMES[id];
+function genTileRooms(id, themeId = id) { // (Round 672: themeId when the world's id names another theme: the Chronospire's old generator)
+  const data = () => typeof TILE_WORLD_DATA !== 'undefined' && TILE_WORLD_DATA[id], T = () => GEN_THEMES[themeId];
   return {
     exits: key => { const r = data() && data().layout[key]; if (!r) return null;
       const out = Object.fromEntries(Object.entries(r.exits).filter(([d]) => d.length === 1)); for (const [a, d, b] of T().extraLinks()) if (a === key && !out[d]) out[d] = b; return out; },
     // no diagonal walkways on the generator; where dropping one would cut rooms off from the start, a straight link round the
     // corner takes its place, both ways
-    extraLinks: () => genTileExtraLinks(id), linksCache: null,
+    extraLinks: () => genTileExtraLinks(id, themeId), linksCache: null,
     world: key => key.split(',').map(Number),
     bossRooms: () => { const R = data() ? data().roles : {}; return [R.boss, R.mini1, R.mini2].filter(Boolean); },
     landing: () => [T().startKey, ...T().bossRooms()],
     keys: () => Object.keys(data().layout), startKey: data() && data().roles.start,
-    span: (wx, wy, seed) => data() && data().layout[wx + ',' + wy] ? genPlan(id, wx + ',' + wy, seed) : null,
+    span: (wx, wy, seed) => data() && data().layout[wx + ',' + wy] ? genPlan(themeId, wx + ',' + wy, seed) : null,
     // the main roads' rows and columns, from the seed (the hash names the world, so worlds differ)
     mains: seed => { const t = T(), ck = String(seed); if (t.mainsCache && t.mainsCache.ck === ck) return t.mainsCache; const h = x => chronoHash(ck + ':' + id + '-mains:' + x);
       return t.mainsCache = { ck, rows: [1 + h('r1') % 2, 3 + h('r2') % 2], cols: [h('c1') % 3, 3 + h('c2') % 3, 6 + h('c3') % 3] }; }, mainsCache: null,
@@ -531,7 +531,7 @@ function genTileRooms(id) {
     hole: (seed, gx, gy) => T().rivers(seed).has(gx + ',' + gy), riverCache: null
   };
 }
-function genTileExtraLinks(id) { const T = GEN_THEMES[id], L0 = TILE_WORLD_DATA[id].layout; if (T.linksCache && T.linksCache.layout === L0) return T.linksCache.links; /* (Round 664: kept per layout: tile-worlds swaps tables in place) */ const L = TILE_WORLD_DATA[id].layout, links = [], OPP = { n: 's', s: 'n', e: 'w', w: 'e' };
+function genTileExtraLinks(id, themeId = id) { const T = GEN_THEMES[themeId], L0 = TILE_WORLD_DATA[id].layout; if (T.linksCache && T.linksCache.layout === L0) return T.linksCache.links; /* (Round 664: kept per layout: tile-worlds swaps tables in place) */ const L = TILE_WORLD_DATA[id].layout, links = [], OPP = { n: 's', s: 'n', e: 'w', w: 'e' };
   const has = (a, d) => (L[a].exits[d] && d.length === 1) || links.some(([x, y]) => x === a && y === d);
   const reach = () => { const seen = new Set([T.startKey]), q = [T.startKey]; while (q.length) { const k = q.pop(); const ex = Object.entries(L[k].exits).filter(([d]) => d.length === 1).map(([, t]) => t).concat(links.filter(l => l[0] === k).map(l => l[2])); for (const t of ex) if (L[t] && !seen.has(t)) { seen.add(t); q.push(t); } } return seen; };
   for (const a of Object.keys(L)) for (const [d, b] of Object.entries(L[a].exits)) { if (d.length === 1 || !L[b] || reach().has(a) === reach().has(b)) continue;
@@ -782,6 +782,58 @@ GEN_THEMES.vespera = Object.assign({}, GEN_THEMES.sky, genTileRooms('vespera'), 
   // and scaled to the north piece's width), where each end's deck starts and ends
   bridgeDeck: [200, 462], bridgePieces: [654, 346, 654], bridgeTrim: { out: 0, inner: 120, v: { north: 200, south: 150 } },
   bridgeV: { north: { deckL: 0, w: 326, start: 95, cut: 440 }, mid: { deckL: 59, w: 326, top: 0, bottom: 194 }, south: { deckL: 0, w: 316, top: 0, end: 555 } } });
+// =====================================================================
+// Round 672: the Chronospire on the city's generator (Round 642, owner: "have it built more like neon city"), as a preview: the
+// theme 'clockwork' (GEN_THEMES.chronospire is still the old generator the world plays on). Its rooms are the Chronospire's own
+// generated map (TILE_WORLD_DATA.chronospire after configureRegion), its art the Round 668-672 Canva set
+// (assets/environment/chronospire-gen/). Gear chasms take the place of the sea: deep machine pits that never meet a road (there
+// are no catwalk bridges yet), each ending at the riveted chasm lip as the Sky Isles' islands end at their rail.
+// THEME=clockwork node tests/city-atlas.cjs paints it.
+// =====================================================================
+GEN_THEMES.clockwork = Object.assign({}, GEN_THEMES.vespera, genTileRooms('chronospire', 'clockwork'), { id: 'clockwork', tileWorld: 'chronospire',
+  art: 'assets/environment/chronospire-gen/', version: () => '672',
+  furnitureAspect: { lamp: 0.24, 'traffic-light': 0.24, 'sign-traffic': 0.45, barrel: 0.71, 'bent-pipe': 1.31, bollard: 0.84, 'brass-scrap': 1.28, 'broken-clock': 1.08, 'cog-pile': 1.28, 'crystal-cluster': 1.17, 'gear-bench': 1.69, 'small-hourglass': 0.65 },
+  // the main roads for its taller map (8 rooms wide, 11 tall): three rows and three columns from the seed
+  mains: seed => { const t = GEN_THEMES.clockwork, ck = String(seed); if (t.mainsCache && t.mainsCache.ck === ck) return t.mainsCache; const h = x => chronoHash(ck + ':clockwork-mains:' + x);
+    return t.mainsCache = { ck, rows: [1 + h('r1') % 2, 4 + h('r2') % 3, 8 + h('r3') % 2], cols: [h('c1') % 2, 3 + h('c2') % 2, 6 + h('c3') % 2] }; }, mainsCache: null,
+  skyEdge: true, plainSea: true, isleEdge: ['waterfront-edge', 'chasm-lip'], isleEdgeT: 16,
+  // gear chasms: four pits (50px world cells) in the blocks between the roads, never under a road or within a cell of one, clear of
+  // the middle of the start and boss rooms
+  rivers: seed => { const T = GEN_THEMES.clockwork, ck = String(seed); if (T.riverCache && T.riverCache.ck === ck) return T.riverCache.set;
+    const keys = T.keys(), set = new Set(), rnd = chronoRng(ck + ':chasms'); let mx = 0, my = 0; for (const k of keys) { const [x, y] = k.split(',').map(Number); mx = Math.max(mx, x); my = Math.max(my, y); }
+    const NXc = (mx + 1) * CG_COLS, NYc = (my + 1) * CG_ROWS, plans = {};
+    const road = (X, Y) => { const k = Math.floor(X / FG_COLS) + ',' + Math.floor(Y / FG_ROWS); if (!(k in plans)) plans[k] = keys.includes(k) ? genWith('clockwork', () => chronoRoomPlan(seed, k, { roadsOnly: true })) : null;
+      const pl = plans[k]; return !!(pl && pl.floor[(Y - Math.floor(Y / FG_ROWS) * FG_ROWS) * FG_COLS + X - Math.floor(X / FG_COLS) * FG_COLS]); };
+    const keep = T.landing().map(k => k.split(',').map(Number)).map(([x, y]) => [x * CG_COLS + 3, y * CG_ROWS + 1, x * CG_COLS + 13, y * CG_ROWS + 9]);
+    const fits = cells => cells.every(([x, y]) => keys.includes(Math.floor(x / CG_COLS) + ',' + Math.floor(y / CG_ROWS)) && !keep.some(r => x >= r[0] && x < r[2] && y >= r[1] && y < r[3]) && !set.has(x + ',' + y))
+      && cells.every(([x, y]) => { for (let b = -2; b < 4; b++) for (let a = -2; a < 4; a++) if (road(x * 2 + a, y * 2 + b)) return false; return true; });
+    for (let i = 0; i < 6; i++) for (let t = 0; t < 60; t++) { const cx = NXc * rnd(), cy = NYc * rnd(), rx = 1.4 + 1.4 * rnd(), ry = 1.2 + 1.2 * rnd(), cells = [];
+      for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) if (((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1) cells.push([x, y]);
+      if (cells.length >= 4 && fits(cells)) { for (const [x, y] of cells) set.add(x + ',' + y); break; } }
+    T.riverCache = { ck, set }; return set; },
+  noParks: false, squareCells: 5, oasis: false, alleyVerge: false, lampGlow: .10, parkDim: 'rgba(20,10,0,.06)', floorRange: [1, 2], landmarkLot: 380, landmarkW: 300,
+  roadDim: 'rgba(30,20,0,.08)', groundDim: 'rgba(10,10,20,.06)', pavingDim: 'rgba(10,10,20,.06)',
+  tex: { pipes: 'surfaces/lot/iron-plate', chasm: 'surfaces/water/gear-chasm', overgrowth: 'surfaces/park/violet-gravel', water: 'surfaces/water/gear-chasm', sand: 'surfaces/lot/iron-plate', floor: 'surfaces/plaza/slate-inlay', 'road-wet': 'surfaces/road/brass-plates', gravel: 'surfaces/park/violet-gravel', yard: 'surfaces/lot/iron-plate', 'yard-cargo': 'surfaces/lot/iron-plate', 'yard-rubble': 'surfaces/lot/iron-plate', 'yard-market': 'surfaces/market-floor/brass-tiles', 'pavement-old': 'surfaces/sidewalk/slate-pavers', ground: 'surfaces/sidewalk/slate-pavers', 'rubble-big': 'surfaces/sidewalk/slate-pavers' },
+  texScale: { chasm: 0.4, gravel: 0.35, floor: 0.35, yard: 0.35, 'yard-cargo': 0.35, 'yard-rubble': 0.35, 'yard-market': 0.35, ground: 0.35, 'road-wet': 0.35, 'pavement-old': 0.35, plaza: 0.35, sand: 0.35, water: 0.4, overgrowth: 0.35, pipes: 0.35, 'rubble-big': 0.35, 'surfaces/sidewalk/slate-pavers': 0.35 },
+  kerb: ['#141420', '#d8b870', '#5a5a70'], yardRim: ['#141420', '#a89060'], groundShade: 'rgba(10,10,30,.05)', lamp: '255,220,160', vignette: '16,12,24',
+  slotDir: { 'building-tech': 'building-foundry', 'building-garden': 'building-observatory', 'ruinpic-tech': 'ruinpic-foundry', 'ruinpic-garden': 'ruinpic-observatory', 'parkpic-tech': 'parkpic-foundry', 'parkpic-garden': 'parkpic-observatory', 'prop-tank': 'prop-chimney', 'prop-stairs': 'prop-gear', 'prop-solar': 'prop-vane' },
+  tdArt: { wall: [], roof: [], shop: [], 'market-wall': [], 'market-roof': [], 'market-shop': [], 'home-wall': [], 'home-roof': [], 'home-shop': [], 'tech-wall': [], 'tech-roof': [], 'tech-shop': [], 'garden-wall': [], 'garden-roof': [], 'garden-shop': [],
+    curb: ['brass-kerb'], 'park-edge': ['crystal-rim'], 'yard-edge': ['iron-railing'], 'bridge-edge': ['gear-rail'], bridge: [], sidewalk: ['slate-pavers'], park: ['violet-gravel'], 'waterfront-edge': ['chasm-lip'],
+    'mall-wall': [], 'mall-roof': [], 'mall-shop': [], 'roof-hole': [], 'ruin-wall': [], rubble: [], 'traffic-light': ['clock-post'], 'prop-ac': [], 'prop-skylight': [], 'prop-heater': [], 'sign-h': [], 'sign-v': [],
+    'prop-vent': ['steam-vent'], 'prop-tank': ['chimney'], 'prop-stairs': ['gear-post'], 'prop-solar': ['clock-vane'], cloud: [],
+    car: ['steam-carriage', 'gear-cart'], tree: ['copper-tree', 'amber-tree'], lamp: ['lamp'], 'sign-traffic': ['signpost'],
+    cargo: ['crate-stack', 'spare-gears', 'pipe-drum', 'steam-engine', 'clock-stall', 'crystal-stall', 'barrel-taps', 'watch-rack'],
+    clutter: ['cog-pile', 'gear-bench', 'small-hourglass', 'barrel', 'broken-clock', 'crystal-cluster', 'bent-pipe', 'brass-scrap', 'bollard'],
+    'ruinpic-garden': ['clock-tower-stump', 'pillared-temple-ruin', 'shattered-pendulum-tower'], 'ruinpic-homes': ['fallen-townhouse'], 'ruinpic-tech': ['burnt-foundry', 'cracked-gear-mill'], 'ruinpic-market': ['wrecked-clock-hall', 'gear-crashed-hall'],
+    'parkpic-garden': ['sundial-court', 'lantern-bench-court'], 'parkpic-homes': ['clockflower-walk', 'lotus-gear-garden'], 'parkpic-market': ['lamp-walk', 'gear-fountain-court'], 'parkpic-tech': ['brass-stepping-stones', 'crystal-stream'],
+    landmark: ['clock-tower', 'great-hourglass', 'gear-monument', 'timekeeper-statue'],
+    'building-market': ['clockmaker', 'market-hall', 'hourglass-shop', 'tea-house-chrono', 'watch-repair', 'brass-arcade', 'gear-bakery', 'bookshop'], 'building-homes': ['brass-terrace', 'clockface-inn', 'turret-house', 'round-window-house', 'pipe-apartments', 'gear-gate-house', 'spiral-stair-house', 'brass-door-cottage'],
+    'building-tech': ['foundry', 'gear-mill', 'pump-house', 'boiler-tower', 'engine-hall', 'smelter', 'steam-works', 'crane-workshop'], 'building-garden': ['chrono-observatory', 'time-library', 'chrono-bell-tower', 'pendulum-tower', 'orrery-hall', 'temple-of-hours', 'crystal-shrine-chrono', 'chime-tower'] },
+  roofKit: {}, doorWalls: [],
+  landmarkAspect: { 'clock-tower': 0.4397, 'great-hourglass': 0.5461, 'gear-monument': 0.7055, 'timekeeper-statue': 0.4448 }, landmarkPx: { 'clock-tower': 124, 'great-hourglass': 154, 'gear-monument': 194, 'timekeeper-statue': 125 },
+  cargoSize: { 'crate-stack': [70, 0.97], 'spare-gears': [72, 1.14], 'pipe-drum': [64, 1.02], 'steam-engine': [84, 1.23], 'clock-stall': [80, 0.85], 'crystal-stall': [80, 0.95], 'barrel-taps': [70, 0.88], 'watch-rack': [76, 0.85] } /* [longer side px, width / height] against the ~60px hero */,
+  yardSets: { cargo: ['crate-stack', 'spare-gears', 'pipe-drum', 'steam-engine', 'barrel-taps'], market: ['clock-stall', 'crystal-stall', 'watch-rack'] },
+  clutterH: { barrel: 30, 'bent-pipe': 22, bollard: 26, 'brass-scrap': 22, 'broken-clock': 22, 'cog-pile': 22, 'crystal-cluster': 28, 'gear-bench': 26, 'small-hourglass': 30 } });
 let GEN = GEN_THEMES.chronospire;
 function genWith(id, fn) { const was = GEN; GEN = GEN_THEMES[id]; try { return fn(); } finally { GEN = was; } }
 // A themed world's room plans, kept per seed (the Chronospire keeps its own, with its room map).
@@ -1161,6 +1213,7 @@ Object.assign(CITY_TD_ART_BASE, {"building-market": ["noodle-bar", "arcade", "pa
 const CITY_BUILDING_PX_SOL_RP = {"toppled-temple": [187, 207], "sunken-bathhouse": [193, 186], "broken-house": [127, 188], "watchtower-stump": [120, 169], "buried-hall": [187, 205], "fallen-shrine": [193, 205], "caved-well-house": [131, 160], "half-gate": [135, 123], "palm-court": [189, 202], "date-grove": [199, 197], "awning-court": [125, 197], "palm-path": [116, 199], "fountain-garden": [189, 198], "herb-garden": [199, 198], "rug-terrace": [125, 198], "reed-channel": [116, 197]};
 const CITY_BUILDING_PX = {"noodle-bar": [184, 193], "arcade": [193, 185], "pawn-shop": [109, 190], "capsule-hotel": [90, 185], "tenement": [178, 216], "container-block": [206, 210], "pod-block": [110, 202], "shanty-block": [99, 197], "glass-office": [167, 198], "server-block": [194, 205], "substation": [99, 200], "data-relay": [81, 211], "greenhouse": [176, 200], "tea-house": [199, 204], "hydro-farm": [103, 200], "bathhouse": [104, 201], "karaoke-bar": [254, 179], "food-court": [256, 176], "tattoo-parlour": [148, 162], "cyber-repair": [146, 183], "walkup-flats": [241, 187], "boarding-house": [250, 186], "roof-garden-block": [172, 186], "micro-tower": [94, 194], "drone-hangar": [229, 180], "battery-depot": [251, 179], "robotics-workshop": [174, 170], "research-lab": [132, 184], "shrine-hall": [248, 188], "temple-hall": [247, 187], "flower-shop": [157, 175], "lantern-court": [149, 185]};
 Object.assign(CITY_BUILDING_PX, CITY_BUILDING_PX_SOL_RP);
+Object.assign(CITY_BUILDING_PX, {"boiler-tower": [102, 207], "crane-workshop": [120, 199], "engine-hall": [186, 195], "foundry": [194, 201], "gear-mill": [195, 189], "pump-house": [91, 207], "smelter": [195, 194], "steam-works": [94, 207], "brass-terrace": [195, 192], "clockface-inn": [206, 188], "round-window-house": [117, 196], "turret-house": [104, 207], "bookshop": [111, 206], "brass-arcade": [203, 200], "clockmaker": [177, 204], "gear-bakery": [109, 207], "hourglass-shop": [101, 193], "market-hall": [196, 206], "tea-house-chrono": [116, 194], "watch-repair": [189, 200], "chime-tower": [104, 207], "chrono-bell-tower": [60, 207], "chrono-observatory": [171, 190], "crystal-shrine-chrono": [79, 207], "orrery-hall": [202, 194], "pendulum-tower": [63, 203], "temple-of-hours": [207, 187], "time-library": [180, 194], "pipe-apartments": [201, 195], "gear-gate-house": [200, 196], "spiral-stair-house": [85, 207], "brass-door-cottage": [121, 204], "brass-stepping-stones": [122, 202], "crystal-stream": [131, 200], "clockflower-walk": [194, 137], "lotus-gear-garden": [204, 152], "gear-fountain-court": [203, 158], "lamp-walk": [123, 202], "lantern-bench-court": [131, 202], "sundial-court": [194, 137], "burnt-foundry": [201, 168], "cracked-gear-mill": [127, 204], "fallen-townhouse": [90, 207], "gear-crashed-hall": [207, 184], "wrecked-clock-hall": [201, 168], "clock-tower-stump": [102, 207], "pillared-temple-ruin": [205, 187], "shattered-pendulum-tower": [121, 207]}); // Round 672: the Chronospire's buildings, ruins and gardens (building-px.json; one scale, the middle building 200px tall)
 Object.assign(CITY_BUILDING_PX, {"fishmonger": [214, 185], "net-warehouse": [199, 179], "crystal-trader": [99, 192], "storm-lantern-shop": [102, 182], "storm-cottage": [195, 185], "dome-house": [177, 204], "keeper-house": [105, 192], "stilt-house": [102, 203], "rod-workshop": [194, 211], "power-house": [196, 171], "coil-tower": [101, 200], "storm-observatory": [99, 188], "crystal-shrine": [172, 209], "tide-temple": [226, 205], "storm-bell-tower": [75, 208], "tide-greenhouse": [115, 201], "tavern": [221, 181], "ropewalk": [192, 200], "smokehouse": [110, 195], "chandler": [106, 202], "fisher-house": [221, 175], "boat-roof-cottage": [198, 148], "tower-house": [103, 199], "rock-cottage": [125, 214], "generator-hall": [221, 181], "crystal-refinery": [201, 174], "storm-battery-tower": [89, 207], "signal-tower": [78, 227], "sea-temple": [186, 214], "crystal-pavilion": [175, 215], "bell-gatehouse": [84, 214], "tide-mill": [132, 197], "wrecked-warehouse": [215, 191], "burnt-works": [204, 215], "roofless-cottage": [100, 196], "lighthouse-stump": [154, 200], "flooded-temple": [204, 190], "mast-hall": [208, 229], "ruined-tide-mill": [124, 190], "shattered-coil-tower": [101, 223], "tide-pool-garden": [219, 200], "crystal-garden": [219, 200], "storm-lantern-court": [108, 204], "shore-stepping-stones": [108, 200], "storm-fountain-court": [219, 200], "sea-grass-meadow": [218, 200], "awning-courtyard": [108, 200], "rock-garden": [108, 205]}); // (Round 610: Vespera's, assets/environment/vespera-gen/building-px.json)
 Object.assign(CITY_BUILDING_PX, {"holo-shop": [172, 209], "glass-market": [186, 212], "drone-stall": [111, 168], "tea-bar": [100, 162], "balcony-block": [138, 221], "garden-terrace": [141, 204], "dome-pod": [138, 143], "bay-tower": [71, 205], "crystal-hall": [170, 180], "dock-tower": [131, 207], "data-spire": [73, 208], "antenna-house": [57, 200], "glass-greenhouse": [168, 177], "tea-pavilion": [174, 174], "hydro-house": [133, 173], "bell-tower": [87, 200], "boutique": [209, 199], "courier-depot": [184, 172], "sky-arcade": [141, 174], "lantern-shop": [86, 175], "townhouses": [236, 218], "courtyard-apts": [206, 201], "pod-cluster": [193, 216], "round-window-apt": [109, 333], "turbine-hall": [219, 197], "weather-station": [203, 211], "crystal-battery": [66, 212], "beacon-house": [59, 193], "cloud-temple": [205, 220], "blossom-pavilion": [251, 158], "sky-observatory": [79, 204], "shrine-gate": [220, 107], "wrecked-hall": [196, 219], "shattered-greenhouse": [208, 192], "broken-block": [145, 246], "snapped-antenna": [92, 208], "burnt-arcade": [193, 186], "crashed-gondola": [209, 211], "cracked-pod": [159, 149], "broken-skygate": [121, 131], "blossom-court": [159, 210], "tea-garden": [170, 198], "lantern-garden": [124, 198], "garden-path": [131, 208], "fountain-court": [159, 200], "flower-beds": [171, 200], "cushion-terrace": [124, 200], "stream-garden": [117, 200]}); // Round 548: the Sky Isles' buildings, wrecks and roof gardens (sky-gen/building-px.json)
 Object.assign(CITY_BUILDING_PX, {"herbalist": [217, 228], "timber-market": [219, 165], "potion-stall": [139, 198], "bakery": [166, 198], "timber-cottage": [208, 224], "turf-cottage": [184, 210], "stump-hut": [199, 173], "ivy-tower": [106, 228], "moonstone-workshop": [200, 190], "mage-tower": [100, 233], "crystal-well": [132, 144], "rune-house": [139, 205], "moss-shrine": [164, 195], "druid-longhouse": [228, 180], "stone-belltower": [71, 219], "wood-greenhouse": [149, 202], "forest-teahouse": [219, 188], "mushroom-stall": [134, 207], "candle-shop": [138, 211], "porch-longhouse": [220, 191], "herb-roof-cottage": [208, 166], "hill-home": [221, 156], "treehouse": [185, 221], "alchemist-lab": [205, 174], "timber-observatory": [155, 196], "crystal-spire": [91, 201], "lantern-maker": [145, 199], "moss-temple": [200, 206], "great-tree-pavilion": [218, 216], "forest-gatehouse": [171, 205], "waterwheel-mill": [179, 213], "ruined-temple": [242, 212], "collapsed-hall": [250, 202], "broken-cottage": [152, 183], "tower-stump": [143, 191], "overgrown-market": [257, 207], "root-split-shrine": [155, 214], "ruined-mill": [176, 198], "broken-forest-gate": [201, 144], "fairy-glade": [315, 200], "herb-garden-plot": [316, 200], "lantern-grove": [221, 210], "flower-path": [273, 198], "fountain-glade": [315, 199], "flower-meadow": [317, 199], "picnic-lawn": [216, 229], "stepping-stones": [273, 203]}); // Round 552: Elaris (assets/environment/wilds-gen/building-px.json)
@@ -1812,8 +1865,8 @@ const GEN_SCALE = {
 // a picture's class: its slot's, or for yard pieces, clutter and objects the first rule its name matches (an unmatched name is
 // a test failure, so new art is always given a class)
 const GEN_SCALE_RULES = [
-  [/container/, 'container'], [/hover-crates/, 'load'], [/flower-pots/, 'small'],
-  [/shell|kelp|mushroom|bones|driftwood-log|mossy-log|short-stump|scrap|broken-clock|cog-pile|bent-pipe|spare-gears/, 'ground'],
+  [/container/, 'container'], [/hover-crates/, 'load'], [/flower-pots/, 'small'], [/spare-gears|barrel-taps/, 'waist'],
+  [/shell|kelp|mushroom|bones|driftwood-log|mossy-log|short-stump|scrap|broken-clock|cog-pile|bent-pipe/, 'ground'],
   [/palm|cactus|fern|blossom|shrub|planter|crystal-cluster/, 'plant'],
   [/spiritlantern/, 'stand'], [/lantern|glow-lamp/, 'lantern'],
   [/kiosk|stall|vending|holo-stand|well|rack|terminal|board|breaker|lore|shrine|arcade|billboard|medic|toll|mirror|vane|rod$|watch|clock-stall|engine|pad$/, 'stand'],
