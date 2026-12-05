@@ -1637,7 +1637,7 @@ function cityParkRubble(seed, l, bx, trees) { if (!CITY_HAS('rubble')) return []
 // street furniture in a room (room px): lamps along both kerbs of the main roads, traffic lights on the corners of real
 // crossings (three or more main roads), a traffic sign where an alley meets a main road. Each is { slot, x, y, h, artR, flip }:
 // (x, y) is the foot of its post, h its drawn height (the picture keeps its own proportions); its post blocks the way.
-const CITY_CLUTTER_H = genThemed('clutterH', { dumpster: 40, bags: 24, vending: 46, recycler: 34, barricade: 34, barrier: 26, tyres: 24, 'bench-led': 28, 'pay-bollard': 30 }); // Round 447
+const CITY_CLUTTER_H = genThemed('clutterH', { dumpster: 40, bags: 24, vending: 58 /* Round 670: a vending machine stands about as tall as the hero (was 46, shorter than a person) */, recycler: 34, barricade: 34, barrier: 26, tyres: 24, 'bench-led': 28, 'pay-bollard': 30 }); // Round 447
 const CITY_FURNITURE_H = { lamp: 80, 'traffic-light': 70, 'sign-traffic': 48, clutter: 30 }; // Round 425: beside the 60px hero
 // Round 631 (owner: a vending machine drawn into a parked armoured car: "make sure this kind of object overlap doesnt occur"):
 // the picture boxes of parked cars and street furniture, measured from the art, so no piece of furniture's picture comes within
@@ -1785,6 +1785,51 @@ const CITY_ITEM_PX = { portal: 80 /* Round 540: the world portal (59x79 art) */,
 function cityItemPx(p, kind) { const k = kind || (p && p.type) || 'chest'; return CITY_ITEM_PX[k === 'event' && p && p.event ? 'event:' + p.event : k] || 48; }
 // an object's picture box at its spot (measured in the browser): standing on its spot, a little below it (the foot point);
 // a chest or a relic is centred on its spot
+// Round 670 (owner: "check the scale on all the objects, we don't want things out of whack in comparison to each other and the
+// npcs"; "that should be part of your algorithm"): every picture a generated world draws belongs to a class of thing, and each
+// class has a size range in hero heights (the hero is GEN_SCALE_HERO px tall; a quest NPC 62). The measure is the picture's
+// longer side as drawn. tests/scale.test.cjs holds every live world (and every object kind) to it, so new art drawn too big or
+// too small next to the hero fails; tools/scale-sheet.cjs lines a world's pictures up beside the hero to judge by eye.
+const GEN_SCALE_HERO = 60;
+const GEN_SCALE = {
+  ground: [0.25, 0.6],     // lying on the ground: shells, a mushroom ring, a log, bones
+  small: [0.33, 0.85],     // knee-high: barrels, pots, rocks, bollards, bins, benches, bags
+  plant: [0.5, 1.0],       // a potted palm, a cactus, a fern
+  lantern: [0.7, 1.1],     // a short lantern post
+  waist: [0.6, 1.3],       // crates, a chest, a stump with its axe, hay bales, a dumpster, a campfire
+  stand: [0.85, 1.6],      // what a person stands at: stalls, kiosks, vending machines, wells, racks, boards, terminals
+  load: [1.0, 1.7],        // carts, tents, wood stacks, cargo pods, a loader, trestles
+  container: [1.6, 2.8],   // shipping containers
+  big: [1.2, 1.8],         // the waypoint pad, the portal, a vault's door
+  person: [1.0, 1.2],      // the hero, a quest NPC (its mark above its head)
+  vendor: [1.3, 1.7],      // the merchant and the Cardsmith with their stalls
+  car: [0.9, 1.35], lamp: [1.15, 1.6], 'traffic-light': [1.0, 1.45], 'sign-traffic': [0.65, 1.1],
+  tree: [0.5, 1.1],        // a canopy seen from above (2.6 x its radius; see the note in CHANGES.md, Round 670)
+  landmark: [1.1, 4.5] };
+// a picture's class: its slot's, or for yard pieces, clutter and objects the first rule its name matches (an unmatched name is
+// a test failure, so new art is always given a class)
+const GEN_SCALE_RULES = [
+  [/container/, 'container'], [/hover-crates/, 'load'], [/flower-pots/, 'small'],
+  [/shell|kelp|mushroom|bones|driftwood-log|mossy-log|short-stump|scrap|broken-clock|cog-pile|bent-pipe|spare-gears/, 'ground'],
+  [/palm|cactus|fern|blossom|shrub|planter|crystal-cluster/, 'plant'],
+  [/spiritlantern/, 'stand'], [/lantern|glow-lamp/, 'lantern'],
+  [/kiosk|stall|vending|holo-stand|well|rack|terminal|board|breaker|lore|shrine|arcade|billboard|medic|toll|mirror|vane|rod$|watch|clock-stall|engine|pad$/, 'stand'],
+  [/cart|tent|camel|log-stack|pods|trestle|loader|crane|pallet|drum|straw/, 'load'],
+  [/crate|stump|hay|sawhorse|dumpster|pots|barrels|anchor|chest|campfire|cache|sealed|courier|racer/, 'waist'],
+  [/barrel|bollard|rock|bin|bench|bag|tyre|barrier|barricade|recycl|buoy|dish|flower|hourglass|relic|jar|pottery/, 'small'],
+  [/portal|nexus|vault|strongbox|strongroom|hearthollow/, 'big'],
+  [/^npc$/, 'person'], [/merchant|cardsmith/, 'vendor']];
+function genScaleClass(slot, name) { if (GEN_SCALE[slot] && !['cargo', 'clutter', 'object'].includes(slot)) return slot;
+  for (const [re, c] of GEN_SCALE_RULES) if (re.test(String(name).toLowerCase())) return c; return null; }
+// every picture the world in use draws, with its longer side as drawn: { slot, name, px, w, h, cls }
+function genScaleList() { const out = [], add = (slot, name, w, h) => out.push({ slot, name, w: Math.round(w), h: Math.round(h), px: Math.round(Math.max(w, h)), cls: genScaleClass(slot, name) });
+  for (const n of (CITY_TD_ART.cargo || [])) { const c = CITY_CARGO_SIZE[n]; if (!c) continue; const [L, a] = c; add('cargo', n, a >= 1 ? L : L * a, a >= 1 ? L / a : L); }
+  for (const n of (CITY_TD_ART.clutter || [])) { const h = CITY_CLUTTER_H[n] || CITY_FURNITURE_H.clutter, a = cityFurnitureAspect(n) || 1.64; add('clutter', n, h * a, h); }
+  for (const sl of ['lamp', 'traffic-light', 'sign-traffic']) for (const n of (CITY_TD_ART[sl] || [])) { const h = CITY_FURNITURE_H[sl], a = cityFurnitureAspect(sl) || 0.8; add(sl, n, h * a, h); }
+  for (const n of (CITY_TD_ART.car || [])) add('car', n, CITY_CAR_BOX[2] - CITY_CAR_BOX[0], CITY_CAR_BOX[3] - CITY_CAR_BOX[1]);
+  for (const n of (CITY_TD_ART.tree || [])) { add('tree', n + ' (smallest)', 2.6 * 12, 2.6 * 12); add('tree', n + ' (largest)', 2.6 * 24, 2.6 * 24); }
+  for (const [k, px] of Object.entries(CITY_ITEM_PX)) add('object', k.replace(/^event:/, ''), px, px);
+  return out; }
 function cityItemBox(p, kind) { const k = kind || (p && p.type) || 'chest', mid = k === 'chest' || k === 'relic', w = cityItemPx(p, k); return mid ? { x0: p.x - w / 2, y0: p.y - w / 2, x1: p.x + w / 2, y1: p.y + w / 2 } : { x0: p.x - w / 2, y0: p.y - w * 0.8, x1: p.x + w / 2, y1: p.y + w * 0.22 }; }
 function cityBlockers(seed, key, plan) {
   const wl = genWorld(seed), [wx, wy] = GEN.world(key), ox = wx * 800, oy = wy * 500, rects = [], circles = [];

@@ -11850,3 +11850,23 @@ nothing in the game loads it yet.
   carried a sliver of the object above them.
 - `tools/degreen_props.py` saves losslessly: a lossy re-save brought keying green back along cyan edges.
 - `tests/chrono-art.test.cjs`: every slot has its pictures, each a clean cut-out with no keying green, none a copy.
+
+## Round 670: one scale rule for every world (sizes in hero heights, tested)
+
+Owner: "Make sure you check the scale on all the objects, we don't want things out of whack in comparison to each other and
+the npcs" and "That should be part of your algorithm".
+
+- `GEN_SCALE` (`assets/chrono-gen.js`): every kind of thing a generated world draws has a size range in hero heights (the hero
+  is `GEN_SCALE_HERO`, 60px): ground bits, knee-high things, plants, lanterns, waist-high things, things a person stands at,
+  loads, containers, cars, lamps, lights, signs, trees, landmarks, the big objects (waypoint, portal, vaults), people and the two
+  vendors. `GEN_SCALE_RULES` gives each yard piece, clutter piece and object its class by its name; `genScaleList()` lists every
+  picture the world in use draws with its longer side as drawn.
+- `tests/scale.test.cjs`: in every live world, each picture (and each landmark as placed, room by room) has a class and lies in
+  its range. New art with no class, or drawn too large or too small beside the hero, fails.
+- `tools/scale-sheet.cjs [world]`: each world's pictures at their game size in rows beside the hero and a quest NPC, with a line
+  at the hero's height, for checking by eye.
+- Found and fixed: the city's vending machine was drawn at 46px, shorter than the hero; now 58px, about as tall as the hero, like
+  the Sky Isles' vending machine.
+- For the owner to decide: **trees** are drawn 31-62px across (2.6 x a radius of 12-24px), so the largest is the hero's height
+  and the smallest half of it. **Cars** are 62px long, about one hero, where a real car is two to three people long (Round 442
+  set them). Both ranges in `GEN_SCALE` hold today's sizes until the owner chooses.
