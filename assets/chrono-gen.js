@@ -1539,10 +1539,10 @@ function cityParkTrees(rr, bx, bw, bh) { const out = [], n = Math.min(3 + Math.f
   // may hang over the pool.
   const kept = out.filter(t => !cityTreeFootInPool(t, pool));
   // Round 489: palms round the pool: in each corner of the ring between the pool and the rim, and halfway along a long side
-  const r = Math.min(CITY_TREE_R[0] + 4, (pool[0] - bx[0] - CITY_TREE_INSET) / 1.9, (pool[1] - bx[1] - CITY_TREE_INSET) / 1.9); if (r < CITY_TREE_R[0] * 0.85) return kept; const m = 1.3 * r + CITY_TREE_INSET;
+  const r = Math.min(CITY_TREE_R[0] + 6, (pool[0] - bx[0] - CITY_TREE_INSET) / 1.9, (pool[1] - bx[1] - CITY_TREE_INSET) / 1.9); if (r < CITY_TREE_R[0]) return kept; const m = 1.3 * r + CITY_TREE_INSET;
   const spots = [[bx[0] + m, bx[1] + m], [bx[2] - m, bx[1] + m], [bx[0] + m, bx[3] - m], [bx[2] - m, bx[3] - m]];
   if (bw > 220) spots.push([(bx[0] + bx[2]) / 2, bx[1] + m], [(bx[0] + bx[2]) / 2, bx[3] - m]); if (bh > 200) spots.push([bx[0] + m, (bx[1] + bx[3]) / 2], [bx[2] - m, (bx[1] + bx[3]) / 2]);
-  for (const [x, y] of spots) { const rr2 = r * (0.85 + rr() * 0.15); if (!kept.some(t => Math.hypot(t[0] - x, t[1] - y) < (t[2] + rr2) * 1.1) && !cityTreeFootInPool([x, y, rr2], pool)) kept.push([x, y, rr2]); }
+  for (const [x, y] of spots) { const rr2 = Math.max(CITY_TREE_R[0], r * (0.85 + rr() * 0.15)); if (!kept.some(t => Math.hypot(t[0] - x, t[1] - y) < (t[2] + rr2) * 1.1) && !cityTreeFootInPool([x, y, rr2], pool)) kept.push([x, y, rr2]); }
   return kept; }
 // Round 483: an oasis (a park in Solaris, GEN.oasis) has a pool of water in its middle, with a stone lip; palms stand round it.
 function cityTreeFootInPool([x, y, r], pool) { const P = 4; return x + 0.2 * r > pool[0] - P && x - 0.2 * r < pool[2] + P && y + 1.3 * r > pool[1] - P && y + 1.1 * r < pool[3] + P; }
@@ -1830,7 +1830,7 @@ function genScaleList() { const out = [], add = (slot, name, w, h) => out.push({
   for (const n of (CITY_TD_ART.clutter || [])) { const h = CITY_CLUTTER_H[n] || CITY_FURNITURE_H.clutter, a = cityFurnitureAspect(n) || 1.64; add('clutter', n, h * a, h); }
   for (const sl of ['lamp', 'traffic-light', 'sign-traffic']) for (const n of (CITY_TD_ART[sl] || [])) { const h = CITY_FURNITURE_H[sl], a = cityFurnitureAspect(sl) || 0.8; add(sl, n, h * a, h); }
   for (const n of (CITY_TD_ART.car || [])) add('car', n, CITY_CAR_BOX[2] - CITY_CAR_BOX[0], CITY_CAR_BOX[3] - CITY_CAR_BOX[1]);
-  for (const n of (CITY_TD_ART.tree || [])) { add('tree', n + ' (smallest)', 2.6 * CITY_TREE_R[0] * 0.85, 2.6 * CITY_TREE_R[0] * 0.85); add('tree', n + ' (largest)', 2.6 * CITY_TREE_R[1], 2.6 * CITY_TREE_R[1]); }
+  for (const n of (CITY_TD_ART.tree || [])) { add('tree', n + ' (smallest)', 2.6 * CITY_TREE_R[0], 2.6 * CITY_TREE_R[0]); add('tree', n + ' (largest)', 2.6 * CITY_TREE_R[1], 2.6 * CITY_TREE_R[1]); }
   for (const [k, px] of Object.entries(CITY_ITEM_PX)) add('object', k.replace(/^event:/, ''), px, px);
   return out; }
 function cityItemBox(p, kind) { const k = kind || (p && p.type) || 'chest', mid = k === 'chest' || k === 'relic', w = cityItemPx(p, k); return mid ? { x0: p.x - w / 2, y0: p.y - w / 2, x1: p.x + w / 2, y1: p.y + w / 2 } : { x0: p.x - w / 2, y0: p.y - w * 0.8, x1: p.x + w / 2, y1: p.y + w * 0.22 }; }
