@@ -1528,15 +1528,18 @@ function cityEdgeAlong(ctx, mask, ox, oy, K, art, T, wx, wy) {
 // doesn't fit is made smaller, or left out under 8px. The same draws are taken, so the park's other choices stay.
 const CITY_TREE_INSET = 16;
 const GEN_MASS_OVER = 125; // Round 491: how far a tower may rise over the building behind it (massing prototype)
-function cityParkTrees(rr, bx, bw, bh) { const out = [], n = Math.min(4 + Math.floor(rr() * 5), Math.max(1, Math.round(bw * bh / 3500))); /* Round 445: fewer in a pocket park */
-  for (let i = 0; i < n; i++) { const a = rr(), b = rr(); let r = 12 + rr() * 12; r = Math.min(r, (bw / 2 - CITY_TREE_INSET) / 1.3, (bh / 2 - CITY_TREE_INSET) / 1.3); if (r < 8) continue;
-    const m = 1.3 * r + CITY_TREE_INSET; out.push([bx[0] + m + a * (bw - 2 * m), bx[1] + m + b * (bh - 2 * m), r]); } const pool = cityOasisPool(bx, bw, bh); if (!pool) return out;
+// Round 670 (owner: "go with your gut on those sizes"): trees stand taller than the hero: a radius of 20-40px (drawn 52-104px,
+// 0.9-1.7 hero heights; it was 12-24, so the largest tree was the hero's height), fewer of them a park, none crowding another
+const CITY_TREE_R = [20, 40];
+function cityParkTrees(rr, bx, bw, bh) { const out = [], n = Math.min(3 + Math.floor(rr() * 4), Math.max(1, Math.round(bw * bh / 9000))); /* Round 445: fewer in a pocket park */
+  for (let i = 0; i < n; i++) { const a = rr(), b = rr(); let r = CITY_TREE_R[0] + rr() * (CITY_TREE_R[1] - CITY_TREE_R[0]); r = Math.min(r, (bw / 2 - CITY_TREE_INSET) / 1.3, (bh / 2 - CITY_TREE_INSET) / 1.3); if (r < CITY_TREE_R[0]) continue;
+    const m = 1.3 * r + CITY_TREE_INSET, t = [bx[0] + m + a * (bw - 2 * m), bx[1] + m + b * (bh - 2 * m), r]; if (!out.some(o => Math.hypot(o[0] - t[0], o[1] - t[1]) < (o[2] + r) * 0.75)) out.push(t); } const pool = cityOasisPool(bx, bw, bh); if (!pool) return out;
   // Round 490 (owner: "palms should never start in the pool"): a tree's trunk meets the ground at the bottom of its picture
   // (1.3 x its radius below its middle, 0.4 x its radius wide): that base stands 4px or more clear of the water. The canopy
   // may hang over the pool.
   const kept = out.filter(t => !cityTreeFootInPool(t, pool));
   // Round 489: palms round the pool: in each corner of the ring between the pool and the rim, and halfway along a long side
-  const r = Math.min(13, (pool[0] - bx[0] - CITY_TREE_INSET) / 1.9, (pool[1] - bx[1] - CITY_TREE_INSET) / 1.9); if (r < 8) return kept; const m = 1.3 * r + CITY_TREE_INSET;
+  const r = Math.min(CITY_TREE_R[0] + 4, (pool[0] - bx[0] - CITY_TREE_INSET) / 1.9, (pool[1] - bx[1] - CITY_TREE_INSET) / 1.9); if (r < CITY_TREE_R[0] * 0.85) return kept; const m = 1.3 * r + CITY_TREE_INSET;
   const spots = [[bx[0] + m, bx[1] + m], [bx[2] - m, bx[1] + m], [bx[0] + m, bx[3] - m], [bx[2] - m, bx[3] - m]];
   if (bw > 220) spots.push([(bx[0] + bx[2]) / 2, bx[1] + m], [(bx[0] + bx[2]) / 2, bx[3] - m]); if (bh > 200) spots.push([bx[0] + m, (bx[1] + bx[3]) / 2], [bx[2] - m, (bx[1] + bx[3]) / 2]);
   for (const [x, y] of spots) { const rr2 = r * (0.85 + rr() * 0.15); if (!kept.some(t => Math.hypot(t[0] - x, t[1] - y) < (t[2] + rr2) * 1.1) && !cityTreeFootInPool([x, y, rr2], pool)) kept.push([x, y, rr2]); }
@@ -1804,7 +1807,7 @@ const GEN_SCALE = {
   person: [1.0, 1.2],      // the hero, a quest NPC (its mark above its head)
   vendor: [1.3, 1.7],      // the merchant and the Cardsmith with their stalls
   car: [0.9, 1.35], lamp: [1.15, 1.6], 'traffic-light': [1.0, 1.45], 'sign-traffic': [0.65, 1.1],
-  tree: [0.5, 1.1],        // a canopy seen from above (2.6 x its radius; see the note in CHANGES.md, Round 670)
+  tree: [0.8, 1.8],        // a canopy seen from above (2.6 x its radius, CITY_TREE_R): taller than the hero
   landmark: [1.1, 4.5] };
 // a picture's class: its slot's, or for yard pieces, clutter and objects the first rule its name matches (an unmatched name is
 // a test failure, so new art is always given a class)
@@ -1827,7 +1830,7 @@ function genScaleList() { const out = [], add = (slot, name, w, h) => out.push({
   for (const n of (CITY_TD_ART.clutter || [])) { const h = CITY_CLUTTER_H[n] || CITY_FURNITURE_H.clutter, a = cityFurnitureAspect(n) || 1.64; add('clutter', n, h * a, h); }
   for (const sl of ['lamp', 'traffic-light', 'sign-traffic']) for (const n of (CITY_TD_ART[sl] || [])) { const h = CITY_FURNITURE_H[sl], a = cityFurnitureAspect(sl) || 0.8; add(sl, n, h * a, h); }
   for (const n of (CITY_TD_ART.car || [])) add('car', n, CITY_CAR_BOX[2] - CITY_CAR_BOX[0], CITY_CAR_BOX[3] - CITY_CAR_BOX[1]);
-  for (const n of (CITY_TD_ART.tree || [])) { add('tree', n + ' (smallest)', 2.6 * 12, 2.6 * 12); add('tree', n + ' (largest)', 2.6 * 24, 2.6 * 24); }
+  for (const n of (CITY_TD_ART.tree || [])) { add('tree', n + ' (smallest)', 2.6 * CITY_TREE_R[0] * 0.85, 2.6 * CITY_TREE_R[0] * 0.85); add('tree', n + ' (largest)', 2.6 * CITY_TREE_R[1], 2.6 * CITY_TREE_R[1]); }
   for (const [k, px] of Object.entries(CITY_ITEM_PX)) add('object', k.replace(/^event:/, ''), px, px);
   return out; }
 function cityItemBox(p, kind) { const k = kind || (p && p.type) || 'chest', mid = k === 'chest' || k === 'relic', w = cityItemPx(p, k); return mid ? { x0: p.x - w / 2, y0: p.y - w / 2, x1: p.x + w / 2, y1: p.y + w / 2 } : { x0: p.x - w / 2, y0: p.y - w * 0.8, x1: p.x + w / 2, y1: p.y + w * 0.22 }; }
