@@ -11870,3 +11870,14 @@ the npcs" and "That should be part of your algorithm".
 - For the owner to decide: **trees** are drawn 31-62px across (2.6 x a radius of 12-24px), so the largest is the hero's height
   and the smallest half of it. **Cars** are 62px long, about one hero, where a real car is two to three people long (Round 442
   set them). Both ranges in `GEN_SCALE` hold today's sizes until the owner chooses.
+
+## Round 671: trees taller than the hero
+
+Owner, on Round 670's two open sizes: "Go with your gut on those sizes".
+
+- **Trees**: a radius of 20-40px (`CITY_TREE_R`), drawn 52-104px, about 0.9 to 1.7 hero heights; before, 12-24px, so the
+  largest tree was only the hero's height and a small pine half of it. A canopy still stands wholly inside its park (Round 489),
+  so a narrow park gets a smaller tree, or none rather than one under 20px. There are fewer trees a park (one per 9000 px² of park,
+  three to six at most), and a tree that would crowd one already there is left out. Palms round an oasis pool grow the same way.
+  `GEN_SCALE.tree` is now 0.8-1.8.
+- **Cars stay at 61px**: the owner set that size in Round 442 ("reduce car size 15%"), so it is kept.
