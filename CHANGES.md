@@ -11952,3 +11952,21 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - The Sky Isles' loading colour was purple (`#2a1f4a`); it is now steel blue (`#1c2a3e`), owner rule Round 583.
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
+
+## Round 676: helmets no longer look too wide from behind
+
+Owner: "the back view of the helmet makes it look too wide on the character can you check that?"
+
+- **Measured** on the hero sheet (helmet width over the head's own width, hair included, median over each row's nine frames):
+  from the front the five world helms are 1.067 x the head and the Neon Visor 1.000 x; from behind they were 1.138 x and
+  1.069 x. A helmet was about 7% wider from behind than from the front, and with no face or visor to break it up the back
+  reads as a wide dome.
+- **New `tools/helm_back_fit.py`:** it fits every helmet look's back row (the fourth) to its front's proportion. Each frame is
+  scaled by one factor, both sides alike (never distorted), kept on its neck rim and centred where it was. A frame's factor goes
+  back up if any part of the head under the old helmet would be left fully uncovered. All six helmets: 0.92-0.94. It reads
+  from the original back rows kept in `tools/art-refresh/helm-back-fit/`, so it can be run again, and a helmet added later is
+  fitted from its own overlay. It raises each look's art version (`look.json` "v") so browsers fetch the new picture, then
+  rebuilds `assets/hero-wear-looks.js`.
+- `--check` (run by `tests/helmets.test.cjs`) fails a helmet whose back is more than 3% wider over the head than its front.
+  **Run `python3 tools/helm_back_fit.py` after adding a helmet look.**
+- Tests: helmets, hero-wear, hero-walk, hero-wear-renderer; `tools/hero_look_add.py --check` passes.

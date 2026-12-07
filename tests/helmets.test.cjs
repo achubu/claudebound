@@ -35,3 +35,8 @@ console.log('helm name ok');
 { const w = run(`(() => { newGame(); ensureGear(); state.relics.push('neonVisor'); equipGear('helmet', 'neonVisor'); return heroWearLooks().filter(l => HERO_WEAR_LOOKS[l].slot === 'helmet' && !Object.keys(HERO_WEAR_LOOKS).includes(l)).length; })()`);
   assert.strictEqual(w, 0, 'a worn helm draws only a look that exists'); }
 console.log('neon helm look ok');
+// Round 676 (owner: "the back view of the helmet makes it look too wide on the character"): seen from behind, every helmet look fits
+// the hero's head as it does from the front (tools/helm_back_fit.py --check)
+{ const r = require('child_process').spawnSync('python3', [require('path').join(__dirname, '..', 'tools', 'helm_back_fit.py'), '--check'], { encoding: 'utf8' });
+  assert.strictEqual(r.status, 0, 'a helmet looks wider from behind than from the front: ' + r.stdout + r.stderr); }
+console.log('helmet backs fit ok');
