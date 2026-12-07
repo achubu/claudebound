@@ -51,3 +51,8 @@ const kinds = Object.values(r).filter(W => W && W.locks).flatMap(W => W.locks.ma
 assert(['switches', 'quest'].every(k => kinds.includes(k)), 'a mix of switches and quests');
 assert(!kinds.includes('puzzle'), 'Round 666 (owner: remove the puzzles from the locked doors): no door has a rune puzzle');
 console.log('boss-doors ok', JSON.stringify(Object.fromEntries(Object.entries(r).filter(([k, W]) => W && W.locks).map(([k, W]) => [k, W.locks.map(o => o.kind + ':' + o.rooms)]))));
+// Round 678: every seal piece is drawn from its own painting, not its emoji.
+const pieceArt = JSON.parse(run(`JSON.stringify(Object.values(BOSS_DOOR_LOCKS).flat().filter(l => l.piece).map(l => [l.piece.name, poiArt({ type: 'doorPiece', art: l.piece.art })]))`));
+assert.strictEqual(pieceArt.length, 5, 'five quest locks with pieces');
+for (const [name, art] of pieceArt) assert(art && require('fs').existsSync(require('path').join(__dirname, '..', 'assets/items/poi', art + '.webp')), name + ' has its painting: ' + art);
+console.log('seal-piece paintings ok');

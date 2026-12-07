@@ -300,3 +300,11 @@ drawCards = function (n) {
   if (b && b.phase === 'fight' && b.flowReady && hasTalent('battery')) b.flow = Math.min(15, (b.flow || 0) + 3 * Math.max(0, b.hand.length - before));
   return r;
 };
+
+// Round 678: one icon per talent (Canva, assets/talents/icons/<id>.webp, 200px) in place of the seven shared pictures.
+// A talent missing from TALENT_ICONS keeps its shared picture. tests/talent-icons.test.cjs keeps the list and the files in step.
+const TALENT_ICONS = ['adrenaline', 'amplifier', 'attunement', 'capacitor', 'critical', 'deckMatrix', 'doublePower', 'edge', 'executioner', 'flurry', 'jammer', 'kindle', 'lethal', 'momentum', 'overcharge', 'overload', 'powerCore', 'quickdraw', 'replication', 'shatterpoint', 'stormcaller', 'sunder', 'suppression', 'weakenCore', 'weakpoint'];
+if (typeof talentArt === 'function') {
+  const talentArtBeforeIcons = talentArt;
+  talentArt = function (id) { return TALENT_ICONS.includes(id) ? 'assets/talents/icons/' + id + '.webp?v=678' : talentArtBeforeIcons.apply(this, arguments); };
+}
