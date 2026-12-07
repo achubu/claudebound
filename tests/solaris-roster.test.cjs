@@ -19,13 +19,13 @@ assert.deepStrictEqual(r.names, {
 assert.deepStrictEqual(r.shift, ['fire', 'earth'], 'the Pharaoh shifts between sun and sand');
 assert(r.aff.includes('entomb'), 'the Pharaoh entombs like its Revenants');
 assert.strictEqual(r.bossId, 'bloomTyrant'); assert(r.entombs, 'Entomb works in the Pharaoh fight');
-assert(r.bossArt.includes('sun-pharaoh.png'), 'Round 195: the Sun Pharaoh has its own sheet');
+assert(r.bossArt.includes('sun-pharaoh.webp'), 'Round 195: the Sun Pharaoh has its own sheet');
 assert(r.bossArt.includes('aria-label="The Sun Pharaoh"') && r.foxArt.includes('aria-label="Solar Scarab"'));
 assert(/Sun Pharaoh|Cistern Warden/.test(r.objective), 'the objective names the new enemies (Round 176: their gear first)');
 // Other worlds borrow art-only keys, so Solaris art can change without touching them.
 for (const a of r.borrowers) assert(!['cinderFox', 'drownedHeron', 'blightAntler', 'stormMoth', 'bloomTyrant'].includes(a), 'borrows a Solaris id: ' + a);
-assert(r.vespFox.includes('vespera/static-fox.png') && r.chronoHound.includes('chronospire/gearhound.png'), 'Round 305: Vespera has its own Static Fox; Chronospire keeps the fox sheet');
-assert(r.chronarch.includes('chronospire/chronarch.png') && r.chronarch.includes('bloom-tyrant'), 'Round 353: the Chronarch has its own sheet, drawn in the big boss box');
-assert(r.vespBoss.includes('vespera/tempest-colossus.png') && r.vespBoss.includes('bloom-tyrant'), 'Round 340: the Tempest Colossus has its own sheet, drawn in the big boss box');
+assert(r.vespFox.includes('vespera/static-fox.webp') && r.chronoHound.includes('chronospire/gearhound.webp'), 'Round 305: Vespera has its own Static Fox; Chronospire keeps the fox sheet');
+assert(r.chronarch.includes('chronospire/chronarch.webp') && r.chronarch.includes('bloom-tyrant'), 'Round 353: the Chronarch has its own sheet, drawn in the big boss box');
+assert(r.vespBoss.includes('vespera/tempest-colossus.webp') && r.vespBoss.includes('bloom-tyrant'), 'Round 340: the Tempest Colossus has its own sheet, drawn in the big boss box');
 assert(r.vespFox.includes('aria-label="Static Fox"') && r.vespBoss.includes('aria-label="The Tempest Colossus"'));
 console.log('PASS: Solaris roster is desert-themed; Vespera and Chronospire keep their own borrowed art.');

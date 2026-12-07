@@ -37,10 +37,10 @@ assert.deepStrictEqual([Math.min(...r.worlds.vespera.levels), Math.max(...r.worl
 assert.deepStrictEqual([Math.min(...r.worlds.chronospire.levels), Math.max(...r.worlds.chronospire.levels)], [46, 54]);
 assert(r.spire[0] <= 8 && r.spire[1] <= 11 && r.spire[0] * r.spire[1] > 54, 'Round 383: the Chronospire is an irregular shape on an 8x11 grid: ' + r.spire);
 assert.deepStrictEqual(r.names, ['The Zenith Roc', 'The Bloom Tyrant', 'Cinder Fox']);
-assert(r.art.includes('cinder-fox.png') && !r.art.includes('filter:hue'), 'Elaris shows the forest sprites untinted');
+assert(r.art.includes('cinder-fox.webp') && !r.art.includes('filter:hue'), 'Elaris shows the forest sprites untinted');
 // Round 196: the Sky Isles creatures have their own untinted sheets in assets/monsters/sky/.
-assert(r.skyArt.includes('assets/monsters/sky/sunfeather-drake.png') && !r.skyArt.includes('hue-rotate'), 'sky enemies use their own art, untinted');
-for (const html of r.skyAll) { const m = html.match(/monsters\/(sky\/[a-z-]+)\.png/); assert(m, 'own sky sheet: ' + html.slice(0, 120)); const png = require('fs').readFileSync(require('path').join(__dirname, '../assets/' + 'monsters/' + m[1] + '.png')); const w = png.readUInt32BE(16), h = png.readUInt32BE(20); assert(w % 4 === 0 && Math.abs(w / 4 / h - .75) < .02, m[1] + ' has four 3:4 frames'); }
+assert(r.skyArt.includes('assets/monsters/sky/sunfeather-drake.webp') && !r.skyArt.includes('hue-rotate'), 'sky enemies use their own art, untinted');
+for (const html of r.skyAll) { const m = html.match(/monsters\/(sky\/[a-z-]+)\.webp/); assert(m, 'own sky sheet: ' + html.slice(0, 120)); const png = require('fs').readFileSync(require('path').join(__dirname, '../assets/' + 'monsters/' + m[1] + '.png')); const w = png.readUInt32BE(16), h = png.readUInt32BE(20); assert(w % 4 === 0 && Math.abs(w / 4 / h - .75) < .02, m[1] + ' has four 3:4 frames'); }
 assert(r.skyAll[6].includes('bloom-tyrant'), 'the Zenith Roc is drawn in the big boss box');
 assert(/portal to Vespera/.test(r.objective), 'after the Bloom Tyrant, Elaris points to Vespera');
 console.log('PASS: Sky Isles, Elaris, Vespera and Chronospire are tile worlds (51 or 54 rooms) with their own rosters, levels and portals.');

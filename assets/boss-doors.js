@@ -17,13 +17,13 @@
 // already opened by its puzzle stays open (bossDoorState(token).open). The 'puzzle' kind is still read below but no door uses it.
 const BOSS_DOOR_LOCKS = {
   city: [{ token: 'gate:city', kind: 'switches' }],
-  elaris: [{ token: 'gate:elaris', kind: 'quest', piece: { icon: '🔆', name: 'Sun-Seal Shard' }, story: 'A sun-disc of beaten gold seals this door. Someone broke it into three shards and scattered them across the desert.' }],
-  sky: [{ token: 'gate:sky', kind: 'quest', piece: { icon: '🪶', name: 'Compass Needle' }, story: 'A brass compass rose is set into this door, its four wind-runes dark. A gale tore off its three needles and scattered them across the isles; bring them back and the rose will turn.' }],
+  elaris: [{ token: 'gate:elaris', kind: 'quest', piece: { icon: '🔆', name: 'Sun-Seal Shard', art: 'sun-seal-shard' }, story: 'A sun-disc of beaten gold seals this door. Someone broke it into three shards and scattered them across the desert.' }],
+  sky: [{ token: 'gate:sky', kind: 'quest', piece: { icon: '🪶', name: 'Compass Needle', art: 'compass-needle' }, story: 'A brass compass rose is set into this door, its four wind-runes dark. A gale tore off its three needles and scattered them across the isles; bring them back and the rose will turn.' }],
   wilds: [{ token: 'gate:wilds', kind: 'switches' }],
-  vespera: [{ token: 'gate:vespera', kind: 'quest', piece: { icon: '⚓', name: 'Tide Key Fragment' }, story: 'A storm-lock of green bronze holds this door. Its key was snapped in three and lost along the coast.' }],
+  vespera: [{ token: 'gate:vespera', kind: 'quest', piece: { icon: '⚓', name: 'Tide Key Fragment', art: 'tide-key-fragment' }, story: 'A storm-lock of green bronze holds this door. Its key was snapped in three and lost along the coast.' }],
   chronospire: [
-    { token: 'chrono:loot1', kind: 'quest', before: ['chrono:breaker1'], piece: { icon: '⚙', name: 'Gear Cog' }, story: 'The door\'s gears are jammed: three cogs sheared off and rolled away through the spire\'s halls. Fit them back and the gears will turn.' },
-    { token: 'chrono:loot2', kind: 'quest', before: ['chrono:breaker1', 'chrono:loot1', 'chrono:breaker2'], piece: { icon: '🕐', name: 'Hour Hand' }, story: 'A great clock face is the lock, and its three hands are missing, carried off into the wing.' }
+    { token: 'chrono:loot1', kind: 'quest', before: ['chrono:breaker1'], piece: { icon: '⚙', name: 'Gear Cog', art: 'gear-cog' }, story: 'The door\'s gears are jammed: three cogs sheared off and rolled away through the spire\'s halls. Fit them back and the gears will turn.' },
+    { token: 'chrono:loot2', kind: 'quest', before: ['chrono:breaker1', 'chrono:loot1', 'chrono:breaker2'], piece: { icon: '🕐', name: 'Hour Hand', art: 'hour-hand' }, story: 'A great clock face is the lock, and its three hands are missing, carried off into the wing.' }
   ]
 };
 const BOSS_DOOR_PIECES = 3, BOSS_DOOR_RUNES = 4;
@@ -118,13 +118,15 @@ function bossDoorItems(key = state && state.room) {
   for (const l of bossDoorLocks()) {
     const list = all[l.token] || [], i = list.indexOf(key); if (i < 0) continue;
     const s = bossDoorState(l.token), id = l.token + ':' + i, at = bossDoorSpot(key, id);
-    if (l.kind === 'quest' && s.taken && !s.got.includes(i) && !bossDoorOpen(l.token)) out.push({ key, type: 'doorPiece', id, token: l.token, index: i, x: at.x, y: at.y, icon: l.piece.icon, name: l.piece.name });
+    if (l.kind === 'quest' && s.taken && !s.got.includes(i) && !bossDoorOpen(l.token)) out.push({ key, type: 'doorPiece', id, token: l.token, index: i, x: at.x, y: at.y, icon: l.piece.icon, name: l.piece.name, art: l.piece.art });
     if (l.kind === 'puzzle') out.push({ key, type: 'doorLock', id, token: l.token, x: at.x, y: at.y, icon: l.lock.icon, name: l.lock.name });
   }
   return out;
 }
 const poiDisplayBeforeBossDoors = poiDisplay;
 poiDisplay = function (p) { if (p && (p.type === 'doorPiece' || p.type === 'doorLock')) return { icon: p.icon, name: p.name }; return poiDisplayBeforeBossDoors.apply(this, arguments); };
+// Round 678: each seal piece has its own painting (Canva, keyed; assets/items/poi/pieces/<art>.webp) instead of its emoji.
+if (typeof poiArt === 'function') { const poiArtBeforeBossDoors = poiArt; poiArt = function (p) { return (p && p.type === 'doorPiece' && p.art && 'pieces/' + p.art) || poiArtBeforeBossDoors.apply(this, arguments); }; }
 const poiUsedBeforeBossDoors = poiUsed;
 poiUsed = function (p) { if (p && p.type === 'doorLock') return bossDoorOpen(p.token); if (p && p.type === 'doorPiece') return false; return poiUsedBeforeBossDoors.apply(this, arguments); };
 
