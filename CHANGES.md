@@ -11953,6 +11953,24 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 678: seal-piece paintings, one icon per talent, creature sheets as WebP
+
+Owner, after the Round 677 art review: "do all 4" (then, of the card redraws: "Oh no I like those they are fine card images",
+so the old card paintings stay as they are).
+
+- **Seal pieces** (the Sun-Seal Shard, Compass Needle, Tide Key Fragment, Gear Cog and Hour Hand a sealed boss door's quest
+  sends you after) showed as emoji on the map; each now has its own painting (Canva, private), `assets/items/poi/pieces/<art>.webp`
+  (`BOSS_DOOR_LOCKS` pieces carry `art`, and a `poiArt` wrapper in `assets/boss-doors.js` draws it). Canva painted the asked-for
+  flat green as soft greens and a teal, which `tools/key_object.py` misses, so `tools/key_flat_bg.py` keys a picture by distance
+  from its own border colour. Originals in `assets/items/poi/pieces/src/`. `tests/boss-doors.test.cjs` checks all five.
+- **Talent icons**: the 51 talents shared seven pictures. 37 now have their own icon (Canva, 200px, the old icons' bronze-frame
+  style; offence red-orange, control violet-cyan, defence teal-gold), `assets/talents/icons/<id>.webp`, listed in `TALENT_ICONS`
+  (`assets/talent-matrix.js`, a `talentArt` wrapper); the other 14 keep their shared picture until theirs is drawn (Canva's credit
+  cooldown stopped the batch). `tests/talent-icons.test.cjs` keeps the list and the files in step.
+- **Creature sheets** load as WebP copies (quality 90, transparency exact): the 89 sheets the game loads went from 68MB to 22MB.
+  The PNGs stay the source every sprite tool and creature test reads; `python3 tools/sprite_webp.py` writes the copies (run it
+  after adding or re-cutting a sheet) and `tests/sprite-webp.test.cjs` fails when one is missing or out of step.
+
 ## Round 677: every card's art loads as a small WebP
 
 Owner: "go ahead and review the entire game for art that can be improved by you". The review's first fix: 17 cards

@@ -50,5 +50,5 @@ for (const w of ['elaris', 'sky', 'wilds', 'vespera', 'chronospire']) for (const
   assert(a && a.startsWith(w + '-'), w + ': switch and vault use their paintings (' + art[w] + ')');
   assert.strictEqual(fs.readFileSync('assets/items/poi/' + a + '.webp').toString('ascii', 0, 4), 'RIFF', a);
 }
-assert(art.stag.includes('chronospire/pendulum-stag.png') && art.heron.includes('chronospire/hourglass-heron.png'), 'Chronospire\'s Pendulum Stag and Hourglass Heron have their own sheets');
+assert(art.stag.includes('chronospire/pendulum-stag.webp') && art.heron.includes('chronospire/hourglass-heron.webp'), 'Chronospire\'s Pendulum Stag and Hourglass Heron have their own sheets');
 console.log('world-relays ok');
