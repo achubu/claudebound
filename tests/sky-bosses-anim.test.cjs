@@ -6,7 +6,7 @@ const fs = require('fs');
 const { run } = require('./expansion.test.cjs');
 const r = JSON.parse(run(`JSON.stringify({ version: SPRITE_VERSION, html: { stormbellWarden: monsterArt('stormbellWarden'), featherMatriarch: monsterArt('featherMatriarch'), zenithRoc: monsterArt('zenithRoc') } })`));
 for (const [id, sheet, src] of [['stormbellWarden', 'stormbell-warden', 'stormbell-warden-walk8'], ['featherMatriarch', 'featherfall-matriarch', 'featherfall-matriarch-flight8'], ['zenithRoc', 'zenith-roc', 'zenith-roc-flight8']]) {
-  assert(r.html[id].includes('sky/' + sheet + '.png?v=' + r.version), id + ' uses its new sheet');
+  assert(r.html[id].includes('sky/' + sheet + '.webp?v=' + r.version), id + ' uses its new sheet');
   assert(r.html[id].includes('.8s'), id + ' at the owner timing');
   const b = fs.readFileSync('assets/monsters/sky/' + sheet + '.png');
   assert.strictEqual(b.readUInt32BE(16), 2064, id + ': a 4-frame sheet'); assert.strictEqual(b.readUInt32BE(20), 688);
