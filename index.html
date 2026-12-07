@@ -264,7 +264,7 @@ function monsterArt(id){
  // existing Crown Observer artwork rather than needing new art — same
  // pattern the game already uses for card placeholders (Round 11).
  const sprites={emberling:'ember-jackal.png',thornling:'circuit-thornling.png',vineguard:'briar-sentinel.png',burrower:'tunnel-borehound.png',moonKnight:'lunar-enforcer.png',shade:'phase-shade.png',cryptWisp:'data-wisp.png',forgeBeast:'reactor-mauler.png',crownEye:'crown-observer.png',thornWarden:'thorn-warden.png',crownSentinel:'crown-observer.png'};
- if(sprites[id])return '<img class="monster-sprite" src="assets/monsters/'+sprites[id]+'" alt="'+enemies[id].name+'">';
+ if(sprites[id])return '<img class="monster-sprite" src="assets/monsters/'+sprites[id].replace(/\.png$/,'.webp')+'" alt="'+enemies[id].name+'">';
  const common='<defs><linearGradient id="brass" x2="0" y2="1"><stop stop-color="#ffe08a"/><stop offset=".45" stop-color="#b97832"/><stop offset="1" stop-color="#5c321d"/></linearGradient><linearGradient id="steel"><stop stop-color="#a9edf0"/><stop offset=".5" stop-color="#417687"/><stop offset="1" stop-color="#172b3b"/></linearGradient></defs>';
  const art={
   emberling:'<path d="M11 52L22 35l11-8 18 5 13 13-5 16-20 3-14-5z" fill="#bd4b35" stroke="#ffb35e" stroke-width="2"/><path d="M22 35L15 16l16 13M51 34l12-17 2 26" fill="#723629" stroke="#ff9d55" stroke-width="3"/><circle cx="49" cy="45" r="11" fill="url(#brass)"/><path d="M58 47l14 5-13 8-10-4z" fill="#40303a" stroke="#ffcf71" stroke-width="2"/><circle cx="61" cy="47" r="3" fill="#fff19a"/><path d="M20 58l-5 13M38 62l-2 11" stroke="#4d3330" stroke-width="5"/><path d="M67 56q9 6 0 14 2-8-6-9z" fill="#ff7547"/>',
