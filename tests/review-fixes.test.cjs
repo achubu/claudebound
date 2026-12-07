@@ -5,7 +5,7 @@ newGame();
 assert(/Find Patch/.test(objective()),'Round 665: a fresh journey is sent to Patch for its first Hack cards');
 state.mechGifts={city:true};
 assert(objective().includes('east'),'then directs player to the actual exit');
-assert.equal(cardArtPath('stormglass',2),'assets/cards/level2/stormglass.jpeg');
+assert.equal(cardArtPath('stormglass',2),'assets/cards/level2/stormglass.webp');
 state.room='1,5';startBattle(roomSpawns(state.room)[0].uid);
 const original=active().find(c=>c.id==='strike'),battleCopy={...original};
 state.battle.hand=[battleCopy];state.battle.enemy.hp=100;state.battle.energy=3;

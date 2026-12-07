@@ -36,7 +36,7 @@ const refreshedCardArt={scorchingSands:[0,1,2,3],skydive:[0,1,2,3],windWall:[0,1
 function cardArtPath(id,level){
  const stages=refreshedCardArt[id];
  if(stages){const artLevel=stages.filter(n=>n<=level).at(-1)??stages[0];return 'assets/cards/level'+artLevel+'/'+id+'.webp'}
- return 'assets/cards/level'+level+'/'+id+(id==='neonCovenant'?'.webp':id==='stormglass'&&level===2?'.jpeg':'.png');
+ return 'assets/cards/level'+level+'/'+id+'.webp'; // Round 677: every card's art is a 512px WebP (tools/card_art_webp.py)
 }
 // `const`/function declarations at top level create lexical globals
 // (plain `defs`/`stat`/`rules`/`cardArtPath` all work fine from index.
