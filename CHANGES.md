@@ -11953,6 +11953,16 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 677: every card's art loads as a small WebP
+
+Owner: "go ahead and review the entire game for art that can be improved by you". The review's first fix: 17 cards
+(Strike, Guard, Focus, Cleave, Riposte, Bastion, Mend, Spark, Shatter, Phoenix, Verdict, Glacial, Cinder, Venom, Gale,
+Counter, Stormglass) still loaded their first paintings as 1024-2048px PNGs of 1-3MB each,
+124MB for the four levels, where every refreshed card loads a 512px WebP of about 100KB. `tools/card_art_webp.py` writes each one's
+WebP (one factor for both sides; the same picture, compared side by side at card size) and moves the originals, with the 124
+card pictures the game no longer loaded, to `unused assets/cards/`. `cardArtPath` now always returns the WebP. The card art the game
+loads went from 166MB to 45MB. `cards.js?v=round677`. `tests/card-art.test.cjs` runs `card_art_webp.py --check`.
+
 ## Round 676: helmets no longer look too wide from behind
 
 Owner: "the back view of the helmet makes it look too wide on the character can you check that?"

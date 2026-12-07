@@ -20,6 +20,7 @@ for(const [id,stages] of Object.entries(refreshed)){
  for(const l of [0,1,2,3])assert(/\.webp$/.test(run(`cardArtPath(${JSON.stringify(id)},${l})`)),id+' level '+l+' borrows a new painting');
 }
 assert.equal(run(`cardArtPath('accelerate',3)`),'assets/cards/level3/accelerate.webp','Round 205: Accelerate has all four paintings');
-assert.equal(run(`cardArtPath('strike',2)`),'assets/cards/level2/strike.png','other cards keep their art');
+assert.equal(run(`cardArtPath('strike',2)`),'assets/cards/level2/strike.webp','Round 677: the first paintings load as 512px WebPs too');
+assert.equal(require('node:child_process').spawnSync('python3',['tools/card_art_webp.py','--check'],{cwd:require('node:path').join(__dirname,'..')}).status,0,'Round 677: every card picture the game loads is a WebP of at most 512px');
 const sides=JSON.parse(run(`JSON.stringify(Object.keys(SIDE_CARDS).map(sideArtPath))`));assert(sides.every(p=>p.endsWith('.webp')&&fs.existsSync(path.join(__dirname,'..',p))),'all side cards use their refreshed paintings');
 console.log('PASS: '+list.length/4+' cards x 4 levels have art; '+Object.values(refreshed).flat().length+' refreshed card paintings and '+sides.length+' side-card paintings wired in.');

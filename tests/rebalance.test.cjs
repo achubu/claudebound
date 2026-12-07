@@ -298,7 +298,7 @@ for(let trial=0;trial<100;trial++){
 newGame();
 const sampleCard=make('strike',2);
 const html=cardHTML(sampleCard);
-assert(html.includes('assets/cards/level2/strike.png'),'cardHTML references the correct level-folder art path');
+assert(html.includes('assets/cards/level2/strike.webp'),'cardHTML references the correct level-folder art path');
 assert(html.includes('onerror='),'the <img> has an onerror fallback so a missing file never breaks the card');
 assert(html.includes('art-glyph'),'the original icon glyph is still in the markup as a fallback');
 
@@ -316,7 +316,7 @@ const missing=[];
 for(const id of ids){
  for(let level=0;level<4;level++){
   const file=path.join(__dirname,'..',run(`cardArtPath(${JSON.stringify(id)},${level})`));
-  if(!fs.existsSync(file))missing.push(`level${level}/${id}.png`);
+  if(!fs.existsSync(file))missing.push(`level${level}/${id}.webp`);
  }
 }
 assert.equal(missing.length,0,'every card has art for every level 0-3, missing: '+missing.join(', '));
