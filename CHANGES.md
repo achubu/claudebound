@@ -11953,6 +11953,34 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 683: counter cards for the Thorn Warden
+
+Owner: "we want there to be cards that make boss fights easy to win, preferably not 100% but if a player finds a perfect counter,
+they should be rewarded ... a card or 2 or 3 in the game that do this for each bosses, but not always the same card ... with
+counter cards we want win to be above 50%".
+
+- **Counter cards** (`counterTo: '<boss id>'`, in `assets/duel-boss.js`). The card face says what it does to its boss (⚑).
+  They are loot in the boss's own world (`COUNTER_CARDS`, added to `VARIETY_POOLS`), so quests, the vault, hidden chests and
+  battle rewards can give them.
+  - **✂ Pruning Shears** (1⚡ Attack, 6/7/9/11): strips the enemy's Block before the hit. Against the Thorn Warden: double
+    damage, and his reshuffle ramp goes back to nothing.
+  - **🛡 Thornproof Bark** (1⚡ Defense, Block 7/8/10/12): against the Thorn Warden, the card he plays next deals half damage
+    and can't halve your Block (Warden's Crush) or Blight you.
+- **Difficulty lab** (32 build/style pairs × 20 fights, one copy of the counter added to the deck), average win rate against the
+  Thorn Warden:
+
+  | Deck | Average win rate | Best | Worst |
+  |---|---|---|---|
+  | No counter | 27% | | |
+  | Pruning Shears | 69% | 100% | 5% |
+  | Thornproof Bark | 57% | 90% | 0% |
+
+  - Two Pruning Shears did no better than one, as the extra copy pushes a stronger card out of a full deck.
+  - Before Pruning Shears got its double damage, stripping Block and ending the ramp alone gave 43%.
+- Tests: `tests/duel-boss.test.cjs` covers Block stripped, ramp reset, double damage through Armor, half damage, no Block split,
+  loot pools and the card text. Browser: both card faces fit with no overflow.
+- Next: one to three counters for each of the other 19 bosses, world by world.
+
 ## Round 682: Withering Thorn (a counter to healing builds); choose the card you lose after a boss defeat
 
 Owner: "add the counter if its a card"; "on boss fights let players choose the card they lose on defeat".
