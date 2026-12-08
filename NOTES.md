@@ -15,7 +15,7 @@ owner asks what is in the notes, list these. When one is done, move it to CHANGE
   enemies next move, make enemy discard a card, etc, these can only be acquired through aether crystals, otherwise the gauntlet
   has no in battle ability". Fits the Thorn Warden's duel (Round 681): seeing his next card and making him discard one work on
   `b.duel` (`duelChoose`, `d.hand`).
-- **Card duels for more bosses** (Round 681): the Thorn Warden is the test; other bosses get a `DUEL_BOSSES` entry when the owner
-  is happy with it.
+- **Card duels for more bosses** (Round 681): Round 686 gave all of Neon Aftermath's bosses duels (the Lunar Enforcer and the
+  Crown Sentinel too); the later worlds' bosses get a `DUEL_BOSSES` entry when the owner asks.
 - **Cards that use both Aether and Energy** (Round 433, 2026-11-14): done in Round 680: six Aetherbloom cards in Elaris, the
   fourth world (`assets/hybrid-cards.js`). They have placeholder art; Canva paintings can replace it.

@@ -12,11 +12,17 @@
 //   halve   its next move deals half damage
 //   sap N   it deals N% less for the rest of the fight
 //   draw / energy   extra cards or energy when played against it
+//   snatch  in a card duel (duel-boss.js), it discards the strongest card in its hand
 // The ⚑ effects work on the card's first play each fight (b.counterDone); played again it is the plain card. Round 685 lab
 // (BOSS_TWISTS=1 COUNTERS=1, the bot plays a counter as soon as it can): every boss above 50% typical with one counter.
 // Each counter is loot in its boss's own world (COUNTER_WORLD → VARIETY_POOLS).
 // =====================================================================
 const COUNTER_DEFS = [
+  // Neon Aftermath's mini-bosses (Round 686: they fight as card duels; snatch takes a card from the duel hand)
+  ['silverMirror', 'Silver Mirror', 1, 'Defense', '◐', { block: [8, 9, 11, 13] }, 'moonKnight', { snatch: 1, sap: 20 }, 'city'],
+  ['nightbreaker', 'Nightbreaker', 1, 'Attack', '☄', { damage: [6, 7, 9, 11] }, 'moonKnight', { sap: 25, double: 1 }, 'city'],
+  ['crownbreaker', 'Crownbreaker', 1, 'Attack', '⛏', { damage: [6, 7, 9, 11] }, 'crownSentinel', { stun: 1, double: 1 }, 'city'],
+  ['insulatedCloak', 'Insulated Cloak', 1, 'Defense', '⛨', { block: [8, 9, 11, 13] }, 'crownSentinel', { sap: 25, snatch: 1 }, 'city'],
   // Solaris
   ['noonshadeVeil', 'Noonshade Veil', 1, 'Defense', '☂', { block: [9, 10, 12, 14] }, 'bloomTyrant', { ward: 1, sap: 25 }, 'elaris'],
   ['sunpiercer', 'Sunpiercer', 1, 'Attack', '☀', { damage: [7, 8, 10, 12] }, 'bloomTyrant', { double: 1, strip: 1, stun: 1 }, 'elaris'],
@@ -64,6 +70,7 @@ function counterText(d) {
   if (cx.stun) t.push('it skips a move');
   if (cx.halve) t.push('its next move is halved');
   if (cx.sap) t.push('it deals ' + cx.sap + '% less all fight');
+  if (cx.snatch) t.push('it discards its strongest card');
   if (cx.draw) t.push('draw ' + cx.draw);
   if (cx.energy) t.push('+' + cx.energy + ' energy');
   return '⚑ ' + n + ', once a fight: ' + t.join('; ') + '.';
@@ -82,6 +89,10 @@ cardEffect = function (c) {
     if (cx.double && d.damage) { args[2] = true; b.logs.push('⚑ ' + d.name + ' hits ' + n + ' twice as hard.'); }
     if (cx.stun) { b.freeze = Math.max(b.freeze || 0, 1); b.logs.push('⚑ ' + d.name + ': ' + n + ' will skip its next move.'); }
     if (cx.sap && !(b.counterSap >= cx.sap)) { b.counterSap = cx.sap; b.logs.push('⚑ ' + d.name + ': ' + n + ' deals ' + cx.sap + '% less for the rest of the fight.'); }
+    if (cx.snatch && b.duel && b.duel.hand.length && typeof duelPlanFor === 'function') {
+      const hit = x => { const p = duelPlanFor(b, x); return (p.damage || 0) * (p.hits || 1) + (p.rider ? 5 : 0); }, top = b.duel.hand.reduce((m, x) => hit(x) > hit(m) ? x : m);
+      b.duel.hand = b.duel.hand.filter(x => x !== top); b.duel.discard.push(top); b.logs.push('⚑ ' + d.name + ': ' + n + ' discards ' + defs[top.id].name + '.');
+    }
     if (cx.halve) { b.counterHalf = b.turn; b.logs.push('⚑ ' + d.name + ': ' + n + '\'s next move deals half damage.'); }
     const out = cardEffectBeforeCounters.apply(this, args);
     if (cx.draw && state.battle === b) drawCards(cx.draw);

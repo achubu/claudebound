@@ -11953,6 +11953,41 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 686: the Lunar Enforcer and the Crown Sentinel fight as card duels
+
+Owner: "Also apply the new battle system to the other bosses in world 1".
+
+- `DUEL_BOSSES` (`assets/duel-boss.js`) has Neon Aftermath's two mini-bosses. Each has its own deck of 14 cards and a face-up
+  hand of five, and plays one card a turn, like the Thorn Warden.
+  - **Lunar Enforcer**: Tide Cleaver (✂ Rend), Moon Shackle (⛓ Shackle), Crescent Guard (Block, draws), Tidal Surge (a
+    charged water strike), Lunar Rally (heals, draws), plus Strikes and Guards.
+  - **Crown Sentinel**: Crown Edict (▲ Empower), Static Verdict (≈ Static Flood), Sentinel Aegis (big Block), Judgement Bolt
+    (a heavy hit), Sentinel Repair (heals, draws two), plus Strikes and Guards.
+  - Each card is a card players can own. Beating the boss gives one of its own cards, never a Strike or a Guard; a duel
+    boss's `gifts` now default to that.
+- A card whose kind the boss's usual move pattern lacks still makes that move: the engine sets the pattern to that one kind
+  for that turn, then restores it.
+- Duel wording no longer says "he" or "his" (the panel, the shuffle and heal lines).
+- Counters, in `assets/counter-cards.js` as loot in Neon Aftermath:
+  - Lunar Enforcer: Silver Mirror (sap 20, snatch) and Nightbreaker (sap 25, double).
+  - Crown Sentinel: Crownbreaker (stun, double) and Insulated Cloak (sap 25, snatch).
+  - New effect `snatch`: in a duel, the boss discards the strongest card in its hand.
+- Lab (`DUEL=1 COUNTERS=1`, 16 builds x 2 policies, 16 fights each). Owner's duel target: typical about 25-30%, the best
+  builds about 60-75%; with a counter, over 50%.
+  | Boss | Duel, no counter | With a counter |
+  |---|---|---|
+  | Lunar Enforcer | 30% (best 81%) | Nightbreaker 61%, Silver Mirror 79% |
+  | Crown Sentinel | 24% (best 88%) | Crownbreaker 62%, Insulated Cloak 88% |
+  Before the duels these fights were 72% and 89% in the lab with twists on. The best-build figures are the top of 32 runs
+  of 16 fights each, so they read high.
+  The Crown Sentinel's first deck was at 1%, so Static Verdict became a plain hit rather than a charged strike, and its HP
+  factor is 0.62. The Crownbreaker's first strip (Armor gone all fight) made 96-99%.
+- Fix: Ground Wire's pictures from Round 685 were 1024px; now 512px like every card (`tools/card_art_webp.py --check`).
+- Placeholder art for the 14 new cards. Tests:
+  - `tests/duel-minis.test.cjs`: both duels start; every card makes its own move with the pattern restored; one card a
+    turn; gifts; snatch; stun skips the Sentinel's card.
+  - `tests/counter-cards.test.cjs` now also needs a counter for each city mini-boss.
+
 ## Round 685: counter cards for every boss of worlds 2-6
 
 Owner: "a card or 2 or 3 in the game that do this for each bosses, but not always the same card"; "with counter cards we

@@ -1,5 +1,5 @@
 'use strict';
-// Round 685: counter cards for the bosses of worlds 2-6.
+// Round 685: counter cards for the bosses of worlds 2-6 (Round 686: and Neon Aftermath's mini-bosses).
 process.env.HARNESS_ONLY = '1'; process.env.BOSS_TWISTS = '1';
 const assert = require('assert');
 const { run } = require('./expansion.test.cjs');
@@ -7,8 +7,8 @@ const r = JSON.parse(run(`(() => { const o = { missing: [], text: [], loot: [] }
   newGame();
   // every boss outside world 1 has at least one counter, each with its own card, in its own world's loot
   const by = {}; for (const [id] of COUNTER_DEFS) (by[defs[id].counterTo] = by[defs[id].counterTo] || []).push(id);
-  for (const w of WORLD_ORDER) { if (w === 'city') continue; configureRegion(w);
-    for (const k of Object.keys(rooms)) for (const s of roomSpawns(k)) if (s.boss && !by[s.type]) o.missing.push(w + ':' + s.type); }
+  for (const w of WORLD_ORDER) { configureRegion(w); // Round 686: the city's mini-bosses too (the Thorn Warden's counters are in duel-boss.js)
+    for (const k of Object.keys(rooms)) for (const s of roomSpawns(k)) if (s.boss && !by[s.type] && s.type !== 'thornWarden') o.missing.push(w + ':' + s.type); }
   for (const [id, , , , , , boss, , w] of COUNTER_DEFS) { if (!VARIETY_POOLS[w].includes(id)) o.loot.push(id); if (!/⚑/.test(rules(make(id)))) o.text.push(id); }
   o.unique = new Set(COUNTER_DEFS.map(d => d[1])).size === COUNTER_DEFS.length;
   o.clash = COUNTER_DEFS.filter(d => Object.keys(defs).filter(k => defs[k].name === d[1]).length !== 1 || defs[d[0]].counterTo !== d[6]).map(d => d[0]);
