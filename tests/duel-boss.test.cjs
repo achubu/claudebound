@@ -26,6 +26,13 @@ const r = JSON.parse(run(`(() => { const o = {};
   // each reshuffle makes his cards hit harder; Warden's Crush halves your Block first
   b = fight(); const c0 = { uid: 'z', id: 'strike' }; b.duel.hand = [c0]; const dmg0 = duelPlanFor(b, c0).damage; b.duel.shuffles = 1; o.ramp = [dmg0, duelPlanFor(b, c0).damage, DUEL_BOSSES.thornWarden.ramp];
   b = fight(); b.duel.hand = [{ uid: 'w', id: 'wardenCrush' }]; b.hand = []; b.block = 40; endTurn(); o.split = b.logs.some(l => /splits your Block: −20/.test(l));
+  // Withering Thorn: his copy halves the healing you gain on your next two turns; yours halves the enemy's
+  b = fight(); b.duel.hand = [{ uid: 't', id: 'witherThorn' }]; b.hand = []; b.block = 999; state.hp -= 50; endTurn();
+  const bl1 = b.blight; const m = state.hp; state.hp += 20; b.hand = []; b.duel.hand = [{ uid: 'g2', id: 'guard' }]; endTurn();
+  o.blight = { set: bl1, cut: m + 20 - state.hp, left: b.blight };
+  b = fight(); b.hand = [make('witherThorn')]; b.energy = 3; playCard(0); const eb = b.enemyBlight; b.enemy.hp -= 30; const eh = b.enemy.hp;
+  b.duel.hand = [{ uid: 'h2', id: 'wardenBloom' }]; b.hand = []; endTurn(); o.enemyBlight = { set: eb, healed: b.enemy.hp - eh, full: Math.round(b.enemy.maxHp * 0.06) };
+  o.rule = rules(make('witherThorn'));
   // the reward is a card from his deck
   b = fight(); b.enemy.hp = 0; const before = state.pool.length; winBattle();
   o.gift = { id: b.duelGift, inDeck: DUEL_BOSSES.thornWarden.deck.some(e => e.id === b.duelGift), added: state.pool.length - before >= 1, line: (b.special || []).some(l => /deck/.test(l)) };
@@ -40,6 +47,9 @@ assert.strictEqual(r.lethal, 'wardenCrush', 'he takes a lethal hit');
 assert(/Warden's Crush/.test(r.named), 'a chosen plan is named after its card: ' + r.named);
 assert(r.ramp[1] === Math.round(r.ramp[0] * (1 + r.ramp[2])) || Math.abs(r.ramp[1] - r.ramp[0] * (1 + r.ramp[2])) <= 1, 'a reshuffle ramps his damage: ' + r.ramp);
 assert(r.split, 'Warden\'s Crush halves your Block');
+assert(r.blight.set === 2 && r.blight.cut === 10 && r.blight.left === 1, 'his Withering Thorn halves your healing: ' + JSON.stringify(r.blight));
+assert(r.enemyBlight.set === 2 && r.enemyBlight.healed > 0 && r.enemyBlight.healed <= Math.ceil(r.enemyBlight.full / 2), 'your Withering Thorn halves his healing: ' + JSON.stringify(r.enemyBlight));
+assert(/Blight 2/.test(r.rule), 'the card says Blight: ' + r.rule);
 assert(r.gift.inDeck && r.gift.added && r.gift.line, 'the reward is a card from his deck: ' + JSON.stringify(r.gift));
 console.log('duel-boss ok', JSON.stringify(r));
 // Before the side deck opens (the first fight), his cards carry no afflictions.

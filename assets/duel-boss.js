@@ -21,19 +21,21 @@ tieredCard('briarLash', 'Briar Lash', 1, 'Poison Attack', '🌿', [{ damage: 5, 
 tieredCard('strangleRoots', 'Strangle Roots', 1, 'Defense', '❦', [{ block: 5, bind: 2 }, { block: 6, bind: 3 }, { block: 8, bind: 3 }, { block: 10, bind: 4 }]);
 tieredCard('thornCarapace', 'Thorn Carapace', 2, 'Defense', '⛉', [{ block: 11 }, { block: 13 }, { block: 15 }, { block: 18 }]);
 tieredCard('wardenCrush', 'Warden\'s Crush', 2, 'Attack', '⬣', [{ damage: 12 }, { damage: 14 }, { damage: 17 }, { damage: 20 }]);
+tieredCard('witherThorn', 'Withering Thorn', 1, 'Attack', '🥀', [{ damage: 5, blight: 2 }, { damage: 6, blight: 2 }, { damage: 8, blight: 3 }, { damage: 10, blight: 3 }], { element: 'earth' });
 tieredCard('wardenBloom', 'Warden\'s Bloom', 1, 'Healing', '❀', [{ heal: 5, draw: 1 }, { heal: 6, draw: 1 }, { heal: 8, draw: 1 }, { heal: 10, draw: 1 }]);
 
 // His copies. kind: the enemy move it makes; mult: x his normal hit of that kind; guard: Block = x his attack (from next
 // turn, like Rootguard); heal: x his max HP; draw: extra cards; rider: an affliction it carries; text: his card's rules.
 const DUEL_BOSSES = {
-  thornWarden: { hand: 5, hp: 0.58, ramp: 0.5, gifts: ['briarLash', 'strangleRoots', 'thornCarapace', 'wardenCrush', 'wardenBloom'], deck: [
-    { id: 'strike', n: 4, kind: 'attack', mult: 0.9 },
+  thornWarden: { hand: 5, hp: 0.565, ramp: 0.5, gifts: ['briarLash', 'strangleRoots', 'thornCarapace', 'wardenCrush', 'wardenBloom', 'witherThorn'], deck: [
+    { id: 'strike', n: 2, kind: 'attack', mult: 0.9 },
     { id: 'cleave', n: 2, kind: 'heavy', mult: 0.9 },
     { id: 'guard', n: 2, kind: 'guard', guard: 0.45 },
     { id: 'briarLash', n: 3, kind: 'attack', mult: 0.8, rider: 'bleed' },
     { id: 'strangleRoots', n: 2, kind: 'guard', guard: 0.5, rider: 'frail' },
     { id: 'thornCarapace', n: 1, kind: 'guard', guard: 0.9, rider: 'barrier' },
     { id: 'wardenCrush', n: 2, kind: 'heavy', mult: 1, rider: 'crush', split: 0.5 },
+    { id: 'witherThorn', n: 2, kind: 'attack', mult: 0.9, blight: 2 },
     { id: 'wardenBloom', n: 1, kind: 'charge', heal: 0.06, draw: 1 }
   ] }
 };
@@ -94,8 +96,15 @@ function duelScore(b, c) {
   if (through > 0 && through >= state.hp) s += 1000;
   if (p.rider) s += DUEL_RIDER_VALUE[p.rider] ?? 4;
   if (spec.guard) s += b.enemy.attack * spec.guard * (b.enemy.hp < b.enemy.maxHp * 0.6 ? 0.6 : 0.35);
+  if (spec.blight) s += 2 + 3 * duelHealers(b);
   if (spec.heal) s += Math.min(b.enemy.maxHp - b.enemy.hp, b.enemy.maxHp * spec.heal) * 0.9 + 3 * (spec.draw || 0);
   return s;
+}
+// How much the player leans on healing: Siphon Edge, Second Wind and healing cards in the deck.
+function duelHealers(b) {
+  let n = (typeof hasTalent === 'function' ? (hasTalent('leech') ? 2 : 0) + (hasTalent('secondWind') ? 1 : 0) : 0);
+  for (const c of [...b.hand, ...b.draw, ...b.discard]) if ((stat(c).heal || 0) > 0) n++;
+  return Math.min(n, 5) * (b.blight > 0 ? 0.3 : 1);
 }
 function duelChoose(b) {
   let best = null, bs = -Infinity;
@@ -131,6 +140,7 @@ endTurn = function () {
   if (state.battle !== b || b.phase !== 'fight') return;
   if (pick) {
     if (spec.guard) { b.enemy.guard = Math.max(1, Math.round(b.enemy.attack * spec.guard)); b.logs.push(name + ': ' + b.enemy.guard + ' Block protects him from next turn.'); }
+    if (spec.blight) { b.blight = Math.max(b.blight || 0, spec.blight); b.blightMark = state.hp; b.logs.push(name + ': 🥀 Blight ' + b.blight + ': your healing is halved for ' + b.blight + ' turns.'); }
     if (spec.heal) { const heal = Math.min(maxHp - b.enemy.hp, Math.round(maxHp * spec.heal)); if (heal > 0) { b.enemy.hp += heal; b.logs.push(name + ': he heals ' + heal + '.'); } }
     duelDraw(b, 1 + (spec.draw || 0));
   }
@@ -157,6 +167,7 @@ function duelCardText(b, c) {
   if (spec.heal) bits.push('heal ' + Math.round(b.enemy.maxHp * spec.heal));
   if (spec.draw) bits.push('draw ' + spec.draw);
   if (spec.split) bits.push('halves your Block');
+  if (spec.blight) bits.push('halves your healing ' + spec.blight + ' turns');
   if (p.rider) bits.push(AFFLICTIONS[p.rider].icon + ' ' + AFFLICTIONS[p.rider].name);
   else if (p.anchored) bits.push('⚓ ' + AFFLICTIONS[p.anchored].name + ' prevented');
   return bits.join(' · ');
@@ -187,5 +198,28 @@ renderBattle = function () {
   const el = document.createElement('div'); el.id = 'duelPanel'; el.innerHTML = duelPanelHTML(b);
   const hand = document.getElementById('hand'), anchor = hand && modal.contains(hand) ? hand : null;
   if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(el, anchor); else modal.append(el);
+  return out;
+};
+
+// --- 🥀 Blight (Withering Thorn): healing is halved for N turns, on either side of the table ---
+// Player side (b.blight, from his copy): HP you gain during your turn, over what you had when it began, is halved when you end it.
+// Enemy side (b.enemyBlight, from yours): what the enemy heals during its turn is halved. Each counts down after the enemy's turn.
+if (typeof rules === 'function') { const rulesBeforeBlight = rules; rules = function (c) { const out = rulesBeforeBlight.apply(this, arguments), d = stat(c); return d.blight ? out + ' Blight ' + d.blight + ': the enemy\'s healing is halved for ' + d.blight + ' turns.' : out; }; }
+const cardEffectBeforeBlight = cardEffect;
+cardEffect = function (c) {
+  const out = cardEffectBeforeBlight.apply(this, arguments), b = state && state.battle, n = stat(c).blight;
+  if (b && n && b.enemy && b.enemy.hp > 0) { b.enemyBlight = Math.max(b.enemyBlight || 0, n); b.logs.push('🥀 Blight ' + b.enemyBlight + ': ' + b.enemy.name + '\'s healing is halved.'); }
+  return out;
+};
+const endTurnBeforeBlight = endTurn;
+endTurn = function () {
+  const b = state && state.battle; if (!b || b.phase !== 'fight') return endTurnBeforeBlight.apply(this, arguments);
+  if (b.blight > 0 && b.blightMark != null && state.hp > b.blightMark) { const cut = Math.floor((state.hp - b.blightMark) / 2); if (cut > 0) { state.hp -= cut; b.logs.push('🥀 Blight: ' + cut + ' of your healing withers.'); } }
+  const e = b.enemy, hp0 = e && e.hp, had = b.blight > 0, out = endTurnBeforeBlight.apply(this, arguments);
+  if (state.battle !== b || b.phase !== 'fight') return out;
+  if (b.enemyBlight > 0) { if (e.hp > hp0) { const cut = Math.floor((e.hp - hp0) / 2); if (cut > 0) { e.hp -= cut; b.logs.push('🥀 Blight: ' + cut + ' of ' + e.name + '\'s healing withers.'); } } b.enemyBlight--; }
+  if (had && b.blight > 0) b.blight--;
+  b.blightMark = b.blight > 0 ? state.hp : null;
+  if (typeof renderBattle === 'function') renderBattle();
   return out;
 };

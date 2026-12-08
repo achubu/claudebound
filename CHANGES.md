@@ -11953,6 +11953,26 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 682: Withering Thorn (a counter to healing builds); choose the card you lose after a boss defeat
+
+Owner: "add the counter if its a card"; "on boss fights let players choose the card they lose on defeat".
+
+- **Withering Thorn** (1⚡ Attack, 5/6/8/10 damage, 🥀 Blight 2/2/3/3), a sixth card of the Thorn Warden's own.
+  - Blight halves healing for N turns, on either side of the table:
+    - his copy: the HP you gain during your turn, over what you had when it began, is halved when you end it;
+    - yours: what the enemy heals during its turn is halved.
+  - His copy takes the place of two Ember Blades (deck still 17), hits at 0.9, and is the card he prefers the more you lean on
+    healing (`duelHealers`: Siphon Edge, Second Wind, healing cards in your deck).
+  - Before this card, a Siphon Edge (Leech) build racing him won about 83% of fights. With it, about 73-80%.
+- **Balance** (difficulty lab, 40 fights per build and style; Thorn Warden at 56.5% of his HP): 27% average; the defensive
+  builds at 63-80% (Siphon Edge 80%, the old Resolve build 78%); the attack-only builds low. The owner is fine with a good build or
+  card beating him more often.
+- **New `assets/boss-loss.js`** (after `duel-boss`): after losing to a boss or mini-boss, the defeat screen asks which of your
+  active deck's Impermanent cards you lose (identical copies shown once). The random loss still happens first, so closing the
+  page keeps it; choosing another card puts that one back and takes the chosen one (`bossLossPick`). Other losses stay random.
+- Tests: `tests/duel-boss.test.cjs` (Blight on both sides, its rules text), new `tests/boss-loss.test.cjs`; browser: the choice
+  screen at 1400px and 390px, clicking a card shows the usual loss report with that card.
+
 ## Round 681: the Thorn Warden fights as a card player (a test of the duel battle system)
 
 Owner: "can we make the boss fight mechanics more complex in world 1 to start as a test of a new battle system i want to

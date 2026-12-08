@@ -1,0 +1,23 @@
+'use strict';
+// Round 682: after losing a boss fight you choose the card you lose; other losses stay random.
+process.env.HARNESS_ONLY = '1';
+const assert = require('assert');
+const { run } = require('./expansion.test.cjs');
+const r = JSON.parse(run(`(() => { const o = {};
+  const lose = (boss) => { newGame(); configureRegion('city');
+    const k = Object.keys(rooms).find(k => roomSpawns(k).some(s => boss ? s.type === 'thornWarden' : !s.boss)); state.room = k;
+    startBattle(roomSpawns(k).find(s => boss ? s.type === 'thornWarden' : !s.boss).uid); state.hp = 0; loseBattle(); return state.battle; };
+  let b = lose(true); const L = b.lossChoice;
+  o.boss = { offered: !!L, phase: b.phase, n: L && L.cands.length, randomGone: L && !state.pool.includes(L.removed) };
+  const other = L.cands.find(u => u !== L.removed.uid), name = stat(state.pool.find(c => c.uid === other)).name, deckN = state.deck.length;
+  renderBattle();
+  o.pick = bossLossPick(other);
+  o.after = { chosenGone: !state.pool.some(c => c.uid === other) && !state.deck.includes(other), randomBack: state.pool.includes(L.removed) && state.deck.includes(L.removed.uid), lost: b.lostCard.name === name, deckSame: state.deck.length === deckN, again: bossLossPick(L.removed.uid) };
+  b = lose(true); o.keep = bossLossPick(b.lossChoice.removed.uid) && !state.pool.includes(b.lossChoice.removed);
+  b = lose(false); o.regular = { offered: !!b.lossChoice, lost: !!b.lostCard };
+  return JSON.stringify(o); })()`));
+assert(r.boss.offered && r.boss.phase === 'lost' && r.boss.n > 1 && r.boss.randomGone, 'a boss loss offers the choice: ' + JSON.stringify(r.boss));
+assert(r.pick && r.after.chosenGone && r.after.randomBack && r.after.lost && r.after.deckSame && !r.after.again, 'the chosen card is lost instead: ' + JSON.stringify(r.after));
+assert(r.keep, 'choosing the first card keeps it lost');
+assert(!r.regular.offered && r.regular.lost, 'other fights stay random');
+console.log('boss-loss ok');
