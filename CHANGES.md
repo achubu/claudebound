@@ -11953,6 +11953,39 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 680: Aetherbloom cards (energy and Aether) in Elaris
+
+Owner: "lets introduce cards that use both aether and energy and are more powerful than existing cards or combine aspects of
+standard cards with those of side deck cards", in the fourth world (Elaris, the forest). They should show the Aether cost only in
+the corner ("it shows in the corner as card cost"), and nothing on a card may be covered.
+
+- **Six new cards** (`assets/hybrid-cards.js`, loaded after `enemy-drops`). Each costs energy and Aether (`aetherCost`) and does a
+  standard card's job a little better than Elaris's own cards, plus one side-deck effect:
+
+  | Card | Cost | Does | Side-deck part |
+  |---|---|---|---|
+  | Thornbreaker | 2 + ◆2 | 14/16/19/22 damage, Poison 3-5 | Dispel: strips Empower and Barrier first, so the hit lands in full |
+  | Heartwood Aegis | 1 + ◆2 | 11/13/15/18 Block | Aegis: Rend can't cut your Block this turn |
+  | Mossward Purge | 1 + ◆2 | draw 2-3 (Block at levels 1 and 3) | Purify: cleanse debuffs, purge Static (before the draw) |
+  | Bramble Mirror | 2 + ◆3 | 8/9/11/13 Block | Mirror: the next damaging action is mirrored |
+  | Sapwell Bloom | 1 + ◆2 | heal 7-12, Block 4-7 | Restore: cleanse Bleed |
+  | Rootward Anchor | 1 + ◆2 | 9-14 damage, 🌱 grows | Anchor: prevent the next affliction |
+
+- **Paying:** the energy as usual; the Aether is taken when the card leaves the hand (refunded if something stopped it). Without
+  enough Aether the card isn't played, and a toast says what it costs. End turn glows when the only cards left can't be paid
+  for. The simulation bot only plays cards it can pay for.
+- **Card face:** a purple ◆N badge under the energy cost. The rules text doesn't repeat it. A hybrid card's name keeps
+  two lines of room beside the badge, and a long one-word name is a little smaller on narrow screens.
+  `tests/hybrid-card-face.cjs` (browser) checks that the badge never overlaps the name, art, cost, ownership bar or text, at
+  1400px, 1024px and on a 390px phone.
+- **Where they come from:** Elaris's loot pool (`VARIETY_POOLS.wilds`, `worldLootPool`): its quests, vault and hidden chests.
+  They are not enemy drops.
+- **Art:** placeholder paintings from `tools/generate_world_card_art.py`, saved as 512px WebPs, until real paintings replace
+  them. That tool writes every missing PNG, and since Round 677 that means every card; keep only the cards you added.
+- Tests: `tests/hybrid-cards.test.cjs` (costs, refusal, each effect, the pool, End turn) and `tests/hybrid-card-face.cjs`.
+  `card-variety` now counts 65 world reward cards. card-art, card-mechanics, battle-chips, ui-clarity, world-mechanics,
+  aether-deck, side-unlock, quests, chest-popup, loot-art, difficulty-lab and expansion pass.
+
 ## Round 679: the old Chronospire generator retired; a calmer road; no tilted gardens
 
 Owner: "retire the old chrono generator", "calmer road texture as well", then "the angled gardens/parks are also no good,

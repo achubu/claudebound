@@ -17,6 +17,13 @@ STORM = ((14, 14, 40), (44, 40, 96))
 BRASS = ((36, 22, 10), (92, 62, 28))
 NEON = ((8, 14, 30), (30, 40, 90))
 CARDS = {
+    # Round 680: Elaris's Aetherbloom cards (energy + Aether), violet aether accents
+    'thornbreaker':    (*FOREST, (120, 200, 90), (230, 255, 200), (170, 130, 255), 'lance'),
+    'heartwoodAegis':  (*FOREST, (150, 110, 60), (240, 220, 170), (170, 130, 255), 'shield'),
+    'mosswardPurge':   (*FOREST, (110, 210, 150), (230, 255, 235), (190, 150, 255), 'swirl'),
+    'brambleMirror':   (*FOREST, (90, 160, 100), (220, 245, 225), (200, 160, 255), 'coil'),
+    'sapwellBloom':    (*FOREST, (230, 140, 190), (255, 230, 245), (170, 130, 255), 'flask'),
+    'rootwardAnchor':  (*FOREST, (140, 100, 60), (230, 210, 170), (170, 130, 255), 'sprout'),
     # id: (background top, bottom, emblem main, emblem light, accent, motif)
     'sunflare':        (*DESERT, (255, 170, 40), (255, 240, 160), (255, 90, 40), 'sun'),
     'sandVeil':        (*DESERT, (220, 180, 110), (255, 240, 200), (160, 110, 60), 'shield'),
