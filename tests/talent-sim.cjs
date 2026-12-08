@@ -18,7 +18,9 @@ function makeContext() {
   run(fs.readFileSync(path.join(root, 'assets/elaris-wildlife.js'), 'utf8'));
   run(fs.readFileSync(path.join(root, 'assets/solaris-data.js'), 'utf8'));run(fs.readFileSync(path.join(root, 'assets/expansion.js'), 'utf8'));
   run(fs.readFileSync(path.join(root, 'assets/encounter-depth.js'), 'utf8'));run(fs.readFileSync(path.join(root, 'assets/talent-matrix.js'), 'utf8'));run(fs.readFileSync(path.join(root, 'assets/aether-deck.js'), 'utf8'));run(fs.readFileSync(path.join(root, 'assets/card-variety.js'), 'utf8'));run(fs.readFileSync(path.join(root, 'assets/battle-hud.js'), 'utf8'));run(fs.readFileSync(path.join(root, 'assets/sun-revenant.js'), 'utf8'));run(fs.readFileSync(path.join(root, 'assets/exploration.js'), 'utf8'));run(fs.readFileSync(path.join(root, 'assets/chronospire.js'), 'utf8'));for (const f of ['sky-data', 'wilds-data', 'vespera-data', 'chronospire-data', 'tile-worlds', 'world-cards', 'world-mechanics', 'stagger', 'card-mechanics', 'pressure', 'gear']) run(fs.readFileSync(path.join(root, 'assets/' + f + '.js'), 'utf8'));
-  if (process.env.DUEL) run(fs.readFileSync(path.join(root, 'assets/duel-boss.js'), 'utf8')); // Round 681: the Thorn Warden's card duel (DUEL=1)
+  if (process.env.BOSS_TWISTS) run(fs.readFileSync(path.join(root, 'assets/boss-twists.js'), 'utf8')); // Round 685: twists in the lab (BOSS_TWISTS=1)
+  if (process.env.COUNTERS) { run('globalThis.NO_DUEL = ' + !process.env.DUEL); run(fs.readFileSync(path.join(root, 'assets/duel-boss.js'), 'utf8')); run(fs.readFileSync(path.join(root, 'assets/counter-cards.js'), 'utf8')); } // Round 685: counter cards (COUNTERS=1)
+  else if (process.env.DUEL) run(fs.readFileSync(path.join(root, 'assets/duel-boss.js'), 'utf8')); // Round 681: the Thorn Warden's card duel (DUEL=1)
   return { context, run };
 }
 

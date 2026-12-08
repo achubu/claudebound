@@ -11953,6 +11953,45 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 685: counter cards for every boss of worlds 2-6
+
+Owner: "a card or 2 or 3 in the game that do this for each bosses, but not always the same card"; "with counter cards we
+want win to be above 50%".
+
+- `assets/counter-cards.js` (after `aetherlink-abilities`): 22 counter cards (`COUNTER_DEFS`), one to three for each of the
+  17 bosses and mini-bosses of Solaris, the Sky Isles, Elaris, Vespera and the Chronospire, each its own card with its own
+  mix. Each is loot in its boss's world (`VARIETY_POOLS`, `COUNTER_CARDS`). Against the boss it names (`counterTo`) it also
+  does its ⚑ effects, **once a fight** (its first play; `b.counterDone`):
+  - ward: breaks the boss's twist for the fight (`bossTwist` returns null);
+  - sap N: it deals N% less for the rest of the fight;
+  - strip: its Block and Armor go to 0;
+  - double: the hit deals double;
+  - stun: it skips a move;
+  - halve: its next move is halved;
+  - draw and energy.
+  The card says it: "⚑ The Sun Pharaoh, once a fight: breaks its Eclipse; it deals 25% less all fight."
+- Lab (`BOSS_TWISTS=1 COUNTERS=1` in `tests/talent-sim.cjs`; 16 builds x 2 policies, 10 fights each). Typical win rate
+  without a counter → with one: every counter between 58% and 91% (bases 7-64%). Examples:
+  | Boss | Base | With its counter |
+  |---|---|---|
+  | Mainspring Colossus | 8% | Spanner in the Works 70% |
+  | Clockwarden | 7% | Fixed Moment 69% |
+  | Elaris Tyrant | 27% | Root Cutter 65%, Seed of Defiance 61% |
+  | Storm Tyrant | 40% | Eye of the Storm 88%, Ground Wire 72% |
+  | Galesovereign (Elaris) | 33% | Calm Eye 91% |
+  Effects that fired on every play reached 95-100% in long fights, hence once a fight.
+- The sim bot plays a counter as soon as it can against its boss (`assets/sim/bot.js`). The Thorn Warden's counters,
+  measured that way: Pruning Shears 92%, Thornproof Bark 80%.
+- Fix: duel-boss.js doubled the damage of any card with `counterTo` on every play and gave it Pruning Shears' rules
+  text; both are now Pruning Shears' only.
+- A counter never takes another card's id (the first draft's Lightning Rod overwrote Vespera's; now Ground Wire). The
+  loader skips a taken id.
+- Placeholder art for the 22 (`tools/generate_world_card_art.py`); real art is next.
+- Tests: `tests/counter-cards.test.cjs` covers:
+  - every boss of worlds 2-6 has a counter, as loot, with ⚑ text, a name of its own and no clashes;
+  - ward + sap lasts the fight; halve; double + strip; the second play is the plain card; stun; energy.
+  `tests/counter-card-face.cjs` (browser) checks that the text fits on every counter at three widths.
+
 ## Round 684: the Aetherlink in battle (ability crystals)
 
 Owner: "we are going to add battle abilities to the aetherlink such as, see enemies next move, make enemy discard a card, etc,
