@@ -78,6 +78,7 @@ enemyPlan = function (b = state.battle, turn = b?.turn) {
   if (r && AFFLICTIONS[r].type === 'strike' && !(out.damage > 0)) r = null;
   if (r && b.anchor) { out.anchored = r; r = null; }
   if (r === 'crush') out.damage = Math.round(out.damage * 1.3);
+  if (b.barkTurn === turn && out.damage > 0) out.damage = Math.max(1, Math.round(out.damage / 2));
   out.rider = r; if (r) out.name += ' + ' + AFFLICTIONS[r].name;
   return out;
 };
@@ -130,7 +131,8 @@ endTurn = function () {
   const frozen = b.freeze > 0, pick = !frozen && d.hand.length ? duelChoose(b) : null, spec = pick && duelSpec(b, pick.id);
   const name = pick && defs[pick.id].name, start = b.logs.length, maxHp = b.enemy.maxHp;
   if (pick) { d.choice = { uid: pick.uid, id: pick.id, turn: b.turn }; d.shown = { id: pick.id, turn: b.turn }; }
-  if (spec && spec.split && b.block > 0) { const cut = Math.floor(b.block * spec.split); if (cut > 0) { b.block -= cut; b.logs.push(name + ' splits your Block: −' + cut + '.'); } }
+  const bark = b.barkTurn === b.turn;
+  if (spec && spec.split && b.block > 0 && !bark) { const cut = Math.floor(b.block * spec.split); if (cut > 0) { b.block -= cut; b.logs.push(name + ' splits your Block: −' + cut + '.'); } }
   try { endTurnBeforeDuel.apply(this, arguments); } finally { d.choice = null; }
   if (pick) {
     d.hand = d.hand.filter(c => c.uid !== pick.uid); d.discard.push(pick); d.played++; d.last = pick.id;
@@ -140,7 +142,7 @@ endTurn = function () {
   if (state.battle !== b || b.phase !== 'fight') return;
   if (pick) {
     if (spec.guard) { b.enemy.guard = Math.max(1, Math.round(b.enemy.attack * spec.guard)); b.logs.push(name + ': ' + b.enemy.guard + ' Block protects him from next turn.'); }
-    if (spec.blight) { b.blight = Math.max(b.blight || 0, spec.blight); b.blightMark = state.hp; b.logs.push(name + ': 🥀 Blight ' + b.blight + ': your healing is halved for ' + b.blight + ' turns.'); }
+    if (spec.blight && !bark) { b.blight = Math.max(b.blight || 0, spec.blight); b.blightMark = state.hp; b.logs.push(name + ': 🥀 Blight ' + b.blight + ': your healing is halved for ' + b.blight + ' turns.'); }
     if (spec.heal) { const heal = Math.min(maxHp - b.enemy.hp, Math.round(maxHp * spec.heal)); if (heal > 0) { b.enemy.hp += heal; b.logs.push(name + ': he heals ' + heal + '.'); } }
     duelDraw(b, 1 + (spec.draw || 0));
   }
@@ -223,3 +225,25 @@ endTurn = function () {
   if (typeof renderBattle === 'function') renderBattle();
   return out;
 };
+
+// --- Round 683: counter cards (owner: "if a player finds a perfect counter, they should be rewarded"; "with counter cards we want
+// win to be above 50%"). Each boss gets one to three cards that beat what makes it hard; they are loot in the boss's own world.
+// The Thorn Warden's: ✂ Pruning Shears strips the enemy's Block before it hits and cuts back his reshuffle ramp one step.
+tieredCard('pruningShears', 'Pruning Shears', 1, 'Attack', '✂', [{ damage: 6, prune: 1 }, { damage: 7, prune: 1 }, { damage: 9, prune: 1 }, { damage: 11, prune: 1 }], { counterTo: 'thornWarden' });
+tieredCard('thornproofBark', 'Thornproof Bark', 1, 'Defense', '🛡', [{ block: 7, bark: 1 }, { block: 8, bark: 1 }, { block: 10, bark: 1 }, { block: 12, bark: 1 }], { counterTo: 'thornWarden' });
+if (typeof rules === 'function') { const rulesBeforePrune = rules; rules = function (c) { const out = rulesBeforePrune.apply(this, arguments); const d = stat(c); let t = d.prune ? 'Strip enemy Block. ' + out : out; const n = d.counterTo && enemies[d.counterTo] ? enemies[d.counterTo].name : ''; if (n) t += d.bark ? ' ⚑ ' + n + ': his next card deals half and can\'t split Block or Blight.' : ' ⚑ ' + n + ': double damage; his reshuffle power is lost.'; return t; }; }
+const cardEffectBeforePrune = cardEffect;
+cardEffect = function (c) {
+  const b = state && state.battle, d = stat(c);
+  if (b && d.prune && b.enemy) {
+    if (b.enemy.guard > 0) { b.logs.push('✂ ' + d.name + ' strips ' + b.enemy.guard + ' Block.'); b.enemy.guard = 0; }
+    const D = duelOf(b); if (D && D.shuffles > 0) { D.shuffles = 0; b.logs.push('✂ Pruned: ' + b.enemy.name + '\'s cards are back to their normal strength.'); }
+  }
+  if (b && d.bark && d.counterTo && b.id === d.counterTo) { b.barkTurn = b.turn; b.logs.push('⚑ Counter: ' + d.name + ' — his next card deals half damage.'); }
+  const args = [...arguments];
+  if (b && d.counterTo && b.id === d.counterTo && d.damage) { args[2] = true; b.logs.push('⚑ Counter: ' + d.name + ' hits ' + b.enemy.name + ' twice as hard.'); }
+  return cardEffectBeforePrune.apply(this, args);
+};
+// Counter cards are loot in their boss's world: quests, its vault, hidden chests and battle rewards (VARIETY_POOLS).
+const COUNTER_CARDS = { city: ['pruningShears', 'thornproofBark'] };
+if (typeof VARIETY_POOLS !== 'undefined') for (const [w, ids] of Object.entries(COUNTER_CARDS)) for (const id of ids) if (VARIETY_POOLS[w] && !VARIETY_POOLS[w].includes(id)) VARIETY_POOLS[w].push(id);

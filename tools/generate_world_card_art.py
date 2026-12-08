@@ -23,6 +23,8 @@ CARDS = {
     'thornCarapace':   (*NEON, (80, 140, 80), (200, 240, 200), (170, 130, 255), 'shield'),
     'wardenCrush':     (*NEON, (150, 210, 90), (240, 255, 210), (255, 120, 60), 'lance'),
     'witherThorn':     (*NEON, (150, 90, 170), (235, 210, 245), (110, 200, 90), 'sprout'),
+    'pruningShears':   (*NEON, (200, 220, 230), (255, 255, 255), (110, 200, 90), 'lance'),
+    'thornproofBark':  (*NEON, (150, 110, 70), (240, 220, 190), (110, 200, 90), 'shield'),
     'wardenBloom':     (*NEON, (230, 140, 190), (255, 230, 245), (120, 220, 120), 'flask'),
     # Round 680: Elaris's Aetherbloom cards (energy + Aether), violet aether accents
     'thornbreaker':    (*FOREST, (120, 200, 90), (230, 255, 200), (170, 130, 255), 'lance'),

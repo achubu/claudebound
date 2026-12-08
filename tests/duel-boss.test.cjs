@@ -33,6 +33,13 @@ const r = JSON.parse(run(`(() => { const o = {};
   b = fight(); b.hand = [make('witherThorn')]; b.energy = 3; playCard(0); const eb = b.enemyBlight; b.enemy.hp -= 30; const eh = b.enemy.hp;
   b.duel.hand = [{ uid: 'h2', id: 'wardenBloom' }]; b.hand = []; endTurn(); o.enemyBlight = { set: eb, healed: b.enemy.hp - eh, full: Math.round(b.enemy.maxHp * 0.06) };
   o.rule = rules(make('witherThorn'));
+  // Round 683: counter cards. Pruning Shears strips his Block, ends his ramp and hits him twice as hard; Thornproof Bark halves his next card
+  b = fight(); b.enemy.guard = 9; b.duel.shuffles = 2; const hp1 = b.enemy.hp; b.hand = [make('pruningShears')]; b.energy = 3; playCard(0);
+  o.prune = { guard: b.enemy.guard, shuffles: b.duel.shuffles, dealt: hp1 - b.enemy.hp, base: stat(make('pruningShears')).damage, armor: b.enemy.armor || 0 };
+  b = fight(); const c2 = { uid: 'k', id: 'strike' }; b.duel.hand = [c2]; const full = duelPlanFor(b, c2).damage; b.hand = [make('thornproofBark')]; b.energy = 3; playCard(0);
+  o.bark = { full, half: duelPlanFor(b, c2).damage, block: b.block };
+  b.duel.hand = [{ uid: 'w2', id: 'wardenCrush' }]; b.hand = []; const blk = b.block; endTurn(); o.bark.noSplit = !b.logs.some(l => /splits your Block/.test(l));
+  o.loot = COUNTER_CARDS.city.every(id => VARIETY_POOLS.city.includes(id)); o.ruleP = rules(make('pruningShears')); o.ruleB = rules(make('thornproofBark'));
   // the reward is a card from his deck
   b = fight(); b.enemy.hp = 0; const before = state.pool.length; winBattle();
   o.gift = { id: b.duelGift, inDeck: DUEL_BOSSES.thornWarden.deck.some(e => e.id === b.duelGift), added: state.pool.length - before >= 1, line: (b.special || []).some(l => /deck/.test(l)) };
@@ -50,6 +57,9 @@ assert(r.split, 'Warden\'s Crush halves your Block');
 assert(r.blight.set === 2 && r.blight.cut === 10 && r.blight.left === 1, 'his Withering Thorn halves your healing: ' + JSON.stringify(r.blight));
 assert(r.enemyBlight.set === 2 && r.enemyBlight.healed > 0 && r.enemyBlight.healed <= Math.ceil(r.enemyBlight.full / 2), 'your Withering Thorn halves his healing: ' + JSON.stringify(r.enemyBlight));
 assert(/Blight 2/.test(r.rule), 'the card says Blight: ' + r.rule);
+assert(r.prune.guard === 0 && r.prune.shuffles === 0 && r.prune.dealt >= 2 * r.prune.base - r.prune.armor - 1 && r.prune.dealt > r.prune.base - r.prune.armor, 'Pruning Shears strips Block, ends the ramp, hits double: ' + JSON.stringify(r.prune));
+assert(r.bark.half === Math.round(r.bark.full / 2) && r.bark.block > 0 && r.bark.noSplit, 'Thornproof Bark halves his next card: ' + JSON.stringify(r.bark));
+assert(r.loot && /⚑ Thorn Warden/.test(r.ruleP) && /⚑ Thorn Warden/.test(r.ruleB), 'counters are city loot and say so');
 assert(r.gift.inDeck && r.gift.added && r.gift.line, 'the reward is a card from his deck: ' + JSON.stringify(r.gift));
 console.log('duel-boss ok', JSON.stringify(r));
 // Before the side deck opens (the first fight), his cards carry no afflictions.
