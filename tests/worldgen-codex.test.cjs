@@ -68,6 +68,6 @@ assert.strictEqual(r.legacyKept, 1, 'and keeps it through another save and load'
 assert.strictEqual(r.freshKept, 2, 'a new journey keeps the seeded shuffle when its save is loaded (Round 548)');
 // (7) the Map screen (Round 540): Solaris and the Chronospire in the city's style, in their own colours; small room names
 const src = require('fs').readFileSync(require('path').join(__dirname, '../assets/chrono-gen.js'), 'utf8'), css = require('fs').readFileSync(require('path').join(__dirname, '../assets/layout-polish.css'), 'utf8');
-assert(/const MAP_LOOK = \{[\s\S]*solaris:[\s\S]*chronospire:/.test(src) && !/MAP_LOOK = \{[^}]*\bcity:/.test(src), 'flat map colours for Solaris and the Chronospire; the city keeps its look');
+assert(/const MAP_LOOK = \{[\s\S]*solaris:[\s\S]*clockwork:/ /* Round 679: the Chronospire's theme */.test(src) && !/MAP_LOOK = \{[^}]*\bcity:/.test(src), 'flat map colours for Solaris and the Chronospire; the city keeps its look');
 assert(/\.map-canvas \.panel b \{ font-size: 6\.5px/.test(css), 'small room names on the map');
 console.log('worldgen-codex ok');

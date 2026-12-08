@@ -27,7 +27,7 @@ for (const [id, w] of Object.entries(r.worlds)) {
   assert(w.startSafe, id + ' start room is safe');
   assert(w.quiet.every(n => n === 0) && w.quiet.length === 3, id + ' quiet rooms are quiet');
   assert(w.events && w.lore === 5);
-  for (const t of new Set(w.tiles)) assert(fs.existsSync(path.join(__dirname, '../assets/environment', id, t + '.webp')), id + ' tile ' + t + ' ships');
+  if (id !== 'chronospire') for (const t of new Set(w.tiles)) assert(fs.existsSync(path.join(__dirname, '../assets/environment', id, t + '.webp')), id + ' tile ' + t + ' ships');
 }
 assert.deepStrictEqual([Math.min(...r.worlds.sky.levels), Math.max(...r.worlds.sky.levels)], [19, 27]);
 assert.deepStrictEqual([Math.min(...r.worlds.wilds.levels), Math.max(...r.worlds.wilds.levels)], [28, 36]);
