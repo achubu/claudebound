@@ -285,11 +285,9 @@ const GATE_SIDE = {"city":[215,387],"elaris":[219,394],"sky":[212,382],"wilds":[
 function doorGateToken(raw) { return raw && typeof raw === 'object' && typeof raw.requires === 'string' && /^(gate|chrono):/.test(raw.requires) ? raw.requires : null; }
 // The road at a doorway: its middle and width along the room's edge. In the generated worlds it is the run of street cells
 // (25px) on the room's edge row or column of the world's street plan, plus a kerb (GATE_KERB) on each side, so the pillars
-// stand on the kerbs; in the Chronospire it is the 100px door stub.
+// stand on the kerbs.
 const GATE_KERB = 15;
 function doorRoadAt(key, dir) {
-  if (activeRegion === 'chronospire' && typeof chronoDoorCell === 'function' && typeof chronoSeed === 'function' && !(typeof genLive === 'function' && genLive()))
-    return { mid: (chronoDoorCell(chronoSeed(), key, dir) * 2 + 2) * 25, width: 100, stub: true };
   if (typeof genLive !== 'function' || !genLive() || typeof cityGenPlan !== 'function') return null;
   cityGenPlan(key);
   const [wl, qx, qy] = genWith(genTheme(), () => [genWorld(cityGenSeed), ...GEN.world(key)]), horiz = dir === 'e' || dir === 'w', n = horiz ? FG_ROWS : FG_COLS;
@@ -317,9 +315,9 @@ function doorGateBox(key, dir, sealed = true, world = activeRegion) {
   const boxes = doorGateSprites(key, world), G = GATE_GAP;
   // the gate at scale f of its full size: a south gate stands on the room's edge; a north gate's top is the room's edge (Round 662,
   // owner: "we want the top of the door to be right at the edge, its okay if it's cut off"), raised by GATE_TOP so no road shows above
-  // it (owner: "that can be a rule"); in the Chronospire, no lower than the mouth of its door stub
+  // it (owner: "that can be a rule")
   const at = f => { const w = Math.round(pw * s0 * f), h = Math.round(ph * s0 * f), x = Math.round(road.mid - w / 2);
-    let y = dir === 's' ? 500 - h : road.stub ? 112 - h : 0;
+    let y = dir === 's' ? 500 - h : 0;
     if (dir === 'n') y = Math.min(y, -Math.ceil((GATE_TOP[world] || 0) * h));
     return { pic: name, x, y, w, h }; };
   // Round 662 (owner: "door must not overlap with other graphics", "it needs to have spacing between it and the surrounding graphics"):

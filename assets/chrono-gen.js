@@ -4,26 +4,14 @@
 // once per journey). The room graph, names, levels and roles stay as tools/build_tile_world.py wrote them
 // (TILE_WORLD_DATA.chronospire.layout); what is generated from the journey's seed (state.seed) is the inside of every
 // room: its roads, squares and buildings.
-//   - Each 800x500 room is a 16x10 grid of 50px cells. A road two cells wide runs from each door to a hub; the door on a
-//     shared edge sits at the same cells in both rooms. Two 3x3 squares open beside the roads (TILE_WORLD_DATA
-//     .chronospire.plazas, where objects stand); boss rooms get an arena and dead ends a court.
-//   - The walk mask (chronoWalk, 8px cells) is read from the grids, so the organic engine, doors,
-//     patrols, item placement and the map all work on it as on a painted world.
-//   - paintChronoRoom() draws the room: seamless textures (floor, ground, pipes, chasm, yard) and sixteen keyed props
-//     (assets/environment/chronospire/gen/, made by tools/prepare_chrono_gen.py). The shapes are drawn the dual-grid
-//     way (every corner between four cells rounded by its neighbours), with a kerb and a drop shadow.
+//   Round 679: that first generator (its own room plans, walk mask, scenery and art) is retired. Every world, the Chronospire
+//   included (theme 'clockwork', Round 673), is built by the shared generator below (genPlan / genWorld / paintChronoRoom).
+//   What this file still does for the Chronospire alone is its room map (chronoGraph, chronoApplyGraph, chronoEnsure).
 // A change of seed (a new journey, a loaded or imported save) rebuilds everything and drops the Chronospire entries of
 // the caches that do not carry the seed (chronoFlushCaches).
 // =====================================================================
-const CHRONO_GEN_VERSION = 3, CHRONO_ART_VERSION = '386';
+const CHRONO_GEN_VERSION = 3; // (Round 679: the old Chronospire generator's own scenery and art, CHRONO_ART_VERSION, are retired)
 const CG_COLS = 16, CG_ROWS = 10, CG_CELL = 50;
-// name: [width, height] of the keyed picture (px), drawn at CHRONO_PROP_SCALE of that in room pixels.
-const CHRONO_BUILDINGS = { 'clock-tower': [176, 420], observatory: [341, 420], 'bell-tower': [221, 420], spire: [135, 420], workshop: [383, 420], townhouse: [299, 420], foundry: [368, 420], ruin: [390, 420], hourglass: [343, 420], arch: [304, 420], engine: [420, 368], pavilion: [294, 420] };
-const CHRONO_SMALL = { gears: [220, 187], pendulum: [168, 220], crystals: [181, 220], bell: [220, 186] };
-const CHRONO_PROP_SCALE = { building: 0.4, small: 0.3, large: 0.42 };
-// Round 378: large set pieces, and flat inlays set into courts, arenas and some squares.
-const CHRONO_LARGE = { aqueduct: [460, 439], cogwheel: [460, 417], boilers: [429, 460], 'fallen-tower': [432, 460] };
-const CHRONO_INLAYS = ['inlay-clock', 'inlay-sun', 'inlay-gears', 'inlay-hourglass'];
 // Round 378: two more grounds, laid by smooth noise over the whole world's cells so they run on from room to room:
 // beds of steam pipes, and chasms the roads cross like bridges (nothing stands on a chasm).
 function chronoNoise(seed, tag, gx, gy, period) {
@@ -333,17 +321,6 @@ function chronoRoomPlan(seed, key, opts) {
 //   6. Back lots: crates, scrap, pipes and barrels behind the rows, thinning with distance from the road.
 // Nothing is drawn over a road or a square (the hero walks there), and nothing stands in a chasm.
 // =====================================================================
-const CHRONO_DISTRICTS = {
-  clock: { 'clock-tower': [176, 420], observatory: [341, 420], 'bell-tower': [221, 420], spire: [135, 420], hourglass: [343, 420], pavilion: [294, 420], arch: [304, 420] },
-  foundry: { foundry: [368, 420], engine: [420, 368], workshop: [383, 420], smelter: [420, 292], 'pump-house': [420, 321], chimney: [162, 420], 'gear-mill': [420, 407] },
-  homes: { townhouse: [299, 420], 'row-house': [262, 420], cottage: [420, 378], 'turret-house': [363, 420], terrace: [418, 420], watchmaker: [379, 420], inn: [420, 394], bakery: [410, 420], bookshop: [331, 420] },
-  ruins: { ruin: [390, 420], 'ruined-hall': [420, 414], columns: [420, 346], 'broken-dome': [420, 349], 'broken-stair': [394, 420], arch: [304, 420] }
-};
-const CHRONO_LANDMARKS = { clock: { 'clock-tower': [176, 420], observatory: [341, 420], hourglass: [343, 420], 'bell-tower': [221, 420] }, foundry: { boilers: [429, 460], aqueduct: [460, 439], 'gear-mill': [420, 407], smelter: [420, 292] },
-  homes: { inn: [420, 394], pavilion: [294, 420], 'turret-house': [363, 420], watchmaker: [379, 420] }, ruins: { 'fallen-tower': [432, 460], cogwheel: [460, 417], 'ruined-hall': [420, 414], 'broken-dome': [420, 349] } };
-const CHRONO_FURNITURE = { lamp: [44, 200], bollard: [97, 200], railing: [200, 196], bench: [200, 195] };
-const CHRONO_CLUTTER = { crates: [200, 184], scrap: [200, 115], 'pipe-stack': [131, 200], barrels: [200, 159], gears: [220, 187], pendulum: [168, 220], crystals: [181, 220], bell: [220, 186] };
-const CHRONO_SCENERY_SCALE = { building: 0.3, landmark: 0.42, lamp: 0.32, bench: 0.2, bollard: 0.13, clutter: 0.2 };
 // =====================================================================
 // Round 387 (owner: "can we begin making neon aftermath more like chronospire? i want the city to look nearly the same but
 // be procedurally generated like chronospire"). The generator is no longer the Chronospire's alone: everything that
@@ -358,11 +335,6 @@ const CITY_DISTRICTS = {
   garden: { pagoda: [344, 420], 'shrine-gate': [383, 420], 'tea-house': [420, 342], 'lantern-court': [420, 354], 'bell-pavilion': [420, 389], greenhouse: [420, 409], 'bridge-house': [420, 409], 'tea-terrace': [420, 329] , 'bathhouse': [420, 318], 'temple-hall': [420, 314]}
 };
 const GEN_THEMES = {
-  chronospire: { id: 'chronospire', art: 'assets/environment/chronospire/gen/', version: () => CHRONO_ART_VERSION,
-    exits: key => { const r = TILE_WORLD_DATA.chronospire.layout[key]; return r ? r.exits : null; }, world: key => key.split(',').map(Number),
-    bossRooms: () => { const R = TILE_WORLD_DATA.chronospire.roles; return [R.boss, R.boss1, R.boss2, R.mini1, R.mini2]; }, landing: null,
-    fill: { reach: 9, buildings: 14, gap: 4, clutter: 14 } /* Round 642 */, districtNames: ['clock', 'foundry', 'homes', 'ruins'], districts: CHRONO_DISTRICTS, landmarks: CHRONO_LANDMARKS, furniture: CHRONO_FURNITURE, clutter: CHRONO_CLUTTER, scale: CHRONO_SCENERY_SCALE, inlays: CHRONO_INLAYS,
-    tex: {}, kerb: ['#1c1206', '#b88a3c', '#5a3f18'], holeRim: ['#8a6c3a', '#17100a'], bedRim: ['#07060f', '#4a3a2a'], yardRim: ['#14101f', '#6f6a86'], groundShade: 'rgba(8,6,24,.28)', lamp: '255,196,96', vignette: '6,4,18' },
   city: { id: 'city', art: 'assets/environment/city-gen/', version: () => '543' /* Round 543: landmarks at a higher resolution */,
     landmarkPx: { billboard: 256, fountain: 256, 'holo-beam': 407, 'holo-stage': 495, hovercar: 256, mech: 461, metro: 256, pylon: 155, sculpture: 512 } /* Round 543: the landmark pictures' widths: never drawn wider than half (the room canvas is 2x) */,
     exits: key => { const r = typeof CITY_ROOMS !== 'undefined' && CITY_ROOMS[key]; if (!r) return null; const out = {}; for (const [d, v] of Object.entries(r.exits)) if (d.length === 1) out[d] = typeof v === 'string' ? v : v.to; return out; },
@@ -789,14 +761,14 @@ GEN_THEMES.vespera = Object.assign({}, GEN_THEMES.sky, genTileRooms('vespera'), 
   bridgeV: { north: { deckL: 0, w: 326, start: 95, cut: 440 }, mid: { deckL: 59, w: 326, top: 0, bottom: 194 }, south: { deckL: 0, w: 316, top: 0, end: 555 } } });
 // =====================================================================
 // Round 672: the Chronospire on the city's generator (Round 642, owner: "have it built more like neon city"), as a preview: the
-// theme 'clockwork' (GEN_THEMES.chronospire is still the old generator the world plays on). Its rooms are the Chronospire's own
+// theme 'clockwork' (Round 679: the old generator, GEN_THEMES.chronospire, is retired). Its rooms are the Chronospire's own
 // generated map (TILE_WORLD_DATA.chronospire after configureRegion), its art the Round 668-672 Canva set
 // (assets/environment/chronospire-gen/). Gear chasms take the place of the sea: deep machine pits that never meet a road (there
 // are no catwalk bridges yet), each ending at the riveted chasm lip as the Sky Isles' islands end at their rail.
 // THEME=clockwork node tests/city-atlas.cjs paints it.
 // =====================================================================
 GEN_THEMES.clockwork = Object.assign({}, GEN_THEMES.vespera, genTileRooms('chronospire', 'clockwork'), { id: 'clockwork', tileWorld: 'chronospire',
-  art: 'assets/environment/chronospire-gen/', version: () => '673',
+  art: 'assets/environment/chronospire-gen/', version: () => '679' /* Round 679: the calmer road */,
   furnitureAspect: { lamp: 0.24, 'traffic-light': 0.24, 'sign-traffic': 0.45, barrel: 0.71, 'bent-pipe': 1.31, bollard: 0.84, 'brass-scrap': 1.28, 'broken-clock': 1.08, 'cog-pile': 1.28, 'crystal-cluster': 1.17, 'gear-bench': 1.69, 'small-hourglass': 0.65 },
   // the main roads for its taller map (8 rooms wide, 11 tall): three rows and three columns from the seed
   mains: seed => { const t = GEN_THEMES.clockwork, ck = String(seed); if (t.mainsCache && t.mainsCache.ck === ck) return t.mainsCache; const h = x => chronoHash(ck + ':clockwork-mains:' + x);
@@ -832,7 +804,7 @@ GEN_THEMES.clockwork = Object.assign({}, GEN_THEMES.vespera, genTileRooms('chron
     cargo: ['crate-stack', 'spare-gears', 'pipe-drum', 'steam-engine', 'clock-stall', 'crystal-stall', 'barrel-taps', 'watch-rack'],
     clutter: ['cog-pile', 'gear-bench', 'small-hourglass', 'barrel', 'broken-clock', 'crystal-cluster', 'bent-pipe', 'brass-scrap', 'bollard'],
     'ruinpic-garden': ['clock-tower-stump', 'pillared-temple-ruin', 'shattered-pendulum-tower'], 'ruinpic-homes': ['fallen-townhouse'], 'ruinpic-tech': ['burnt-foundry', 'cracked-gear-mill'], 'ruinpic-market': ['wrecked-clock-hall', 'gear-crashed-hall'],
-    'parkpic-garden': ['sundial-court', 'lantern-bench-court'], 'parkpic-homes': ['clockflower-walk', 'lotus-gear-garden'], 'parkpic-market': ['lamp-walk', 'gear-fountain-court'], 'parkpic-tech': ['brass-stepping-stones', 'crystal-stream'],
+    'parkpic-garden': [], 'parkpic-homes': [], 'parkpic-market': [], 'parkpic-tech': [] /* Round 679 (owner: "the angled gardens/parks are also no good, lets go back to the other style"): no garden pictures; parks are generated (violet gravel, crystal rim, trees). The tilted pictures are in unused assets/ */,
     landmark: ['clock-tower', 'great-hourglass', 'gear-monument', 'timekeeper-statue'],
     'building-market': ['clockmaker', 'market-hall', 'hourglass-shop', 'tea-house-chrono', 'watch-repair', 'brass-arcade', 'gear-bakery', 'bookshop'], 'building-homes': ['brass-terrace', 'clockface-inn', 'turret-house', 'round-window-house', 'pipe-apartments', 'gear-gate-house', 'spiral-stair-house', 'brass-door-cottage'],
     'building-tech': ['foundry', 'gear-mill', 'pump-house', 'boiler-tower', 'engine-hall', 'smelter', 'steam-works', 'crane-workshop'], 'building-garden': ['chrono-observatory', 'time-library', 'chrono-bell-tower', 'pendulum-tower', 'orrery-hall', 'temple-of-hours', 'crystal-shrine-chrono', 'chime-tower'] },
@@ -850,7 +822,7 @@ GEN_THEMES.clockwork = Object.assign({}, GEN_THEMES.vespera, genTileRooms('chron
 // copied once when the theme is made (Object.assign copies a value)
 Object.defineProperty(GEN_THEMES.clockwork, 'startKey', { get() { if (typeof chronoEnsure === 'function') chronoEnsure(); const d = TILE_WORLD_DATA.chronospire; return d && d.roles.start; }, enumerable: true, configurable: true });
 GEN_THEMES.clockwork.bossRooms = () => { if (typeof chronoEnsure === 'function') chronoEnsure(); const R = TILE_WORLD_DATA.chronospire.roles; return [R.boss, R.boss1, R.boss2, R.mini1, R.mini2].filter(Boolean); };
-let GEN = GEN_THEMES.chronospire;
+let GEN = GEN_THEMES.city; // (Round 679: the city's theme by default; the old Chronospire theme is retired)
 function genWith(id, fn) { const was = GEN; GEN = GEN_THEMES[id]; try { return fn(); } finally { GEN = was; } }
 // A themed world's room plans, kept per seed (the Chronospire keeps its own, with its room map).
 const genPlanCache = {};
@@ -2196,7 +2168,7 @@ function chronoDistrict(seed, key) {
   const [cx, cy] = GEN.world(key), a = chronoNoise(seed, 'district', cx, cy, 1.9), b = chronoNoise(seed, 'district2', cx, cy, 1.9), n = GEN.districtNames;
   return a > 0.5 ? (b > 0.5 ? n[0] : n[1]) : (b > 0.5 ? n[2] : n[3]);
 }
-function chronoSceneryNames() { const out = new Set(), old = GEN.id === 'chronospire' ? [CHRONO_BUILDINGS, CHRONO_SMALL, CHRONO_LARGE] : []; for (const t of [...Object.values(GEN.districts), ...Object.values(GEN.landmarks), GEN.clutter, ...old]) for (const n of Object.keys(t)) out.add(n); for (const k of Object.keys(GEN.furniture)) out.add((GEN.rename && GEN.rename[k]) || k); return [...out]; }
+function chronoSceneryNames() { const out = new Set(); for (const t of [...Object.values(GEN.districts), ...Object.values(GEN.landmarks), GEN.clutter]) for (const n of Object.keys(t)) out.add(n); for (const k of Object.keys(GEN.furniture)) out.add((GEN.rename && GEN.rename[k]) || k); return [...out]; }
 function chronoRoomProps(seed, plan) {
   if (plan.props) return plan.props;
   const rnd = chronoRng(seed + ':props:' + plan.key), out = [], yards = [], terrain = chronoTerrain(seed, plan.key), district = chronoDistrict(seed, plan.key);
@@ -2376,22 +2348,7 @@ function chronoRoomProps(seed, plan) {
   return plan.props = out;
 }
 // --- The world for the current seed ---
-let chronoSeedNow = null, chronoPlans = {}, chronoBuiltSeed = null;
-// The squares table, read like the other worlds' (plazas[key]); each room's entry is planned on first use.
-const chronoPlazaTable = typeof Proxy === 'function' ? new Proxy({}, {
-  get(_, key) { if (typeof key !== 'string') return undefined; const p = chronoRoomOf(key); return p && p.plazas.length ? p.plazas : undefined; },
-  has(_, key) { return typeof key === 'string' && !!chronoRoomOf(key); },
-  ownKeys() { return Object.keys(TILE_WORLD_DATA.chronospire.layout); },
-  getOwnPropertyDescriptor(_, key) { const p = typeof key === 'string' && chronoRoomOf(key); return p ? { value: p.plazas, enumerable: true, configurable: true } : undefined; }
-}) : {};
-function chronoRoomOf(key) { if (chronoPlans[key]) return chronoPlans[key]; return TILE_WORLD_DATA.chronospire.layout[key] ? (chronoPlans[key] = chronoRoomPlan(chronoBuiltSeed, key)) : null; }
-// The walk mask, asked a cell at a time: the same 8px cells as the other tile worlds (a cell is judged at its centre).
-function chronoWalk(wx, wy) {
-  const cell = TILE_WORLD_DATA.chronospire.world.cell, x = Math.floor(wx / cell) * cell + cell / 2, y = Math.floor(wy / cell) * cell + cell / 2;
-  if (x < 0 || y < 0) return false;
-  const cx = Math.floor(x / 800), cy = Math.floor(y / 500), p = chronoRoomOf(cx + ',' + cy);
-  return !!p && p.floor[Math.floor((y - cy * 500) / FG_CELL) * FG_COLS + Math.floor((x - cx * 800) / FG_CELL)] === 1;
-}
+let chronoSeedNow = null;
 function chronoFlushCaches(id = 'chronospire') {
   const mine = k => typeof k === 'string' && k.indexOf(id) >= 0;
   const drop = o => { if (o && typeof o === 'object') for (const k of Object.keys(o)) if (mine(k)) delete o[k]; };
@@ -2413,7 +2370,6 @@ function chronoBuild(seed) {
   const d = TILE_WORLD_DATA.chronospire, w = d.world;
   w.maskW = CHRONO_W * 100; w.maskH = Math.ceil(CHRONO_H * 500 / w.cell); // Round 383: the grid is 8x11 rooms
   chronoApplyGraph(chronoGraph(seed));
-  chronoPlans = {}; chronoBuiltSeed = seed; // rooms are planned when first asked for (chronoPlan), not all 54 on every new game
   chronoSeedNow = seed + '|' + (typeof FIRST_WAYPOINT_ROOMS !== 'undefined');
   chronoFlushCaches();
   // The live room table is a copy made by configureRegion: make it again when the map changed under it.
@@ -2421,13 +2377,9 @@ function chronoBuild(seed) {
 }
 // Built on first use and again whenever the seed changes (or once waypoints.js has loaded, which moves the first waypoint).
 function chronoEnsure() { const s = chronoSeed(); if (s + '|' + (typeof FIRST_WAYPOINT_ROOMS !== 'undefined') !== chronoSeedNow) chronoBuild(s); }
-function chronoPlan(key) { chronoEnsure(); return chronoRoomOf(key); }
 
-Object.defineProperty(TILE_WORLD_DATA.chronospire, 'plazas', { get() { chronoEnsure(); return chronoPlazaTable; }, enumerable: true, configurable: true });
 // Everything that reads the Chronospire's ground goes through one of these; each checks the seed first.
 {
-  const walkBefore = tileWorldWalk;
-  tileWorldWalk = function (id, wx, wy) { if (id === 'chronospire') { chronoEnsure(); return chronoWalk(wx, wy); } return walkBefore.apply(this, arguments); };
   if (typeof organicDef === 'function') { const defBefore = organicDef; organicDef = function () { if (activeRegion === 'chronospire') chronoEnsure(); return defBefore.apply(this, arguments); }; }
   const configureBefore = configureRegion;
   configureRegion = function () { const was = chronoApplying; chronoApplying = true; try { chronoEnsure(); } finally { chronoApplying = was; } return configureBefore.apply(this, arguments); };
@@ -2462,12 +2414,6 @@ Object.defineProperty(TILE_WORLD_DATA.chronospire, 'plazas', { get() { chronoEns
     }
     if (s) s.chronoGen = CHRONO_GEN_VERSION;
     const out = restoreBeforeChrono.apply(this, arguments); chronoEnsure(); return out;
-  };
-  // Wherever a fall-back position (the room's middle) lands off the roads, stand at the room's hub instead.
-  const renderBeforeChrono = renderWorld;
-  renderWorld = function () {
-    if (state && activeRegion === 'chronospire' && !state.battle && state.pos && !walkable(state.room, state.pos.x, state.pos.y)) { const p = chronoPlan(state.room); if (p) state.pos = { x: p.hub[0], y: p.hub[1] }; }
-    return renderBeforeChrono.apply(this, arguments);
   };
   const saveBeforeChrono = save;
   save = function () { if (state) state.chronoGen = CHRONO_GEN_VERSION; return saveBeforeChrono.apply(this, arguments); };
@@ -2588,15 +2534,15 @@ function genCoastSand(seed) { const ck = GEN.id + ':' + seed; if (genCoastSandCa
 }
 
 function paintChronoRoom(canvas, key) {
-  const theme = GEN.id, seed = theme === 'chronospire' ? null : chronoSeed(), plan = theme === 'chronospire' ? chronoPlan(key) : genPlan(theme, key, seed); if (!plan || typeof document === 'undefined') return false;
-  const paintKey = theme + ':' + (theme === 'chronospire' ? chronoSeedNow : seed) + '#' + key;
+  const theme = GEN.id, seed = chronoSeed(), plan = genPlan(theme, key, seed); if (!plan || typeof document === 'undefined') return false;
+  const paintKey = theme + ':' + seed + '#' + key;
   const done = chronoPainted.get(paintKey);
   if (done) {
     canvas.width = done.width; canvas.height = done.height; if (canvas.style) { canvas.style.imageRendering = 'auto'; canvas.style.filter = 'none'; }
     const c2 = canvas.getContext('2d'); if (c2) c2.drawImage(done, 0, 0);
     if (canvas.dataset) delete canvas.dataset.pending; canvas.pendingImage = null; canvas.chronoShown = paintKey; return true;
   }
-  const props = chronoRoomProps(theme === 'chronospire' ? chronoSeed() : seed, plan);
+  const props = chronoRoomProps(seed, plan);
   const names = ['ground', 'floor', 'pipes', 'chasm', 'yard', ...(GEN.tex && GEN.tex['yard-cargo'] ? ['yard-cargo', 'yard-rubble'] : []), ...(GEN.tex && GEN.tex['yard-market'] ? ['yard-market'] : []), ...(GEN.plazaTex ? [GEN.plazaTex] : []), ...(GEN.beach ? ['sand'] : []), ...(GEN.topdown ? ['pavement-old', ...cityTdArtNames()] : []), ...(GEN.mix || []).map(m => m.tex), ...new Set((GEN.topdown ? [] : props.map(p => p.name)).concat(plan.inlays.map(i => i.name)))], imgs = {};
   for (const n of names) imgs[n] = chronoArtImage(n);
   const waiting = names.map(n => imgs[n]).find(i => !(i.complete && i.naturalWidth) && !i.chronoFailed);
@@ -3131,13 +3077,12 @@ const MAP_LOOK = {
   vespera: { ground: '#0d0c18', block: 'rgba(200,180,255,.035)', road: '#b49a62', kerb: ['#07060c', '#e6d6a8'] },
   sky: { ground: '#0c1420', block: 'rgba(200,225,255,.035)', road: '#86a0b8', kerb: ['#060a10', '#dcecff'] } /* Round 583: blue steel */,
   solaris: { ground: '#17110b', block: 'rgba(255,214,150,.035)', road: '#9e8a66', kerb: ['#0c0804', '#ecd6a6'] },
-  chronospire: { ground: '#120e0a', block: 'rgba(255,200,120,.035)', road: '#937a4a', kerb: ['#0a0705', '#e6c274'] },
   clockwork: { ground: '#120e0a', block: 'rgba(255,200,120,.035)', road: '#937a4a', kerb: ['#0a0705', '#e6c274'] } /* Round 673: the Chronospire on the city's generator */,
 };
 function chronoMapTile(key, onReady) {
-  const plan = GEN.id === 'chronospire' ? chronoPlan(key) : genPlan(GEN.id, key); if (!plan || typeof document === 'undefined' || !document.createElement) return null;
+  const plan = genPlan(GEN.id, key); if (!plan || typeof document === 'undefined' || !document.createElement) return null;
   const objs = typeof mapRoomObjects === 'function' ? mapRoomObjects(key) : [], sig = objs.map(o => (o.src || o.glyph) + (o.used ? '·u' : '')).join('|');
-  const ck = 'gen:' + GEN.id + ':' + (GEN.id === 'chronospire' ? chronoSeedNow : chronoSeed()) + ':' + key + ':' + sig; if (typeof mapTileCache !== 'undefined' && mapTileCache[ck]) return mapTileCache[ck];
+  const ck = 'gen:' + GEN.id + ':' + chronoSeed() + ':' + key + ':' + sig; if (typeof mapTileCache !== 'undefined' && mapTileCache[ck]) return mapTileCache[ck];
   const W = 800, H = 500, tile = document.createElement('canvas'); tile.width = W; tile.height = H;
   const ctx = tile.getContext('2d'); if (!ctx) return null;
   // Owner: "make the map for chronospire look similar to the rooms, use similar colors": the room's own textures at
@@ -3163,9 +3108,9 @@ function chronoMapTile(key, onReady) {
     } }
   const ring = (pic, r) => { for (let a = 0; a < 12; a++) ctx.drawImage(pic, Math.round(Math.cos(a * Math.PI / 6) * r), Math.round(Math.sin(a * Math.PI / 6) * r)); };
   ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 8; ctx.drawImage(chronoTint(shape, '#0a0714'), 0, 0); ctx.restore();
-  ring(chronoTint(shape, look ? look.kerb[0] : GEN.kerb[0]), 9); ring(chronoTint(shape, look ? look.kerb[1] : GEN.id === 'chronospire' ? '#d0a04a' : GEN.kerb[1]), 6);
+  ring(chronoTint(shape, look ? look.kerb[0] : GEN.kerb[0]), 9); ring(chronoTint(shape, look ? look.kerb[1] : GEN.kerb[1]), 6);
   { const art = document.createElement('canvas'); art.width = W; art.height = H; const g = art.getContext('2d'); g.drawImage(shape, 0, 0); g.globalCompositeOperation = 'source-in'; paint(g, look ? null : floorImg, look ? look.road : '#b8923f'); ctx.drawImage(art, 0, 0); }
-  const style = { kerb: look ? look.kerb[1] : GEN.id === 'chronospire' ? '#d0a04a' : GEN.kerb[1] };
+  const style = { kerb: look ? look.kerb[1] : GEN.kerb[1] };
   // The room's objects where they stand (dimmed once used).
   const ICON = 104;
   for (const o of objs) {

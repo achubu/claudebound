@@ -29,7 +29,6 @@ function roomPaintingImage(key) {
   try {
     if (activeRegion === 'elaris' && !(typeof genLive === 'function' && genLive('elaris')) && typeof SOLARIS_PLAN === 'object' && SOLARIS_PLAN[key]) return solarisTile(SOLARIS_PLAN[key][0]);
     const d = typeof TILE_WORLD_DATA === 'object' && TILE_REGIONS[activeRegion] && TILE_WORLD_DATA[activeRegion];
-    if (activeRegion === 'chronospire' && typeof chronoArtImage === 'function' && !(typeof genLive === 'function' && genLive())) return chronoArtImage('floor');
     if (typeof genLive === 'function' && genLive() && typeof cityGenPlan === 'function') return genWith(genTheme(), () => chronoArtImage('floor')); // Round 387 // Round 377: the generated world's textures
     if (d && d.plan[key]) {
       const src = tileWorldArtSrc(activeRegion, d.plan[key][0]);

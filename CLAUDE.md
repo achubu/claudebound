@@ -7,7 +7,7 @@ gallery; `arena.html` is a standalone prototype and is left untouched.
 **`CODEX-NOTES.md`** records Codex's generation review and recommendations for Claude; check its pinned baseline before acting.
 
 **`NOTES.md`** holds the owner's ideas for later (not to build until asked); remind the owner of them when
-relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 678) is
+relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 679) is
 logged there with its reasoning. Add a new `## Round N:` entry for each
 change set.
 
@@ -80,7 +80,7 @@ change set.
     The owner rejected curved roads and round squares: keep the straight-edged look. `chronoMapTile` draws the Map screen's
     tile for a room from the same shapes. **Owner's plan: every world will eventually be built this way**; the Chronospire
     is where it is being ironed out. **Round 642 (owner: "have it built more like neon city"): the Chronospire is next onto the
-    city's generator; prompts in `tools/art-refresh/chronospire-gen-prompts.md`.** **Round 673: the Chronospire is played on the city's generator** (`GEN_THEMES.clockwork`, `GEN_REGIONS.chronospire` / `GEN_CHRONO_LIVE`; art in `assets/environment/chronospire-gen/`; catwalk bridges cut by `tools/cut_chrono_bridges.py`; chasms a road crosses from `genLakeSet`, shared with Vespera); its room map, roles and locks still come from `chronoGraph` and `chrono-locks.js`, and everything below about `chronoPlan`/`paintChronoRoom`'s own Chronospire layout is the old generator, kept (`tests/chrono-gen.test.cjs` switches it back on). A region's theme is `GEN_REGIONS[id].theme`, never its id. Its gates are
+    city's generator; prompts in `tools/art-refresh/chronospire-gen-prompts.md`.** **Round 673: the Chronospire is played on the city's generator** (`GEN_THEMES.clockwork`, `GEN_REGIONS.chronospire` / `GEN_CHRONO_LIVE`; art in `assets/environment/chronospire-gen/`; catwalk bridges cut by `tools/cut_chrono_bridges.py`; chasms a road crosses from `genLakeSet`, shared with Vespera); its room map, roles and locks still come from `chronoGraph` and `chrono-locks.js`, and **Round 679 retired the old generator** (its own plans, walk mask, scenery and art, `GEN_THEMES.chronospire`, `GEN_CHRONO_LIVE`; art in `unused assets/environment/chronospire/gen/`): everything below about `chronoPlan`/`chronoWalk`/the Chronospire's own layout and art is history. Round 679 (owner): the road is calmed (`tools/calm_texture.py`) and the Chronospire has no garden pictures (`parkpic-*` empty; parks are generated). A region's theme is `GEN_REGIONS[id].theme`, never its id. Its gates are
     sized to their door stubs; since Round 647 every world's gates are drawn by `doorGateBox` in `assets/boss-doors.js`.
   - Round 385: **scenery follows the streets** (`chronoRoomProps`): a district per room (`chronoDistrict`, four quarters
     with their own buildings in `CHRONO_DISTRICTS`), one landmark, rows of buildings on street-front lots with cobbled

@@ -18,11 +18,10 @@ let GEN_SOLARIS_LIVE = true;
 let GEN_SKY_LIVE = true; // Round 548: the Sky Isles on the generator (theme GEN_THEMES.sky)
 let GEN_WILDS_LIVE = true; // Round 552: Elaris, the forest, on the generator (theme GEN_THEMES.wilds)
 let GEN_VESPERA_LIVE = true; // Round 610: Vespera, the storm coast, on the generator (theme GEN_THEMES.vespera)
-let GEN_CHRONO_LIVE = true; // Round 673: the Chronospire on the city's generator (theme GEN_THEMES.clockwork)
 // Round 664: every generated world is one entry here, and everything else asks this table rather than naming worlds. rooms says
 // where its room map comes from: 'city' (the inline rooms literal), 'solaris' (assets/solaris-data.js) or 'tile' (TILE_WORLD_DATA,
 // assets/<id>-data.js, painted by paintTileWorld). A new world is one line here, plus its GEN_THEMES entry (genTileRooms) and art.
-const GEN_REGIONS = { city: { id: 'city', theme: 'city', dy: 4, rooms: 'city' }, elaris: { id: 'elaris', theme: 'solaris', dy: 0, rooms: 'solaris', live: () => GEN_SOLARIS_LIVE }, sky: { id: 'sky', theme: 'sky', dy: 0, rooms: 'tile', live: () => GEN_SKY_LIVE }, wilds: { id: 'wilds', theme: 'wilds', dy: 0, rooms: 'tile', live: () => GEN_WILDS_LIVE }, vespera: { id: 'vespera', theme: 'vespera', dy: 0, rooms: 'tile', live: () => GEN_VESPERA_LIVE }, chronospire: { id: 'chronospire', theme: 'clockwork', dy: 0, rooms: 'tile', live: () => GEN_CHRONO_LIVE } };
+const GEN_REGIONS = { city: { id: 'city', theme: 'city', dy: 4, rooms: 'city' }, elaris: { id: 'elaris', theme: 'solaris', dy: 0, rooms: 'solaris', live: () => GEN_SOLARIS_LIVE }, sky: { id: 'sky', theme: 'sky', dy: 0, rooms: 'tile', live: () => GEN_SKY_LIVE }, wilds: { id: 'wilds', theme: 'wilds', dy: 0, rooms: 'tile', live: () => GEN_WILDS_LIVE }, vespera: { id: 'vespera', theme: 'vespera', dy: 0, rooms: 'tile', live: () => GEN_VESPERA_LIVE }, chronospire: { id: 'chronospire', theme: 'clockwork', dy: 0, rooms: 'tile' } /* Round 679: always (the old generator is retired) */ };
 // which live generated worlds are on: the memo below is kept while this stays the same
 function genLiveKey() { return Object.values(GEN_REGIONS).map(r => !r.live || r.live() ? 1 : 0).join(''); }
 // a live generated world whose rooms are not the city's (no diagonal roads, objects placed as in the city): Solaris and the tile worlds

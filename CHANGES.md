@@ -11953,6 +11953,31 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 679: the old Chronospire generator retired; a calmer road; no tilted gardens
+
+Owner: "retire the old chrono generator", "calmer road texture as well", then "the angled gardens/parks are also no good,
+lets go back to the other style".
+
+- **Old generator out.** The Chronospire has played on the shared generator (theme `clockwork`) since Round 673; its first
+  generator (Round 377-385) stayed behind a switch. Gone now:
+  - `GEN_CHRONO_LIVE` and `GEN_THEMES.chronospire`;
+  - its scenery tables (`CHRONO_BUILDINGS`, `CHRONO_DISTRICTS`, `CHRONO_LANDMARKS`, ...);
+  - its own room plans, walk mask and squares table (`chronoPlan`, `chronoWalk`, `chronoRoomOf`);
+  - every fallback to it in the painter, the Map tile, `map-terrain.js`, `room-preload.js`, `boss-doors.js` (the 100px door
+    stub) and `tile-worlds.js`.
+  - `GEN` now defaults to the city's theme.
+  - Its art (`assets/environment/chronospire/gen/`) is in `unused assets/`; `tools/prepare_chrono_gen.py` and
+    `tests/chrono-gen.test.cjs` are removed.
+  - Kept: the Chronospire's room map (`chronoGraph`, `chronoApplyGraph`, `chronoEnsure`, the save migration), its locks, and
+    the shared engine (`chronoRoomPlan`, `chronoRoomProps`, `paintChronoRoom`, `chronoMapTile`).
+- **Calmer road.** The brass-and-slate checkerboard (`surfaces/road/brass-plates`) keeps its plates and rivets, but the brass
+  ones are a dark bronze near the slate's brightness (`tools/calm_texture.py src 1 1.35 out`). The loud original is
+  `unused assets/environment/chronospire-gen/surfaces/road/brass-plates-loud.webp`. The theme's art version is now `679`.
+- **No tilted gardens.** The Chronospire's eight garden pictures (`parkpic-*`, Round 669) are no longer placed. Those lots
+  are the generated parks again (violet gravel, crystal rim, copper and amber trees). The pictures are in `unused assets/`.
+- Tests: `chrono-art` no longer expects garden pictures; `playtest-walk` checks doors with `genPlan`.
+  `SEED=9 playtest-walk chronospire`: 54 rooms, no problems, no page errors. All 48 suites that touch the Chronospire pass.
+
 ## Round 678: seal-piece paintings, one icon per talent, creature sheets as WebP
 
 Owner, after the Round 677 art review: "do all 4" (then, of the card redraws: "Oh no I like those they are fine card images",
