@@ -22,6 +22,17 @@ tieredCard('strangleRoots', 'Strangle Roots', 1, 'Defense', '❦', [{ block: 5, 
 tieredCard('thornCarapace', 'Thorn Carapace', 2, 'Defense', '⛉', [{ block: 11 }, { block: 13 }, { block: 15 }, { block: 18 }]);
 tieredCard('wardenCrush', 'Warden\'s Crush', 2, 'Attack', '⬣', [{ damage: 12 }, { damage: 14 }, { damage: 17 }, { damage: 20 }]);
 tieredCard('witherThorn', 'Withering Thorn', 1, 'Attack', '🥀', [{ damage: 5, blight: 2 }, { damage: 6, blight: 2 }, { damage: 8, blight: 3 }, { damage: 10, blight: 3 }], { element: 'earth' });
+// Round 686: the Lunar Enforcer's and the Crown Sentinel's cards.
+tieredCard('tideCleaver', 'Tide Cleaver', 1, 'Attack', '☾', [{ damage: 6, pierce: true }, { damage: 7, pierce: true }, { damage: 9, pierce: true }, { damage: 11, pierce: true }]);
+tieredCard('moonShackle', 'Moon Shackle', 1, 'Skill', '⛓', [{ bind: 3, draw: 1 }, { bind: 4, draw: 1 }, { bind: 5, draw: 1 }, { bind: 6, draw: 1 }]);
+tieredCard('crescentGuard', 'Crescent Guard', 1, 'Defense', '◗', [{ block: 6, draw: 1 }, { block: 7, draw: 1 }, { block: 9, draw: 1 }, { block: 11, draw: 1 }]);
+tieredCard('tidalSurge', 'Tidal Surge', 2, 'Water Attack', '🌊', [{ damage: 4, hits: 3 }, { damage: 5, hits: 3 }, { damage: 6, hits: 3 }, { damage: 7, hits: 3 }], { element: 'water' });
+tieredCard('lunarRally', 'Lunar Rally', 0, 'Healing', '🌕', [{ heal: 3, energy: 1 }, { heal: 4, energy: 1 }, { heal: 5, energy: 1 }, { heal: 7, energy: 1 }]);
+tieredCard('crownEdict', 'Crown Edict', 1, 'Attack', '♔', [{ damage: 5, draw: 1 }, { damage: 6, draw: 1 }, { damage: 8, draw: 1 }, { damage: 10, draw: 1 }]);
+tieredCard('staticVerdict', 'Static Verdict', 1, 'Air Attack', '⚖', [{ damage: 3, hits: 2 }, { damage: 4, hits: 2 }, { damage: 5, hits: 2 }, { damage: 6, hits: 2 }], { element: 'air' });
+tieredCard('sentinelAegis', 'Sentinel Aegis', 2, 'Defense', '◈', [{ block: 11 }, { block: 13 }, { block: 15 }, { block: 18 }]);
+tieredCard('judgementBolt', 'Judgement Bolt', 2, 'Attack', '⚡', [{ damage: 12 }, { damage: 14 }, { damage: 17 }, { damage: 20 }]);
+tieredCard('sentinelRepair', 'Sentinel Repair', 1, 'Healing', '⚙', [{ heal: 4, draw: 1 }, { heal: 5, draw: 1 }, { heal: 7, draw: 1 }, { heal: 9, draw: 1 }]);
 tieredCard('wardenBloom', 'Warden\'s Bloom', 1, 'Healing', '❀', [{ heal: 5, draw: 1 }, { heal: 6, draw: 1 }, { heal: 8, draw: 1 }, { heal: 10, draw: 1 }]);
 
 // His copies. kind: the enemy move it makes; mult: x his normal hit of that kind; guard: Block = x his attack (from next
@@ -37,8 +48,29 @@ const DUEL_BOSSES = {
     { id: 'wardenCrush', n: 2, kind: 'heavy', mult: 1, rider: 'crush', split: 0.5 },
     { id: 'witherThorn', n: 2, kind: 'attack', mult: 0.9, blight: 2 },
     { id: 'wardenBloom', n: 1, kind: 'charge', heal: 0.06, draw: 1 }
+  ] },
+  // Round 686: Neon Aftermath's two mini-bosses fight the same way.
+  moonKnight: { hand: 5, hp: 0.8, ramp: 0.4, deck: [
+    { id: 'strike', n: 2, kind: 'attack', mult: 0.9 },
+    { id: 'guard', n: 2, kind: 'guard', guard: 0.45 },
+    { id: 'tideCleaver', n: 3, kind: 'attack', mult: 0.85, rider: 'rend' },
+    { id: 'moonShackle', n: 2, kind: 'attack', mult: 0.6, rider: 'shackle' },
+    { id: 'crescentGuard', n: 2, kind: 'guard', guard: 0.5, draw: 1 },
+    { id: 'tidalSurge', n: 2, kind: 'elemental', mult: 1 },
+    { id: 'lunarRally', n: 1, kind: 'charge', heal: 0.06, draw: 1 }
+  ] },
+  crownSentinel: { hand: 5, hp: 0.62, ramp: 0.4, deck: [
+    { id: 'strike', n: 2, kind: 'attack', mult: 0.9 },
+    { id: 'guard', n: 2, kind: 'guard', guard: 0.45 },
+    { id: 'crownEdict', n: 2, kind: 'attack', mult: 0.8, rider: 'empower' },
+    { id: 'staticVerdict', n: 3, kind: 'attack', mult: 0.85, rider: 'static' },
+    { id: 'sentinelAegis', n: 2, kind: 'guard', guard: 0.8 },
+    { id: 'judgementBolt', n: 2, kind: 'heavy', mult: 1.1 },
+    { id: 'sentinelRepair', n: 1, kind: 'charge', heal: 0.05, draw: 2 }
   ] }
 };
+// Each duel boss's gifts: his own cards (not the basic Strike and Guard).
+for (const B of Object.values(DUEL_BOSSES)) if (!B.gifts) B.gifts = [...new Set(B.deck.map(e => e.id))].filter(id => id !== 'strike' && id !== 'guard');
 function duelOf(b) { return b && b.duel && DUEL_BOSSES[b.id] ? b.duel : null; }
 function duelSpec(b, id) { const B = b && DUEL_BOSSES[b.id]; return B && B.deck.find(e => e.id === id) || null; }
 function duelShuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -51,7 +83,7 @@ function duelNew(id) {
 function duelDraw(b, k) {
   const d = b.duel;
   for (let i = 0; i < k; i++) {
-    if (!d.draw.length) { if (!d.discard.length) return; d.draw = duelShuffle(d.discard); d.discard = []; d.shuffles = (d.shuffles || 0) + 1; const R = DUEL_BOSSES[b.id].ramp || 0; b.logs.push(b.enemy.name + ' shuffles his discard pile into his deck' + (R ? ': his cards now hit ' + Math.round(R * d.shuffles * 100) + '% harder.' : '.')); }
+    if (!d.draw.length) { if (!d.discard.length) return; d.draw = duelShuffle(d.discard); d.discard = []; d.shuffles = (d.shuffles || 0) + 1; const R = DUEL_BOSSES[b.id].ramp || 0; b.logs.push(b.enemy.name + ' shuffles the discard pile back into the deck' + (R ? ': those cards now hit ' + Math.round(R * d.shuffles * 100) + '% harder.' : '.')); }
     d.hand.push(d.draw.pop());
   }
 }
@@ -69,9 +101,10 @@ enemyPlan = function (b = state.battle, turn = b?.turn) {
   if (!ch || ch.turn !== turn) return { kind: 'hidden', hidden: true, name: 'Plays one of ' + d.hand.length + ' cards', element: b.enemy.element, damage: d.hand.length ? duelThreat(b, turn) : 0 };
   const spec = duelSpec(b, ch.id); if (!spec) return enemyPlanBeforeDuel(b, turn);
   const element = b.enemy.element, pat = BOSS_PATTERNS[b.id] || (element ? ['attack', 'charge', 'elemental', 'guard'] : ['attack', 'guard', 'heavy']);
-  const i = pat.indexOf(spec.kind), keep = b.patternShift;
+  const i = pat.indexOf(spec.kind), keep = b.patternShift, own = BOSS_PATTERNS[b.id];
   if (i >= 0) b.patternShift = (((i - (turn - 1)) % pat.length) + pat.length) % pat.length;
-  let p; try { p = enemyPlanBeforeDuel(b, turn); } finally { b.patternShift = keep; }
+  else BOSS_PATTERNS[b.id] = [spec.kind]; // Round 686: a card whose kind his usual pattern lacks
+  let p; try { p = enemyPlanBeforeDuel(b, turn); } finally { b.patternShift = keep; if (i < 0) { if (own) BOSS_PATTERNS[b.id] = own; else delete BOSS_PATTERNS[b.id]; } }
   const out = { ...p, name: defs[ch.id] ? defs[ch.id].name : p.name, duelCard: ch.id };
   if (out.damage > 0 && spec.mult) out.damage = Math.max(1, Math.round(out.damage * spec.mult * (1 + (DUEL_BOSSES[b.id].ramp || 0) * (d.shuffles || 0))));
   let r = spec.rider && (typeof sideUnlocked !== 'function' || sideUnlocked()) ? spec.rider : null; // (no afflictions before the side deck opens)
@@ -119,7 +152,7 @@ startBattle = function () {
   if (b && b.phase === 'fight' && DUEL_BOSSES[b.id] && !b.pair && !b.duel && !globalThis.NO_DUEL) {
     const B = DUEL_BOSSES[b.id]; if (B.hp) { b.enemy.maxHp = Math.max(1, Math.round(b.enemy.maxHp * B.hp)); b.enemy.hp = Math.min(b.enemy.hp, b.enemy.maxHp); }
     b.duel = duelNew(b.id); duelDraw(b, B.hand);
-    b.logs.push('🂠 ' + b.enemy.name + ' fights with a deck of cards. His hand is face up; you won\'t know which he plays.');
+    b.logs.push('🂠 ' + b.enemy.name + ' fights with a deck of cards. The hand is face up; you won\'t know which card comes next.');
     save(); renderBattle();
   }
   return r;
@@ -141,9 +174,9 @@ endTurn = function () {
   }
   if (state.battle !== b || b.phase !== 'fight') return;
   if (pick) {
-    if (spec.guard) { b.enemy.guard = Math.max(1, Math.round(b.enemy.attack * spec.guard)); b.logs.push(name + ': ' + b.enemy.guard + ' Block protects him from next turn.'); }
+    if (spec.guard) { b.enemy.guard = Math.max(1, Math.round(b.enemy.attack * spec.guard)); b.logs.push(name + ': ' + b.enemy.guard + ' Block from next turn.'); }
     if (spec.blight && !bark) { b.blight = Math.max(b.blight || 0, spec.blight); b.blightMark = state.hp; b.logs.push(name + ': 🥀 Blight ' + b.blight + ': your healing is halved for ' + b.blight + ' turns.'); }
-    if (spec.heal) { const heal = Math.min(maxHp - b.enemy.hp, Math.round(maxHp * spec.heal)); if (heal > 0) { b.enemy.hp += heal; b.logs.push(name + ': he heals ' + heal + '.'); } }
+    if (spec.heal) { const heal = Math.min(maxHp - b.enemy.hp, Math.round(maxHp * spec.heal)); if (heal > 0) { b.enemy.hp += heal; b.logs.push(name + ': ' + b.enemy.name + ' heals ' + heal + '.'); } }
     duelDraw(b, 1 + (spec.draw || 0));
   }
   save(); renderBattle();
@@ -178,7 +211,7 @@ function duelPanelHTML(b) {
   const d = b.duel, card = c => '<div class="duel-card" title="' + defs[c.id].name + ': ' + duelCardText(b, c).replace(/"/g, '') + '"><img src="' + cardArtPath(c.id, 1) + '" alt=""><b>' + defs[c.id].name + '</b><span>' + duelCardText(b, c) + '</span></div>';
   return '<div class="duel-head"><b>🂠 ' + b.enemy.name + '\'s hand</b><span>' + d.hand.length + ' in hand · ' + d.draw.length + ' in deck · ' + d.discard.length + ' played</span>' + (d.last ? '<span class="duel-last">Last: ' + defs[d.last].name + '</span>' : '') + '</div>'
     + '<div class="duel-hand">' + d.hand.map(card).join('') + '</div>'
-    + '<div class="duel-note">He plays one of these when you end your turn. Up to ' + duelThreat(b) + ' damage.</div>';
+    + '<div class="duel-note">' + b.enemy.name + ' plays one of these when you end your turn. Up to ' + duelThreat(b) + ' damage.</div>';
 }
 if (typeof document !== 'undefined' && document.head) {
   const st = document.createElement('style');
