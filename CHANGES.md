@@ -11953,6 +11953,55 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 681: the Thorn Warden fights as a card player (a test of the duel battle system)
+
+Owner: "can we make the boss fight mechanics more complex in world 1 to start as a test of a new battle system i want to
+implement? ... i want the boss fights to resemble a real 1 on 1 card battle between two human players ... just 1 boss for the
+test, boss draws cards you can see them but you dont know which he will play ... the card the boss drops will also be one from
+his deck ... the stats dont need to be the same, his copy can be more powerful if necessary ... get it only to 25-30% ... it can
+be higher with a good build ... best player should be at like 60-75%".
+
+- **New `assets/duel-boss.js`** (after `room-objects`, before `god-mode`). `DUEL_BOSSES.thornWarden` is his deck of 17 cards:
+  - 4 Ember Blade, 2 Sundering Arc, 2 Crystal Ward;
+  - his five own cards, which players can own too: **Briar Lash** (1⚡ attack + Poison), **Strangle Roots** (1⚡ Block + Bind),
+    **Thorn Carapace** (2⚡ big Block), **Warden's Crush** (2⚡ heavy hit) and **Warden's Bloom** (1⚡ heal + draw).
+  - New card art was made with `tools/generate_world_card_art.py`, which now takes card ids to draw only those.
+- **How it plays:**
+  - He starts with five cards in hand. His hand is shown face up above yours (`#duelPanel`: art, name, what each does).
+  - The forecast says "Plays one of N cards" and the most damage he could deal. You don't know which card he plays.
+  - When you end your turn he plays one card, logs it, puts it in his discard pile and draws back up. Warden's Bloom draws one
+    more.
+  - When his deck runs out he reshuffles his discard pile.
+- **His copies are stronger than yours** (owner: allowed). Each card is one of his usual moves (attack, heavy, guard, charge),
+  steered through the existing engine (`b.patternShift`), so Pressure, Armor, tempers and stagger all still apply.
+  - On top of that each card has a multiplier, Block (× his attack, from next turn), healing (× his max HP), extra draw and an
+    affliction.
+  - Afflictions only apply once the side deck is open (Round 637 lock), so the first fight has none.
+  - In a duel there are no scheduled afflictions and no boss twist: his cards are the twist.
+- **Against stalling:**
+  - Each reshuffle makes his cards hit 50% harder (`ramp`), logged when it happens.
+  - Warden's Crush halves your Block before it lands (`split`).
+  - These narrow the gap between defensive builds, which outlasted him every time, and attack builds, which lost.
+- **His choice** (`duelChoose`):
+  - A lethal hit comes first.
+  - Otherwise he weighs the damage that gets through your Block and plating, the affliction, Block (more when he is hurt) and
+    healing, with a little randomness.
+- **Reward:** beating him adds one of his own five cards to your collection, one you don't own yet if possible, as a line on the
+  victory screen. This is on top of the usual rewards.
+- **Balance** (difficulty lab, with gear, 32 build/style pairs × 30 fights; Thorn Warden at 58% of his HP):
+  - 29% average (target 25-30%);
+  - the strong builds 60-73%, except Siphon Edge (Leech) racing at about 83%;
+  - the attack-only builds 0-20%;
+  - before this round: 67% average, and the best build won every time.
+- **Tests:**
+  - The test harness keeps the duel off unless `DUEL=1`, so older tests keep their exact numbers. The lab's sim loads it with
+    `DUEL=1`.
+  - New `tests/duel-boss.test.cjs`: hand of five; hidden plan with "up to" damage; one card played and redrawn; Block, heal and
+    extra draw; a lethal choice; named plans; the reshuffle ramp; Block halving; no afflictions before the side deck; the reward
+    comes from his deck.
+  - New `tests/duel-panel.cjs` (browser): his hand fits on screen with no cut text at 1400px and on a 390px phone, where it is
+    one row of five.
+
 ## Round 680: Aetherbloom cards (energy and Aether) in Elaris
 
 Owner: "lets introduce cards that use both aether and energy and are more powerful than existing cards or combine aspects of

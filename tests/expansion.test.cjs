@@ -10,11 +10,11 @@ const context=vm.createContext({console,assert,Image:process.env.AETHERCEDE_REND
 // Round 253: enemy tempers and attack rolls (enemy-temper.js) are random, so tests run without them
 // unless TEMPER=1 (the Difficulty lab scripts set it). Round 265: likewise enemy traits and species patterns
 // (enemy-traits.js) unless TRAITS=1. Round 281: and the merchant/Cardsmith greetings (npc-greetings.js) unless NPC_GREET=1. Round 637: and the side deck's
-// world-1 lock (aether-deck.js: afflictions, Pitch/Aether and the side deck wait for the Thorn Warden) unless SIDE_LOCK=1.
+// world-1 lock (aether-deck.js: afflictions, Pitch/Aether and the side deck wait for the Thorn Warden) unless SIDE_LOCK=1. Round 681: and the Thorn Warden's card duel (duel-boss.js) unless DUEL=1.
 // Round 488: every journey in the harness has the same seed unless RANDOM_SEEDS=1, so each generated world (the city, Solaris)
 // is built once and its plans and placements are reused: a fresh seed cost ~4s per newGame() and made the suite crawl.
 if(!process.env.RANDOM_SEEDS)context.FIXED_SEED=process.env.SEED?(isNaN(+process.env.SEED)?process.env.SEED:+process.env.SEED):77;
-if(!process.env.TEMPER)context.NO_TEMPER=1;if(!process.env.TRAITS)context.NO_TRAITS=1;if(!process.env.NPC_GREET)context.NO_NPC_GREET=1;if(!process.env.BOSS_TWISTS)context.NO_BOSS_TWISTS=1;if(!process.env.SIDE_LOCK)context.NO_SIDE_LOCK=1;
+if(!process.env.TEMPER)context.NO_TEMPER=1;if(!process.env.TRAITS)context.NO_TRAITS=1;if(!process.env.NPC_GREET)context.NO_NPC_GREET=1;if(!process.env.BOSS_TWISTS)context.NO_BOSS_TWISTS=1;if(!process.env.SIDE_LOCK)context.NO_SIDE_LOCK=1;if(!process.env.DUEL)context.NO_DUEL=1;
 // Round 91: page scripts loaded once by this harness are skipped if a test loads them again.
 const loadedScripts=new Set();
 const run=s=>{if(loadedScripts.has(s))return;return vm.runInContext(s,context)};
@@ -30,7 +30,7 @@ run(fs.readFileSync(path.join(root,'assets/cards.js'),'utf8'));
 for(const m of fs.readFileSync(path.join(root,'index.html'),'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g))run(m[1]);
 run(fs.readFileSync(path.join(root,'assets/elaris-wildlife.js'),'utf8'));
 run(fs.readFileSync(path.join(root,'assets/solaris-data.js'),'utf8'));run(fs.readFileSync(path.join(root,'assets/expansion.js'),'utf8'));
-for(const f of ['encounter-depth','talent-matrix','aether-deck','card-variety','battle-hud','sun-revenant','combined-rooms','diagonals','city-paintings','organic-paths','plazas','organic-areas','exploration','neon-world','solaris','chronospire','sky-data','wilds-data','vespera-data','chronospire-data','tile-worlds','chrono-gen','world-cards','world-mechanics','stagger','card-mechanics','chain','pressure','pickups','cardsmith','gear','armor-scale','gear-rules','waypoints','boss-waypoints','deck-choice','deck-presets','room-preload','item-reach','npc-greetings','bounty-plan','quests','city-nights','world-relays','spot-fixes','chrono-locks','city-gen','cycle-card','enemy-drops','hybrid-cards','sky-storm','status-dots','attack-boost','charge-swipe','enemy-pairs','enemy-armor','armor-hud','enemy-traits','boss-twists','enemy-temper','battle-chips','juice','ui-clarity','talent-tree','item-names','world-font','hero-wear-looks','gear-recipe','hero-wear','radiant-gear','quest-npcs','boss-doors','hack-guide','quest-tracker','room-objects'])load('assets/'+f+'.js');
+for(const f of ['encounter-depth','talent-matrix','aether-deck','card-variety','battle-hud','sun-revenant','combined-rooms','diagonals','city-paintings','organic-paths','plazas','organic-areas','exploration','neon-world','solaris','chronospire','sky-data','wilds-data','vespera-data','chronospire-data','tile-worlds','chrono-gen','world-cards','world-mechanics','stagger','card-mechanics','chain','pressure','pickups','cardsmith','gear','armor-scale','gear-rules','waypoints','boss-waypoints','deck-choice','deck-presets','room-preload','item-reach','npc-greetings','bounty-plan','quests','city-nights','world-relays','spot-fixes','chrono-locks','city-gen','cycle-card','enemy-drops','hybrid-cards','sky-storm','status-dots','attack-boost','charge-swipe','enemy-pairs','enemy-armor','armor-hud','enemy-traits','boss-twists','enemy-temper','battle-chips','juice','ui-clarity','talent-tree','item-names','world-font','hero-wear-looks','gear-recipe','hero-wear','radiant-gear','quest-npcs','boss-doors','hack-guide','quest-tracker','room-objects','duel-boss'])load('assets/'+f+'.js');
 if(process.env.HARNESS_ONLY){module.exports={context,run};return}
 run(`
 newGame();

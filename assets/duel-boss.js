@@ -1,0 +1,191 @@
+'use strict';
+// =====================================================================
+// Round 681 (owner: "make the boss fight mechanics more complex in world 1 to start as a test of a new battle system";
+// "i want the boss fights to resemble a real 1 on 1 card battle between two human players"; "just 1 boss for the test, boss
+// draws cards you can see them but you dont know which he will play"; "the card the boss drops will also be one from his
+// deck"; "the stats dont need to be the same, his copy can be more powerful if necessary").
+//
+// The DUEL: the Thorn Warden (Neon Aftermath's final boss) fights with a deck of real cards, the same cards a player can own.
+//   - He starts with DUEL hand cards (face up: you see them), plays ONE at the end of your turn, then draws one. You never
+//     know which: his intent shows only the worst he could do ("up to N").
+//   - He chooses like a player would (duelChoose): a lethal hit if he has one, no wasted attack into your Block, Block or
+//     healing when he is hurt, a rider when it pays, with a little randomness.
+//   - Each card has his own, stronger copy (DUEL_BOSSES[..].deck: the kind of move, its power against his attack, a rider).
+//     The move runs through the usual enemy engine (Pressure, tempers, traits, Anchor, Mirror, Veil all still apply): his
+//     pattern is steered to the chosen card's kind for that turn.
+//   - Riders come only from his cards (no scheduled afflictions); his boss twist is off in a duel.
+//   - Beating him gives you one card from his deck (one you don't own first, if any), beside his usual rewards.
+// =====================================================================
+// Player versions of his signature cards (he plays stronger copies; they come only from his deck).
+tieredCard('briarLash', 'Briar Lash', 1, 'Poison Attack', '🌿', [{ damage: 5, poison: 2 }, { damage: 6, poison: 2 }, { damage: 7, poison: 3 }, { damage: 9, poison: 3 }], { element: 'earth' });
+tieredCard('strangleRoots', 'Strangle Roots', 1, 'Defense', '❦', [{ block: 5, bind: 2 }, { block: 6, bind: 3 }, { block: 8, bind: 3 }, { block: 10, bind: 4 }]);
+tieredCard('thornCarapace', 'Thorn Carapace', 2, 'Defense', '⛉', [{ block: 11 }, { block: 13 }, { block: 15 }, { block: 18 }]);
+tieredCard('wardenCrush', 'Warden\'s Crush', 2, 'Attack', '⬣', [{ damage: 12 }, { damage: 14 }, { damage: 17 }, { damage: 20 }]);
+tieredCard('wardenBloom', 'Warden\'s Bloom', 1, 'Healing', '❀', [{ heal: 5, draw: 1 }, { heal: 6, draw: 1 }, { heal: 8, draw: 1 }, { heal: 10, draw: 1 }]);
+
+// His copies. kind: the enemy move it makes; mult: x his normal hit of that kind; guard: Block = x his attack (from next
+// turn, like Rootguard); heal: x his max HP; draw: extra cards; rider: an affliction it carries; text: his card's rules.
+const DUEL_BOSSES = {
+  thornWarden: { hand: 5, hp: 0.58, ramp: 0.5, gifts: ['briarLash', 'strangleRoots', 'thornCarapace', 'wardenCrush', 'wardenBloom'], deck: [
+    { id: 'strike', n: 4, kind: 'attack', mult: 0.9 },
+    { id: 'cleave', n: 2, kind: 'heavy', mult: 0.9 },
+    { id: 'guard', n: 2, kind: 'guard', guard: 0.45 },
+    { id: 'briarLash', n: 3, kind: 'attack', mult: 0.8, rider: 'bleed' },
+    { id: 'strangleRoots', n: 2, kind: 'guard', guard: 0.5, rider: 'frail' },
+    { id: 'thornCarapace', n: 1, kind: 'guard', guard: 0.9, rider: 'barrier' },
+    { id: 'wardenCrush', n: 2, kind: 'heavy', mult: 1, rider: 'crush', split: 0.5 },
+    { id: 'wardenBloom', n: 1, kind: 'charge', heal: 0.06, draw: 1 }
+  ] }
+};
+function duelOf(b) { return b && b.duel && DUEL_BOSSES[b.id] ? b.duel : null; }
+function duelSpec(b, id) { const B = b && DUEL_BOSSES[b.id]; return B && B.deck.find(e => e.id === id) || null; }
+function duelShuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function duelNew(id) {
+  const B = DUEL_BOSSES[id]; let n = 0;
+  const deck = duelShuffle(B.deck.flatMap(e => Array.from({ length: e.n }, () => ({ uid: 'duel-' + (++n), id: e.id }))));
+  const d = { draw: deck, hand: [], discard: [], choice: null, last: null, played: 0 };
+  return d;
+}
+function duelDraw(b, k) {
+  const d = b.duel;
+  for (let i = 0; i < k; i++) {
+    if (!d.draw.length) { if (!d.discard.length) return; d.draw = duelShuffle(d.discard); d.discard = []; d.shuffles = (d.shuffles || 0) + 1; const R = DUEL_BOSSES[b.id].ramp || 0; b.logs.push(b.enemy.name + ' shuffles his discard pile into his deck' + (R ? ': his cards now hit ' + Math.round(R * d.shuffles * 100) + '% harder.' : '.')); }
+    d.hand.push(d.draw.pop());
+  }
+}
+
+// The plan for one of his cards: the usual engine, with his pattern steered to the card's kind.
+const enemyPlanBeforeDuel = enemyPlan;
+function duelPlanFor(b, card, turn = b.turn) {
+  const d = b.duel, was = d.choice; d.choice = { uid: card.uid, id: card.id, turn };
+  try { return enemyPlan(b, turn); } finally { d.choice = was; }
+}
+function duelThreat(b, turn = b.turn) { let n = 0; for (const c of b.duel.hand) { const p = duelPlanFor(b, c, turn); n = Math.max(n, (p.damage || 0) * (p.hits || 1)); } return n; }
+enemyPlan = function (b = state.battle, turn = b?.turn) {
+  const d = duelOf(b); if (!d) return enemyPlanBeforeDuel(b, turn);
+  const ch = d.choice;
+  if (!ch || ch.turn !== turn) return { kind: 'hidden', hidden: true, name: 'Plays one of ' + d.hand.length + ' cards', element: b.enemy.element, damage: d.hand.length ? duelThreat(b, turn) : 0 };
+  const spec = duelSpec(b, ch.id); if (!spec) return enemyPlanBeforeDuel(b, turn);
+  const element = b.enemy.element, pat = BOSS_PATTERNS[b.id] || (element ? ['attack', 'charge', 'elemental', 'guard'] : ['attack', 'guard', 'heavy']);
+  const i = pat.indexOf(spec.kind), keep = b.patternShift;
+  if (i >= 0) b.patternShift = (((i - (turn - 1)) % pat.length) + pat.length) % pat.length;
+  let p; try { p = enemyPlanBeforeDuel(b, turn); } finally { b.patternShift = keep; }
+  const out = { ...p, name: defs[ch.id] ? defs[ch.id].name : p.name, duelCard: ch.id };
+  if (out.damage > 0 && spec.mult) out.damage = Math.max(1, Math.round(out.damage * spec.mult * (1 + (DUEL_BOSSES[b.id].ramp || 0) * (d.shuffles || 0))));
+  let r = spec.rider && (typeof sideUnlocked !== 'function' || sideUnlocked()) ? spec.rider : null; // (no afflictions before the side deck opens)
+  if (r && AFFLICTIONS[r].type === 'strike' && !(out.damage > 0)) r = null;
+  if (r && b.anchor) { out.anchored = r; r = null; }
+  if (r === 'crush') out.damage = Math.round(out.damage * 1.3);
+  out.rider = r; if (r) out.name += ' + ' + AFFLICTIONS[r].name;
+  return out;
+};
+intent = function () { const p = enemyPlan(); return (p.damage || 0) * (p.hits || 1); };
+// No scheduled afflictions and no boss twist in a duel: his cards carry them.
+const scheduledRiderBeforeDuel = scheduledRider;
+scheduledRider = function (b) { return duelOf(b) ? null : scheduledRiderBeforeDuel.apply(this, arguments); };
+if (typeof bossTwist === 'function') { const bossTwistBeforeDuel = bossTwist; bossTwist = function (b = state && state.battle) { return duelOf(b) ? null : bossTwistBeforeDuel.apply(this, arguments); }; }
+
+// What he plays: a lethal hit first; otherwise the damage that gets through, riders, Block or healing when they pay.
+const DUEL_RIDER_VALUE = { bleed: 6, frail: 5, barrier: 7, crush: 0 };
+function duelScore(b, c) {
+  const p = duelPlanFor(b, c), spec = duelSpec(b, c.id), plating = scaledRank('plating'), block = (b.block || 0) - (spec.split ? Math.floor((b.block || 0) * spec.split) : 0), hits = p.hits || 1;
+  const through = p.damage > 0 ? Math.max(0, p.damage - plating - block) + (hits - 1) * Math.max(0, p.damage - plating) : 0;
+  let s = through;
+  if (through > 0 && through >= state.hp) s += 1000;
+  if (p.rider) s += DUEL_RIDER_VALUE[p.rider] ?? 4;
+  if (spec.guard) s += b.enemy.attack * spec.guard * (b.enemy.hp < b.enemy.maxHp * 0.6 ? 0.6 : 0.35);
+  if (spec.heal) s += Math.min(b.enemy.maxHp - b.enemy.hp, b.enemy.maxHp * spec.heal) * 0.9 + 3 * (spec.draw || 0);
+  return s;
+}
+function duelChoose(b) {
+  let best = null, bs = -Infinity;
+  for (const c of b.duel.hand) { const s = duelScore(b, c) + Math.random() * 3; if (s > bs) { bs = s; best = c; } }
+  return best;
+}
+
+const startBattleBeforeDuel = startBattle;
+startBattle = function () {
+  const r = startBattleBeforeDuel.apply(this, arguments), b = state && state.battle;
+  if (b && b.phase === 'fight' && DUEL_BOSSES[b.id] && !b.pair && !b.duel && !globalThis.NO_DUEL) {
+    const B = DUEL_BOSSES[b.id]; if (B.hp) { b.enemy.maxHp = Math.max(1, Math.round(b.enemy.maxHp * B.hp)); b.enemy.hp = Math.min(b.enemy.hp, b.enemy.maxHp); }
+    b.duel = duelNew(b.id); duelDraw(b, B.hand);
+    b.logs.push('🂠 ' + b.enemy.name + ' fights with a deck of cards. His hand is face up; you won\'t know which he plays.');
+    save(); renderBattle();
+  }
+  return r;
+};
+const endTurnBeforeDuel = endTurn;
+endTurn = function () {
+  const b = state && state.battle; if (!b || b.phase !== 'fight' || !duelOf(b)) return endTurnBeforeDuel.apply(this, arguments);
+  const d = b.duel; if (!d.hand.length) duelDraw(b, 1);
+  const frozen = b.freeze > 0, pick = !frozen && d.hand.length ? duelChoose(b) : null, spec = pick && duelSpec(b, pick.id);
+  const name = pick && defs[pick.id].name, start = b.logs.length, maxHp = b.enemy.maxHp;
+  if (pick) { d.choice = { uid: pick.uid, id: pick.id, turn: b.turn }; d.shown = { id: pick.id, turn: b.turn }; }
+  if (spec && spec.split && b.block > 0) { const cut = Math.floor(b.block * spec.split); if (cut > 0) { b.block -= cut; b.logs.push(name + ' splits your Block: −' + cut + '.'); } }
+  try { endTurnBeforeDuel.apply(this, arguments); } finally { d.choice = null; }
+  if (pick) {
+    d.hand = d.hand.filter(c => c.uid !== pick.uid); d.discard.push(pick); d.played++; d.last = pick.id;
+    b.logs.splice(start, 0, '🂠 ' + b.enemy.name + ' plays ' + name + '.');
+    for (let i = start; i < b.logs.length; i++) if (/^Rootguard primed|Gathering .* energy/.test(b.logs[i])) { b.logs.splice(i, 1); i--; }
+  }
+  if (state.battle !== b || b.phase !== 'fight') return;
+  if (pick) {
+    if (spec.guard) { b.enemy.guard = Math.max(1, Math.round(b.enemy.attack * spec.guard)); b.logs.push(name + ': ' + b.enemy.guard + ' Block protects him from next turn.'); }
+    if (spec.heal) { const heal = Math.min(maxHp - b.enemy.hp, Math.round(maxHp * spec.heal)); if (heal > 0) { b.enemy.hp += heal; b.logs.push(name + ': he heals ' + heal + '.'); } }
+    duelDraw(b, 1 + (spec.draw || 0));
+  }
+  save(); renderBattle();
+};
+
+// His reward: one card from his deck (one you don't own yet, if any).
+const winBattleBeforeDuel = winBattle;
+winBattle = function () {
+  const b = state && state.battle, out = winBattleBeforeDuel.apply(this, arguments);
+  if (b && b.duel && b.phase === 'reward' && !b.duelGift) {
+    const B = DUEL_BOSSES[b.id], ids = B.gifts || [...new Set(B.deck.map(e => e.id))], owned = new Set(state.pool.map(c => c.id)), fresh = ids.filter(id => !owned.has(id));
+    const pool = fresh.length ? fresh : ids, id = pool[Math.floor(Math.random() * pool.length)], card = make(id);
+    state.pool.push(card); b.duelGift = id; (b.special = b.special || []).push('🂠 From ' + b.enemy.name + '\'s deck: ' + defs[id].name + ' joins your collection.'); save();
+  }
+  return out;
+};
+
+// --- His side of the table: the hand face up, the last card he played, and "up to N" instead of his intent ---
+function duelCardText(b, c) {
+  const p = duelPlanFor(b, c), spec = duelSpec(b, c.id), bits = [];
+  if (p.damage > 0) bits.push((p.hits > 1 ? p.hits + '×' : '') + p.damage + ' dmg');
+  if (spec.guard) bits.push(Math.round(b.enemy.attack * spec.guard) + ' Block');
+  if (spec.heal) bits.push('heal ' + Math.round(b.enemy.maxHp * spec.heal));
+  if (spec.draw) bits.push('draw ' + spec.draw);
+  if (spec.split) bits.push('halves your Block');
+  if (p.rider) bits.push(AFFLICTIONS[p.rider].icon + ' ' + AFFLICTIONS[p.rider].name);
+  else if (p.anchored) bits.push('⚓ ' + AFFLICTIONS[p.anchored].name + ' prevented');
+  return bits.join(' · ');
+}
+function duelPanelHTML(b) {
+  const d = b.duel, card = c => '<div class="duel-card" title="' + defs[c.id].name + ': ' + duelCardText(b, c).replace(/"/g, '') + '"><img src="' + cardArtPath(c.id, 1) + '" alt=""><b>' + defs[c.id].name + '</b><span>' + duelCardText(b, c) + '</span></div>';
+  return '<div class="duel-head"><b>🂠 ' + b.enemy.name + '\'s hand</b><span>' + d.hand.length + ' in hand · ' + d.draw.length + ' in deck · ' + d.discard.length + ' played</span>' + (d.last ? '<span class="duel-last">Last: ' + defs[d.last].name + '</span>' : '') + '</div>'
+    + '<div class="duel-hand">' + d.hand.map(card).join('') + '</div>'
+    + '<div class="duel-note">He plays one of these when you end your turn. Up to ' + duelThreat(b) + ' damage.</div>';
+}
+if (typeof document !== 'undefined' && document.head) {
+  const st = document.createElement('style');
+  st.textContent = '#duelPanel{margin:6px 0 8px;padding:8px 10px;border:1px solid #6fbf5a88;border-radius:10px;background:linear-gradient(145deg,#0f2416e6,#111a24e6);color:#dff5d2;font:12px/1.3 system-ui,sans-serif}'
+    + '#duelPanel .duel-head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:6px}#duelPanel .duel-head span{color:#9fbf92}#duelPanel .duel-last{color:#ffd98a!important}'
+    + '#duelPanel .duel-hand{display:flex;flex-wrap:wrap;gap:6px}#duelPanel .duel-card{width:96px;display:flex;flex-direction:column;gap:2px;padding:4px;border:1px solid #a1dc6b66;border-radius:8px;background:#0a140dcc}'
+    + '#duelPanel .duel-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:5px}#duelPanel .duel-card b{font-size:11px;line-height:1.15}#duelPanel .duel-card span{font-size:10.5px;color:#cfe8c0}'
+    + '#duelPanel .duel-note{margin-top:6px;color:#ffd98a}'
+    + '@media (max-width:600px){#duelPanel{padding:6px}#duelPanel .duel-hand{flex-wrap:nowrap;gap:4px}#duelPanel .duel-card{flex:1 1 0;min-width:0;width:auto;padding:3px}#duelPanel .duel-card b{font-size:9.5px}#duelPanel .duel-card span{font-size:9px}}';
+  document.head.append(st);
+}
+const renderBattleBeforeDuel = renderBattle;
+renderBattle = function () {
+  const out = renderBattleBeforeDuel.apply(this, arguments), b = state && state.battle;
+  if (typeof document === 'undefined' || !document.getElementById) return out;
+  const old = document.getElementById('duelPanel'); if (old) old.remove();
+  if (!b || !b.duel || b.phase !== 'fight') return out;
+  const modal = document.getElementById('battleModal'); if (!modal || typeof modal.contains !== 'function' || typeof modal.append !== 'function') return out;
+  const el = document.createElement('div'); el.id = 'duelPanel'; el.innerHTML = duelPanelHTML(b);
+  const hand = document.getElementById('hand'), anchor = hand && modal.contains(hand) ? hand : null;
+  if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(el, anchor); else modal.append(el);
+  return out;
+};
