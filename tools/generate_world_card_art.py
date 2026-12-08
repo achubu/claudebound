@@ -4,7 +4,7 @@ Round 178: placeholder pixel-art illustrations for each world's own reward cards
 mini-boss cards, painted with the pipeline in tools/generate_unique_card_art.py (backdrop;
 glow + rune ring at Level 1, orbiting shards at Level 2, rays + gold frame at Level 3).
 Output: assets/cards/level<0-3>/<id>.png. Replace any file with hand-made art of the same name.
-Usage: python3 tools/generate_world_card_art.py
+Usage: python3 tools/generate_world_card_art.py [card ids...]   (Round 681: name the cards; with none it paints every missing one)
 """
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -17,6 +17,12 @@ STORM = ((14, 14, 40), (44, 40, 96))
 BRASS = ((36, 22, 10), (92, 62, 28))
 NEON = ((8, 14, 30), (30, 40, 90))
 CARDS = {
+    # Round 681: the Thorn Warden's duel deck
+    'briarLash':       (*NEON, (110, 200, 90), (220, 255, 200), (200, 60, 60), 'sprout'),
+    'strangleRoots':   (*NEON, (90, 150, 70), (210, 240, 190), (150, 110, 60), 'coil'),
+    'thornCarapace':   (*NEON, (80, 140, 80), (200, 240, 200), (170, 130, 255), 'shield'),
+    'wardenCrush':     (*NEON, (150, 210, 90), (240, 255, 210), (255, 120, 60), 'lance'),
+    'wardenBloom':     (*NEON, (230, 140, 190), (255, 230, 245), (120, 220, 120), 'flask'),
     # Round 680: Elaris's Aetherbloom cards (energy + Aether), violet aether accents
     'thornbreaker':    (*FOREST, (120, 200, 90), (230, 255, 200), (170, 130, 255), 'lance'),
     'heartwoodAegis':  (*FOREST, (150, 110, 60), (240, 220, 170), (170, 130, 255), 'shield'),
@@ -163,7 +169,8 @@ if __name__ == '__main__':
     gu.CARDS.clear(); gu.CARDS.update({k: v[:5] for k, v in CARDS.items()}); gu.emblem = emblem
     # Painting is not deterministic, so only missing files are written (--force repaints them all).
     force, n = '--force' in sys.argv, 0
-    for card in CARDS:
+    only = [a for a in sys.argv[1:] if not a.startswith('--')]  # Round 681: paint only these cards (since Round 677 every other card's PNG is gone)
+    for card in (only or CARDS):
         for level in range(4):
             out = os.path.join(gu.ROOT, 'assets', 'cards', 'level%d' % level, card + '.png')
             if force or not os.path.exists(out): gu.paint(card, level).save(out, optimize=True); n += 1

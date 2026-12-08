@@ -11,5 +11,11 @@ owner asks what is in the notes, list these. When one is done, move it to CHANGE
   Designer and Sets, `gear/recipes/`, the nine textures in `assets/items/gear-textures/` and `tools/gear_texture_cut.py`. To bring
   it back, set `HERO_WEAR_USE_RECIPES = true` in `assets/hero-wear.js`. Last state: Goldline (Rounds 573-579). Until then ChatGPT
   draws all the gear.
+- **Aetherlink battle abilities** (Round 681, 2026-12-08): "we are going to add battle abilities to the aetherlink such as, see
+  enemies next move, make enemy discard a card, etc, these can only be acquired through aether crystals, otherwise the gauntlet
+  has no in battle ability". Fits the Thorn Warden's duel (Round 681): seeing his next card and making him discard one work on
+  `b.duel` (`duelChoose`, `d.hand`).
+- **Card duels for more bosses** (Round 681): the Thorn Warden is the test; other bosses get a `DUEL_BOSSES` entry when the owner
+  is happy with it.
 - **Cards that use both Aether and Energy** (Round 433, 2026-11-14): done in Round 680: six Aetherbloom cards in Elaris, the
   fourth world (`assets/hybrid-cards.js`). They have placeholder art; Canva paintings can replace it.

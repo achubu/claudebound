@@ -1,0 +1,50 @@
+'use strict';
+// Round 681: the Thorn Warden fights as a card player: a deck, a hand of five shown face up, one card played each turn.
+process.env.HARNESS_ONLY = '1'; process.env.DUEL = '1';
+const assert = require('assert');
+const { run } = require('./expansion.test.cjs');
+const r = JSON.parse(run(`(() => { const o = {};
+  const fight = () => { newGame(); configureRegion('city'); state.hp = state.maxHp = 300;
+    const k = Object.keys(rooms).find(k => roomSpawns(k).some(s => s.type === 'thornWarden')); state.room = k;
+    const s = roomSpawns(k).find(s => s.type === 'thornWarden'); startBattle(s.uid); return state.battle; };
+  let b = fight(); const d = b.duel;
+  o.start = { duel: !!d, hand: d.hand.length, draw: d.draw.length, deck: DUEL_BOSSES.thornWarden.deck.reduce((a, e) => a + e.n, 0) };
+  const p = enemyPlan(b); o.hidden = { kind: p.kind, threat: p.damage, max: duelThreat(b), name: p.name };
+  // every card in his deck is a card players can own
+  o.ownable = DUEL_BOSSES.thornWarden.deck.every(e => defs[e.id] && typeof cardArtPath(e.id, 1) === 'string');
+  // ending the turn plays exactly one card from his hand, then he draws back to five
+  b.hand = []; b.block = 0; const hand0 = d.hand.map(c => c.uid), hp0 = state.hp; endTurn();
+  o.turn = { hand: d.hand.length, played: d.played, discard: d.discard.length, fromHand: hand0.includes(d.discard[0].uid), last: d.last, log: b.logs.some(l => /plays /.test(l)), hpLost: hp0 - state.hp };
+  // a guard card gives him Block; the healing card heals and draws an extra card
+  b = fight(); b.duel.hand = [{ uid: 'g', id: 'thornCarapace' }]; b.hand = []; endTurn(); o.guard = b.enemy.guard;
+  b = fight(); b.enemy.hp = 40; b.duel.hand = [{ uid: 'h', id: 'wardenBloom' }]; b.hand = []; endTurn(); o.heal = { hp: b.enemy.hp, hand: b.duel.hand.length };
+  // the AI takes a lethal hit over everything else
+  b = fight(); state.hp = 12; b.block = 0; b.enemy.hp = 30; b.duel.hand = [{ uid: 'a', id: 'wardenBloom' }, { uid: 'b', id: 'thornCarapace' }, { uid: 'c', id: 'wardenCrush' }];
+  o.lethal = duelChoose(b).id;
+  // a shown plan names the card
+  b.duel.choice = { uid: 'c', id: 'wardenCrush', turn: b.turn }; o.named = enemyPlan(b).name; b.duel.choice = null;
+  // each reshuffle makes his cards hit harder; Warden's Crush halves your Block first
+  b = fight(); const c0 = { uid: 'z', id: 'strike' }; b.duel.hand = [c0]; const dmg0 = duelPlanFor(b, c0).damage; b.duel.shuffles = 1; o.ramp = [dmg0, duelPlanFor(b, c0).damage, DUEL_BOSSES.thornWarden.ramp];
+  b = fight(); b.duel.hand = [{ uid: 'w', id: 'wardenCrush' }]; b.hand = []; b.block = 40; endTurn(); o.split = b.logs.some(l => /splits your Block: −20/.test(l));
+  // the reward is a card from his deck
+  b = fight(); b.enemy.hp = 0; const before = state.pool.length; winBattle();
+  o.gift = { id: b.duelGift, inDeck: DUEL_BOSSES.thornWarden.deck.some(e => e.id === b.duelGift), added: state.pool.length - before >= 1, line: (b.special || []).some(l => /deck/.test(l)) };
+  return JSON.stringify(o); })()`));
+assert(r.start.duel && r.start.hand === 5 && r.start.draw === r.start.deck - 5, 'he starts with five cards in hand: ' + JSON.stringify(r.start));
+assert(r.hidden.kind === 'hidden' && r.hidden.threat === r.hidden.max && r.hidden.threat > 0, 'his plan stays hidden, showing the most he can deal: ' + JSON.stringify(r.hidden));
+assert(r.ownable, 'every card in his deck is a real card');
+assert(r.turn.hand === 5 && r.turn.played === 1 && r.turn.discard === 1 && r.turn.fromHand && r.turn.log, 'one card played from his hand, then he draws: ' + JSON.stringify(r.turn));
+assert(r.guard > 0, 'Thorn Carapace gives him Block');
+assert(r.heal.hp > 40 && r.heal.hand === 2, 'Warden Bloom heals and draws an extra card: ' + JSON.stringify(r.heal));
+assert.strictEqual(r.lethal, 'wardenCrush', 'he takes a lethal hit');
+assert(/Warden's Crush/.test(r.named), 'a chosen plan is named after its card: ' + r.named);
+assert(r.ramp[1] === Math.round(r.ramp[0] * (1 + r.ramp[2])) || Math.abs(r.ramp[1] - r.ramp[0] * (1 + r.ramp[2])) <= 1, 'a reshuffle ramps his damage: ' + r.ramp);
+assert(r.split, 'Warden\'s Crush halves your Block');
+assert(r.gift.inDeck && r.gift.added && r.gift.line, 'the reward is a card from his deck: ' + JSON.stringify(r.gift));
+console.log('duel-boss ok', JSON.stringify(r));
+// Before the side deck opens (the first fight), his cards carry no afflictions.
+{ const { execFileSync } = require('child_process');
+  const out = execFileSync('node', ['-e', `process.env.HARNESS_ONLY='1';process.env.DUEL='1';process.env.SIDE_LOCK='1';const {run}=require('./tests/expansion.test.cjs');
+    console.log(run("(() => { newGame(); configureRegion('city'); const k = Object.keys(rooms).find(k => roomSpawns(k).some(s => s.type === 'thornWarden')); state.room = k; startBattle(roomSpawns(k).find(s => s.type === 'thornWarden').uid); const b = state.battle; b.duel.hand = [{ uid: 'x', id: 'briarLash' }]; b.duel.choice = { uid: 'x', id: 'briarLash', turn: b.turn }; const p = enemyPlan(b); return String(!!sideUnlocked()) + ':' + String(p.rider); })()"))`], { cwd: __dirname + '/..' }).toString().trim().split('\n').pop();
+  assert.strictEqual(out, 'false:null', 'no afflictions on his cards before the side deck: ' + out); }
+console.log('duel-boss locked ok');
