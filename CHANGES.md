@@ -11953,6 +11953,40 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 684: the Aetherlink in battle (ability crystals)
+
+Owner: "we are going to add battle abilities to the aetherlink such as, see enemies next move, make enemy discard a card, etc,
+these can only be acquired through aether crystals, otherwise the gauntlet has no in battle ability"; "work on adding the
+aetherlink to the battle screen, to unlock when you find your first crystal with ability".
+
+- **New `assets/aetherlink-abilities.js`** (after `boss-loss`).
+  - **Ability crystals** are a second kind of Aetherlink crystal (`CRYSTALS[type].ability`; the old Capacity, Assault and Aegis
+    crystals are unchanged).
+  - You slot one in a socket like any crystal, so it competes with the stat crystals for the gauntlet's sockets.
+  - Each slotted one gives one use of its ability per fight.
+- **👁 Foresight: see the enemy's next move.**
+  - Against a boss playing cards (the Thorn Warden), it names the card he will play this turn, and he plays it. The next-turn
+    forecast shows that card.
+  - Against anyone else, whose move is already shown, the move you saw coming lands 25% softer.
+- **✖ Disrupt: make the enemy discard a card.**
+  - Against a card-playing boss, you choose the card from his hand.
+  - Against anyone else, its next move loses half its damage and its affliction.
+- **The battle screen's Aetherlink panel** (`#linkPanel`, above your hand) exists only once you own an ability crystal
+  (`aetherlinkBattleUnlocked`). Before that, the gauntlet has no battle ability.
+  - It shows one button per slotted ability, greyed once used.
+  - If no ability crystal is slotted, it says to slot one between fights.
+- **Where they come from:**
+  - The first defeat of each world boss gives one: the Thorn Warden Foresight, the Bloom Tyrant Disrupt, later bosses one at
+    random (`ABILITY_BOSS_GIFT`, `state.device.abilityGifts`).
+  - A quarter of the crystals elites drop are ability crystals (`ELITE_ABILITY_SHARE`).
+- Their picture is the old crystal art in a new colour until they get their own.
+- **Tests:**
+  - New `tests/aetherlink-abilities.test.cjs`: locked before the first crystal; the Warden's gift only on his first defeat;
+    Foresight names and fixes his card, once per fight; Disrupt's chosen discard; ordinary enemies softened.
+  - New `tests/aetherlink-panel.cjs` (browser): no panel before; buttons, Foresight's line, Disrupt's pick list, used buttons
+    greyed; on screen at 1400px and 390px.
+  - The Gear screen's Aetherlink tab lists and slots the new crystals.
+
 ## Round 683: counter cards for the Thorn Warden
 
 Owner: "we want there to be cards that make boss fights easy to win, preferably not 100% but if a player finds a perfect counter,
