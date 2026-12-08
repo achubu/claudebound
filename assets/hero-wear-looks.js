@@ -20,7 +20,7 @@ const HERO_WEAR_DATA = {
    "hourglassBelt"
   ],
   "overlay": "assets/characters/looks/cyber-belt/overlay.png",
-  "v": 2
+  "v": 3
  },
  "cyber-boots": {
   "slot": "boots",
