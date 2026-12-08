@@ -11,5 +11,5 @@ owner asks what is in the notes, list these. When one is done, move it to CHANGE
   Designer and Sets, `gear/recipes/`, the nine textures in `assets/items/gear-textures/` and `tools/gear_texture_cut.py`. To bring
   it back, set `HERO_WEAR_USE_RECIPES = true` in `assets/hero-wear.js`. Last state: Goldline (Rounds 573-579). Until then ChatGPT
   draws all the gear.
-- **Cards that use both Aether and Energy** (Round 433, 2026-11-14): "remind me to create cards that use both aether and
-  energy later. not for now."
+- **Cards that use both Aether and Energy** (Round 433, 2026-11-14): done in Round 680: six Aetherbloom cards in Elaris, the
+  fourth world (`assets/hybrid-cards.js`). They have placeholder art; Canva paintings can replace it.

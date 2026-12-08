@@ -69,7 +69,7 @@ function botTurnNaive(){
  const b=state.battle;let guard=0;
  while(guard++<20&&state.battle===b&&b.phase==='fight'){
   if(typeof siftPending==='function'&&siftPending(b)){siftDiscard(siftDefaultIndex(b));continue}
-  const i=b.hand.findIndex(c=>{const d=stat(c);return d.cost<=b.energy&&!d.unplayable&&!(d.xCost&&b.energy<1)});
+  const i=b.hand.findIndex(c=>{const d=stat(c);return d.cost<=b.energy&&!d.unplayable&&!(d.xCost&&b.energy<1)&&(typeof hybridPayable!=='function'||hybridPayable(b,c))});
   if(i<0)break;const before=b.hand.length;playCard(i);if(state.battle===b&&b.hand.length>=before&&b.phase==='fight')break;
  }
  if(state.battle===b&&b.phase==='fight')endTurn();
@@ -86,7 +86,7 @@ function botTurn(){
  while(guard++<20&&state.battle&&state.battle.phase==='fight'){
   if(typeof siftPending==='function'&&siftPending(b)){siftDiscard(siftDefaultIndex(b));continue} // Round 236: Sift's discard
   const plan=botIntent();
-  let affordable=b.hand.map((c,i)=>({c,i,d:stat(c)})).filter(x=>x.d.cost<=b.energy&&!x.d.unplayable&&!(x.d.xCost&&b.energy<1));
+  let affordable=b.hand.map((c,i)=>({c,i,d:stat(c)})).filter(x=>x.d.cost<=b.energy&&!x.d.unplayable&&!(x.d.xCost&&b.energy<1)&&(typeof hybridPayable!=='function'||hybridPayable(b,x.c)));
   if(affordable.some(x=>!x.d.xCost))affordable=affordable.filter(x=>!x.d.xCost); // X-cost cards spend the leftover energy last
   if(!affordable.length)break;
   const rawOf=x=>(x.d.damage||0)+((x.d.damage||0)>0?attackBonus():0)+(boostedCardUids(b).includes(x.c.uid)?boostAmount():0);

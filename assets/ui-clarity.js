@@ -29,7 +29,7 @@ showMainMenu = function () {
 // Battle: End turn glows when there is nothing left to play.
 function uiNothingPlayable(b) {
   if (!b || b.phase !== 'fight') return false;
-  const handPlayable = (b.hand || []).some(c => { const d = stat(c); return d && !d.unplayable && !d.rooted && (d.cost || 0) <= (b.energy || 0); });
+  const handPlayable = (b.hand || []).some(c => { const d = stat(c); return d && !d.unplayable && !d.rooted && (d.cost || 0) <= (b.energy || 0) && (typeof hybridPayable !== 'function' || hybridPayable(b, c)); }); // (Round 680: and its Aether)
   const sidePlayable = typeof sideAvailable === 'function' && typeof sideAetherCost === 'function' ? sideAvailable(b).some(c => (b.aether || 0) >= sideAetherCost(c.id) && (typeof sideUsable !== 'function' || sideUsable(b, c.id))) : false; // as the side deck's "N playable" count
   return !handPlayable && !sidePlayable;
 }
