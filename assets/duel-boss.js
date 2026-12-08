@@ -231,7 +231,7 @@ endTurn = function () {
 // The Thorn Warden's: ✂ Pruning Shears strips the enemy's Block before it hits and cuts back his reshuffle ramp one step.
 tieredCard('pruningShears', 'Pruning Shears', 1, 'Attack', '✂', [{ damage: 6, prune: 1 }, { damage: 7, prune: 1 }, { damage: 9, prune: 1 }, { damage: 11, prune: 1 }], { counterTo: 'thornWarden' });
 tieredCard('thornproofBark', 'Thornproof Bark', 1, 'Defense', '🛡', [{ block: 7, bark: 1 }, { block: 8, bark: 1 }, { block: 10, bark: 1 }, { block: 12, bark: 1 }], { counterTo: 'thornWarden' });
-if (typeof rules === 'function') { const rulesBeforePrune = rules; rules = function (c) { const out = rulesBeforePrune.apply(this, arguments); const d = stat(c); let t = d.prune ? 'Strip enemy Block. ' + out : out; const n = d.counterTo && enemies[d.counterTo] ? enemies[d.counterTo].name : ''; if (n) t += d.bark ? ' ⚑ ' + n + ': his next card deals half and can\'t split Block or Blight.' : ' ⚑ ' + n + ': double damage; his reshuffle power is lost.'; return t; }; }
+if (typeof rules === 'function') { const rulesBeforePrune = rules; rules = function (c) { const out = rulesBeforePrune.apply(this, arguments); const d = stat(c); let t = d.prune ? 'Strip enemy Block. ' + out : out; const n = d.counterTo && enemies[d.counterTo] ? enemies[d.counterTo].name : ''; if (n && (d.bark || d.prune)) t += d.bark ? ' ⚑ ' + n + ': his next card deals half and can\'t split Block or Blight.' : ' ⚑ ' + n + ': double damage; his reshuffle power is lost.'; return t; }; }
 const cardEffectBeforePrune = cardEffect;
 cardEffect = function (c) {
   const b = state && state.battle, d = stat(c);
@@ -241,7 +241,7 @@ cardEffect = function (c) {
   }
   if (b && d.bark && d.counterTo && b.id === d.counterTo) { b.barkTurn = b.turn; b.logs.push('⚑ Counter: ' + d.name + ' — his next card deals half damage.'); }
   const args = [...arguments];
-  if (b && d.counterTo && b.id === d.counterTo && d.damage) { args[2] = true; b.logs.push('⚑ Counter: ' + d.name + ' hits ' + b.enemy.name + ' twice as hard.'); }
+  if (b && d.prune && d.counterTo && b.id === d.counterTo && d.damage) { args[2] = true; b.logs.push('⚑ Counter: ' + d.name + ' hits ' + b.enemy.name + ' twice as hard.'); }
   return cardEffectBeforePrune.apply(this, args);
 };
 // Counter cards are loot in their boss's world: quests, its vault, hidden chests and battle rewards (VARIETY_POOLS).
