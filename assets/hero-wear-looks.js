@@ -57,7 +57,7 @@ const HERO_WEAR_DATA = {
    "mossweavePants"
   ],
   "overlay": "assets/characters/looks/cyber-pants/overlay.png",
-  "v": 3
+  "v": 4
  },
  "galecrest-helm": {
   "slot": "helmet",
