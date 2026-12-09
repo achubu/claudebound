@@ -11953,6 +11953,35 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 687: bosses that think, duel finishers, boss basics and a slimmer duel panel
+
+Owner chose four of the boss-fun review's suggestions: "Do only 1 2 3 4".
+
+- **A turning point in every duel** (`assets/duel-boss.js`). At half health a duel boss reveals its finisher face up:
+  Thicket's Wrath (Thorn Warden: a heavy blow with 🩸 Bleed), Eclipse Tide (Lunar Enforcer: a charged water strike with ✂ Rend),
+  Final Judgement (Crown Sentinel: its biggest heavy blow). It can't be played for two turns, then it must be (it alone, shown
+  exactly in the intent). It is played once and never reshuffled; a stunned boss keeps it for later; a snatch (Silver Mirror,
+  Insulated Cloak) throws it away for good. The panel marks it in orange with its countdown. (`DUEL_BOSSES[..].finisher`,
+  `duelCheckFinisher`, `duelPlayable`.)
+- **Boss basics.** The duel decks no longer hold the player's Strike and Guard (they showed as Ember Blade and Crystal Ward with
+  the hero's art). Each boss has its own: Thorn Jab and Bark Wall, Night Baton and Tide Ward, Gauntlet Blow and Crown Ward
+  (`basic: true`; never a gift). Placeholder art for the nine new cards (`tools/generate_world_card_art.py`).
+- **The duel panel is a strip above your hand**, across the whole battle screen, with small side-by-side cards (art, name,
+  effect), so your hand keeps its one row at 1400x900; on a phone the strip scrolls sideways.
+- **Non-duel bosses choose their moves by rules** (`assets/boss-tactics.js`, loaded right after `encounter-depth.js`): after
+  gathering energy they always unleash the charged strike; below half health they brace (guard) unless they guarded in their
+  last three moves; when you are at 35% HP or less they go for the kill (a strike instead of a turn spent guarding or
+  charging); otherwise the next move of their own pattern, never the same move three times running. A move is decided once,
+  when first forecast, so "Next turn" and "Turn after" stay true. The battle log says when a rule chose the move (🎯 / 🛡).
+  Duel bosses and pairs keep their own rules. Thinking bosses start with 95% of their health (`TACTICS_HP`), which keeps the
+  lab's win rates near where they were (8 bosses, 64 fights each: 37% on average before, 41% after; Tempest Colossus 39% → 30%,
+  Sun Pharaoh 45% → 52%). Fights stay as long (median turns unchanged). The harness turns it off unless `TACTICS=1`.
+- Lab, duels with the finisher (8 fights per build and policy): Thorn Warden 19% (Pruning Shears 92%, Thornproof Bark 79%),
+  Lunar Enforcer 27% (Nightbreaker 57%, Silver Mirror 72%), Crown Sentinel 26% (Crownbreaker 57%, Insulated Cloak 90%).
+- Tests: `tests/duel-finisher.test.cjs`, `tests/boss-tactics.test.cjs`; `tests/duel-boss.test.cjs` uses the new basics.
+- `tests/review-fixes.test.cjs` checked each talent picture's path with its `?v=678` tag still on, so it failed since Round 678;
+  it now checks the file itself.
+
 ## Round 686: the Lunar Enforcer and the Crown Sentinel fight as card duels
 
 Owner: "Also apply the new battle system to the other bosses in world 1".
