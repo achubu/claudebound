@@ -2,8 +2,7 @@
  "slot": "belt",
  "items": [
   "scarabBelt",
-  "stormglassBelt",
   "hourglassBelt"
  ],
- "v": 2
+ "v": 3
 }

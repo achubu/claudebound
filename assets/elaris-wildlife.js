@@ -10,12 +10,15 @@ const ELARIS_WILDLIFE={
  stormMoth:{name:'Dust Devil',icon:'≋',hp:52,attack:9,element:'air',sheet:'dust-devil',cycle:'.8s'}, // Round 272: the owner's eight-frame spin (four frames used)
  // Round 22 mini-bosses (own sheets since Round 195).
  tidewardenElaris:{name:'The Cistern Warden',icon:'≈',hp:70,attack:11,armor:3,element:'water',sheet:'cistern-warden-battle',poses:{attack:1,hurt:3,walk:'cistern-warden'},cycle:'1.4s',boss:true,miniBoss:true} /* Round 661: ChatGPT's battle poses (PR #466) */,
- galeSovereign:{name:'The Noon Toller',icon:'🔔',hp:66,attack:11,armor:3,element:'air',sheet:'noon-toller',cycle:'.8s',boss:true,miniBoss:true} // Round 274: the owner's eight-frame walk (four frames used)
+ galeSovereign:{name:'The Noon Toller',icon:'🔔',hp:66,attack:11,armor:3,element:'air',sheet:'noon-toller-battle',poses:{attack:1,hurt:3,walk:'noon-toller'},cycle:'.8s',boss:true,miniBoss:true} // Round 274: the owner's eight-frame walk (four frames used)
 };
 Object.assign(enemies,ELARIS_WILDLIFE);
 // Round 172: art-only keys for the old forest sheets. Vespera and Chronospire recolor these,
 // so Solaris species can get their own art without changing the other worlds.
 const WILDLIFE_ART={
+ // Round 688: Solaris's final boss (shown as the Sun Pharaoh) and the forest's Bloom Tyrant, with ChatGPT's battle poses (PR #501)
+ bloomTyrant:{name:'The Sun Pharaoh',sheet:'sun-pharaoh-battle',poses:{attack:1,hurt:3,walk:'sun-pharaoh'},cycle:'.8s',big:true},
+ forestTyrant:{name:'The Bloom Tyrant',sheet:'bloom-tyrant-battle',poses:{attack:1,hurt:3,walk:'bloom-tyrant'},cycle:'1.8s',big:true},
  forestFox:{name:'Cinder Fox',sheet:'cinder-fox',cycle:'.8s'}, // Round 303: the owner's eight-frame walk (also the Static Fox and Gearhound, recolored)
  forestHeron:{name:'Drowned Heron',sheet:'drowned-heron',cycle:'1.4s'},
  forestStag:{name:'Blight Antler',sheet:'blight-antler',cycle:'.8s'}, // Round 304: the owner's eight-frame walk (also the Rimeglass and Pendulum Stags, recolored)
@@ -27,16 +30,16 @@ const WILDLIFE_ART={
  rimeglassStag:{name:'Rimeglass Stag',sheet:'vespera/rimeglass-stag',cycle:'.8s'},
  arcWisp:{name:'Arc Wisp',sheet:'vespera/arc-wisp',cycle:'.8s'},
  thunderMauler:{name:'Thunder Mauler',sheet:'vespera/thunder-mauler',cycle:'.8s'},
- arcSentinelArt:{name:'The Arc Sentinel',sheet:'vespera/arc-sentinel',cycle:'.8s'},
+ arcSentinelArt:{name:'The Arc Sentinel',sheet:'vespera/arc-sentinel-battle',poses:{attack:1,hurt:3,walk:'vespera/arc-sentinel'},cycle:'.8s'},
  tempestColossus:{name:'The Tempest Colossus',sheet:'vespera/tempest-colossus-battle',poses:{attack:1,hurt:3,walk:'vespera/tempest-colossus'},cycle:'.8s',big:true},
  gearhound:{name:'Gearhound',sheet:'chronospire/gearhound',cycle:'.8s'},
  tickMoth:{name:'Tick Moth',sheet:'chronospire/tick-moth',cycle:'.8s'},
- mainspringColossusArt:{name:'The Mainspring Colossus',sheet:'chronospire/mainspring-colossus',cycle:'.9s',big:true}, hollowHourArt:{name:'The Hollow Hour',sheet:'chronospire/hollow-hour-battle',poses:{attack:1,hurt:3,walk:'chronospire/hollow-hour'},cycle:'.9s',big:true} /* Round 661: ChatGPT's battle poses (PR #465) */, // Round 379: the owner's sheets
- clockwardenArt:{name:'The Clockwarden',sheet:'chronospire/clockwarden',cycle:'.8s'}, // Round 353: Chronospire's mini-boss hovers on its own sheet (drawn from the Crown Observer)
- chronarchArt:{name:'The Chronarch',sheet:'chronospire/chronarch',cycle:'.8s',big:true}, // Round 353: Chronospire's boss walks on its own sheet (drawn from the Bloom Tyrant)
+ mainspringColossusArt:{name:'The Mainspring Colossus',sheet:'chronospire/mainspring-colossus-battle',poses:{attack:1,hurt:3,walk:'chronospire/mainspring-colossus'},cycle:'.9s',big:true}, hollowHourArt:{name:'The Hollow Hour',sheet:'chronospire/hollow-hour-battle',poses:{attack:1,hurt:3,walk:'chronospire/hollow-hour'},cycle:'.9s',big:true} /* Round 661: ChatGPT's battle poses (PR #465) */, // Round 379: the owner's sheets
+ clockwardenArt:{name:'The Clockwarden',sheet:'chronospire/clockwarden-battle',poses:{attack:1,hurt:3,walk:'chronospire/clockwarden'},cycle:'.8s'}, // Round 353: Chronospire's mini-boss hovers on its own sheet (drawn from the Crown Observer)
+ chronarchArt:{name:'The Chronarch',sheet:'chronospire/chronarch-battle',poses:{attack:1,hurt:3,walk:'chronospire/chronarch'},cycle:'.8s',big:true}, // Round 353: Chronospire's boss walks on its own sheet (drawn from the Bloom Tyrant)
  rustWispArt:{name:'Rust Wisp',sheet:'chronospire/rust-wisp',cycle:'.8s'}, // Round 365: Chronospire's own wisp of rusted clockwork (the owner's detailed 2x2 grid)
  brassSentryArt:{name:'Brass Sentry',sheet:'chronospire/brass-sentry',cycle:'.8s'}, // Round 364: Chronospire's own clockwork sentry (the owner's detailed 2x2 grid)
- paradoxTwinArt:{name:'The Paradox Twin',sheet:'chronospire/paradox-twin',cycle:'.8s'}, // Round 363: Chronospire's mini-boss walks on its own sheet (the owner's detailed 2x2 grid)
+ paradoxTwinArt:{name:'The Paradox Twin',sheet:'chronospire/paradox-twin-battle',poses:{attack:1,hurt:3,walk:'chronospire/paradox-twin'},cycle:'.8s'}, // Round 363: Chronospire's mini-boss walks on its own sheet (the owner's detailed 2x2 grid)
  lagWraith:{name:'Lag Wraith',sheet:'chronospire/lag-wraith',cycle:'.8s'}, // Round 361: Chronospire's own wraith (the owner's detailed 2x2 grid; its olive afterimages recoloured violet)
  cogMauler:{name:'Cog Mauler',sheet:'chronospire/cog-mauler',cycle:'.8s'}, // Round 349: Chronospire's own mauler (eight-frame walk drawn from the Reactor Mauler)
  pendulumStag:{name:'Pendulum Stag',sheet:'chronospire/pendulum-stag',cycle:'.8s'}, // Round 346: Chronospire's own stag (eight-frame walk drawn from the Blight Antler)
@@ -61,7 +64,7 @@ const WILDLIFE_ART={
  // Round 264: the Phase Shade glides (four of the owner's eight frames; no battle poses yet).
  // Round 358 (trial): the owner's 2x2-grid redraw. Before:
  // shade:{name:'Phase Shade',sheet:'city/phase-shade',cycle:'.8s'},
- shade:{name:'Phase Shade',sheet:'city/phase-shade-v2',cycle:'.8s'},
+ shade:{name:'Phase Shade',sheet:'city/phase-shade-v2-battle',poses:{attack:1,hurt:3,walk:'city/phase-shade-v2'},cycle:'.8s'},
  // The Lag Wraith, the Paradox Twin (Chronospire) and the Resonant Phantom (Vespera) keep the old shade art, recoloured.
  phaseShadeOld:{name:'Phase Shade',sheet:'city/phase-shade',cycle:'.8s'},
  // Round 266: the Crown Observer hovers (four of the owner's eight frames; no battle poses yet).
@@ -89,7 +92,7 @@ const cityMonsterArt=monsterArt;
 // Round 196: a sheet name with a folder ('sky/zenith-roc') is read from assets/monsters/<folder>/;
 // big:true draws it in the larger boss box.
 // Round 200: bump SPRITE_VERSION when sheets are re-cut, so browsers fetch the new images.
-const SPRITE_VERSION='661';
+const SPRITE_VERSION='688';
 function wildlifeSheetUrl(sheet){return 'assets/monsters/'+(sheet.includes('/')?sheet:'elaris/'+sheet)+'.webp?v='+SPRITE_VERSION} // Round 678: the game loads each sheet's WebP copy (tools/sprite_webp.py); the PNG stays the source
 monsterArt=function(id){const animal=ELARIS_WILDLIFE[id]||WILDLIFE_ART[id];if(!animal)return cityMonsterArt(id);return '<span class="monster-sprite wildlife-sprite'+(animal.frames===12?' walk-twelve':'')+(animal.big?' bloom-tyrant':'')+'" role="img" aria-label="'+animal.name+'" style="background-image:url('+wildlifeSheetUrl(animal.sheet)+');--wildlife-cycle:'+animal.cycle+'"></span>'};
 // Round 249: a boss node's sprite box was square (142px, sized for Neon Aftermath's boss pictures), which
