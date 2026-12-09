@@ -16,7 +16,6 @@ const HERO_WEAR_DATA = {
   "slot": "belt",
   "items": [
    "scarabBelt",
-   "stormglassBelt",
    "hourglassBelt"
   ],
   "overlay": "assets/characters/looks/cyber-belt/overlay.png",
@@ -82,6 +81,14 @@ const HERO_WEAR_DATA = {
   ],
   "overlay": "assets/characters/looks/stormcaller-helm/overlay.png",
   "v": 3
+ },
+ "stormglass-belt": {
+  "slot": "belt",
+  "items": [
+   "stormglassBelt"
+  ],
+  "overlay": "assets/characters/looks/stormglass-belt/overlay.png",
+  "v": 1
  },
  "sunforged-helm": {
   "slot": "helmet",
