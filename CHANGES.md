@@ -11953,6 +11953,31 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 688: ChatGPT's gear looks and fourteen boss battle sheets
+
+Owner: "Check on gpt when done". ChatGPT's eleven open art PRs were reviewed; what passed is in this round.
+
+- **Worn gear** (PRs #485, #486, #489, #491, #492, #502, #503, #504, one stacked chain): the cyber boots fitted to all 36 hero
+  poses, the six helmets redrawn in all four facings, the belt, chest and trousers matched to their loot pictures (pockets and
+  knee plates), the graphite gauntlets from fingertips to sleeves with the Aetherlink kept clear, and **the Stormglass Belt's
+  own look and loot picture** (`assets/characters/looks/stormglass-belt/`, in `GEAR_LOOT_PICS`; the cyber belt no longer
+  covers it). Checked by eye on the whole 36-frame sheet: nothing drifts, clips or covers the Aetherlink.
+- **Battle poses for fourteen bosses** (PRs #501 and #488: stand, strike, stand, recoil, each kept at its standing scale and
+  baseline): the Chronarch, Clockwarden, Mainspring Colossus, Paradox Twin, Arc Sentinel, Noon Toller, Tidebound Warden,
+  Gale Sovereign, Featherfall Matriarch, Stormbell Warden, Phase Shade, the Sun Pharaoh and the Bloom Tyrant, and a revised
+  Hollow Hour. Each creature's art now lists `poses: { attack: 1, hurt: 3, walk: <its old sheet> }`, so the map keeps its
+  walk and battles use the new sheet. The Sun Pharaoh and the Bloom Tyrant were drawn by a special case in
+  `encounter-depth.js`; they now have `WILDLIFE_ART` entries with their poses, and the special case steps aside for them.
+- Fix (`assets/sun-revenant.js`): a **big** creature with poses (`big: true` adds a `bloom-tyrant` class after
+  `wildlife-sprite`) never got its pose classes, because the code looked for `wildlife-sprite"`. It now matches the class
+  wherever it stands. This also mends the Tempest Colossus's and the Hollow Hour's poses.
+- Clean-up before wiring: the Bloom Tyrant's recoil frame touched the top of its cell (padded, 0.948 scale, same baseline,
+  `tools/pad_sprite_frames.py`); a stray speck under the Arc Sentinel's strike frame removed. `tools/sprite_audit.py` allows
+  the battle sheets the same deliberate effects as their walk sheets (Phase Shade's glitch blocks, the Paradox Twin's orbiting
+  gears, the Bloom Tyrant's violet blossoms). WebP copies written (`tools/sprite_webp.py`), `assets/enemy-sizes.css` and the
+  sprites manifest rebuilt, `SPRITE_VERSION` 688.
+- **Closed without change: #487** (the far forearm's shading): its hero sheet is byte for byte the one already in the game.
+
 ## Round 687: bosses that think, duel finishers, boss basics and a slimmer duel panel
 
 Owner chose four of the boss-fun review's suggestions: "Do only 1 2 3 4".
