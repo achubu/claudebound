@@ -3,6 +3,25 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 689 (Dec 9): the cyber boots go back for a redraw
+
+The owner reviewed `assets/characters/looks/cyber-boots/overlay.png` frame by frame (frames 1-36 as in
+`protagonist-walk9.png`: 1-9 facing you, 10-18 left, 19-27 right, 28-36 away): **"they are not aligned with the feet angle
+in most frames and are cut wrong in others."** What Claude sees on a close look:
+- **The boot doesn't follow the foot.** In the side views the same level boot is stamped on every foot, while the hero's
+  shoes tilt through the stride: heel up on the back foot, toe up on the front foot (10-18 and 19-27, most clearly 11, 12,
+  14, 15, 16, 18, 20, 21, 23, 24, 25, 27). Each boot must be drawn at its shoe's own angle, sole along the shoe's sole, toe
+  where the toe is.
+- **Cut wrong: the shoe shows past the boot.** In the front views 5 and 9 the dark sole of the lifted shoe sticks out below
+  the boot; in the back views 32-36 the raised foot's boot is clipped short and the old shoe shows round it. A boot covers
+  every pixel of the shoe beneath it, in every frame.
+- **Front and back views shrink the boot shaft into the trouser leg unevenly** (2-9, 29-36): the top of the boot should sit
+  at the same height up the shin in every frame of a facing.
+
+How to avoid it: draw each frame's boots over that frame's own feet, not one boot copied and moved. Before sending, lay the
+overlay on the hero and check at 4x zoom that no brown shoe pixel shows in any of the 36 frames and that each boot's sole
+lies on its shoe's sole line.
+
 ## Round 688 (Dec 9): your PRs #485-504 reviewed
 
 **Brought in, thank you:** the whole gear chain (boots, helmets, belt, chest, trousers, gauntlets, the Stormglass Belt) and the

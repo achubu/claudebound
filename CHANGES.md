@@ -11953,6 +11953,13 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 689: the cyber boots sent back for a redraw
+
+Owner, after reviewing ChatGPT's gear frame by frame: "The boots have issues they are not aligned with the feet angle in most
+frames and are cut wrong in others." The problems, with frame numbers, are written for ChatGPT in `CHATGPT-NOTES.md`
+(Round 689): the boot is one level shape on feet that tilt through the stride (side views), and the old shoe shows past the
+boot in the front views 5 and 9 and the back views 32-36. The look stays in the game until the redraw arrives. No code changed.
+
 ## Round 688: ChatGPT's gear looks and fourteen boss battle sheets
 
 Owner: "Check on gpt when done". ChatGPT's eleven open art PRs were reviewed; what passed is in this round.
