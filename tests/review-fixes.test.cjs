@@ -26,5 +26,5 @@ state.battle={phase:'fight'};assert(talentReason('surge',root).includes('Finish 
 state.battle=null;save();assert(load());assert.equal(talentRank('powerCore'),1,'talent survives reload');
 globalThis.reviewArt=Object.values(TALENT_BRANCHES).flatMap(b=>b.nodes).map(n=>talentArt(n.id));
 `);
-for(const art of run('reviewArt')) assert(fs.existsSync(path.join(__dirname,'..',art)),art+' exists');
+for(const art of run('reviewArt')) assert(fs.existsSync(path.join(__dirname,'..',art.split('?')[0])),art+' exists');
 console.log('PASS: real mastery display/reload, correct opening direction, art paths, inspectable locked talents and guarded point investment.');

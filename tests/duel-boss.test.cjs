@@ -24,11 +24,11 @@ const r = JSON.parse(run(`(() => { const o = {};
   // a shown plan names the card
   b.duel.choice = { uid: 'c', id: 'wardenCrush', turn: b.turn }; o.named = enemyPlan(b).name; b.duel.choice = null;
   // each reshuffle makes his cards hit harder; Warden's Crush halves your Block first
-  b = fight(); const c0 = { uid: 'z', id: 'strike' }; b.duel.hand = [c0]; const dmg0 = duelPlanFor(b, c0).damage; b.duel.shuffles = 1; o.ramp = [dmg0, duelPlanFor(b, c0).damage, DUEL_BOSSES.thornWarden.ramp];
+  b = fight(); const c0 = { uid: 'z', id: 'thornJab' }; b.duel.hand = [c0]; const dmg0 = duelPlanFor(b, c0).damage; b.duel.shuffles = 1; o.ramp = [dmg0, duelPlanFor(b, c0).damage, DUEL_BOSSES.thornWarden.ramp];
   b = fight(); b.duel.hand = [{ uid: 'w', id: 'wardenCrush' }]; b.hand = []; b.block = 40; endTurn(); o.split = b.logs.some(l => /splits your Block: −20/.test(l));
   // Withering Thorn: his copy halves the healing you gain on your next two turns; yours halves the enemy's
   b = fight(); b.duel.hand = [{ uid: 't', id: 'witherThorn' }]; b.hand = []; b.block = 999; state.hp -= 50; endTurn();
-  const bl1 = b.blight; const m = state.hp; state.hp += 20; b.hand = []; b.duel.hand = [{ uid: 'g2', id: 'guard' }]; endTurn();
+  const bl1 = b.blight; const m = state.hp; state.hp += 20; b.hand = []; b.duel.hand = [{ uid: 'g2', id: 'barkWall' }]; endTurn();
   o.blight = { set: bl1, cut: m + 20 - state.hp, left: b.blight };
   b = fight(); b.hand = [make('witherThorn')]; b.energy = 3; playCard(0); const eb = b.enemyBlight; b.enemy.hp -= 30; const eh = b.enemy.hp;
   b.duel.hand = [{ uid: 'h2', id: 'wardenBloom' }]; b.hand = []; endTurn(); o.enemyBlight = { set: eb, healed: b.enemy.hp - eh, full: Math.round(b.enemy.maxHp * 0.06) };
@@ -36,7 +36,7 @@ const r = JSON.parse(run(`(() => { const o = {};
   // Round 683: counter cards. Pruning Shears strips his Block, ends his ramp and hits him twice as hard; Thornproof Bark halves his next card
   b = fight(); b.enemy.guard = 9; b.duel.shuffles = 2; const hp1 = b.enemy.hp; b.hand = [make('pruningShears')]; b.energy = 3; playCard(0);
   o.prune = { guard: b.enemy.guard, shuffles: b.duel.shuffles, dealt: hp1 - b.enemy.hp, base: stat(make('pruningShears')).damage, armor: b.enemy.armor || 0 };
-  b = fight(); const c2 = { uid: 'k', id: 'strike' }; b.duel.hand = [c2]; const full = duelPlanFor(b, c2).damage; b.hand = [make('thornproofBark')]; b.energy = 3; playCard(0);
+  b = fight(); const c2 = { uid: 'k', id: 'thornJab' }; b.duel.hand = [c2]; const full = duelPlanFor(b, c2).damage; b.hand = [make('thornproofBark')]; b.energy = 3; playCard(0);
   o.bark = { full, half: duelPlanFor(b, c2).damage, block: b.block };
   b.duel.hand = [{ uid: 'w2', id: 'wardenCrush' }]; b.hand = []; const blk = b.block; endTurn(); o.bark.noSplit = !b.logs.some(l => /splits your Block/.test(l));
   o.loot = COUNTER_CARDS.city.every(id => VARIETY_POOLS.city.includes(id)); o.ruleP = rules(make('pruningShears')); o.ruleB = rules(make('thornproofBark'));
