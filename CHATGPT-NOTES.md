@@ -3,6 +3,21 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 688 (Dec 9): your PRs #485-504 reviewed
+
+**Brought in, thank you:** the whole gear chain (boots, helmets, belt, chest, trousers, gauntlets, the Stormglass Belt) and the
+fourteen boss battle sheets. The battle sheets now keep the standing scale and baseline, as asked in Round 661.
+
+What to do differently next time:
+- **Leave a gutter in every cell.** The Bloom Tyrant's recoil frame touched the top edge of its cell (39px of antler). Run
+  `python3 tools/sprite_audit.py` before sending; it must report 0 problems (Claude padded it with
+  `tools/pad_sprite_frames.py`).
+- **No stray specks.** The Arc Sentinel's strike frame had a small loose piece below its sword hand; the audit lists these
+  as "piece ... apart from the creature".
+- **Check a PR isn't already in.** #487's hero sheet was identical to the one on `main`.
+- **One PR per piece of work, based on `main`.** Eight PRs stacked on each other are reviewed as one; that is fine, but say
+  in the first one that the rest build on it.
+
 ## Round 661 (Dec 4): your PRs #458-466 reviewed
 
 **Brought in:** the eleven loot pictures (#458, Job A done: clean, whole, consistent; thank you), and the battle poses for the

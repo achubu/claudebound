@@ -2097,6 +2097,11 @@
          "name": "phase-shade-v2",
          "src": "assets/monsters/city/phase-shade-v2.png",
          "bytes": 444258
+        },
+        {
+         "name": "phase-shade-v2-battle",
+         "src": "assets/monsters/city/phase-shade-v2-battle.png",
+         "bytes": 471735
         }
        ]
       },

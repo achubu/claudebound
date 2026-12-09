@@ -515,7 +515,7 @@ run(`
 assert(enemies.tidewardenElaris&&enemies.tidewardenElaris.boss&&enemies.tidewardenElaris.miniBoss,'The Tidebound Warden is a real boss-tier mini-boss');
 assert(enemies.galeSovereign&&enemies.galeSovereign.boss&&enemies.galeSovereign.miniBoss,'The Gale Sovereign is a real boss-tier mini-boss');
 assert.equal(enemies.tidewardenElaris.sheet,'cistern-warden-battle','Round 195: the Cistern Warden has its own sheet (Round 661: its battle poses)');assert.equal(enemies.tidewardenElaris.poses.walk,'cistern-warden','and walks on its own sheet');
-assert.equal(enemies.galeSovereign.sheet,'noon-toller','Round 195: the Noon Toller has its own sheet');
+assert.equal(enemies.galeSovereign.sheet,'noon-toller-battle','Round 195: the Noon Toller has its own sheet (Round 688: its battle poses)');assert.equal(enemies.galeSovereign.poses.walk,'noon-toller','Round 688: it walks on its old sheet');
 newGame();configureRegion('elaris');
 const twSpawn=roomSpawns('5,2').find(s=>s.boss),gsSpawn=roomSpawns('8,0').find(s=>s.boss);
 assert(twSpawn&&twSpawn.type==='tidewardenElaris'&&twSpawn.element==='water','Tidebound Warden spawns correctly at its designated room with its element intact');

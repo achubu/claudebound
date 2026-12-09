@@ -25,12 +25,12 @@ Object.assign(WILDLIFE_ART, {
   skyWispArt:   { name: 'Rain Drone', sheet: 'sky/rain-drone', cycle: '.8s' }, // Round 222: replaces the Cloud Wisp; Round 299: the owner's eight-frame hover
   skyHarpyArt:  { name: 'Gale Harpy', sheet: 'sky/gale-harpy', cycle: '.8s' }, // Round 300: the owner's eight-frame flight
   skyRamArt:    { name: 'Thunderhorn Ram', sheet: 'sky/thunderhorn-ram', cycle: '.8s' }, // Round 301: the owner's eight-frame walk
-  stormbellArt: { name: 'The Stormbell Warden', sheet: 'sky/stormbell-warden', cycle: '.8s' }, // Round 302: the owner's eight-frame walk
-  matriarchArt: { name: 'The Featherfall Matriarch', sheet: 'sky/featherfall-matriarch', cycle: '.8s' }, // Round 302: the owner's eight-frame flight
+  stormbellArt: { name: 'The Stormbell Warden', sheet: 'sky/stormbell-warden-battle', poses: { attack: 1, hurt: 3, walk: 'sky/stormbell-warden' }, cycle: '.8s' }, // Round 302: the owner's eight-frame walk
+  matriarchArt: { name: 'The Featherfall Matriarch', sheet: 'sky/featherfall-matriarch-battle', poses: { attack: 1, hurt: 3, walk: 'sky/featherfall-matriarch' }, cycle: '.8s' }, // Round 302: the owner's eight-frame flight
   zenithRocArt: { name: 'The Zenith Roc', sheet: 'sky/zenith-roc-battle', poses: { attack: 1, hurt: 3, walk: 'sky/zenith-roc' }, cycle: '.8s', big: true }, // Round 661: ChatGPT's battle poses (PR #461)
   // Round 639: ChatGPT's own sheets for Elaris's two mini-bosses (they wore the Drowned Heron's and the Storm Moth's)
-  tideboundArt: { name: 'The Tidebound Warden', sheet: 'elaris/tidebound-warden', cycle: '1.4s' },
-  galeSovereignArt: { name: 'The Gale Sovereign', sheet: 'elaris/gale-sovereign', cycle: '.8s' }
+  tideboundArt: { name: 'The Tidebound Warden', sheet: 'elaris/tidebound-warden-battle', poses: { attack: 1, hurt: 3, walk: 'elaris/tidebound-warden' }, cycle: '1.4s' },
+  galeSovereignArt: { name: 'The Gale Sovereign', sheet: 'elaris/gale-sovereign-battle', poses: { attack: 1, hurt: 3, walk: 'elaris/gale-sovereign' }, cycle: '.8s' }
 });
 const SKY_ENEMIES = {
   skyDrake:   { name: 'Sunfeather Drake', icon: '☀', hp: 44, attack: 9, element: 'fire', art: 'skyDrakeArt', tint: 'none' },

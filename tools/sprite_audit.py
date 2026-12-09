@@ -21,6 +21,10 @@ ALLOW = {
     ('elaris/mirage-ibis.png', 'fringe'),
     ('city/riot-sentinel-battle.png', 'fringe'),  # Round 664: its glowing magenta blade and see-through hex shield (checked by eye)
     ('city/phase-shade-v2.png', 'fragment'),
+    # Round 688: ChatGPT's battle sheets keep their walk sheets' deliberate effects
+    ('city/phase-shade-v2-battle.png', 'fragment'),  # glitch blocks
+    ('chronospire/paradox-twin-battle.png', 'fragment'),  # gears and shards orbiting it
+    ('elaris/bloom-tyrant-battle.png', 'fringe'),  # violet blossoms and green leaves
     ('city/data-wisp-v2.png', 'fragment'),
     ('chronospire/lag-wraith.png', 'fragment'),
     ('chronospire/paradox-twin.png', 'fragment'),

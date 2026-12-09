@@ -89,7 +89,8 @@ monsterArt = function (id) {
   const p = a && a.poses; if (!p) return html;
   const at = f => (f / 3 * 100).toFixed(6) + '%';
   const vars = '--pose-attack:' + at(p.attack) + ';--pose-hurt:' + at(p.hurt) + ';' + (p.walk ? '--walk-sheet:url(' + wildlifeSheetUrl(p.walk) + ');' : '');
-  return html.replace('wildlife-sprite"', 'wildlife-sprite pose-sprite' + (p.walk ? ' has-walk' : '') + '"').replace('style="', 'style="' + vars);
+  // Round 688: the first 'wildlife-sprite' class, wherever it stands (big creatures add ' bloom-tyrant' after it).
+  return html.replace(/wildlife-sprite(?=[ "])/, 'wildlife-sprite pose-sprite' + (p.walk ? ' has-walk' : '')).replace('style="', 'style="' + vars);
 };
 const renderBattleBeforeRevenant = renderBattle;
 renderBattle = function () {

@@ -422,7 +422,8 @@ const GEAR_LOOT_PICS = [
   'cyber-pants',
   'cyber-boots',
   'cyber-gloves',
-  'cyber-belt'
+  'cyber-belt',
+  'stormglass-belt'
 ];
 function gearFrontArt(id) {
   const look = typeof HERO_WEAR_DATA === 'object' ? Object.keys(HERO_WEAR_DATA).find(n => (HERO_WEAR_DATA[n].items || []).includes(id)) : null;
