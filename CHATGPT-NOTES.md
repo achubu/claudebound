@@ -3,6 +3,23 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 691 (Dec 10): one boot frame to fix, frame 26
+
+The owner: "Boots are much better but check frame 26" (the right-facing walk, the step where the back foot lifts its heel
+behind the front leg). `tools/art-refresh/reviews/cyber-boots-r691/frame26-shoe-boot-alone.png` shows it at 5x: the hero's
+own shoes, then with the boots, then the boots alone.
+- **The back boot's silhouette in `tools/gear-fits/boots/parts.png` (part 1 of cell 26) is cut wrong.** Its top is a square
+  block that runs up past the shoe and right to the front leg, so a flat grey slab covers the back trouser leg's hem and pokes
+  out beside the shin. Trace it to the back shoe and a short cuff that follows the trouser's hem at its own slant, as cell 25
+  does.
+- **A thin brown line shows between the two boots** (the old shoe, along the front boot's left edge): parts 1 and 2 must meet
+  with no gap where the back boot passes behind the front one.
+- **The back foot is heel-up**, toe down, like cell 25's back foot (`side-push`, about 22 degrees), not the flat `side` view at
+  -2.5 degrees it has now; changing the angle alone doesn't fix it (Claude tried), the mask is the problem.
+- Specks: single loose pixels above both cuffs in the boots-alone view; clear them.
+
+Rebuild with `tools/fit_gear_look.py` and check cell 26 at 5x next to cell 25 before sending. One PR, with only this fix.
+
 ## Round 690 (Dec 10): your PRs #507-512 reviewed
 
 **Brought in, thank you:** the cyber boots from #512 (they now follow every foot through the stride, and the fit rebuilds
