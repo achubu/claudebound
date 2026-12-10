@@ -272,6 +272,11 @@ function chronoRoomPlan(seed, key, opts) {
     // Round 445: an object stands toward the back of its square (50px from the wall behind it), not at the square's middle:
     // a square that reaches out over the sidewalk put its object nearer the street, where walking past could open it
     const pl = mine.map(q => { const mx = (q.x0 + q.x1) / 2 * FG_CELL, my = (q.y0 + q.y1) / 2 * FG_CELL;
+      // Round 697: where a theme asks for it (squareFit), the spot leaves room inside the square for the biggest object's picture
+      // (CITY_ITEM_PX: the merchant, 96px; its picture stands 0.8 of its width above the spot and 0.22 below) with the 5px gap
+      const BIG = Math.max(...Object.values(CITY_ITEM_PX)), up = Math.ceil(BIG * 0.8) + CITY_ITEM_GAP + 2, down = Math.ceil(BIG * 0.22) + CITY_ITEM_GAP + 2, half = BIG / 2 + CITY_ITEM_GAP + 2;
+      if (GEN.squareFit) { const spot = q.back === 'n' ? [mx, q.y0 * FG_CELL + up] : q.back === 's' ? [mx, q.y1 * FG_CELL - down] : q.back === 'w' ? [q.x0 * FG_CELL + half, my + (up - down) / 2] : q.back === 'e' ? [q.x1 * FG_CELL - half, my + (up - down) / 2] : [mx, my + (up - down) / 2];
+        return typeof screenCovered === 'function' && [[0, 0], [-30, -30], [30, -30], [-30, 30], [30, 30]].some(([dx, dy]) => screenCovered(spot[0] + dx, spot[1] + dy)) ? [mx, my + (up - down) / 2] : spot; }
       const spot = q.back === 'n' ? [mx, q.y0 * FG_CELL + 50 - 22] : q.back === 's' ? [mx, q.y1 * FG_CELL - 30 - 22] : q.back === 'w' ? [q.x0 * FG_CELL + 50, my - 22] : q.back === 'e' ? [q.x1 * FG_CELL - 50, my - 22] : [mx, my - 22];
       // (Round 447) the square's middle was checked against the HUD panel and the minimap; the spot at its back must be clear of them too
       return typeof screenCovered === 'function' && [[0, 0], [-30, -30], [30, -30], [-30, 30], [30, 30]].some(([dx, dy]) => screenCovered(spot[0] + dx, spot[1] + dy)) ? [mx, my - 22] : spot; });
@@ -336,6 +341,7 @@ const CITY_DISTRICTS = {
 };
 const GEN_THEMES = {
   city: { id: 'city', art: 'assets/environment/city-gen/', version: () => '543' /* Round 543: landmarks at a higher resolution */,
+    squareCells: 5, squareFit: true /* Round 697 (Codex's review, owner: "let's try it in neon city first"): 125px squares, each object's spot set so the biggest object's picture stands inside its square; objects had outgrown the 100px squares since Round 473 and were pushed elsewhere */,
     landmarkPx: { billboard: 256, fountain: 256, 'holo-beam': 407, 'holo-stage': 495, hovercar: 256, mech: 461, metro: 256, pylon: 155, sculpture: 512 } /* Round 543: the landmark pictures' widths: never drawn wider than half (the room canvas is 2x) */,
     exits: key => { const r = typeof CITY_ROOMS !== 'undefined' && CITY_ROOMS[key]; if (!r) return null; const out = {}; for (const [d, v] of Object.entries(r.exits)) if (d.length === 1) out[d] = typeof v === 'string' ? v : v.to; return out; },
     world: key => { const [x, y] = key.split(',').map(Number); return [x, y - 4]; },
