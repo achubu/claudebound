@@ -11953,6 +11953,16 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 693: a new beltless hero, asked of ChatGPT
+
+Owner: "The biggest issue is that belt so if we need to start from scratch with a new beltless set of 36 maybe we should?"
+Every belt look is drawn over the hero's own brown belt and holster, which show round it. The Round 559 beltless sheet was
+checked and can't be used (the left-facing row is from an older hero; brown smudges and belt pieces left elsewhere). ChatGPT
+is asked (`CHATGPT-NOTES.md`, Round 693) for `assets/characters/protagonist-walk9-beltless.png`: today's hero with only the
+belt, holster and its cable taken away. New `tools/beltless_check.py` fails any pixel changed outside each cell's belt band
+and draws a 3x review of all 36 frames; `tests/beltless-check.test.cjs`. When the sheet arrives, the brown belt becomes the
+belt slot's default look, so an unbelted hero looks as now.
+
 ## Round 692: the owner's rule for drawing gear
 
 Owner: "It seems like he adds stuff that isn't necessary, have him just make the boots and only remove parts when there's
