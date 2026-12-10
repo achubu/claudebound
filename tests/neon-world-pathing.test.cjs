@@ -36,14 +36,14 @@ run(`{newGame();configureRegion('city');state.relics=['ember','boots','lens'];fo
 const fails=[],noRoute=[],slow=[];let n=0;
 for(const k of Object.keys(rooms))for(let pi=0;pi<organicPockets(k).length;pi++){if(organicPockets(k)[pi].size<60)continue;const inP=p=>organicPocketAt(k,p)===pi;const ds=Object.keys(rooms[k].exits).flatMap(d=>organicDoors(k,d,pi).filter(x=>x.inPocket!==false).map(x=>[d,x])).filter(x=>inP(x[1].inward));
  const targets=ds.map(([d,door])=>({name:'door '+d,p:{x:door.edge.x,y:door.edge.y-22},exit:{dir:d,key:k}}));
- for(const s of roomSpawns(k))if(inP(s))targets.push({name:'enemy',p:{x:s.x,y:s.y}});const po=poiAt(k);if(po&&inP(po))targets.push({name:'poi '+po.type,p:{x:po.x,y:po.y}});
- const r=rooms[k];if(r.relic&&inP({x:r.relic[3],y:r.relic[4]}))targets.push({name:'relic',p:{x:r.relic[3],y:r.relic[4]}});const c=chestFor(k);if(c&&inP(c))targets.push({name:'chest',p:{x:c.x,y:c.y}});
+ for(const s of roomSpawns(k))if(inP(s))targets.push({name:'enemy',p:{x:s.x,y:s.y}});const po=poiAt(k);if(po&&inP(po))targets.push({name:'poi '+po.type,p:{x:po.x,y:po.y},obj:po});
+ const r=rooms[k];if(r.relic&&inP({x:r.relic[3],y:r.relic[4]}))targets.push({name:'relic',p:{x:r.relic[3],y:r.relic[4]}});const c=chestFor(k);if(c&&inP(c))targets.push({name:'chest',p:{x:c.x,y:c.y},obj:c});
  for(const [d,door] of ds){for(const t of targets){if(t.name==='door '+d)continue;n++;
   neonArrival=null;state.room=k;state.pos={...door.inward};touchRoute=null;
   const ok=setTouchDestination(t.p,t.exit||null);if(!ok){noRoute.push(k+' from '+d+' to '+t.name);continue}
   let i=0;for(;i<600&&touchRoute&&state.room===k;i++)move(.033);
   if(t.exit){if(state.room===k)fails.push(k+' '+d+'->'+t.name+' stayed ('+Math.round(state.pos.x)+','+Math.round(state.pos.y)+')')}
-  else if(touchRoute||Math.hypot(state.pos.x-t.p.x,state.pos.y-t.p.y)>40)fails.push(k+' '+d+'->'+t.name+' ended '+Math.round(state.pos.x)+','+Math.round(state.pos.y)+' target '+t.p.x+','+t.p.y);
+  else if(touchRoute||(t.obj&&typeof nearObject==='function'?!nearObject(t.obj,t.obj.type||t.name.split(' ').pop()):Math.hypot(state.pos.x-t.p.x,state.pos.y-t.p.y)>40))fails.push(k+' '+d+'->'+t.name+' ended '+Math.round(state.pos.x)+','+Math.round(state.pos.y)+' target '+t.p.x+','+t.p.y);
   if(i>400)slow.push(k+' '+d+'->'+t.name);
  }}}
 console.log('routes tried',n);console.log('NO ROUTE ('+noRoute.length+'):',noRoute.join('; '));console.log('FAILED ('+fails.length+'):',fails.join('; '));console.log('slow:',slow.join('; '));assert.equal(noRoute.length,0,'tap routes: '+noRoute.join('; '));assert.equal(fails.length,0,'tap routes: '+fails.join('; '))}`);
