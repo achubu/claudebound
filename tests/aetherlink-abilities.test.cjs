@@ -36,3 +36,29 @@ assert(r.picking && r.discard, 'Disrupt makes him discard the chosen card');
 assert(r.played, 'he plays the foreseen card');
 assert(r.plain.soft === Math.max(1, Math.round(r.plain.full * 0.75)) && r.plain.both < r.plain.soft, 'Foresight and Disrupt soften an ordinary enemy: ' + JSON.stringify(r.plain));
 console.log('aetherlink-abilities ok', JSON.stringify(r));
+// Round 700: Veto rules out a card in a dueling boss's hand for this turn; Glimpse shows his next hand. Once per fight each,
+// only against a boss playing cards.
+{
+  const v = JSON.parse(run(`(() => { const o = {};
+    const fight = (type) => { configureRegion('city'); state.battle = null; state.bosses = []; state.cleared = []; state.bossBackAt = {}; state.hp = state.maxHp = 300;
+      const k = Object.keys(rooms).find(k => roomSpawns(k).some(s => type ? s.type === type : !s.boss)); state.room = k;
+      startBattle(roomSpawns(k).find(s => type ? s.type === type : !s.boss).uid); return state.battle; };
+    newGame(); const ve = grantAbilityCrystal('veto'), gl = grantAbilityCrystal('glimpse'); state.playerLevel = 12;
+    state.device.slots[0] = ve.uid; state.device.slots[1] = gl.uid;
+    let b = fight(null); o.plainReady = [abilityReady(b, ve), abilityReady(b, gl)]; o.plainHtml = aetherlinkPanelHTML(b);
+    b = fight('thornWarden'); const D = b.duel;
+    o.glimpse = useAbility(gl.uid); const expect = D.draw.slice(-3).reverse().map(c => c.id); o.html = duelPanelHTML(b);
+    o.nextShown = expect.every(id => o.html.includes(defs[id].name)) && /His next hand/.test(o.html); o.glimpseAgain = useAbility(gl.uid);
+    o.veto = useAbility(ve.uid) && b.linkPicking === ve.uid; const target = D.hand[0]; o.picked = disruptDiscard(target.uid);
+    o.stays = D.hand.some(c => c.uid === target.uid); o.notPlayable = !duelPlayable(b).some(c => c.uid === target.uid);
+    o.marked = /can't play this turn/.test(duelPanelHTML(b)); o.vetoAgain = useAbility(ve.uid);
+    b.hand = []; endTurn();
+    o.drewSeen = expect.every((id, i) => D.hand[i] && D.hand[i].id === id);
+    return JSON.stringify(o); })()`));
+  assert.deepStrictEqual(v.plainReady, [false, false], 'Veto and Glimpse do nothing against an ordinary enemy');
+  assert(/bosses playing cards/.test(v.plainHtml), 'the panel says where they work: ' + v.plainHtml);
+  assert(v.glimpse && v.nextShown && v.glimpseAgain === false, 'Glimpse shows his next hand, once per fight: ' + JSON.stringify(v));
+  assert(v.veto && v.picked && v.stays && v.notPlayable && v.marked && v.vetoAgain === false, 'Veto rules out the chosen card for this turn: ' + JSON.stringify(v));
+  assert(v.drewSeen, 'his next hand is the one Glimpse showed: ' + JSON.stringify(v));
+  console.log('aetherlink-abilities: Veto and Glimpse ok');
+}

@@ -25,7 +25,7 @@ const r = JSON.parse(run(`(() => { const o = {};
   const k3 = enemyPlan(b, 3); o.kill = [k3.kind, k3.tactic]; b.block = 999; endTurn(); o.killLog = b.logs.some(l => /goes for the kill/.test(l));
   // duel bosses and the harness default are left alone
   o.thorn = (() => { configureRegion('city'); state.region = 'city'; globalThis.NO_DUEL = 0; const t = fight('thornWarden'); return !!t.duel && !t.tacticsHp && enemyPlan(t).kind === 'hidden'; })();
-  globalThis.NO_TACTICS = 1; configureRegion('elaris'); state.region = 'elaris'; b = fight('bloomTyrant'); o.off = !b.tactics && !b.tacticsHp && enemyPlan(b).kind === BOSS_PATTERNS.bloomTyrant[0];
+  globalThis.NO_DUEL = 1; /* (Round 699: every boss duels; tactics are for fights without a duel) */ globalThis.NO_TACTICS = 1; configureRegion('elaris'); state.region = 'elaris'; b = fight('bloomTyrant'); o.off = !b.tactics && !b.tacticsHp && enemyPlan(b).kind === BOSS_PATTERNS.bloomTyrant[0];
   return JSON.stringify(o); })()`));
 assert(r.hp.full, 'starts at full health: ' + JSON.stringify(r.hp));
 assert(r.kept, 'a forecast move is kept: ' + JSON.stringify(r.kinds));

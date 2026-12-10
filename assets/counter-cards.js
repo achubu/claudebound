@@ -64,7 +64,9 @@ if (typeof COUNTER_CARDS === 'object') for (const [id, w] of Object.entries(COUN
 function counterText(d) {
   const n = enemies[d.counterTo] ? enemies[d.counterTo].name : d.counterTo, cx = d.cx || {}, t = [];
   const tw = typeof BOSS_TWISTS === 'object' && BOSS_TWISTS[d.counterTo];
-  if (cx.ward) t.push('breaks its ' + (tw ? tw.name : 'twist'));
+  // Round 699: every boss fights as a card duel, which has no twist: there ward breaks its finisher instead
+  const duelFin = typeof DUEL_BOSSES === 'object' && DUEL_BOSSES[d.counterTo] && !globalThis.NO_DUEL && DUEL_BOSSES[d.counterTo].finisher;
+  if (cx.ward) t.push('breaks its ' + (duelFin && defs[duelFin.id] ? 'finisher, ' + defs[duelFin.id].name : tw ? tw.name : 'twist'));
   if (cx.strip) t.push('strips its Block and Armor');
   if (cx.double) t.push('double damage');
   if (cx.stun) t.push('it skips a move');
@@ -84,7 +86,9 @@ cardEffect = function (c) {
   if (b && d && d.cx && d.counterTo === b.id && b.enemy && !(b.counterDone || []).includes(c.id)) {
     const cx = d.cx, n = b.enemy.name;
     (b.counterDone = b.counterDone || []).push(c.id); // the ⚑ effects work on the card's first play each fight
-    if (cx.ward && !b.twistWarded) { b.twistWarded = true; b.logs.push('⚑ ' + d.name + ': ' + n + '\'s twist is broken for this fight.'); }
+    if (cx.ward && !b.twistWarded) { b.twistWarded = true; const D = b.duel && typeof DUEL_FIN_UID === 'string' ? b.duel : null;
+      if (D) { D.hand = D.hand.filter(x => x.uid !== DUEL_FIN_UID); D.fin = D.fin || { ready: Infinity }; D.fin.done = true; b.logs.push('⚑ ' + d.name + ': ' + n + '\'s finisher is broken for this fight.'); }
+      else b.logs.push('⚑ ' + d.name + ': ' + n + '\'s twist is broken for this fight.'); }
     if (cx.strip) { b.enemy.guard = 0; b.enemy.armor = 0; b.logs.push('⚑ ' + d.name + ': ' + n + ' loses its Block, and its Armor for this fight.'); }
     if (cx.double && d.damage) { args[2] = true; b.logs.push('⚑ ' + d.name + ' hits ' + n + ' twice as hard.'); }
     if (cx.stun) { b.freeze = Math.max(b.freeze || 0, 1); b.logs.push('⚑ ' + d.name + ': ' + n + ' will skip its next move.'); }

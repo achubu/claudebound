@@ -26,11 +26,11 @@ const r = JSON.parse(run(`(() => { const o = {};
   return JSON.stringify(o); })()`));
 for (const type of ['moonKnight', 'crownSentinel']) {
   const x = r[type];
-  assert(x.duel && x.hand === 5 && x.own && x.hidden, type + ' fights as a duel: ' + JSON.stringify(x));
+  assert(x.duel && x.hand === 3 && x.own && x.hidden, type + ' fights as a duel: ' + JSON.stringify(x));
   assert(x.gifts === 0 && x.nGifts >= 5, type + ' gives one of its own cards, never a Strike or Guard: ' + JSON.stringify(x));
   assert(Object.values(x.kinds).every(Boolean), type + ' every card makes its own move: ' + JSON.stringify(x.kinds));
   assert(x.pattern !== '["guard"]' && x.pattern !== '["heavy"]', type + ' the usual pattern is restored: ' + x.pattern);
-  assert(x.turn.played === 1 && x.turn.total && x.turn.hand === 5 && x.turn.log, type + ' plays one card a turn: ' + JSON.stringify(x.turn));
+  assert(x.turn.played === 1 && x.turn.total && x.turn.hand === 3 && x.turn.log, type + ' plays one card a turn: ' + JSON.stringify(x.turn));
 }
 assert.deepStrictEqual(r.snatch.hand.sort(), ['guard', 'strike'], 'snatch takes the strongest card: ' + JSON.stringify(r.snatch));
 assert(r.snatch.discard.includes('tidalSurge') && /discards its strongest card/.test(r.snatch.rules), 'snatch: ' + JSON.stringify(r.snatch));

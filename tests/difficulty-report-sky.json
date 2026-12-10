@@ -1,0 +1,373 @@
+{
+ "M": 6,
+ "region": "sky",
+ "rows": [
+  {
+   "key": "zone:skyDrake:19",
+   "kind": "zone",
+   "type": "skyDrake",
+   "name": "Sunfeather Drake",
+   "level": 19,
+   "hp": 197,
+   "attack": 32,
+   "armor": 0,
+   "element": "fire",
+   "afflictions": [
+    "Crushing Blow"
+   ],
+   "gear": 4,
+   "typical": 93,
+   "best": {
+    "win": 100,
+    "build": "Old·Disrupt",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 67,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 6.9,
+   "hpLeftWhenWon": 89,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:skyDrake:20",
+   "kind": "zone",
+   "type": "skyDrake",
+   "name": "Sunfeather Drake",
+   "level": 20,
+   "hp": 202,
+   "attack": 32,
+   "armor": 0,
+   "element": "fire",
+   "afflictions": [
+    "Crushing Blow"
+   ],
+   "gear": 4,
+   "typical": 94,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 83,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 6.6,
+   "hpLeftWhenWon": 90,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:skyWisp:21",
+   "kind": "zone",
+   "type": "skyWisp",
+   "name": "Rain Drone",
+   "level": 21,
+   "hp": 226,
+   "attack": 32,
+   "armor": 1,
+   "element": "water",
+   "afflictions": [
+    "Headwind"
+   ],
+   "gear": 4,
+   "typical": 96,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 83,
+    "build": "Old·Disrupt",
+    "policy": "race"
+   },
+   "avgTurns": 7.8,
+   "hpLeftWhenWon": 93,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:skyWisp:22",
+   "kind": "zone",
+   "type": "skyWisp",
+   "name": "Rain Drone",
+   "level": 22,
+   "hp": 232,
+   "attack": 32,
+   "armor": 1,
+   "element": "water",
+   "afflictions": [
+    "Headwind"
+   ],
+   "gear": 4,
+   "typical": 99,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 83,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 7.7,
+   "hpLeftWhenWon": 89,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:skyHarpy:23",
+   "kind": "zone",
+   "type": "skyHarpy",
+   "name": "Gale Harpy",
+   "level": 23,
+   "hp": 258,
+   "attack": 35,
+   "armor": 0,
+   "element": "air",
+   "afflictions": [
+    "Barrage"
+   ],
+   "gear": 4,
+   "typical": 93,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 67,
+    "build": "Old·Disrupt",
+    "policy": "careful"
+   },
+   "avgTurns": 8.9,
+   "hpLeftWhenWon": 88,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "mini:stormbellWarden",
+   "kind": "mini",
+   "type": "stormbellWarden",
+   "name": "The Stormbell Warden",
+   "level": 23,
+   "hp": 486,
+   "attack": 33,
+   "armor": 4,
+   "element": "air",
+   "afflictions": [
+    "Shackle",
+    "Static Flood"
+   ],
+   "gear": 4,
+   "typical": 26,
+   "best": {
+    "win": 83,
+    "build": "D·Prism",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 0,
+    "build": "Old·Disrupt",
+    "policy": "careful"
+   },
+   "avgTurns": 17.3,
+   "hpLeftWhenWon": 59,
+   "target": [
+    27,
+    40
+   ],
+   "verdict": "too hard"
+  },
+  {
+   "key": "zone:skyHarpy:24",
+   "kind": "zone",
+   "type": "skyHarpy",
+   "name": "Gale Harpy",
+   "level": 24,
+   "hp": 264,
+   "attack": 35,
+   "armor": 0,
+   "element": "air",
+   "afflictions": [
+    "Barrage"
+   ],
+   "gear": 4,
+   "typical": 85,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 50,
+    "build": "Old·Disrupt",
+    "policy": "careful"
+   },
+   "avgTurns": 8.7,
+   "hpLeftWhenWon": 83,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:skyRam:25",
+   "kind": "zone",
+   "type": "skyRam",
+   "name": "Thunderhorn Ram",
+   "level": 25,
+   "hp": 291,
+   "attack": 35,
+   "armor": 2,
+   "element": "earth",
+   "afflictions": [
+    "Rend"
+   ],
+   "gear": 4,
+   "typical": 77,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 17,
+    "build": "Old·Disrupt",
+    "policy": "careful"
+   },
+   "avgTurns": 9.3,
+   "hpLeftWhenWon": 69,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "mini:featherMatriarch",
+   "kind": "mini",
+   "type": "featherMatriarch",
+   "name": "The Featherfall Matriarch",
+   "level": 25,
+   "hp": 513,
+   "attack": 34,
+   "armor": 3,
+   "element": "water",
+   "afflictions": [
+    "Siphon",
+    "Headwind"
+   ],
+   "gear": 5,
+   "typical": 26,
+   "best": {
+    "win": 100,
+    "build": "S·Elemental",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 0,
+    "build": "Old·Disrupt",
+    "policy": "careful"
+   },
+   "avgTurns": 16.4,
+   "hpLeftWhenWon": 59,
+   "target": [
+    27,
+    40
+   ],
+   "verdict": "too hard"
+  },
+  {
+   "key": "zone:skyRam:26",
+   "kind": "zone",
+   "type": "skyRam",
+   "name": "Thunderhorn Ram",
+   "level": 26,
+   "hp": 297,
+   "attack": 35,
+   "armor": 2,
+   "element": "earth",
+   "afflictions": [
+    "Rend"
+   ],
+   "gear": 4,
+   "typical": 82,
+   "best": {
+    "win": 100,
+    "build": "S·Crit",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 17,
+    "build": "Old·Disrupt",
+    "policy": "careful"
+   },
+   "avgTurns": 9.6,
+   "hpLeftWhenWon": 69,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "boss:zenithRoc",
+   "kind": "boss",
+   "type": "zenithRoc",
+   "name": "The Zenith Roc",
+   "level": 27,
+   "hp": 404,
+   "attack": 34,
+   "armor": 2,
+   "element": "air",
+   "afflictions": [
+    "Empower",
+    "Barrage",
+    "Enfeeble"
+   ],
+   "gear": 6,
+   "typical": 26,
+   "best": {
+    "win": 100,
+    "build": "D·Prism",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 0,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 10.9,
+   "hpLeftWhenWon": 69,
+   "target": [
+    18,
+    29
+   ],
+   "verdict": "on target"
+  }
+ ]
+}

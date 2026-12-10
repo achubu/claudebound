@@ -11,12 +11,18 @@
 //      it); against anyone else the move you saw coming lands 25% softer.
 //   ✖ Disrupt: make the enemy discard a card. Against a boss playing cards you pick one from his hand; against anyone else the
 //      enemy's next move loses half its damage and its affliction.
+// Round 700 (owner: "a crystal that eliminates one card choice from the boss's hand as the one he will play, another will show his
+// next hand of cards"; "one time per battle"): two more, for bosses playing cards only (duelOnly: their buttons show only in a duel):
+//   ⛔ Veto: pick one card in his hand; he can't play it this turn (it stays there, crossed out).
+//   🔮 Glimpse: see his next hand, the cards he draws when this turn ends. Neither tells you what he will play: you decide.
 // Where they come from: each world boss's first defeat gives one (ABILITY_BOSS_GIFT), and a quarter of the crystals elites
 // drop are ability crystals.
 // =====================================================================
 const ABILITY_CRYSTALS = {
   foresight: { name: 'Foresight', text: 'Battle: see the enemy\'s next move (once per fight)', icon: '👁', ability: true },
-  disrupt: { name: 'Disrupt', text: 'Battle: make the enemy discard a card (once per fight)', icon: '✖', ability: true }
+  disrupt: { name: 'Disrupt', text: 'Battle: make the enemy discard a card (once per fight)', icon: '✖', ability: true },
+  veto: { name: 'Veto', text: 'Battle: rule out one card in a boss\'s hand; he can\'t play it this turn (once per fight)', icon: '⛔', ability: true, duelOnly: true },
+  glimpse: { name: 'Glimpse', text: 'Battle: see a boss\'s next hand (once per fight)', icon: '🔮', ability: true, duelOnly: true }
 };
 Object.assign(CRYSTALS, ABILITY_CRYSTALS);
 const ABILITY_BOSS_GIFT = { thornWarden: 'foresight', bloomTyrant: 'disrupt' }; // later world bosses give one at random
@@ -58,7 +64,7 @@ winBattle = function () {
 
 // --- Using them ---
 function abilityUses(b) { return b.linkUsed || (b.linkUsed = {}); }
-function abilityReady(b, c) { return b && b.phase === 'fight' && !abilityUses(b)[c.uid]; }
+function abilityReady(b, c) { return b && b.phase === 'fight' && !abilityUses(b)[c.uid] && (!CRYSTALS[c.type].duelOnly || !!(typeof duelOf === 'function' && duelOf(b))); }
 function useAbility(uid) {
   const b = state && state.battle, c = slottedAbilities().find(x => x.uid === uid);
   if (!b || !c || !abilityReady(b, c)) return false;
@@ -69,6 +75,12 @@ function useAbility(uid) {
       const pick = duelChoose(b); D.fore = { uid: pick.uid, turn: b.turn };
       b.logs.push('👁 Foresight: ' + b.enemy.name + ' will play ' + defs[pick.id].name + ' this turn.');
     } else { b.foreseen = b.turn; b.logs.push('👁 Foresight: you see ' + b.enemy.name + '\'s move coming; it lands 25% softer.'); }
+  } else if (c.type === 'veto') {
+    if (!D || !D.hand.length) return toast('His hand is empty.'), false;
+    b.linkPicking = uid; save(); renderBattle(); return true;
+  } else if (c.type === 'glimpse') {
+    if (!D) return false;
+    D.peek = b.turn; b.logs.push('🔮 Glimpse: you see ' + b.enemy.name + '\'s next hand.');
   } else if (c.type === 'disrupt') {
     if (D) { if (!D.hand.length) return toast('His hand is empty.'), false; b.linkPicking = uid; save(); renderBattle(); return true; }
     b.disruptTurn = b.turn; b.logs.push('✖ Disrupt: ' + b.enemy.name + '\'s next move loses half its damage and its affliction.');
@@ -80,6 +92,13 @@ function disruptDiscard(cardUid) {
   const b = state && state.battle, D = b && typeof duelOf === 'function' ? duelOf(b) : null, uid = b && b.linkPicking;
   if (!D || !uid) return false;
   const i = D.hand.findIndex(x => x.uid === cardUid); if (i < 0) return false;
+  const crystal = slottedAbilities().find(x => x.uid === uid);
+  if (crystal && crystal.type === 'veto') { // Round 700: the card stays in his hand; he can't play it this turn
+    D.ruled = { uid: cardUid, turn: b.turn }; if (D.fore && D.fore.uid === cardUid) D.fore = null;
+    abilityUses(b)[uid] = true; b.linkPicking = null;
+    b.logs.push('⛔ Veto: ' + b.enemy.name + ' can\'t play ' + defs[D.hand[i].id].name + ' this turn.');
+    save(); renderBattle(); return true;
+  }
   const [gone] = D.hand.splice(i, 1); D.discard.push(gone); if (D.fore && D.fore.uid === gone.uid) D.fore = null;
   abilityUses(b)[uid] = true; b.linkPicking = null;
   b.logs.push('✖ Disrupt: ' + b.enemy.name + ' discards ' + defs[gone.id].name + '.');
@@ -105,9 +124,11 @@ if (typeof intent === 'function') intent = function () { const p = enemyPlan(); 
 
 // --- The battle screen: the Aetherlink panel (only once an ability crystal is owned) ---
 function aetherlinkPanelHTML(b) {
-  const list = slottedAbilities(), D = typeof duelOf === 'function' ? duelOf(b) : null;
-  if (b.linkPicking && D) return '<div class="link-head"><b>◈ Aetherlink · Disrupt</b><span>Choose the card ' + b.enemy.name + ' discards</span></div><div class="link-pick">'
+  const D = typeof duelOf === 'function' ? duelOf(b) : null, list = slottedAbilities().filter(c => D || !CRYSTALS[c.type].duelOnly);
+  const pickV = b.linkPicking && (slottedAbilities().find(x => x.uid === b.linkPicking) || {}).type === 'veto';
+  if (b.linkPicking && D) return '<div class="link-head"><b>◈ Aetherlink · ' + (pickV ? 'Veto' : 'Disrupt') + '</b><span>' + (pickV ? 'Choose a card ' + b.enemy.name + ' can\'t play this turn' : 'Choose the card ' + b.enemy.name + ' discards') + '</span></div><div class="link-pick">'
     + D.hand.map(c => '<button data-discard="' + c.uid + '">' + defs[c.id].name + '</button>').join('') + '</div>';
+  if (!list.length && slottedAbilities().length) return '<div class="link-head"><b>◈ Aetherlink</b><span>Your slotted crystals work against bosses playing cards.</span></div>';
   if (!list.length) return '<div class="link-head"><b>◈ Aetherlink</b><span>No ability crystal slotted. Slot one in Gear → Aetherlink between fights.</span></div>';
   const fore = D && D.fore && D.fore.turn === b.turn ? D.hand.find(x => x.uid === D.fore.uid) : null;
   return '<div class="link-head"><b>◈ Aetherlink</b>' + (fore ? '<span class="link-seen">👁 He will play ' + defs[fore.id].name + '</span>' : '<span>Once per fight each</span>') + '</div><div class="link-abilities">'
@@ -120,7 +141,7 @@ if (typeof document !== 'undefined' && document.head && document.createElement) 
     + '#linkPanel .link-head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}#linkPanel .link-head span{color:#9fb6c9}#linkPanel .link-seen{color:#ffd98a!important}'
     + '#linkPanel .link-abilities,#linkPanel .link-pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#linkPanel button{font:600 12px system-ui,sans-serif;padding:5px 10px;border-radius:8px;border:1px solid #7fd8ff99;background:#12304a;color:#e6f6ff;cursor:pointer}'
     + '#linkPanel button:disabled{opacity:.45;cursor:default}#linkPanel .link-pick button{border-color:#ff9a9a99;background:#3a1620}'
-    + '.crystal-foresight{background-position:0 0;filter:hue-rotate(150deg) drop-shadow(0 0 8px #7fd8ff)}.crystal-disrupt{background-position:50% 0;filter:hue-rotate(250deg) drop-shadow(0 0 8px #ff8ad8)}';
+    + '.crystal-foresight{background-position:0 0;filter:hue-rotate(150deg) drop-shadow(0 0 8px #7fd8ff)}.crystal-veto{background-position:50% 0;filter:hue-rotate(320deg) drop-shadow(0 0 8px #ff6a6a)}.crystal-glimpse{background-position:0 0;filter:hue-rotate(200deg) drop-shadow(0 0 8px #b58aff)}.crystal-disrupt{background-position:50% 0;filter:hue-rotate(250deg) drop-shadow(0 0 8px #ff8ad8)}';
   document.head.append(st);
 }
 const renderBattleBeforeAbilities = renderBattle;

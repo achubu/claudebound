@@ -1,0 +1,340 @@
+{
+ "M": 6,
+ "region": "wilds",
+ "rows": [
+  {
+   "key": "zone:elarisFox:28",
+   "kind": "zone",
+   "type": "elarisFox",
+   "name": "Cinder Fox",
+   "level": 28,
+   "hp": 228,
+   "attack": 42,
+   "armor": 0,
+   "element": "fire",
+   "afflictions": [
+    "Barrage"
+   ],
+   "gear": 6,
+   "typical": 98,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 83,
+    "build": "Old·Surge",
+    "policy": "race"
+   },
+   "avgTurns": 5.7,
+   "hpLeftWhenWon": 82,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:elarisFox:29",
+   "kind": "zone",
+   "type": "elarisFox",
+   "name": "Cinder Fox",
+   "level": 29,
+   "hp": 233,
+   "attack": 42,
+   "armor": 0,
+   "element": "fire",
+   "afflictions": [
+    "Barrage"
+   ],
+   "gear": 6,
+   "typical": 95,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 83,
+    "build": "Old·Disrupt",
+    "policy": "careful"
+   },
+   "avgTurns": 5.6,
+   "hpLeftWhenWon": 83,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:elarisAntler:30",
+   "kind": "zone",
+   "type": "elarisAntler",
+   "name": "Blight Antler",
+   "level": 30,
+   "hp": 276,
+   "attack": 43,
+   "armor": 0,
+   "element": "earth",
+   "afflictions": [
+    "Enfeeble"
+   ],
+   "gear": 6,
+   "typical": 99,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 83,
+    "build": "S·Sunder",
+    "policy": "careful"
+   },
+   "avgTurns": 6,
+   "hpLeftWhenWon": 81,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:elarisAntler:31",
+   "kind": "zone",
+   "type": "elarisAntler",
+   "name": "Blight Antler",
+   "level": 31,
+   "hp": 281,
+   "attack": 44,
+   "armor": 0,
+   "element": "earth",
+   "afflictions": [
+    "Enfeeble"
+   ],
+   "gear": 6,
+   "typical": 93,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 67,
+    "build": "S·Crit",
+    "policy": "careful"
+   },
+   "avgTurns": 6.4,
+   "hpLeftWhenWon": 80,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:elarisHeron:32",
+   "kind": "zone",
+   "type": "elarisHeron",
+   "name": "Drowned Heron",
+   "level": 32,
+   "hp": 323,
+   "attack": 45,
+   "armor": 0,
+   "element": "water",
+   "afflictions": [
+    "Siphon"
+   ],
+   "gear": 6,
+   "typical": 85,
+   "best": {
+    "win": 100,
+    "build": "S·Elemental",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 50,
+    "build": "S·Sunder",
+    "policy": "careful"
+   },
+   "avgTurns": 7.4,
+   "hpLeftWhenWon": 71,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "mini:tideboundWarden",
+   "kind": "mini",
+   "type": "tideboundWarden",
+   "name": "The Tidebound Warden",
+   "level": 32,
+   "hp": 1258,
+   "attack": 44,
+   "armor": 3,
+   "element": "water",
+   "afflictions": [
+    "Siphon",
+    "Aether Barrier"
+   ],
+   "gear": 6,
+   "typical": 22,
+   "best": {
+    "win": 83,
+    "build": "R·Thorns",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 0,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 13.8,
+   "hpLeftWhenWon": 48,
+   "target": [
+    27,
+    40
+   ],
+   "verdict": "too hard"
+  },
+  {
+   "key": "zone:elarisHeron:33",
+   "kind": "zone",
+   "type": "elarisHeron",
+   "name": "Drowned Heron",
+   "level": 33,
+   "hp": 329,
+   "attack": 45,
+   "armor": 0,
+   "element": "water",
+   "afflictions": [
+    "Siphon"
+   ],
+   "gear": 6,
+   "typical": 91,
+   "best": {
+    "win": 100,
+    "build": "S·Crit",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 67,
+    "build": "Old·Resolve",
+    "policy": "careful"
+   },
+   "avgTurns": 7.1,
+   "hpLeftWhenWon": 73,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "mini:galeSovereignElaris",
+   "kind": "mini",
+   "type": "galeSovereignElaris",
+   "name": "The Gale Sovereign",
+   "level": 34,
+   "hp": 660,
+   "attack": 44,
+   "armor": 3,
+   "element": "air",
+   "afflictions": [
+    "Barrage",
+    "Blight"
+   ],
+   "gear": 7,
+   "typical": 31,
+   "best": {
+    "win": 83,
+    "build": "D·Draw",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 0,
+    "build": "Old·Surge",
+    "policy": "race"
+   },
+   "avgTurns": 7.9,
+   "hpLeftWhenWon": 59,
+   "target": [
+    27,
+    40
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:elarisMoth:35",
+   "kind": "zone",
+   "type": "elarisMoth",
+   "name": "Storm Moth",
+   "level": 35,
+   "hp": 359,
+   "attack": 46,
+   "armor": 0,
+   "element": "air",
+   "afflictions": [
+    "Blight"
+   ],
+   "gear": 6,
+   "typical": 90,
+   "best": {
+    "win": 100,
+    "build": "S·Elemental",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 67,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 6.8,
+   "hpLeftWhenWon": 71,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "boss:elarisTyrant",
+   "kind": "boss",
+   "type": "elarisTyrant",
+   "name": "The Bloom Tyrant",
+   "level": 36,
+   "hp": 1135,
+   "attack": 44,
+   "armor": 0,
+   "element": "earth",
+   "afflictions": [
+    "Lacerate",
+    "Empower",
+    "Rend"
+   ],
+   "gear": 8,
+   "typical": 24,
+   "best": {
+    "win": 100,
+    "build": "D·Prism",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 0,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 12.4,
+   "hpLeftWhenWon": 67,
+   "target": [
+    18,
+    29
+   ],
+   "verdict": "on target"
+  }
+ ]
+}

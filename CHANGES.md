@@ -11953,6 +11953,49 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 700: every boss duels, three-card hands, no announcements, Veto and Glimpse
+
+Owner: "Have bosses only draw 3 cards per turn from the deck and apply the new boss battle system to every boss in the game";
+"Bosses shouldn't announce anything, everything should be shown on the cards in his hand"; "The player has to decide what to do
+with that info"; "Boss cards don't need to match player cards in damage or block"; "We will have a crystal that eliminates one
+card choice from the bosses hand as the one he will play, another will show his next hand of cards"; "These are aether link
+crystals"; "They need to be created and added to the battle screen as an option when available"; "One time per battle".
+
+**Three-card hands** (`assets/duel-boss.js`, `DUEL_HAND`): a duel boss draws a fresh hand of three each turn, plays one, and
+discards the rest (a card that draws gives him one more next turn; a revealed finisher stays in his hand until played). The three
+city bosses' ramp is halved (Thorn Warden 0.25, Lunar Enforcer and Crown Sentinel 0.2): with fresh hands he cycles his deck faster.
+City lab, 5-card hand vs 3: Lunar Enforcer 25% / 25%, Crown Sentinel 22% / 30%, Thorn Warden 19% / 16%.
+
+**Every boss and mini-boss duels.** The 17 bosses of worlds 2-6 get decks (`DUEL_DECKS`: two basics of their world's own, ten new
+cards in all, `DUEL_WORLD_BASICS`, plus the world's cards and their own mini-boss cards) and a finisher each (`DUEL_FINISHERS`, 17
+new cards: a heavy blow, its countdown on the card). 27 new cards, with placeholder art for now (`tools/generate_world_card_art.py`).
+Deck cards never make the `elemental` move: played from a hand it landed unannounced at about twice a plain hit (the first lab run
+had the Cistern Warden at 0%). Each boss's health and card damage are tuned in `DUEL_HP` / `DUEL_DMG` (owner: a boss's cards
+needn't match the player's numbers). Duels turn off scheduled afflictions and boss twists, so a ⚑ counter card's ward now breaks
+the boss's finisher instead of his twist (`assets/counter-cards.js`).
+
+**No announcements** (owner): no forecast bubbles for a duel boss, no "up to N damage" line, no log lines for his deck, his
+reshuffle or his finisher. His hand shows each card's damage, Block, heal, draw and affliction, and the finisher's countdown; the
+player reads them and decides.
+
+**⛔ Veto and 🔮 Glimpse** (`assets/aetherlink-abilities.js`): two new Aetherlink ability crystals, slotted like Foresight and
+Disrupt, once per fight each from the battle screen's Aetherlink panel, only against a boss playing cards (`duelOnly`; elsewhere the
+panel says where they work). Veto: pick a card in his hand; he can't play it this turn (it stays there, crossed out). Glimpse: his
+next hand shows under his hand, in the order he draws it. Neither says what he will play. They come the way the others do (a world
+boss's first defeat, a quarter of elite crystals).
+
+**Lab** (`DUEL=1 COUNTERS=1 node tests/difficulty-report.cjs 6 <world>`, typical win rate; owner's duel target about 25-30%):
+Solaris: Cistern Warden 27%, Noon Toller 29%, Sun Pharaoh 26%. Sky Isles: Stormbell Warden 26%, Featherfall Matriarch 26%,
+Zenith Roc 26%. Elaris: Tidebound Warden 22%, Gale Sovereign 31%, Bloom Tyrant 24%. Vespera: Arc Sentinel 26%, Resonant Phantom
+23%, Tempest Colossus 29%. Chronospire: Clockwarden 24%, Paradox Twin 25%, Chronarch 27%. (Before tuning, at the old health and
+damage: 0% to 20%.) The best builds win 83-100% against each.
+The lab's lists hold three bosses per world; the Mainspring Colossus and the Hollow Hour use the defaults (0.55 health, 0.85
+damage). The lab's script list has no Scorch or Venom (`status-dots.js`), so those riders are skipped there; the game has them.
+
+Tests: `duel-boss`, `duel-minis` (hand of three), `duel-finisher` (every boss duels, fought in its own world; no announcements;
+the ward breaks the finisher), `aetherlink-abilities` (Veto and Glimpse), `boss-tactics` (sets `NO_DUEL`), `counter-cards`,
+`boss-loss` and the battle suites pass. New card art from Canva so far: Strangle Roots and Thorn Carapace.
+
 ## Round 699: you can't walk through NPCs or objects
 
 Owner: "Make sure the player can't walk through NPC or intractable objects." Until now only the walk mask stopped you, so the hero

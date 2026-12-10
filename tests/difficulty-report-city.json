@@ -1,0 +1,373 @@
+{
+ "M": 6,
+ "region": "city",
+ "rows": [
+  {
+   "key": "zone:emberling:1",
+   "kind": "zone",
+   "type": "emberling",
+   "name": "Ember Jackal",
+   "level": 1,
+   "hp": 41,
+   "attack": 8,
+   "armor": 0,
+   "element": null,
+   "afflictions": [
+    "Lacerate"
+   ],
+   "gear": 0,
+   "typical": 100,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 5.4,
+   "hpLeftWhenWon": 87,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:thornling:2",
+   "kind": "zone",
+   "type": "thornling",
+   "name": "Circuit Thornling",
+   "level": 2,
+   "hp": 46,
+   "attack": 8,
+   "armor": 0,
+   "element": null,
+   "afflictions": [
+    "Enfeeble"
+   ],
+   "gear": 0,
+   "typical": 100,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 6.2,
+   "hpLeftWhenWon": 86,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:vineguard:3",
+   "kind": "zone",
+   "type": "vineguard",
+   "name": "Riot Sentinel",
+   "level": 3,
+   "hp": 58,
+   "attack": 10,
+   "armor": 2,
+   "element": null,
+   "afflictions": [
+    "Aether Barrier"
+   ],
+   "gear": 0,
+   "typical": 100,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 11.5,
+   "hpLeftWhenWon": 41,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:burrower:4",
+   "kind": "zone",
+   "type": "burrower",
+   "name": "Tunnel Borehound",
+   "level": 4,
+   "hp": 91,
+   "attack": 11,
+   "armor": 2,
+   "element": null,
+   "afflictions": [
+    "Rend"
+   ],
+   "gear": 0,
+   "typical": 96,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 83,
+    "build": "Old·Surge",
+    "policy": "race"
+   },
+   "avgTurns": 9.4,
+   "hpLeftWhenWon": 46,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:shade:5",
+   "kind": "zone",
+   "type": "shade",
+   "name": "Phase Shade",
+   "level": 5,
+   "hp": 75,
+   "attack": 13,
+   "armor": 3,
+   "element": null,
+   "afflictions": [
+    "Mind Fog"
+   ],
+   "gear": 0,
+   "typical": 63,
+   "best": {
+    "win": 100,
+    "build": "Old·Resolve",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 17,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 8.9,
+   "hpLeftWhenWon": 46,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "mini:moonKnight",
+   "kind": "mini",
+   "type": "moonKnight",
+   "name": "Lunar Enforcer",
+   "level": 5,
+   "hp": 54,
+   "attack": 14,
+   "armor": 4,
+   "element": "water",
+   "afflictions": [
+    "Rend",
+    "Shackle"
+   ],
+   "gear": 0,
+   "typical": 25,
+   "best": {
+    "win": 100,
+    "build": "Old·Disrupt",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 0,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 6.1,
+   "hpLeftWhenWon": 42,
+   "target": [
+    27,
+    40
+   ],
+   "verdict": "too hard"
+  },
+  {
+   "key": "zone:cryptWisp:6",
+   "kind": "zone",
+   "type": "cryptWisp",
+   "name": "Data Wisp",
+   "level": 6,
+   "hp": 81,
+   "attack": 13,
+   "armor": 3,
+   "element": null,
+   "afflictions": [
+    "Static Flood"
+   ],
+   "gear": 0,
+   "typical": 72,
+   "best": {
+    "win": 100,
+    "build": "Old·Resolve",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 0,
+    "build": "S·Elemental",
+    "policy": "careful"
+   },
+   "avgTurns": 8.8,
+   "hpLeftWhenWon": 47,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:forgeBeast:7",
+   "kind": "zone",
+   "type": "forgeBeast",
+   "name": "Reactor Mauler",
+   "level": 7,
+   "hp": 136,
+   "attack": 14,
+   "armor": 4,
+   "element": null,
+   "afflictions": [
+    "Crushing Blow"
+   ],
+   "gear": 0,
+   "typical": 51,
+   "best": {
+    "win": 100,
+    "build": "Old·Resolve",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 0,
+    "build": "S·Crit",
+    "policy": "race"
+   },
+   "avgTurns": 10.5,
+   "hpLeftWhenWon": 54,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "mini:crownSentinel",
+   "kind": "mini",
+   "type": "crownSentinel",
+   "name": "The Crown Sentinel",
+   "level": 7,
+   "hp": 133,
+   "attack": 15,
+   "armor": 5,
+   "element": "air",
+   "afflictions": [
+    "Firewall",
+    "Empower"
+   ],
+   "gear": 1,
+   "typical": 30,
+   "best": {
+    "win": 100,
+    "build": "Old·Disrupt",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 0,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 9.2,
+   "hpLeftWhenWon": 39,
+   "target": [
+    27,
+    40
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:crownEye:8",
+   "kind": "zone",
+   "type": "crownEye",
+   "name": "Crown Observer",
+   "level": 8,
+   "hp": 118,
+   "attack": 17,
+   "armor": 5,
+   "element": null,
+   "afflictions": [
+    "Firewall"
+   ],
+   "gear": 0,
+   "typical": 43,
+   "best": {
+    "win": 100,
+    "build": "Old·Resolve",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 0,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 9.9,
+   "hpLeftWhenWon": 68,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "boss:thornWarden",
+   "kind": "boss",
+   "type": "thornWarden",
+   "name": "Thorn Warden",
+   "level": 9,
+   "hp": 106,
+   "attack": 19,
+   "armor": 6,
+   "element": "earth",
+   "afflictions": [
+    "Aether Barrier",
+    "Lacerate",
+    "Crushing Blow"
+   ],
+   "gear": 2,
+   "typical": 16,
+   "best": {
+    "win": 83,
+    "build": "Old·Disrupt",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 0,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 7.2,
+   "hpLeftWhenWon": 42,
+   "target": [
+    27,
+    40
+   ],
+   "verdict": "too hard"
+  }
+ ]
+}
