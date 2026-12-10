@@ -6,7 +6,8 @@
 // deck"; "the stats dont need to be the same, his copy can be more powerful if necessary").
 //
 // The DUEL: the Thorn Warden (Neon Aftermath's final boss) fights with a deck of real cards, the same cards a player can own.
-//   - He starts with DUEL hand cards (face up: you see them), plays ONE at the end of your turn, then draws one. You never
+//   - Round 699: each turn he holds a fresh hand of three (DUEL_HAND) drawn from his deck, face up; he plays ONE at the end
+//     of your turn and the other two go to his discard pile. Every boss in the game duels (DUEL_DECKS). You never
 //     know which: his intent shows only the worst he could do ("up to N").
 //   - He chooses like a player would (duelChoose): a lethal hit if he has one, no wasted attack into your Block, Block or
 //     healing when he is hurt, a rider when it pays, with a little randomness.
@@ -48,7 +49,7 @@ tieredCard('wardenBloom', 'Warden\'s Bloom', 1, 'Healing', '❀', [{ heal: 5, dr
 // His copies. kind: the enemy move it makes; mult: x his normal hit of that kind; guard: Block = x his attack (from next
 // turn, like Rootguard); heal: x his max HP; draw: extra cards; rider: an affliction it carries; text: his card's rules.
 const DUEL_BOSSES = {
-  thornWarden: { hand: 5, hp: 0.565, ramp: 0.5, gifts: ['briarLash', 'strangleRoots', 'thornCarapace', 'wardenCrush', 'wardenBloom', 'witherThorn'],
+  thornWarden: { hp: 0.565, ramp: 0.25, gifts: ['briarLash', 'strangleRoots', 'thornCarapace', 'wardenCrush', 'wardenBloom', 'witherThorn'],
     finisher: { id: 'thicketsWrath', kind: 'heavy', mult: 1.5, rider: 'bleed' }, deck: [
     { id: 'thornJab', n: 2, kind: 'attack', mult: 0.9, basic: true },
     { id: 'cleave', n: 2, kind: 'heavy', mult: 0.9 },
@@ -61,7 +62,7 @@ const DUEL_BOSSES = {
     { id: 'wardenBloom', n: 1, kind: 'charge', heal: 0.06, draw: 1 }
   ] },
   // Round 686: Neon Aftermath's two mini-bosses fight the same way.
-  moonKnight: { hand: 5, hp: 0.8, ramp: 0.4, finisher: { id: 'eclipseTide', kind: 'elemental', mult: 1.4, rider: 'rend' }, deck: [
+  moonKnight: { hp: 0.8, ramp: 0.2, finisher: { id: 'eclipseTide', kind: 'elemental', mult: 1.4, rider: 'rend' }, deck: [
     { id: 'nightBaton', n: 2, kind: 'attack', mult: 0.9, basic: true },
     { id: 'tideWard', n: 2, kind: 'guard', guard: 0.45, basic: true },
     { id: 'tideCleaver', n: 3, kind: 'attack', mult: 0.85, rider: 'rend' },
@@ -70,7 +71,7 @@ const DUEL_BOSSES = {
     { id: 'tidalSurge', n: 2, kind: 'elemental', mult: 1 },
     { id: 'lunarRally', n: 1, kind: 'charge', heal: 0.06, draw: 1 }
   ] },
-  crownSentinel: { hand: 5, hp: 0.62, ramp: 0.4, finisher: { id: 'finalJudgement', kind: 'heavy', mult: 1.6 }, deck: [
+  crownSentinel: { hp: 0.62, ramp: 0.2, finisher: { id: 'finalJudgement', kind: 'heavy', mult: 1.6 }, deck: [
     { id: 'gauntletBlow', n: 2, kind: 'attack', mult: 0.9, basic: true },
     { id: 'crownWard', n: 2, kind: 'guard', guard: 0.45, basic: true },
     { id: 'crownEdict', n: 2, kind: 'attack', mult: 0.8, rider: 'empower' },
@@ -80,6 +81,81 @@ const DUEL_BOSSES = {
     { id: 'sentinelRepair', n: 1, kind: 'charge', heal: 0.05, draw: 2 }
   ] }
 };
+// --- Round 699 (owner: "apply the new boss battle system to every boss in the game"): the other seventeen bosses duel too.
+// Each world has its own two basics; each boss its own finisher; the rest of its deck is its world's cards (and its unique
+// card, for a mini-boss), so what it gives you is a card of that world. Rows: [id, copies, kind, mult or guard, extras].
+tieredCard('duneJab', 'Dune Jab', 1, 'Attack', '🏜', [{ damage: 6 }, { damage: 7 }, { damage: 9 }, { damage: 11 }]);
+tieredCard('sandstoneWard', 'Sandstone Ward', 1, 'Defense', '🧱', [{ block: 5 }, { block: 6 }, { block: 8 }, { block: 10 }]);
+tieredCard('galeJab', 'Gale Jab', 1, 'Air Attack', '💨', [{ damage: 6 }, { damage: 7 }, { damage: 9 }, { damage: 11 }], { element: 'air' });
+tieredCard('cloudGuard', 'Cloud Guard', 1, 'Defense', '☁', [{ block: 5 }, { block: 6 }, { block: 8 }, { block: 10 }]);
+tieredCard('brambleStrike', 'Bramble Strike', 1, 'Attack', '🌿', [{ damage: 6 }, { damage: 7 }, { damage: 9 }, { damage: 11 }], { element: 'earth' });
+tieredCard('mossGuard', 'Moss Guard', 1, 'Defense', '🍃', [{ block: 5 }, { block: 6 }, { block: 8 }, { block: 10 }]);
+tieredCard('squallJab', 'Squall Jab', 1, 'Attack', '🌧', [{ damage: 6 }, { damage: 7 }, { damage: 9 }, { damage: 11 }]);
+tieredCard('breakwaterWard', 'Breakwater Ward', 1, 'Defense', '🌊', [{ block: 5 }, { block: 6 }, { block: 8 }, { block: 10 }]);
+tieredCard('cogStrike', 'Cog Strike', 1, 'Attack', '⚙', [{ damage: 6 }, { damage: 7 }, { damage: 9 }, { damage: 11 }]);
+tieredCard('brassWard', 'Brass Ward', 1, 'Defense', '🛡', [{ block: 5 }, { block: 6 }, { block: 8 }, { block: 10 }]);
+const DUEL_WORLD_BASICS = { elaris: ['duneJab', 'sandstoneWard'], sky: ['galeJab', 'cloudGuard'], wilds: ['brambleStrike', 'mossGuard'], vespera: ['squallJab', 'breakwaterWard'], chronospire: ['cogStrike', 'brassWard'] };
+// Finishers: [id, name, icon, kind, mult, rider]: a heavy blow, announced two turns ahead. (A deck card never makes the 'elemental'
+// move: that is a charged strike, telegraphed a turn ahead in the usual pattern; played from a hand it landed unannounced at about
+// twice a plain hit, so the lab's first Cistern Warden won 0%.)
+const DUEL_FINISHERS = {
+  tidewardenElaris: ['cisternFlood', 'Cistern Flood', '🌊', 'heavy', 1.4, 'siphon'],
+  galeSovereign: ['highNoon', 'High Noon', '☀', 'heavy', 1.4, 'sunstroke'],
+  bloomTyrant: ['pharaohsEclipse', 'Pharaoh\'s Eclipse', '🌘', 'heavy', 1.4, 'frail'],
+  stormbellWarden: ['bellOfThunder', 'Bell of Thunder', '🔔', 'heavy', 1.4, 'shackle'],
+  featherMatriarch: ['matriarchsDive', 'Matriarch\'s Dive', '🦅', 'heavy', 1.4, 'rend'],
+  zenithRoc: ['zenithStrike', 'Zenith Strike', '⚡', 'heavy', 1.4, 'frail'],
+  tideboundWarden: ['drowningTide', 'Drowning Tide', '🌊', 'heavy', 1.4, 'siphon'],
+  galeSovereignElaris: ['sovereignsTempest', 'Sovereign\'s Tempest', '🌪', 'heavy', 1.4, 'barrage'],
+  elarisTyrant: ['tyrantsBloom', 'Tyrant\'s Bloom', '🌺', 'heavy', 1.4, 'bleed'],
+  arcSentinel: ['arcOverload', 'Arc Overload', '⚡', 'heavy', 1.4, 'shackle'],
+  resonantPhantom: ['phantomChorus', 'Phantom Chorus', '👻', 'heavy', 1.4, 'static'],
+  stormTyrant: ['tempestFall', 'Tempest Fall', '⛈', 'heavy', 1.4, 'frail'],
+  clockwarden: ['stoppedClock', 'Stopped Clock', '🕰', 'heavy', 1.4, 'shackle'],
+  paradoxTwin: ['paradoxCollapse', 'Paradox Collapse', '⌛', 'heavy', 1.4, 'fog'],
+  mainspringColossus: ['mainspringSnap', 'Mainspring Snap', '⚙', 'heavy', 1.4, 'crush'],
+  hollowHour: ['hollowToll', 'Hollow Toll', '🔕', 'heavy', 1.4, 'frail'],
+  chronarch: ['endOfTime', 'End of Time', '⏳', 'heavy', 1.4, 'frail']
+};
+for (const [, [id, name, icon, kind]] of Object.entries(DUEL_FINISHERS)) tieredCard(id, name, 2, kind === 'elemental' ? 'Attack' : 'Attack', icon, kind === 'elemental'
+  ? [{ damage: 5, hits: 3 }, { damage: 6, hits: 3 }, { damage: 7, hits: 3 }, { damage: 8, hits: 3 }] : [{ damage: 15 }, { damage: 17 }, { damage: 20 }, { damage: 24 }]);
+const DUEL_DECKS = {
+  // Solaris
+  tidewardenElaris: ['elaris', [['cisternAegis', 2, 'guard', 0.6, { heal: 0.03, rider: 'barrier' }], ['venom', 3, 'attack', 0.8], ['scarabSwarm', 2, 'attack', 1], ['sandVeil', 2, 'guard', 0.5, { draw: 1 }], ['oasisDraught', 1, 'charge', 0, { heal: 0.06 }]]],
+  galeSovereign: ['elaris', [['noonPeal', 2, 'attack', 0.85, { rider: 'shackle' }], ['gale', 3, 'attack', 0.8], ['sunflare', 2, 'attack', 0.9, { rider: 'scorch' }], ['noonBlaze', 2, 'heavy', 1], ['heatwave', 1, 'charge', 0, { draw: 1, heal: 0.03 }]]],
+  bloomTyrant: ['elaris', [['solarLance', 2, 'heavy', 1, { rider: 'crush' }], ['scarabSwarm', 3, 'attack', 0.8, { rider: 'rend' }], ['sandVeil', 2, 'guard', 0.5], ['scorchingSands', 2, 'attack', 1, { rider: 'empower' }], ['oasisDraught', 1, 'charge', 0, { heal: 0.06, draw: 1 }]]],
+  // Sky Isles
+  stormbellWarden: ['sky', [['stormbellToll', 2, 'heavy', 1], ['thunderclap', 3, 'attack', 0.85, { rider: 'static' }], ['chainLightning', 2, 'attack', 0.9], ['featherguard', 2, 'guard', 0.5], ['stormBattery', 1, 'charge', 0, { draw: 1, heal: 0.03 }]]],
+  featherMatriarch: ['sky', [['featherfallGrace', 2, 'guard', 0.7, { heal: 0.03 }], ['cloudburst', 3, 'attack', 0.8, { rider: 'siphon' }], ['skyfall', 2, 'heavy', 1], ['windWall', 2, 'guard', 0.45, { rider: 'headwind' }], ['updraft', 1, 'charge', 0, { draw: 1, heal: 0.04 }]]],
+  zenithRoc: ['sky', [['skydive', 2, 'heavy', 1, { rider: 'crush' }], ['gustChain', 3, 'attack', 0.85, { rider: 'barrage' }], ['tempestSurge', 2, 'attack', 1], ['featherguard', 2, 'guard', 0.5], ['slipstream', 1, 'charge', 0, { draw: 1, heal: 0.05 }]]],
+  // Elaris (the forest)
+  tideboundWarden: ['wilds', [['tidebound', 2, 'guard', 0.6, { heal: 0.03 }], ['thornlash', 3, 'attack', 0.8, { rider: 'bleed' }], ['rootbind', 2, 'guard', 0.5, { rider: 'shackle' }], ['elderRoot', 2, 'heavy', 0.95, { rider: 'venom' }], ['tidecall', 1, 'charge', 0, { draw: 2 }]]],
+  galeSovereignElaris: ['wilds', [['sovereignGale', 2, 'attack', 1], ['wildfire', 2, 'heavy', 1, { rider: 'crush' }], ['sporeCloud', 3, 'attack', 0.75, { rider: 'fog' }], ['barkskin', 2, 'guard', 0.45], ['verdantPact', 1, 'charge', 0, { heal: 0.05 }]]],
+  elarisTyrant: ['wilds', [['ancientOak', 2, 'heavy', 1], ['saplingStrike', 3, 'attack', 0.85, { rider: 'bleed' }], ['briarWall', 2, 'guard', 0.7, { rider: 'frail' }], ['thornbreaker', 2, 'attack', 0.9, { rider: 'rend' }], ['bloomMend', 1, 'charge', 0, { heal: 0.06, draw: 1 }]]],
+  // Vespera
+  arcSentinel: ['vespera', [['arcBulwark', 2, 'guard', 0.7, { rider: 'barrier' }], ['crystalShard', 3, 'attack', 0.85, { rider: 'shackle' }], ['capacitorSpark', 2, 'attack', 0.9], ['crystalWard', 2, 'guard', 0.5], ['tidalDecision', 1, 'charge', 0, { draw: 1, heal: 0.04 }]]],
+  resonantPhantom: ['vespera', [['phantomResonance', 2, 'attack', 1, { rider: 'siphon' }], ['riptide', 3, 'attack', 0.8, { rider: 'static' }], ['mirrorguard', 2, 'guard', 0.5], ['lightningRod', 2, 'heavy', 0.95, { rider: 'dampen' }], ['squallStep', 1, 'charge', 0, { heal: 0.05 }]]],
+  stormTyrant: ['vespera', [['prismLance', 2, 'heavy', 1, { rider: 'crush' }], ['riptide', 3, 'attack', 0.85, { rider: 'barrage' }], ['thunderhead', 2, 'attack', 1, { rider: 'empower' }], ['crystalAegis', 2, 'guard', 0.5], ['staticCoil', 1, 'charge', 0, { heal: 0.05, draw: 1 }]]],
+  // Chronospire
+  clockwarden: ['chronospire', [['gearwardBulwark', 2, 'guard', 0.8, { draw: 1 }], ['chronoSpike', 3, 'attack', 0.85, { rider: 'shackle' }], ['clockworkVolley', 2, 'attack', 0.9], ['delayedBulwark', 2, 'guard', 0.5, { rider: 'rewind' }], ['rewindMend', 1, 'charge', 0, { heal: 0.06 }]]],
+  paradoxTwin: ['chronospire', [['paradoxEdge', 2, 'heavy', 1, { rider: 'rend' }], ['wardbreakerStep', 3, 'attack', 0.85, { rider: 'frail' }], ['afterimageWard', 2, 'guard', 0.5], ['temporalBarrage', 2, 'attack', 1], ['futureSight', 1, 'charge', 0, { draw: 2 }]]],
+  mainspringColossus: ['chronospire', [['temporalBarrage', 2, 'heavy', 1, { rider: 'crush' }], ['clockworkVolley', 3, 'attack', 0.85, { rider: 'barrage' }], ['delayedBulwark', 2, 'guard', 0.6], ['chronoSpike', 2, 'attack', 0.9, { rider: 'empower' }], ['accelerate', 1, 'charge', 0, { draw: 1, heal: 0.05 }]]],
+  hollowHour: ['chronospire', [['wardbreakerStep', 3, 'attack', 0.85, { rider: 'fog' }], ['chronoSpike', 2, 'attack', 1, { rider: 'siphon' }], ['afterimageWard', 2, 'guard', 0.5, { rider: 'entomb' }], ['temporalBarrage', 2, 'heavy', 1], ['rewindMend', 1, 'charge', 0, { heal: 0.06 }]]],
+  chronarch: ['chronospire', [['temporalBarrage', 2, 'heavy', 1.05, { rider: 'rend' }], ['clockworkVolley', 3, 'attack', 0.85, { rider: 'static' }], ['delayedBulwark', 2, 'guard', 0.6, { rider: 'barrier' }], ['chronoSpike', 2, 'attack', 1, { rider: 'empower' }], ['rewindMend', 1, 'charge', 0, { heal: 0.06, draw: 1 }]]]
+};
+function duelBossWorld(id) { return DUEL_DECKS[id] ? DUEL_DECKS[id][0] : 'city'; }
+// Health factors from the lab (Round 699): typical builds about 25-30%, as the first three.
+// Round 699: tuned in the Difficulty lab toward the owner's duel target (typical about 25-30%). hp scales his health, dmg every
+// card's damage (a boss's cards needn't match the player's versions, owner).
+const DUEL_HP = { tidewardenElaris: 0.41, galeSovereign: 0.655, bloomTyrant: 0.595, stormbellWarden: 0.53, featherMatriarch: 0.62, zenithRoc: 0.625, tideboundWarden: 0.62, galeSovereignElaris: 0.655, elarisTyrant: 0.66, arcSentinel: 0.625, resonantPhantom: 0.39, clockwarden: 0.655, chronarch: 0.52 },
+  DUEL_DMG = { tidewardenElaris: 0.72, galeSovereign: 0.955, bloomTyrant: 0.895, stormbellWarden: 0.83, featherMatriarch: 0.92, zenithRoc: 0.925, tideboundWarden: 0.92, galeSovereignElaris: 0.955, elarisTyrant: 0.96, arcSentinel: 0.925, resonantPhantom: 0.69, clockwarden: 0.955, chronarch: 0.82 };
+for (const [boss, [world, rows]] of Object.entries(DUEL_DECKS)) {
+  if (!enemies[boss] || DUEL_BOSSES[boss]) continue;
+  const [atk, def] = DUEL_WORLD_BASICS[world], [fid, , , fkind, fmult, frider] = DUEL_FINISHERS[boss];
+  const deck = [{ id: atk, n: 2, kind: 'attack', mult: 0.9, basic: true }, { id: def, n: 2, kind: 'guard', guard: 0.45, basic: true }];
+  for (const [id, n, kind, x, extra = {}] of rows) if (defs[id]) deck.push({ id, n, kind, ...(kind === 'guard' ? { guard: x } : kind === 'charge' ? {} : { mult: x }), ...extra });
+  DUEL_BOSSES[boss] = { hp: DUEL_HP[boss] || 0.55, dmg: DUEL_DMG[boss] || 0.85, ramp: 0.2, finisher: { id: fid, kind: fkind, mult: fmult, rider: frider }, deck };
+}
 // Each duel boss's gifts: its own cards (not its basics, not its finisher).
 for (const B of Object.values(DUEL_BOSSES)) if (!B.gifts) B.gifts = [...new Set(B.deck.filter(e => !e.basic).map(e => e.id))].filter(id => id !== 'strike' && id !== 'guard');
 function duelOf(b) { return b && b.duel && DUEL_BOSSES[b.id] ? b.duel : null; }
@@ -92,15 +168,22 @@ function duelCheckFinisher(b) {
   const d = duelOf(b), B = d && DUEL_BOSSES[b.id];
   if (!B || !B.finisher || d.fin || b.phase !== 'fight' || !(b.enemy.hp > 0) || b.enemy.hp > b.enemy.maxHp / 2) return;
   d.fin = { ready: b.turn + DUEL_FIN_WAIT }; d.hand.push({ uid: DUEL_FIN_UID, id: B.finisher.id });
-  b.logs.push('⚠ ' + b.enemy.name + ' reveals ' + defs[B.finisher.id].name + ': it will be played in ' + DUEL_FIN_WAIT + ' turns. Prepare!');
+  // Round 699 (owner): no announcement; the finisher simply appears in his hand, its countdown on the card.
 }
 // The cards it may play on `turn`: the finisher alone once it is ready, otherwise the rest of the hand.
 function duelPlayable(b, turn = b.turn) {
+  const d = b.duel, out = duelPlayableRaw(b, turn), r = d.ruled; // Round 700: ⛔ Veto (aetherlink-abilities.js) rules one card out for this turn
+  if (r && r.turn === turn && out.length > 1) return out.filter(c => c.uid !== r.uid);
+  return out;
+}
+function duelPlayableRaw(b, turn = b.turn) {
   const d = b.duel, fin = d.hand.find(c => c.uid === DUEL_FIN_UID);
   if (!fin) return d.hand;
   if (turn >= d.fin.ready) return [fin];
   const rest = d.hand.filter(c => c !== fin); return rest;
 }
+// Round 699: a duel boss draws a fresh hand of DUEL_HAND cards each turn and plays one of them.
+const DUEL_HAND = 3;
 function duelShuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function duelNew(id) {
   const B = DUEL_BOSSES[id]; let n = 0;
@@ -111,7 +194,7 @@ function duelNew(id) {
 function duelDraw(b, k) {
   const d = b.duel;
   for (let i = 0; i < k; i++) {
-    if (!d.draw.length) { d.discard = d.discard.filter(c => c.uid !== DUEL_FIN_UID); if (!d.discard.length) return; d.draw = duelShuffle(d.discard); d.discard = []; d.shuffles = (d.shuffles || 0) + 1; const R = DUEL_BOSSES[b.id].ramp || 0; b.logs.push(b.enemy.name + ' shuffles the discard pile back into the deck' + (R ? ': those cards now hit ' + Math.round(R * d.shuffles * 100) + '% harder.' : '.')); }
+    if (!d.draw.length) { d.discard = d.discard.filter(c => c.uid !== DUEL_FIN_UID); if (!d.discard.length) return; d.draw = duelShuffle(d.discard); d.discard = []; d.shuffles = (d.shuffles || 0) + 1; } // (silent: the cards' own numbers show the ramp)
     d.hand.push(d.draw.pop());
   }
 }
@@ -135,8 +218,9 @@ enemyPlan = function (b = state.battle, turn = b?.turn) {
   else BOSS_PATTERNS[b.id] = [spec.kind]; // Round 686: a card whose kind his usual pattern lacks
   let p; try { p = enemyPlanBeforeDuel(b, turn); } finally { b.patternShift = keep; if (i < 0) { if (own) BOSS_PATTERNS[b.id] = own; else delete BOSS_PATTERNS[b.id]; } }
   const out = { ...p, name: defs[ch.id] ? defs[ch.id].name : p.name, duelCard: ch.id };
-  if (out.damage > 0 && spec.mult) out.damage = Math.max(1, Math.round(out.damage * spec.mult * (1 + (DUEL_BOSSES[b.id].ramp || 0) * (d.shuffles || 0))));
+  if (out.damage > 0 && spec.mult) out.damage = Math.max(1, Math.round(out.damage * spec.mult * (DUEL_BOSSES[b.id].dmg || 1) * (1 + (DUEL_BOSSES[b.id].ramp || 0) * (d.shuffles || 0))));
   let r = spec.rider && (typeof sideUnlocked !== 'function' || sideUnlocked()) ? spec.rider : null; // (no afflictions before the side deck opens)
+  if (r && !AFFLICTIONS[r]) { if (globalThis.DUEL_DEBUG) console.error('bad rider', b.id, ch.id, r); r = null; }
   if (r && AFFLICTIONS[r].type === 'strike' && !(out.damage > 0)) r = null;
   if (r && b.anchor) { out.anchored = r; r = null; }
   if (r === 'crush') out.damage = Math.round(out.damage * 1.3);
@@ -180,8 +264,7 @@ startBattle = function () {
   const r = startBattleBeforeDuel.apply(this, arguments), b = state && state.battle;
   if (b && b.phase === 'fight' && DUEL_BOSSES[b.id] && !b.pair && !b.duel && !globalThis.NO_DUEL) {
     const B = DUEL_BOSSES[b.id]; if (B.hp) { b.enemy.maxHp = Math.max(1, Math.round(b.enemy.maxHp * B.hp)); b.enemy.hp = Math.min(b.enemy.hp, b.enemy.maxHp); }
-    b.duel = duelNew(b.id); duelDraw(b, B.hand);
-    b.logs.push('🂠 ' + b.enemy.name + ' fights with a deck of cards. The hand is face up; you won\'t know which card comes next.');
+    b.duel = duelNew(b.id); duelDraw(b, DUEL_HAND);
     save(); renderBattle();
   }
   return r;
@@ -189,7 +272,7 @@ startBattle = function () {
 const endTurnBeforeDuel = endTurn;
 endTurn = function () {
   const b = state && state.battle; if (!b || b.phase !== 'fight' || !duelOf(b)) return endTurnBeforeDuel.apply(this, arguments);
-  const d = b.duel; duelCheckFinisher(b); if (!d.hand.length) duelDraw(b, 1);
+  const d = b.duel; duelCheckFinisher(b); if (!d.hand.length) duelDraw(b, DUEL_HAND);
   const frozen = b.freeze > 0, pick = !frozen && d.hand.length ? duelChoose(b) : null, spec = pick && duelSpec(b, pick.id);
   const name = pick && defs[pick.id].name, start = b.logs.length, maxHp = b.enemy.maxHp;
   if (pick) { d.choice = { uid: pick.uid, id: pick.id, turn: b.turn }; d.shown = { id: pick.id, turn: b.turn }; }
@@ -206,7 +289,10 @@ endTurn = function () {
     if (spec.guard) { b.enemy.guard = Math.max(1, Math.round(b.enemy.attack * spec.guard)); b.logs.push(name + ': ' + b.enemy.guard + ' Block from next turn.'); }
     if (spec.blight && !bark) { b.blight = Math.max(b.blight || 0, spec.blight); b.blightMark = state.hp; b.logs.push(name + ': 🥀 Blight ' + b.blight + ': your healing is halved for ' + b.blight + ' turns.'); }
     if (spec.heal) { const heal = Math.min(maxHp - b.enemy.hp, Math.round(maxHp * spec.heal)); if (heal > 0) { b.enemy.hp += heal; b.logs.push(name + ': ' + b.enemy.name + ' heals ' + heal + '.'); } }
-    if (pick.uid !== DUEL_FIN_UID) duelDraw(b, 1 + (spec.draw || 0));
+    // Round 699 (owner: "have bosses only draw 3 cards per turn from the deck"): the cards he didn't play go to his discard
+    // pile and he draws a fresh three (a card that draws adds to it); a revealed finisher stays in his hand until played
+    const keep = d.hand.filter(c => c.uid === DUEL_FIN_UID); d.discard.push(...d.hand.filter(c => c.uid !== DUEL_FIN_UID)); d.hand = keep;
+    duelDraw(b, DUEL_HAND + (spec.draw || 0));
   }
   duelCheckFinisher(b);
   save(); renderBattle();
@@ -240,10 +326,16 @@ function duelCardText(b, c) {
 function duelPanelHTML(b) {
   const d = b.duel, fin = c => c.uid === DUEL_FIN_UID, wait = c => Math.max(0, d.fin.ready - b.turn);
   const tag = c => fin(c) ? '<em>' + (wait(c) ? '⚠ in ' + wait(c) + ' turn' + (wait(c) > 1 ? 's' : '') : '⚠ this turn') + '</em>' : '';
-  const card = c => '<div class="duel-card' + (fin(c) ? ' duel-fin' : '') + '" title="' + defs[c.id].name + ': ' + duelCardText(b, c).replace(/"/g, '') + '"><img src="' + cardArtPath(c.id, 1) + '" alt=""><div><b>' + defs[c.id].name + '</b>' + tag(c) + '<span>' + duelCardText(b, c) + '</span></div></div>';
+  const ruled = c => d.ruled && d.ruled.turn === b.turn && d.ruled.uid === c.uid; // Round 700: ⛔ Veto
+  const card = c => '<div class="duel-card' + (fin(c) ? ' duel-fin' : '') + (ruled(c) ? ' duel-ruled' : '') + '" title="' + defs[c.id].name + ': ' + duelCardText(b, c).replace(/"/g, '') + '"><img src="' + cardArtPath(c.id, 1) + '" alt=""><div><b>' + defs[c.id].name + '</b>' + (ruled(c) ? '<em>⛔ can\'t play this turn</em>' : tag(c)) + '<span>' + duelCardText(b, c) + '</span></div></div>';
+  const mini = c => '<div class="duel-card duel-next" title="' + defs[c.id].name + ': ' + duelCardText(b, c).replace(/"/g, '') + '"><img src="' + cardArtPath(c.id, 1) + '" alt=""><div><b>' + defs[c.id].name + '</b><span>' + duelCardText(b, c) + '</span></div></div>';
+  // Round 700: 🔮 Glimpse shows his next hand: the top of his deck, in the order he draws it (the rest from a reshuffle)
+  const next = d.peek === b.turn ? d.draw.slice(-DUEL_HAND).reverse() : null;
+  const nextRow = next ? '<div class="duel-head duel-nexthead"><b>🔮 His next hand</b>' + (next.length < DUEL_HAND ? '<span>+ ' + (DUEL_HAND - next.length) + ' from his reshuffled discard pile</span>' : '') + '</div><div class="duel-hand">' + next.map(mini).join('') + '</div>' : '';
   return '<div class="duel-head"><b>🂠 ' + b.enemy.name + '\'s hand</b><span>' + d.hand.length + ' in hand · ' + d.draw.length + ' in deck · ' + d.discard.length + ' played</span>' + (d.last ? '<span class="duel-last">Last: ' + defs[d.last].name + '</span>' : '') + '</div>'
     + '<div class="duel-hand">' + d.hand.map(card).join('') + '</div>'
-    + '<div class="duel-note">' + (d.fin && !d.fin.done && duelFinCard(b) && b.turn >= d.fin.ready ? b.enemy.name + ' plays ' + defs[duelFinCard(b).id].name + ' when you end your turn: ' + duelThreat(b) + ' damage.' : b.enemy.name + ' plays one of these when you end your turn. Up to ' + duelThreat(b) + ' damage.') + '</div>';
+    + nextRow
+    ; // Round 699 (owner): no summary or forecast; the player reads the cards and decides.
 }
 if (typeof document !== 'undefined' && document.head) {
   const st = document.createElement('style');
@@ -253,7 +345,7 @@ if (typeof document !== 'undefined' && document.head) {
     + '#duelPanel .duel-hand{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto}#duelPanel .duel-card{flex:1 1 0;min-width:118px;max-width:210px;display:flex;gap:6px;align-items:flex-start;padding:4px;border:1px solid #a1dc6b66;border-radius:8px;background:#0a140dcc;box-sizing:border-box}'
     + '#duelPanel .duel-card img{width:40px;height:40px;flex:0 0 40px;object-fit:cover;border-radius:5px}#duelPanel .duel-card>div{min-width:0;display:flex;flex-direction:column;gap:1px}#duelPanel .duel-card b{font-size:11px;line-height:1.15}#duelPanel .duel-card span{font-size:10.5px;color:#cfe8c0}'
     + '#duelPanel .duel-card em{font-style:normal;font-size:10.5px;font-weight:700;color:#ffb36b}#duelPanel .duel-fin{border-color:#ff9a4a;box-shadow:0 0 8px #ff7a2a88;background:#2a140acc}'
-    + '#duelPanel .duel-note{margin-top:4px;color:#ffd98a}'
+    + '#duelPanel .duel-ruled{opacity:.55;border-style:dashed;filter:grayscale(.6)}#duelPanel .duel-ruled em{color:#ff9a9a}#duelPanel .duel-nexthead{margin:6px 0 4px}#duelPanel .duel-next{border-color:#7fd8ff66;background:#0a1420cc}'
     + '@media (max-width:600px){#duelPanel{padding:5px}#duelPanel .duel-hand{gap:4px}#duelPanel .duel-card{flex:0 0 124px;min-width:0;padding:3px;gap:4px}#duelPanel .duel-card img{width:28px;height:28px;flex-basis:28px}#duelPanel .duel-card b{font-size:9.5px}#duelPanel .duel-card span,#duelPanel .duel-card em{font-size:9px}}';
   document.head.append(st);
 }
@@ -264,6 +356,9 @@ renderBattle = function () {
   const old = document.getElementById('duelPanel'); if (old) old.remove();
   if (!b || !b.duel || b.phase !== 'fight') return out;
   const modal = document.getElementById('battleModal'); if (!modal || typeof modal.contains !== 'function' || typeof modal.append !== 'function') return out;
+  // Round 699 (owner): a duel boss announces nothing: the usual forecast bubbles are hidden; everything is on his cards.
+  const box = typeof modal.querySelector === 'function' ? modal.querySelector('.intent') : null;
+  if (box && box.style) box.style.display = 'none';
   const el = document.createElement('div'); el.id = 'duelPanel'; el.innerHTML = duelPanelHTML(b);
   const title = typeof modal.querySelector === 'function' ? modal.querySelector('.hand-title') : null, hand = document.getElementById('hand'), anchor = title || (hand && modal.contains(hand) ? hand : null);
   if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(el, anchor); else modal.append(el);

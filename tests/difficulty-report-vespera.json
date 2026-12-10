@@ -1,0 +1,340 @@
+{
+ "M": 6,
+ "region": "vespera",
+ "rows": [
+  {
+   "key": "zone:vespFox:37",
+   "kind": "zone",
+   "type": "vespFox",
+   "name": "Static Fox",
+   "level": 37,
+   "hp": 394,
+   "attack": 35,
+   "armor": 0,
+   "element": "fire",
+   "afflictions": [
+    "Crushing Blow"
+   ],
+   "gear": 8,
+   "typical": 96,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 67,
+    "build": "D·Energy",
+    "policy": "race"
+   },
+   "avgTurns": 7.7,
+   "hpLeftWhenWon": 75,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:vespThorn:38",
+   "kind": "zone",
+   "type": "vespThorn",
+   "name": "Prism Thornling",
+   "level": 38,
+   "hp": 419,
+   "attack": 35,
+   "armor": 1,
+   "element": "earth",
+   "afflictions": [
+    "Static Flood"
+   ],
+   "gear": 8,
+   "typical": 100,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 7,
+   "hpLeftWhenWon": 88,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:vespMoth:39",
+   "kind": "zone",
+   "type": "vespMoth",
+   "name": "Tempest Moth",
+   "level": 39,
+   "hp": 445,
+   "attack": 36,
+   "armor": 0,
+   "element": "air",
+   "afflictions": [
+    "Barrage"
+   ],
+   "gear": 8,
+   "typical": 100,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 8.2,
+   "hpLeftWhenWon": 81,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:vespHeron:40",
+   "kind": "zone",
+   "type": "vespHeron",
+   "name": "Brinewing Heron",
+   "level": 40,
+   "hp": 471,
+   "attack": 37,
+   "armor": 0,
+   "element": "water",
+   "afflictions": [
+    "Siphon"
+   ],
+   "gear": 8,
+   "typical": 99,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 83,
+    "build": "S·Sunder",
+    "policy": "careful"
+   },
+   "avgTurns": 9.7,
+   "hpLeftWhenWon": 76,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:vespShade:41",
+   "kind": "zone",
+   "type": "vespShade",
+   "name": "Ion Shade",
+   "level": 41,
+   "hp": 499,
+   "attack": 37,
+   "armor": 2,
+   "element": "air",
+   "afflictions": [
+    "Shackle"
+   ],
+   "gear": 8,
+   "typical": 93,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 50,
+    "build": "R·Thorns",
+    "policy": "race"
+   },
+   "avgTurns": 9.8,
+   "hpLeftWhenWon": 66,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "mini:arcSentinel",
+   "kind": "mini",
+   "type": "arcSentinel",
+   "name": "The Arc Sentinel",
+   "level": 41,
+   "hp": 1283,
+   "attack": 37,
+   "armor": 4,
+   "element": "water",
+   "afflictions": [
+    "Aether Barrier",
+    "Shackle"
+   ],
+   "gear": 8,
+   "typical": 26,
+   "best": {
+    "win": 83,
+    "build": "S·Elemental",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 0,
+    "build": "S·Crit",
+    "policy": "careful"
+   },
+   "avgTurns": 23.6,
+   "hpLeftWhenWon": 52,
+   "target": [
+    27,
+    40
+   ],
+   "verdict": "too hard"
+  },
+  {
+   "key": "zone:vespStag:42",
+   "kind": "zone",
+   "type": "vespStag",
+   "name": "Rimeglass Stag",
+   "level": 42,
+   "hp": 526,
+   "attack": 37,
+   "armor": 2,
+   "element": "earth",
+   "afflictions": [
+    "Aether Barrier"
+   ],
+   "gear": 8,
+   "typical": 99,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 83,
+    "build": "R·Thorns",
+    "policy": "race"
+   },
+   "avgTurns": 9,
+   "hpLeftWhenWon": 81,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:vespWisp:43",
+   "kind": "zone",
+   "type": "vespWisp",
+   "name": "Arc Wisp",
+   "level": 43,
+   "hp": 555,
+   "attack": 38,
+   "armor": 2,
+   "element": "water",
+   "afflictions": [
+    "Dampen"
+   ],
+   "gear": 8,
+   "typical": 95,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 67,
+    "build": "R·Retain",
+    "policy": "race"
+   },
+   "avgTurns": 11.1,
+   "hpLeftWhenWon": 77,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "mini:resonantPhantom",
+   "kind": "mini",
+   "type": "resonantPhantom",
+   "name": "The Resonant Phantom",
+   "level": 43,
+   "hp": 2136,
+   "attack": 39,
+   "armor": 3,
+   "element": "air",
+   "afflictions": [
+    "Dampen",
+    "Siphon"
+   ],
+   "gear": 9,
+   "typical": 23,
+   "best": {
+    "win": 100,
+    "build": "S·Elemental",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 0,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 24.1,
+   "hpLeftWhenWon": 57,
+   "target": [
+    27,
+    40
+   ],
+   "verdict": "too hard"
+  },
+  {
+   "key": "boss:stormTyrant",
+   "kind": "boss",
+   "type": "stormTyrant",
+   "name": "The Tempest Colossus",
+   "level": 45,
+   "hp": 1166,
+   "attack": 38,
+   "armor": 2,
+   "element": "water",
+   "afflictions": [
+    "Empower",
+    "Barrage",
+    "Enfeeble"
+   ],
+   "gear": 10,
+   "typical": 29,
+   "best": {
+    "win": 100,
+    "build": "S·Momentum",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 0,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 12.5,
+   "hpLeftWhenWon": 58,
+   "target": [
+    18,
+    29
+   ],
+   "verdict": "on target"
+  }
+ ]
+}

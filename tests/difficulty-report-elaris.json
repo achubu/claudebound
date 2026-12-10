@@ -1,0 +1,967 @@
+{
+ "M": 6,
+ "region": "elaris",
+ "rows": [
+  {
+   "key": "zone:cinderFox:10",
+   "kind": "zone",
+   "type": "cinderFox",
+   "name": "Solar Scarab",
+   "level": 10,
+   "hp": 93,
+   "attack": 22,
+   "armor": 0,
+   "element": "fire",
+   "afflictions": [
+    "Sunstroke"
+   ],
+   "gear": 2,
+   "typical": 68,
+   "best": {
+    "win": 83,
+    "build": "Old·Disrupt",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 33,
+    "build": "S·Crit",
+    "policy": "careful"
+   },
+   "avgTurns": 6.7,
+   "hpLeftWhenWon": 68,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:sunRevenant:10",
+   "kind": "zone",
+   "type": "sunRevenant",
+   "name": "Sunwrapped Revenant",
+   "level": 10,
+   "hp": 122,
+   "attack": 24,
+   "armor": 0,
+   "element": "earth",
+   "afflictions": [
+    "Entomb"
+   ],
+   "gear": 2,
+   "typical": 74,
+   "best": {
+    "win": 100,
+    "build": "Old·Disrupt",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 33,
+    "build": "D·Library",
+    "policy": "careful"
+   },
+   "avgTurns": 6.8,
+   "hpLeftWhenWon": 65,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:drownedHeron:11",
+   "kind": "zone",
+   "type": "drownedHeron",
+   "name": "Mirage Ibis",
+   "level": 11,
+   "hp": 116,
+   "attack": 25,
+   "armor": 0,
+   "element": "water",
+   "afflictions": [
+    "Siphon"
+   ],
+   "gear": 2,
+   "typical": 83,
+   "best": {
+    "win": 100,
+    "build": "Old·Disrupt",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 67,
+    "build": "S·Crit",
+    "policy": "careful"
+   },
+   "avgTurns": 6.2,
+   "hpLeftWhenWon": 81,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:stormMoth:11",
+   "kind": "zone",
+   "type": "stormMoth",
+   "name": "Dust Devil",
+   "level": 11,
+   "hp": 116,
+   "attack": 25,
+   "armor": 0,
+   "element": "air",
+   "afflictions": [
+    "Mind Fog"
+   ],
+   "gear": 2,
+   "typical": 88,
+   "best": {
+    "win": 100,
+    "build": "Old·Disrupt",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 67,
+    "build": "Old·Hybrid",
+    "policy": "race"
+   },
+   "avgTurns": 5.8,
+   "hpLeftWhenWon": 84,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:sunRevenant:11",
+   "kind": "zone",
+   "type": "sunRevenant",
+   "name": "Sunwrapped Revenant",
+   "level": 11,
+   "hp": 124,
+   "attack": 25,
+   "armor": 0,
+   "element": "earth",
+   "afflictions": [
+    "Entomb"
+   ],
+   "gear": 2,
+   "typical": 87,
+   "best": {
+    "win": 100,
+    "build": "Old·Disrupt",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 67,
+    "build": "S·Crit",
+    "policy": "careful"
+   },
+   "avgTurns": 5.8,
+   "hpLeftWhenWon": 79,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:cinderFox:12",
+   "kind": "zone",
+   "type": "cinderFox",
+   "name": "Solar Scarab",
+   "level": 12,
+   "hp": 100,
+   "attack": 24,
+   "armor": 0,
+   "element": "fire",
+   "afflictions": [
+    "Sunstroke"
+   ],
+   "gear": 2,
+   "typical": 67,
+   "best": {
+    "win": 100,
+    "build": "R·Fortress",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 33,
+    "build": "D·Library",
+    "policy": "careful"
+   },
+   "avgTurns": 7.1,
+   "hpLeftWhenWon": 60,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:drownedHeron:12",
+   "kind": "zone",
+   "type": "drownedHeron",
+   "name": "Mirage Ibis",
+   "level": 12,
+   "hp": 123,
+   "attack": 26,
+   "armor": 0,
+   "element": "water",
+   "afflictions": [
+    "Siphon"
+   ],
+   "gear": 2,
+   "typical": 66,
+   "best": {
+    "win": 100,
+    "build": "D·Prism",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 33,
+    "build": "D·Prism",
+    "policy": "careful"
+   },
+   "avgTurns": 6.6,
+   "hpLeftWhenWon": 78,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:sunRevenant:12",
+   "kind": "zone",
+   "type": "sunRevenant",
+   "name": "Sunwrapped Revenant",
+   "level": 12,
+   "hp": 132,
+   "attack": 26,
+   "armor": 0,
+   "element": "earth",
+   "afflictions": [
+    "Entomb"
+   ],
+   "gear": 2,
+   "typical": 66,
+   "best": {
+    "win": 100,
+    "build": "D·Prism",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 33,
+    "build": "S·Crit",
+    "policy": "careful"
+   },
+   "avgTurns": 7.4,
+   "hpLeftWhenWon": 62,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:blightAntler:13",
+   "kind": "zone",
+   "type": "blightAntler",
+   "name": "Dune Scorpion",
+   "level": 13,
+   "hp": 127,
+   "attack": 27,
+   "armor": 0,
+   "element": "earth",
+   "afflictions": [
+    "Enfeeble"
+   ],
+   "gear": 2,
+   "typical": 74,
+   "best": {
+    "win": 100,
+    "build": "D·Library",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 33,
+    "build": "S·Crit",
+    "policy": "careful"
+   },
+   "avgTurns": 6.4,
+   "hpLeftWhenWon": 81,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:cinderFox:13",
+   "kind": "zone",
+   "type": "cinderFox",
+   "name": "Solar Scarab",
+   "level": 13,
+   "hp": 110,
+   "attack": 26,
+   "armor": 0,
+   "element": "fire",
+   "afflictions": [
+    "Sunstroke"
+   ],
+   "gear": 2,
+   "typical": 83,
+   "best": {
+    "win": 100,
+    "build": "Old·Disrupt",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 50,
+    "build": "S·Crit",
+    "policy": "careful"
+   },
+   "avgTurns": 6.2,
+   "hpLeftWhenWon": 85,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:drownedHeron:13",
+   "kind": "zone",
+   "type": "drownedHeron",
+   "name": "Mirage Ibis",
+   "level": 13,
+   "hp": 135,
+   "attack": 28,
+   "armor": 0,
+   "element": "water",
+   "afflictions": [
+    "Siphon"
+   ],
+   "gear": 2,
+   "typical": 73,
+   "best": {
+    "win": 100,
+    "build": "Old·Disrupt",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 33,
+    "build": "S·Crit",
+    "policy": "careful"
+   },
+   "avgTurns": 6.6,
+   "hpLeftWhenWon": 80,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:stormMoth:13",
+   "kind": "zone",
+   "type": "stormMoth",
+   "name": "Dust Devil",
+   "level": 13,
+   "hp": 135,
+   "attack": 28,
+   "armor": 0,
+   "element": "air",
+   "afflictions": [
+    "Mind Fog"
+   ],
+   "gear": 2,
+   "typical": 80,
+   "best": {
+    "win": 100,
+    "build": "Old·Disrupt",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 67,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 6.4,
+   "hpLeftWhenWon": 84,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:cinderFox:14",
+   "kind": "zone",
+   "type": "cinderFox",
+   "name": "Solar Scarab",
+   "level": 14,
+   "hp": 119,
+   "attack": 27,
+   "armor": 0,
+   "element": "fire",
+   "afflictions": [
+    "Sunstroke"
+   ],
+   "gear": 2,
+   "typical": 90,
+   "best": {
+    "win": 100,
+    "build": "Old·Disrupt",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 67,
+    "build": "S·Elemental",
+    "policy": "careful"
+   },
+   "avgTurns": 6.4,
+   "hpLeftWhenWon": 78,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:drownedHeron:14",
+   "kind": "zone",
+   "type": "drownedHeron",
+   "name": "Mirage Ibis",
+   "level": 14,
+   "hp": 147,
+   "attack": 29,
+   "armor": 0,
+   "element": "water",
+   "afflictions": [
+    "Siphon"
+   ],
+   "gear": 2,
+   "typical": 72,
+   "best": {
+    "win": 100,
+    "build": "Old·Disrupt",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 17,
+    "build": "D·Library",
+    "policy": "careful"
+   },
+   "avgTurns": 7.1,
+   "hpLeftWhenWon": 79,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:stormMoth:14",
+   "kind": "zone",
+   "type": "stormMoth",
+   "name": "Dust Devil",
+   "level": 14,
+   "hp": 147,
+   "attack": 29,
+   "armor": 0,
+   "element": "air",
+   "afflictions": [
+    "Mind Fog"
+   ],
+   "gear": 2,
+   "typical": 73,
+   "best": {
+    "win": 100,
+    "build": "D·Draw",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 50,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 7,
+   "hpLeftWhenWon": 73,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:sunRevenant:14",
+   "kind": "zone",
+   "type": "sunRevenant",
+   "name": "Sunwrapped Revenant",
+   "level": 14,
+   "hp": 157,
+   "attack": 29,
+   "armor": 0,
+   "element": "earth",
+   "afflictions": [
+    "Entomb"
+   ],
+   "gear": 2,
+   "typical": 75,
+   "best": {
+    "win": 100,
+    "build": "Old·Hybrid",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 33,
+    "build": "D·Library",
+    "policy": "careful"
+   },
+   "avgTurns": 6.9,
+   "hpLeftWhenWon": 74,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "mini:tidewardenElaris",
+   "kind": "mini",
+   "type": "tidewardenElaris",
+   "name": "The Cistern Warden",
+   "level": 14,
+   "hp": 198,
+   "attack": 37,
+   "armor": 3,
+   "element": "water",
+   "afflictions": [
+    "Siphon",
+    "Aether Barrier"
+   ],
+   "gear": 2,
+   "typical": 27,
+   "best": {
+    "win": 100,
+    "build": "Old·Disrupt",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 0,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 14.3,
+   "hpLeftWhenWon": 63,
+   "target": [
+    27,
+    40
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:blightAntler:15",
+   "kind": "zone",
+   "type": "blightAntler",
+   "name": "Dune Scorpion",
+   "level": 15,
+   "hp": 143,
+   "attack": 29,
+   "armor": 0,
+   "element": "earth",
+   "afflictions": [
+    "Enfeeble"
+   ],
+   "gear": 2,
+   "typical": 94,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 67,
+    "build": "Old·Hybrid",
+    "policy": "careful"
+   },
+   "avgTurns": 6.7,
+   "hpLeftWhenWon": 79,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:sunRevenant:15",
+   "kind": "zone",
+   "type": "sunRevenant",
+   "name": "Sunwrapped Revenant",
+   "level": 15,
+   "hp": 162,
+   "attack": 30,
+   "armor": 0,
+   "element": "earth",
+   "afflictions": [
+    "Entomb"
+   ],
+   "gear": 2,
+   "typical": 79,
+   "best": {
+    "win": 100,
+    "build": "Old·Disrupt",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 50,
+    "build": "Old·Resolve",
+    "policy": "careful"
+   },
+   "avgTurns": 7.2,
+   "hpLeftWhenWon": 70,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:blightAntler:16",
+   "kind": "zone",
+   "type": "blightAntler",
+   "name": "Dune Scorpion",
+   "level": 16,
+   "hp": 148,
+   "attack": 31,
+   "armor": 0,
+   "element": "earth",
+   "afflictions": [
+    "Enfeeble"
+   ],
+   "gear": 2,
+   "typical": 54,
+   "best": {
+    "win": 100,
+    "build": "D·Draw",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 33,
+    "build": "Old·Resolve",
+    "policy": "careful"
+   },
+   "avgTurns": 6.6,
+   "hpLeftWhenWon": 73,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:cinderFox:16",
+   "kind": "zone",
+   "type": "cinderFox",
+   "name": "Solar Scarab",
+   "level": 16,
+   "hp": 127,
+   "attack": 30,
+   "armor": 0,
+   "element": "fire",
+   "afflictions": [
+    "Sunstroke"
+   ],
+   "gear": 2,
+   "typical": 54,
+   "best": {
+    "win": 100,
+    "build": "D·Library",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 17,
+    "build": "Old·Resolve",
+    "policy": "careful"
+   },
+   "avgTurns": 7.4,
+   "hpLeftWhenWon": 74,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:drownedHeron:16",
+   "kind": "zone",
+   "type": "drownedHeron",
+   "name": "Mirage Ibis",
+   "level": 16,
+   "hp": 157,
+   "attack": 32,
+   "armor": 0,
+   "element": "water",
+   "afflictions": [
+    "Siphon"
+   ],
+   "gear": 2,
+   "typical": 68,
+   "best": {
+    "win": 100,
+    "build": "Old·Disrupt",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 33,
+    "build": "S·Crit",
+    "policy": "careful"
+   },
+   "avgTurns": 6.3,
+   "hpLeftWhenWon": 76,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:stormMoth:16",
+   "kind": "zone",
+   "type": "stormMoth",
+   "name": "Dust Devil",
+   "level": 16,
+   "hp": 157,
+   "attack": 32,
+   "armor": 0,
+   "element": "air",
+   "afflictions": [
+    "Mind Fog"
+   ],
+   "gear": 2,
+   "typical": 59,
+   "best": {
+    "win": 100,
+    "build": "D·Library",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 17,
+    "build": "S·Momentum",
+    "policy": "careful"
+   },
+   "avgTurns": 6.9,
+   "hpLeftWhenWon": 68,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "mini:galeSovereign",
+   "kind": "mini",
+   "type": "galeSovereign",
+   "name": "The Noon Toller",
+   "level": 16,
+   "hp": 135,
+   "attack": 33,
+   "armor": 3,
+   "element": "air",
+   "afflictions": [
+    "Barrage",
+    "Sunstroke"
+   ],
+   "gear": 3,
+   "typical": 29,
+   "best": {
+    "win": 100,
+    "build": "D·Library",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 0,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 7.3,
+   "hpLeftWhenWon": 53,
+   "target": [
+    27,
+    40
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:blightAntler:17",
+   "kind": "zone",
+   "type": "blightAntler",
+   "name": "Dune Scorpion",
+   "level": 17,
+   "hp": 152,
+   "attack": 32,
+   "armor": 0,
+   "element": "earth",
+   "afflictions": [
+    "Enfeeble"
+   ],
+   "gear": 2,
+   "typical": 75,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 33,
+    "build": "S·Crit",
+    "policy": "careful"
+   },
+   "avgTurns": 6.2,
+   "hpLeftWhenWon": 67,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:cinderFox:17",
+   "kind": "zone",
+   "type": "cinderFox",
+   "name": "Solar Scarab",
+   "level": 17,
+   "hp": 131,
+   "attack": 31,
+   "armor": 0,
+   "element": "fire",
+   "afflictions": [
+    "Sunstroke"
+   ],
+   "gear": 2,
+   "typical": 55,
+   "best": {
+    "win": 100,
+    "build": "D·Draw",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 33,
+    "build": "Old·Resolve",
+    "policy": "careful"
+   },
+   "avgTurns": 6.2,
+   "hpLeftWhenWon": 77,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:stormMoth:17",
+   "kind": "zone",
+   "type": "stormMoth",
+   "name": "Dust Devil",
+   "level": 17,
+   "hp": 162,
+   "attack": 33,
+   "armor": 0,
+   "element": "air",
+   "afflictions": [
+    "Mind Fog"
+   ],
+   "gear": 2,
+   "typical": 77,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 17,
+    "build": "S·Crit",
+    "policy": "careful"
+   },
+   "avgTurns": 6.1,
+   "hpLeftWhenWon": 73,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:sunRevenant:17",
+   "kind": "zone",
+   "type": "sunRevenant",
+   "name": "Sunwrapped Revenant",
+   "level": 17,
+   "hp": 173,
+   "attack": 33,
+   "armor": 0,
+   "element": "earth",
+   "afflictions": [
+    "Entomb"
+   ],
+   "gear": 2,
+   "typical": 69,
+   "best": {
+    "win": 100,
+    "build": "D·Draw",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 17,
+    "build": "Old·Resolve",
+    "policy": "careful"
+   },
+   "avgTurns": 6.2,
+   "hpLeftWhenWon": 70,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "boss:bloomTyrant",
+   "kind": "boss",
+   "type": "bloomTyrant",
+   "name": "The Sun Pharaoh",
+   "level": 18,
+   "hp": 225,
+   "attack": 34,
+   "armor": 0,
+   "element": "earth",
+   "afflictions": [
+    "Entomb",
+    "Empower",
+    "Rend"
+   ],
+   "gear": 4,
+   "typical": 26,
+   "best": {
+    "win": 100,
+    "build": "D·Library",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 0,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 6.7,
+   "hpLeftWhenWon": 79,
+   "target": [
+    18,
+    29
+   ],
+   "verdict": "on target"
+  }
+ ]
+}

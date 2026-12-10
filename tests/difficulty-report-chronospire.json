@@ -1,0 +1,373 @@
+{
+ "M": 6,
+ "region": "chronospire",
+ "rows": [
+  {
+   "key": "zone:chronoHound:46",
+   "kind": "zone",
+   "type": "chronoHound",
+   "name": "Gearhound",
+   "level": 46,
+   "hp": 740,
+   "attack": 49,
+   "armor": 0,
+   "element": "fire",
+   "afflictions": [
+    "Rewind"
+   ],
+   "gear": 10,
+   "typical": 92,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 67,
+    "build": "Old·Surge",
+    "policy": "race"
+   },
+   "avgTurns": 7.8,
+   "hpLeftWhenWon": 73,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:chronoMoth:47",
+   "kind": "zone",
+   "type": "chronoMoth",
+   "name": "Tick Moth",
+   "level": 47,
+   "hp": 783,
+   "attack": 50,
+   "armor": 0,
+   "element": "air",
+   "afflictions": [
+    "Mind Fog"
+   ],
+   "gear": 10,
+   "typical": 96,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 83,
+    "build": "Old·Surge",
+    "policy": "race"
+   },
+   "avgTurns": 8.1,
+   "hpLeftWhenWon": 64,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:chronoSentry:48",
+   "kind": "zone",
+   "type": "chronoSentry",
+   "name": "Brass Sentry",
+   "level": 48,
+   "hp": 859,
+   "attack": 50,
+   "armor": 2,
+   "element": "earth",
+   "afflictions": [
+    "Aether Barrier"
+   ],
+   "gear": 10,
+   "typical": 95,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 83,
+    "build": "Old·Surge",
+    "policy": "race"
+   },
+   "avgTurns": 8.3,
+   "hpLeftWhenWon": 61,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:chronoWraith:49",
+   "kind": "zone",
+   "type": "chronoWraith",
+   "name": "Lag Wraith",
+   "level": 49,
+   "hp": 871,
+   "attack": 51,
+   "armor": 1,
+   "element": "air",
+   "afflictions": [
+    "Rewind"
+   ],
+   "gear": 10,
+   "typical": 97,
+   "best": {
+    "win": 100,
+    "build": "Old·Surge",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 83,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 8.9,
+   "hpLeftWhenWon": 64,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:chronoHeron:50",
+   "kind": "zone",
+   "type": "chronoHeron",
+   "name": "Hourglass Heron",
+   "level": 50,
+   "hp": 917,
+   "attack": 51,
+   "armor": 0,
+   "element": "water",
+   "afflictions": [
+    "Siphon"
+   ],
+   "gear": 10,
+   "typical": 79,
+   "best": {
+    "win": 100,
+    "build": "S·Crit",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 0,
+    "build": "D·Prism",
+    "policy": "race"
+   },
+   "avgTurns": 8.6,
+   "hpLeftWhenWon": 64,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "mini:clockwarden",
+   "kind": "mini",
+   "type": "clockwarden",
+   "name": "The Clockwarden",
+   "level": 50,
+   "hp": 1590,
+   "attack": 49,
+   "armor": 4,
+   "element": "earth",
+   "afflictions": [
+    "Rewind",
+    "Aether Barrier"
+   ],
+   "gear": 10,
+   "typical": 24,
+   "best": {
+    "win": 100,
+    "build": "S·Crit",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 0,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 16.4,
+   "hpLeftWhenWon": 48,
+   "target": [
+    27,
+    40
+   ],
+   "verdict": "too hard"
+  },
+  {
+   "key": "zone:chronoStag:51",
+   "kind": "zone",
+   "type": "chronoStag",
+   "name": "Pendulum Stag",
+   "level": 51,
+   "hp": 963,
+   "attack": 52,
+   "armor": 2,
+   "element": "earth",
+   "afflictions": [
+    "Enfeeble"
+   ],
+   "gear": 10,
+   "typical": 63,
+   "best": {
+    "win": 100,
+    "build": "S·Crit",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 17,
+    "build": "D·Prism",
+    "policy": "careful"
+   },
+   "avgTurns": 9.7,
+   "hpLeftWhenWon": 50,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "zone:chronoWisp:52",
+   "kind": "zone",
+   "type": "chronoWisp",
+   "name": "Rust Wisp",
+   "level": 52,
+   "hp": 1011,
+   "attack": 52,
+   "armor": 2,
+   "element": "water",
+   "afflictions": [
+    "Rewind"
+   ],
+   "gear": 10,
+   "typical": 73,
+   "best": {
+    "win": 100,
+    "build": "S·Crit",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 33,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 9.4,
+   "hpLeftWhenWon": 65,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "mini:paradoxTwin",
+   "kind": "mini",
+   "type": "paradoxTwin",
+   "name": "The Paradox Twin",
+   "level": 52,
+   "hp": 1612,
+   "attack": 51,
+   "armor": 3,
+   "element": "air",
+   "afflictions": [
+    "Rewind",
+    "Siphon"
+   ],
+   "gear": 11,
+   "typical": 25,
+   "best": {
+    "win": 100,
+    "build": "S·Crit",
+    "policy": "race"
+   },
+   "worst": {
+    "win": 0,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 9.5,
+   "hpLeftWhenWon": 38,
+   "target": [
+    27,
+    40
+   ],
+   "verdict": "too hard"
+  },
+  {
+   "key": "zone:chronoMauler:53",
+   "kind": "zone",
+   "type": "chronoMauler",
+   "name": "Cog Mauler",
+   "level": 53,
+   "hp": 932,
+   "attack": 53,
+   "armor": 2,
+   "element": "fire",
+   "afflictions": [
+    "Crushing Blow"
+   ],
+   "gear": 10,
+   "typical": 62,
+   "best": {
+    "win": 100,
+    "build": "S·Crit",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 17,
+    "build": "Old·Surge",
+    "policy": "careful"
+   },
+   "avgTurns": 8.5,
+   "hpLeftWhenWon": 66,
+   "target": [
+    24,
+    100
+   ],
+   "verdict": "on target"
+  },
+  {
+   "key": "boss:chronarch",
+   "kind": "boss",
+   "type": "chronarch",
+   "name": "The Chronarch",
+   "level": 54,
+   "hp": 1607,
+   "attack": 50,
+   "armor": 3,
+   "element": "water",
+   "afflictions": [
+    "Rewind",
+    "Empower",
+    "Barrage"
+   ],
+   "gear": 12,
+   "typical": 27,
+   "best": {
+    "win": 100,
+    "build": "S·Elemental",
+    "policy": "careful"
+   },
+   "worst": {
+    "win": 0,
+    "build": "Old·Surge",
+    "policy": "race"
+   },
+   "avgTurns": 10.8,
+   "hpLeftWhenWon": 46,
+   "target": [
+    18,
+    29
+   ],
+   "verdict": "on target"
+  }
+ ]
+}

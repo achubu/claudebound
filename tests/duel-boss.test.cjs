@@ -1,5 +1,6 @@
 'use strict';
-// Round 681: the Thorn Warden fights as a card player: a deck, a hand of five shown face up, one card played each turn.
+// Round 681: the Thorn Warden fights as a card player: a deck, a hand shown face up, one card played each turn.
+// Round 699: he draws a fresh hand of three each turn (the two he doesn't play go to his discard pile).
 process.env.HARNESS_ONLY = '1'; process.env.DUEL = '1';
 const assert = require('assert');
 const { run } = require('./expansion.test.cjs');
@@ -12,9 +13,9 @@ const r = JSON.parse(run(`(() => { const o = {};
   const p = enemyPlan(b); o.hidden = { kind: p.kind, threat: p.damage, max: duelThreat(b), name: p.name };
   // every card in his deck is a card players can own
   o.ownable = DUEL_BOSSES.thornWarden.deck.every(e => defs[e.id] && typeof cardArtPath(e.id, 1) === 'string');
-  // ending the turn plays exactly one card from his hand, then he draws back to five
+  // ending the turn plays exactly one card from his hand, discards the rest and draws a fresh three
   b.hand = []; b.block = 0; const hand0 = d.hand.map(c => c.uid), hp0 = state.hp; endTurn();
-  o.turn = { hand: d.hand.length, played: d.played, discard: d.discard.length, fromHand: hand0.includes(d.discard[0].uid), last: d.last, log: b.logs.some(l => /plays /.test(l)), hpLost: hp0 - state.hp };
+  o.turn = { hand: d.hand.length, played: d.played, discard: d.discard.length, fromHand: d.discard.every(c => hand0.includes(c.uid)), fresh: d.hand.every(c => !hand0.includes(c.uid)), last: d.last, log: b.logs.some(l => /plays /.test(l)), hpLost: hp0 - state.hp };
   // a guard card gives him Block; the healing card heals and draws an extra card
   b = fight(); b.duel.hand = [{ uid: 'g', id: 'thornCarapace' }]; b.hand = []; endTurn(); o.guard = b.enemy.guard;
   b = fight(); b.enemy.hp = 40; b.duel.hand = [{ uid: 'h', id: 'wardenBloom' }]; b.hand = []; endTurn(); o.heal = { hp: b.enemy.hp, hand: b.duel.hand.length };
@@ -44,12 +45,12 @@ const r = JSON.parse(run(`(() => { const o = {};
   b = fight(); b.enemy.hp = 0; const before = state.pool.length; winBattle();
   o.gift = { id: b.duelGift, inDeck: DUEL_BOSSES.thornWarden.deck.some(e => e.id === b.duelGift), added: state.pool.length - before >= 1, line: (b.special || []).some(l => /deck/.test(l)) };
   return JSON.stringify(o); })()`));
-assert(r.start.duel && r.start.hand === 5 && r.start.draw === r.start.deck - 5, 'he starts with five cards in hand: ' + JSON.stringify(r.start));
-assert(r.hidden.kind === 'hidden' && r.hidden.threat === r.hidden.max && r.hidden.threat > 0, 'his plan stays hidden, showing the most he can deal: ' + JSON.stringify(r.hidden));
+assert(r.start.duel && r.start.hand === 3 && r.start.draw === r.start.deck - 3, 'he starts with three cards in hand: ' + JSON.stringify(r.start));
+assert(r.hidden.kind === 'hidden' && r.hidden.threat === r.hidden.max, 'his plan stays hidden, showing the most he can deal (a hand of three may hold no attack): ' + JSON.stringify(r.hidden));
 assert(r.ownable, 'every card in his deck is a real card');
-assert(r.turn.hand === 5 && r.turn.played === 1 && r.turn.discard === 1 && r.turn.fromHand && r.turn.log, 'one card played from his hand, then he draws: ' + JSON.stringify(r.turn));
+assert(r.turn.hand === 3 && r.turn.played === 1 && r.turn.discard === 3 && r.turn.fromHand && r.turn.fresh && r.turn.log, 'one card played from his hand, the rest discarded, a fresh three drawn: ' + JSON.stringify(r.turn));
 assert(r.guard > 0, 'Thorn Carapace gives him Block');
-assert(r.heal.hp > 40 && r.heal.hand === 2, 'Warden Bloom heals and draws an extra card: ' + JSON.stringify(r.heal));
+assert(r.heal.hp > 40 && r.heal.hand === 4, 'Warden Bloom heals and draws an extra card (four next turn): ' + JSON.stringify(r.heal));
 assert.strictEqual(r.lethal, 'wardenCrush', 'he takes a lethal hit');
 assert(/Warden's Crush/.test(r.named), 'a chosen plan is named after its card: ' + r.named);
 assert(r.ramp[1] === Math.round(r.ramp[0] * (1 + r.ramp[2])) || Math.abs(r.ramp[1] - r.ramp[0] * (1 + r.ramp[2])) <= 1, 'a reshuffle ramps his damage: ' + r.ramp);
