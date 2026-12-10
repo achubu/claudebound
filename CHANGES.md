@@ -11953,6 +11953,28 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 697: Neon Aftermath's object squares fit today's objects
+
+Codex's generator review suggested reserving the objects' places before anything else crowds them; the owner said "let's try it
+in neon city first".
+
+- **Why objects fell off their squares:** the city's squares were 100px (4 cells), but objects are now up to 96px (the merchant),
+  and each spot sat 50px from the square's back, so the bigger pictures reached into buildings, kerbs and lamps and `cityFixSpot`
+  moved them away.
+- **City squares are 125px** (`GEN_THEMES.city.squareCells: 5`) and, with `squareFit`, each spot is set so the biggest object's
+  picture (`CITY_ITEM_PX`, its box as `cityItemBox` draws it, plus `CITY_ITEM_GAP`) stands inside its square.
+- **Patrols keep 90px from the squares** (`roomSpawns` wrapper in `assets/city-gen.js`; bosses stay put): an object keeps 70px from
+  patrols, so a patrol beside a square used to push its object out.
+- **City only.** Every other theme inherits from the city through Solaris, so Solaris now sets `squareCells: undefined,
+  squareFit: false`, and the patrol rule reads the current world's theme (`GEN_THEMES[genTheme()].squareFit`). A first version
+  leaked into the other worlds and failed `exploration` (an Elaris cache 74px from a patrol); fixed before merging.
+- **Measured** (objects off their square / relaxed placements, seeds 1, 2, 9, 21, 77, 4242): **37 / 4 before, 17 / 0 after.**
+  Those left choose their own spot (portal, lore stones, caches) and don't look for squares yet.
+- **Side effect:** bigger squares reshuffle the buildings in every city room, so existing journeys see the city rearranged.
+- Tests: exploration, gen-world-contract, gen-theme-contract, item-placement, item-reach, item-size, solaris-gen, wilds-gen,
+  sky-isles, one-object, quest-npcs, sprite-overlap, world-objects, worldgen-codex, city-layout, city-buildings, city-fill,
+  city-furniture, city-nights, coast-wall, boss-respawn, neon-world, neon-world-pathing.
+
 ## Round 696: a new base hero made for gear
 
 Owner: "Let's have it design a character sprite that is very simple to overlay, so there isn't any extra stuff hanging off to

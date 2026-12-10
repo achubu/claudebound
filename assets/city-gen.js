@@ -317,8 +317,11 @@ function cityRoomWalk(key, x, y) {
     const doors = ['n', 's', 'e', 'w'].map(d => rooms[key].exits[d] && organicDoor(key, d)).filter(Boolean).map(d => d.inward);
     const far = (x, y) => Math.min(Infinity, ...doors.map(d => Math.hypot(x - d.x, y - d.y)));
     // Round 417: a patrol (or boss) stands only where its whole sprite is clear of objects; else the nearest such spot on the road
-    if (GEN_THEMES[genTheme()].topdown) for (const s of list) { if (cityEnemyOk(key, s.x, s.y)) continue; const pts = organicGrid(key); let best = null;
-      for (let i = 0; i < pts.length; i += 2) { const x = pts[i], y = pts[i + 1]; if (!cityEnemyOk(key, x, y) || (!s.boss && far(x, y) < 120) || list.some(o => o !== s && Math.hypot(o.x - x, o.y - y) < 90)) continue; const d = Math.hypot(x - s.x, y - s.y); if (!best || d < best.d) best = { x, y, d }; }
+    // Round 697 (Codex's review: reserve the objects' places first): a patrol keeps 90px from the squares the objects stand in
+    // (an object keeps 70px from patrols, so a patrol beside a square pushed its object out of it); bosses stand where they stand; only where squares are sized for objects (GEN.squareFit, the city)
+    const sqs = GEN_THEMES[genTheme()].squareFit ? (cityGenPlan(key) || {}).plazas || [] : [], nearSq = (x, y) => sqs.some(([qx, qy]) => Math.hypot(qx - x, qy - y) < 90);
+    if (GEN_THEMES[genTheme()].topdown) for (const s of list) { if (cityEnemyOk(key, s.x, s.y) && (s.boss || !nearSq(s.x, s.y))) continue; const pts = organicGrid(key); let best = null;
+      for (let i = 0; i < pts.length; i += 2) { const x = pts[i], y = pts[i + 1]; if (!cityEnemyOk(key, x, y) || (!s.boss && (far(x, y) < 120 || nearSq(x, y))) || list.some(o => o !== s && Math.hypot(o.x - x, o.y - y) < 90)) continue; const d = Math.hypot(x - s.x, y - s.y); if (!best || d < best.d) best = { x, y, d }; }
       if (best) { s.x = best.x; s.y = best.y; } }
     for (const s of list) {
       if (s.boss || far(s.x, s.y) >= 120) continue;
