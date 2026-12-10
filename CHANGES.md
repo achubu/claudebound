@@ -11953,6 +11953,14 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 691: boot frame 26 sent back
+
+Owner: "Boots are much better but check frame 26." In that frame (facing right, back heel lifting) the back boot's fit mask is
+cut square: a grey slab covers the back trouser hem beside the shin, a thin line of the old brown shoe shows between the two
+boots, and the back boot is drawn flat where the foot points down. It is the mask, not the angle (a steeper angle alone was
+tried and left the slab). Sent to ChatGPT in `CHATGPT-NOTES.md` with a 5x picture in
+`tools/art-refresh/reviews/cyber-boots-r691/`. No code changed.
+
 ## Round 690: ChatGPT's refitted boots and loot-matched helmets
 
 Owner: "Check on gpt". ChatGPT answered Round 689 with five PRs (#507-512).
