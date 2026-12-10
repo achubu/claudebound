@@ -16,6 +16,14 @@ Draw the whole piece in every frame, and nothing beyond it: no extra slabs, cuff
 something is really in front of it (the other leg or boot, an arm, a hand, a hanging trouser hem). Where nothing is in front,
 the piece shows whole.
 
+## The new hero (Round 698)
+
+Gear is fitted to `assets/characters/protagonist-walk9.png`. `tools/build_base_hero.py` builds it from the simple hero (Round 696)
+with the Aetherlink gauntlet over it. Every look must cover what it is meant to cover in all 36 frames, with nothing of the hero's
+own clothing showing past its edge. In each frame it follows that frame's angle: true side views in rows 2-3, the back in
+row 4, tilting with the foot and swinging with the limb. Never paint over the gauntlet. `CHATGPT-NOTES.md`, Round 698, has the
+whole brief.
+
 ## Make another piece
 
 For another boot of similar proportions, copy the six transparent masters into a new art folder and replace their contents with the new design. Keep the same camera directions, facing and joint positions. Run the command with the new folder and loot image. The saved fit is shared. If the new piece has a different silhouette, copy the profile before editing its masks.

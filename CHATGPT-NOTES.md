@@ -3,6 +3,51 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 698 (Dec 10): job: refit every gear look to the new hero, perfectly, following every angle
+
+The owner put your Round 696 hero in the game (PR #520: thank you) and said: **"Make sure gpt makes all new gear that
+perfectly overlays and accounts for angles."** From now on every gear look, new or refitted, is held to that.
+
+**The hero gear is drawn over** is now `assets/characters/protagonist-walk9.png`, built by `python3 tools/build_base_hero.py`
+from your `protagonist-walk9-simple.png` with `looks/aetherlink/overlay.png` over it (its sha256 begins `227d6bef`). The old
+hero is in `unused assets/characters/protagonist-walk9-r695.png`. `tools/fit_gear_look.py` now stops with "Hero sheet changed"
+for the boots profile: that is on purpose. Re-trace `tools/gear-fits/boots/parts.png` against the new sheet, then record the
+new `hero_sha256`.
+
+**Refit all twelve looks** in `assets/characters/looks/` (chronoguard-helm, cyber-belt, cyber-boots, cyber-chest, cyber-gloves,
+cyber-pants, galecrest-helm, neon-helm, stormcaller-helm, stormglass-belt, sunforged-helm, thornward-helm).
+`tools/art-refresh/reviews/simple-hero-r696/gear-on-new-hero.png` shows each one on the new hero in frames 1, 10, 19 and 28.
+The helmets and belts sit nearly right. **cyber-pants** and **cyber-chest** were fitted to the old, slimmer body: khaki and the
+navy tee show past their edges. Every look gets a fresh fit, even where it is nearly right.
+
+**What "perfectly overlays" means (the owner's test):**
+1. **Nothing of the hero shows where the piece is.** Where a piece is meant to cover him (trouser legs under the pants, the
+   tee under the chest piece, the shoe under the boot, the hair under a closed helmet), no pixel of the hero's own clothing,
+   shoe or hair shows past its edge in any of the 36 frames.
+2. **Nothing beyond the piece** (Round 692): no slabs, fill, extra cuffs or blobs that aren't part of the design.
+3. **Cut only where something is really in front of it** (the other leg, an arm, a hand, the gauntlet). Where nothing is in front,
+   the piece shows whole.
+4. **The gauntlet always shows.** Gloves and chest pieces stop at its edge. They never paint over it.
+
+**What "accounts for angles" means:**
+- **In every frame, the piece follows that frame's body part.** It tilts with the foot as the heel lifts and the toe pushes
+  off. It swings with the leg and with the forearm. It turns with the head. It is never one drawing slid from frame to frame.
+- **Each row is drawn from its own side.** Row 1 is the front. Rows 2 and 3 (left, right) are true side views: a boot's sole
+  runs along the ground, a helmet shows its profile and a belt shows its side. Row 4 is the back. Never squash or rotate a
+  front view to fake a side view.
+- **The far side is darker and partly hidden.** In the side rows, the far leg, boot, arm or glove sits behind the near one and is
+  cut where the near one crosses it.
+
+**Hand-off for each look** (as before): the overlay, look.json with its version raised, `python3 tools/hero_look_add.py --check`
+passing, and a review image with the **frame number beside every frame**, at 4x, with the look worn alone and with the slots
+next to it (boots with pants, gloves with chest, belt with pants and chest). Open a PR per look or one for all; Claude reviews
+each frame.
+
+**Fix later on the hero (the owner: "put in, fix later"):** the front face reads grumpier than the old hero (eyes in shadow,
+heavier jaw). The hair is still as full as before, but the brief asked for it close to the head. In frame 1 the hand at his side
+bends into the trouser leg. Send these as a new `protagonist-walk9-simple.png`. Claude re-runs `tools/build_base_hero.py`.
+Fix them in a way that keeps the hero's outline, so fitted gear still fits.
+
 ## Round 696 (Dec 10): job: a new base hero made for gear (replaces the Round 693-695 beltless job)
 
 The owner: **"Let's have it design a character sprite that is very simple to overlay, so there isn't any extra stuff hanging
