@@ -3,6 +3,27 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 695 (Dec 10): the job changed: the hero loses the pouch for good
+
+The owner: **"We need a new sheet with no pouch so it is easy to just add a belt to every frame, and pants will be easier."**
+This replaces the end of the Round 693 job: the pouch and its cable are not coming back as a default look. The hero is now
+drawn without them, so every belt is just a strip added round the waist and every pair of trousers is drawn on a clear hip.
+
+Send **two files in one PR**:
+1. `assets/characters/protagonist-walk9-beltless.png`: exactly as asked in Round 693 (no belt, no buckle, no pouch, no cable;
+   shirt hem and trousers painted in; nothing else changed), passing `python3 tools/beltless_check.py`. Round 694's tips for
+   the hip under the pouch still apply.
+2. `assets/characters/looks/brown-belt/overlay.png` (same 2304x1024 size, transparent everywhere else): **only today's
+   brown belt strip and buckle**, no pouch and no cable, drawn on the beltless hero in every frame. It is what the hero wears
+   when no belt is equipped. Take its pixels from today's hero wherever the belt shows; where the pouch used to cover the belt,
+   continue the strip round the waist. Where an arm or hand is in front of the waist, leave that part of the strip out (the
+   Round 692 rule).
+
+Check: lay the overlay on the beltless sheet; at 3x it must look like today's hero with the pouch and cable simply gone.
+
+After this, the cyber belt, the Stormglass Belt and the cyber trousers are redrawn on the beltless hero (separate PRs, one
+piece each), with no work round a pouch.
+
 ## Round 693 (Dec 10): job: a new beltless hero, all 36 frames
 
 The owner: "The biggest issue is that belt so if we need to start from scratch with a new beltless set of 36 maybe we
