@@ -11953,6 +11953,13 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 694: the beltless job's hard part
+
+Owner: "The belt alone should be easy but there's also that pouch and stuff." Added to the Round 693 job in
+`CHATGPT-NOTES.md`: the pouch and cable cover a hand-sized patch of hip and thigh, so paint it once on each facing's standing
+frame and carry it through the walk, copy seams and shading from an uncovered patch (the other hip, or a frame where the limb
+has swung clear), erase the cable to transparent where it hangs outside the leg, and send clean facings first if one lags.
+
 ## Round 693: a new beltless hero, asked of ChatGPT
 
 Owner: "The biggest issue is that belt so if we need to start from scratch with a new beltless set of 36 maybe we should?"

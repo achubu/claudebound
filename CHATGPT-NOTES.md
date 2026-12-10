@@ -20,6 +20,16 @@ right, 28-36 away).
   stay pixel for pixel. Where a hand or arm is in front of the belt, the hand or arm stays exactly as it is.
 - Same rule as Round 692: remove only what you were asked to, add nothing.
 
+**The pouch and cable are the hard part** (the owner: "The belt alone should be easy but there's also that pouch and
+stuff"). The belt is a thin strip over the shirt hem; the pouch and the coiled cable cover a hand-sized patch of hip and thigh,
+so whole trouser areas have to be painted in. How to do it well:
+- Work one facing at a time, and paint the hidden hip once on the standing frame (1, 10, 19, 28), then carry it through that
+  row's eight walk frames, moved with the leg, so it doesn't shimmer.
+- Look for the same patch of trousers where nothing covers it: the other hip in the same frame (mirrored), or the same hip in
+  a walk frame where the arm or leg has swung clear of it. Copy its seams, pocket edge and shading rather than inventing them.
+- Where the cable hangs outside the leg, behind it is only empty background: erase it to transparent; don't fill it.
+- If one facing goes well and another doesn't, send what is clean and say which frames are left; don't hold the good ones back.
+
 **Check before sending:** `python3 tools/beltless_check.py assets/characters/protagonist-walk9-beltless.png review.png`
 must print OK (it fails any pixel changed outside each cell's belt band, rows 112-206). Then open `review.png` (every frame,
 today's hero beside yours at 3x) and look for any brown left over, smudges, and shirt or trouser edges that jump between
