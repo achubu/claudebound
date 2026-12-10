@@ -11953,6 +11953,32 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 698: the new simple hero is in the game; all gear to be refitted to it
+
+The owner, on ChatGPT's Round 696 hero (PR #520): "Put in fix later", then "Make sure gpt makes all new gear that perfectly
+overlays and accounts for angles".
+
+- **The hero the game draws** (`assets/characters/protagonist-walk9.png`) is now the simple hero
+  (`assets/characters/protagonist-walk9-simple.png`: plain navy tee, khaki trousers, dark shoes, no belt, pouch, cable or
+  wristbands) with the Aetherlink gauntlet (`assets/characters/looks/aetherlink/overlay.png`) over it. **`tools/build_base_hero.py`**
+  builds it, and `--check` says whether the sheet on disk is up to date. The old hero is in
+  `unused assets/characters/protagonist-walk9-r695.png`. `HERO_WEAR_VERSION` and the CSS sheet's `?v=` are now 698.
+- **Checks:** `tools/base_hero_check.py` passes the new sheet against the old one: every frame keeps its pose (head top and
+  feet within 2px, centre within 3px, silhouettes overlap at least 85%). `tests/base-hero-check.test.cjs` now also runs the
+  build check and that comparison.
+- **Gear:** the twelve looks still draw. Helmets and belts sit nearly right. The pants and chest piece were fitted to the old,
+  slimmer body, so khaki and the tee show at their edges
+  (`tools/art-refresh/reviews/simple-hero-r696/gear-on-new-hero.png`). The boots profile is pinned to the old sheet's hash, so
+  `tools/fit_gear_look.py` stops until it is re-traced. That is on purpose.
+- **ChatGPT's job** (`CHATGPT-NOTES.md`, Round 698; `tools/gear-fits/README.md`): refit every look to the new hero. A look must
+  cover all it should in all 36 frames, with nothing of the hero showing past its edge. Nothing extra and no cuts unless
+  something is in front (Round 692). It follows each frame's angle: true side views, the back row from behind, tilting with
+  the foot and swinging with the limb. It never covers the gauntlet. Each hand-off comes with numbered 4x reviews.
+- **Fix later** (owner): the front face reads grumpier, the hair is still full (the brief asked for it close to the head), and
+  frame 1's hand bends into the trouser leg.
+- Card art: Briar Lash's Canva picture (full size in `tools/art-refresh/new-cards-686/full/`, 512px in `assets/cards/level0/`).
+- Tests: base-hero-check, beltless-check, hero-wear (harness and browser), hero-wear-renderer, gear, gear-sheet, gear-page.
+
 ## Round 697: Neon Aftermath's object squares fit today's objects
 
 Codex's generator review suggested reserving the objects' places before anything else crowds them; the owner said "let's try it
