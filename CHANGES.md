@@ -11953,6 +11953,14 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 692: the owner's rule for drawing gear
+
+Owner: "It seems like he adds stuff that isn't necessary, have him just make the boots and only remove parts when there's
+actually an object in front of them." Written into `CHATGPT-NOTES.md` (Round 692, replacing Round 691's cuff advice) and into
+the fitting guide `tools/gear-fits/README.md`: draw the whole piece in every frame with nothing extra, and cut it only where a
+leg, boot, arm, hand or hem is really in front of it. It applies to every gear piece. Frame 26 is still waiting on ChatGPT. No
+code changed.
+
 ## Round 691: boot frame 26 sent back
 
 Owner: "Boots are much better but check frame 26." In that frame (facing right, back heel lifting) the back boot's fit mask is
