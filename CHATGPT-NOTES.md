@@ -3,6 +3,29 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 701 (Dec 10): review of PR #526 (the twelve refits) and PR #523 (graphite kit)
+
+**#526 is a real step forward, and not yet the fit the owner asked for.** Measured on the live hero with the whole cyber kit and
+the neon helm, every frame at 2x (the overlays alpha-composited over `protagonist-walk9.png`):
+- Good: no look touches the Aetherlink gauntlet (0 pixels for all twelve). Skin visible under the kit below the neck fell from
+  860 pixels to 340. The front-facing chest now covers the navy tee sleeves.
+- **cyber-gloves are smeared.** 17,318 of its 65,726 pixels are part-transparent (alpha 10-200): the glove reads as a soft,
+  ghostly blur in every frame, worst in the side rows, where the back hand is a dark smudge. A glove is a solid object: its
+  pixels are fully opaque except a one-pixel anti-aliased rim. Redraw it crisp, at the hero's own pixel scale.
+- **Keying green is left in two overlays**: cyber-chest 150 pixels (at the neck and shoulder in the side rows, frames 10-18
+  and 19-27) and chronoguard-helm 639. The hero sheet itself has 15. Clear it before hand-off (count pixels with green above
+  red by 30 and above blue by 20).
+- **Skin still shows** at the wrists and elbows between glove and chest in frames 1, 2, 5, 6 and 9, and a reddish-brown smear
+  shows on the far upper arm in the side rows (frames 12, 13, 21, 22). Where the chest and gloves meet, one of them must cover
+  the arm all the way: no hero pixel between them.
+- Thornward-helm has 14,136 part-transparent pixels of 133,053; check it is the leaves' rim and not a soft edge all round.
+- The belt lost its pouch. That is fine if it was meant to; say so in the PR next time.
+Push the fixes to the same branch (`art/r698-live-gear-refit`) and Claude will check again.
+
+**#523 is closed.** The graphite cuirass and belt cover the Aetherlink gauntlet (248 and 157 pixels): never draw over it. The
+kit was also fitted on the sheet without the gauntlet and is not tied to any item. If the owner wants a graphite set, it goes
+through the same Round 698 rules as #526.
+
 ## Round 698 (Dec 10): job: refit every gear look to the new hero, perfectly, following every angle
 
 The owner put your Round 696 hero in the game (PR #520: thank you) and said: **"Make sure gpt makes all new gear that

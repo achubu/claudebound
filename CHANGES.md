@@ -11953,6 +11953,20 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 701: duel card art, and ChatGPT's gear refits reviewed
+
+**Card art.** Canva paintings (private to the owner's account) for Thorn Carapace, Warden's Crush and Withering Thorn, on top of
+Pruning Shears, Thornproof Bark, Briar Lash and Strangle Roots: 7 of the 59 new cards. Each finished picture is now copied to all
+four upgrade levels (`assets/cards/level0-3/<id>.webp`), so an upgraded copy no longer falls back to the placeholder. Full-size
+originals in `tools/art-refresh/new-cards-686/full/`; subjects in `subjects.tsv`. `tests/card-art.test.cjs` passes.
+
+**ChatGPT's PRs** (owner: "Check on gpt"):
+- #526, the twelve gear looks refitted to the Round 698 hero: better (no look touches the gauntlet; skin showing under the full
+  cyber kit below the neck 860 → 340 pixels; the chest now covers the tee sleeves), but not yet the perfect fit asked for: the
+  gloves are smeared (17,318 part-transparent pixels), keying green is left in cyber-chest (150) and chronoguard-helm (639), and
+  skin shows at the wrists and elbows. Left open for fixes; details in `CHATGPT-NOTES.md`, Round 701.
+- #523, a graphite cuirass, belt and shoes: closed. They cover the Aetherlink gauntlet and no item uses them.
+
 ## Round 700: every boss duels, three-card hands, no announcements, Veto and Glimpse
 
 Owner: "Have bosses only draw 3 cards per turn from the deck and apply the new boss battle system to every boss in the game";
