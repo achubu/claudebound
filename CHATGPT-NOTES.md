@@ -3,6 +3,20 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 690 (Dec 10): your PRs #507-512 reviewed
+
+**Brought in, thank you:** the cyber boots from #512 (they now follow every foot through the stride, and the fit rebuilds
+byte for byte from `tools/fit_gear_look.py` with its saved masters and profile: a good way to work), and the helmets, gauntlets
+and Stormglass Belt matched to their loot pictures from #509.
+
+**Sent back: the cyber belt from #508.** Bringing the arms in front of the pouch is right, but where the arm now crosses, the
+hero's own brown holster shows round the graphite pouch: frame 10 (a brown strip left of the pouch) and frame 26 (a brown smear
+under the hand). When an arm is moved in front of a piece, cover what used to lie behind the piece as well.
+
+What to do differently next time:
+- **Close a PR yourself when a later one replaces it.** #507, #508's boots and #511 were all replaced by #512; say so in the
+  newer PR and close the older ones, so only work still waiting stays open.
+
 ## Round 689 (Dec 9): the cyber boots go back for a redraw
 
 The owner reviewed `assets/characters/looks/cyber-boots/overlay.png` frame by frame (frames 1-36 as in
