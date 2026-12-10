@@ -11953,6 +11953,18 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 690: ChatGPT's refitted boots and loot-matched helmets
+
+Owner: "Check on gpt". ChatGPT answered Round 689 with five PRs (#507-512).
+- **Cyber boots** (#512): refitted over every one of the hero's 36 feet, each boot at its own shoe's angle, with no brown shoe
+  left showing. Built by ChatGPT's new `tools/fit_gear_look.py` from six boot masters (`tools/gear-art/cyber-boots/`) and a
+  36-pose fit profile (`tools/gear-fits/boots/`, guide in its README); Claude rebuilt it and got the same overlay byte for byte.
+  The look's version is 5.
+- **Helmets, gauntlets and the Stormglass Belt** (#509): the six helmets' front views, the gauntlets' wrists and the belt's
+  buckle and flask matched to their loot pictures; the Sunforged Helm's side and back views cleaned.
+- **Not taken:** the cyber belt from #508 (arms brought in front of the pouch, but the hero's brown holster shows round it in
+  frames 10 and 26; sent back in `CHATGPT-NOTES.md`), and the earlier boot attempts #507, #508 and #511, replaced by #512.
+
 ## Round 689: the cyber boots sent back for a redraw
 
 Owner, after reviewing ChatGPT's gear frame by frame: "The boots have issues they are not aligned with the feet angle in most
