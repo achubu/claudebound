@@ -26,7 +26,7 @@ function touchEdgeOpen(area,step,cols,a,b){
  return true;
 }
 function findTouchPath(area,start,target){
- const {step,cols,rows,valid}=touchGrid(area),point=i=>({x:Math.max(12,Math.min(area.width-12,(i%cols)*step+step/2)),y:Math.max(12,Math.min(area.height-12,Math.floor(i/cols)*step+step/2))});
+ const grid=touchGrid(area),{step,cols,rows}=grid,valid=typeof solidGridMask==='function'?solidGridMask(area,grid):grid.valid,point=i=>({x:Math.max(12,Math.min(area.width-12,(i%cols)*step+step/2)),y:Math.max(12,Math.min(area.height-12,Math.floor(i/cols)*step+step/2))});
  function nearest(p){let best=-1,distance=Infinity;for(let i=0;i<valid.length;i++)if(valid[i]){const q=point(i),d=(q.x-p.x)**2+(q.y-p.y)**2;if(d<distance){best=i;distance=d}}return{index:best,distance}}
  const source=nearest(start),goal=nearest(target);if(source.index<0||goal.distance>90*90)return null;
  const previous=new Int32Array(valid.length);previous.fill(-2);previous[source.index]=-1;

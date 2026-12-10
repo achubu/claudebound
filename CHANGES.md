@@ -11953,6 +11953,25 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 699: you can't walk through NPCs or objects
+
+Owner: "Make sure the player can't walk through NPC or intractable objects." Until now only the walk mask stopped you, so the hero
+walked straight over chests, the merchant, quest NPCs and every other object.
+
+- `assets/item-reach.js`: every object and NPC in a room (`roomObjects(key)`: chests, relics, points of interest, waypoints, the
+  merchant, the Cardsmith, quest NPCs, Patch, switches, quest pieces) is solid at its base, the lower 40% of its picture
+  (`OBJECT_SOLID_H`), 18% in from each side (`OBJECT_SOLID_INSET`). `collides()` now also asks `objectBlocks()`, which tests the
+  hero's feet (`heroFeetBox`). The base sits inside the picture, so its edge, where it opens (`nearObject`), is always reached
+  first, from every side. Portals stay open (you step into one). A hero already standing in a base (an old save, a door landing)
+  can walk out of it but not further in.
+- Tap routes go round the bases too: `findTouchPath` reads its grid through `solidGridMask`, which closes every grid point where
+  the hero's feet would touch one. A tap on an object ends at the open point nearest it, beside the picture, where it opens.
+- Tests: new `tests/object-solid.test.cjs` walks at every object in all six worlds from four sides (city 114, Solaris 111, Sky
+  Isles 122, Elaris 107, Vespera 109, Chronospire 116): nothing walked through, every one reachable. `neon-world-pathing` now
+  passes a route to an object when it ends where the object opens. `item-reach`, `interact-reach`, `neon-world`,
+  `organic-paths`, `quest-npcs`, `hack-guide`, `exploration`, `city-nights`, `world-relays` and `boss-doors` pass, as do the
+  browser walks `SEED=77 node tests/playtest-walk.cjs city` (94 item routes) and `elaris` (73), with no problems.
+
 ## Round 698: the new simple hero is in the game; all gear to be refitted to it
 
 The owner, on ChatGPT's Round 696 hero (PR #520): "Put in fix later", then "Make sure gpt makes all new gear that perfectly

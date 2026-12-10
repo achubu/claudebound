@@ -7,7 +7,7 @@ gallery; `arena.html` is a standalone prototype and is left untouched.
 **`CODEX-NOTES.md`** records Codex's generation review and recommendations for Claude; check its pinned baseline before acting.
 
 **`NOTES.md`** holds the owner's ideas for later (not to build until asked); remind the owner of them when
-relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 698) is
+relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 699) is
 logged there with its reasoning. Add a new `## Round N:` entry for each
 change set.
 
@@ -244,7 +244,7 @@ change set.
   onto it by at most 10% of its width (`ITEM_ROAD_SHARE`, `roadWidthAt`); on open ground (Solaris, Sky Isles, plaza squares)
   the whole picture stands on it (`itemGroundCover`); only waypoints and chests glow. In Neon Aftermath every room's object
   stands at its owner-reviewed spot (`assets/spot-fixes.js`, `ROOM_SPOT_FIXES`; loads after `world-relays`). **Open owner note:**
-  the positions still feel random; revisit them. Round 640: **one interaction rule**, `nearObject(obj, kind)` in `assets/item-reach.js`: an object opens when the hero's body is within `INTERACT_GAP` px of its picture box; use it for any new object. Round 275: each item also has a walkable pad (`assets/item-reach.js`) that only player
+  the positions still feel random; revisit them. Round 640: **one interaction rule**, `nearObject(obj, kind)` in `assets/item-reach.js`: an object opens when the hero's body is within `INTERACT_GAP` px of its picture box; use it for any new object. **Round 699: objects and NPCs are solid at their base** (`objectSolidBox`, `objectBlocks` in `collides()`; tap routes go round them, `solidGridMask`); a new kind of object is solid once it is in `roomObjects`. Round 275: each item also has a walkable pad (`assets/item-reach.js`) that only player
   movement uses (`collides()`), so placement code must keep using `walkable()`/`NeonCity.blocked`.
 - **World card mechanics** (Round 185, `assets/world-mechanics.js`): Neon Aftermath ⌁ Hack, Solaris ☀ Heat,
   Sky Isles 🪶 Tailwind, Elaris 🌱 Growth, Vespera ⚡ Stormcharge; Chronospire's ⏳ Suspend is in `chronospire.js`.
