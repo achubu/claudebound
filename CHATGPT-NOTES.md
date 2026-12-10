@@ -3,6 +3,31 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 693 (Dec 10): job: a new beltless hero, all 36 frames
+
+The owner: "The biggest issue is that belt so if we need to start from scratch with a new beltless set of 36 maybe we
+should?" Yes. Every belt fails because it is drawn over the hero's own brown belt and holster, which show round it. The old
+beltless sheet (`assets/characters/protagonist-walk9-base.png`, Round 559) can't be used: its left-facing row (10-18) is from
+an older hero, and other frames have brown smudges and pieces of belt left in.
+
+**The job:** one PNG, `assets/characters/protagonist-walk9-beltless.png`, made from today's hero
+`assets/characters/protagonist-walk9.png` (2304x1024, 9 columns x 4 rows of 256px cells; 1-9 facing you, 10-18 left, 19-27
+right, 28-36 away).
+- Take away only: the brown belt and its buckle, the brown holster pouch, and the blue cable that hangs from it.
+- Where they were, draw what is behind them: the bottom of the navy shirt and the khaki trousers (waistband, fly, pockets,
+  creases), in the hero's own colours and shading, matching the frames on each side so the walk doesn't flicker.
+- Change nothing else: the head, arms, hands, the Aetherlink gauntlet, the wrist bands, the legs below the hips and the shoes
+  stay pixel for pixel. Where a hand or arm is in front of the belt, the hand or arm stays exactly as it is.
+- Same rule as Round 692: remove only what you were asked to, add nothing.
+
+**Check before sending:** `python3 tools/beltless_check.py assets/characters/protagonist-walk9-beltless.png review.png`
+must print OK (it fails any pixel changed outside each cell's belt band, rows 112-206). Then open `review.png` (every frame,
+today's hero beside yours at 3x) and look for any brown left over, smudges, and shirt or trouser edges that jump between
+frames. Send the sheet and the review picture in one PR, nothing else in it.
+
+Claude then makes today's brown belt the belt slot's default look, so the hero without a belt worn looks exactly as now, and
+every belt (cyber belt, Stormglass Belt) is drawn over bare trousers. The belts are then redrawn on the beltless hero.
+
 ## Round 692 (Dec 10): the rule for gear, from the owner
 
 The owner, after the frame 26 report: **"It seems like he adds stuff that isn't necessary, have him just make the boots and
