@@ -11953,6 +11953,15 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 695: the hero loses the pouch for good
+
+Owner: "We need a new sheet with no pouch so it is easy to just add a belt to every frame, and pants will be easier." The
+beltless job (Rounds 693-694) now asks ChatGPT for two files: the beltless, pouchless hero
+(`protagonist-walk9-beltless.png`) and the default look for an empty belt slot, today's brown belt strip and buckle alone
+(`looks/brown-belt/overlay.png`). The pouch and its cable are retired: an unbelted hero will wear the plain brown belt. Then
+the belts and the cyber trousers are redrawn on the beltless hero, one piece per PR. Claude wires the new sheet in when it
+arrives.
+
 ## Round 694: the beltless job's hard part
 
 Owner: "The belt alone should be easy but there's also that pouch and stuff." Added to the Round 693 job in
