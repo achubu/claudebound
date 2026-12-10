@@ -3,6 +3,68 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 702 (Dec 10): frame-by-frame review of every gear look in PR #526; the owner's two complaints
+
+The owner: **"he keeps generating things at bad angles or filling it with random textures."** Claude went through all twelve
+looks (and the gauntlet) in all 36 frames, each worn on `protagonist-walk9.png` and also shown alone on magenta. The sheets are
+in `tools/art-refresh/reviews/gear-r702/<look>.webp`: for each of the four rows (front, facing left, facing right, back) the
+upper strip is the look worn, the lower strip the look alone; frames are labelled `r<row>c<column>` from 0. Below, frames are
+numbered 1-36: front 1-9, facing left 10-18, facing right 19-27, back 28-36. Nothing in #526 has changed since Round 701, so
+every point there still stands, and these come on top of it.
+
+### Bad angles
+
+1. **Every helmet's side view is pitched nose-down.** The hero's head in rows 2 and 3 is level (jaw and ear line horizontal).
+   The bottom edge of each helmet's side view slopes down toward the face by: neon-helm 18 degrees, thornward 15, chronoguard
+   14, galecrest 11, sunforged 10, stormcaller 5. The visor points at the ground and the helmet looks as if it is sliding off
+   forward. Draw the side views level with the head: the bottom rim follows his jaw and the back of his skull, the visor at
+   his eye line.
+2. **The side views are three-quarter views, not profiles.** Thornward shows both glowing eyes from the side, chronoguard its
+   visor and a gear face, stormcaller and galecrest their face plates turned toward us. In rows 2 and 3 we see the head from
+   exactly the side: one eye slit at the front edge, the helmet's side (ear guard, rim) filling the rest. Row 4 is the
+   helmet's back, not its front without the eyes.
+3. **Each helmet is one drawing slid along its row.** All nine frames of a row are pixel-identical copies (same holes, same
+   specks, frame after frame). A rigid helmet may keep its shape, but it must sit on the head as the head moves: check each
+   frame against the hero's head, not the first frame's position plus an offset.
+4. **Belts in the side views lose the belt.** In frames 13 and 17 (cyber-belt) and 13, 17, 22, 26 (stormglass) only the pouch
+   is left, floating, with a loose scrap beside it in frame 17. The strap runs round the waist in every frame; only the arm in
+   front may hide part of it. The back view's belt (frames 28-36) sags and is twice as thick as in the front view: it is the
+   same belt, at the same height, seen from behind.
+5. **Boots in the walk frames.** In frames 16, 22 and 26 the back boot is a flat grey panel with no sole or laces, and in the
+   back row (frames 29, 31, 33, 36) the lifted boot is stacked blocks rather than a boot seen from behind with its heel and sole.
+
+### Random textures
+
+6. **cyber-gloves have no hands.** The fist is a drooping dark smear with drips for fingers in every frame (32% of its pixels
+   are part-transparent; 37% in the worst frame). In frames 13 and 26 the whole hand is one squashed blob. A glove
+   has a thumb and four fingers closed in the hero's own fist, drawn in the same crisp pixels as the hero, fully opaque except
+   its one-pixel rim. Purple smudges in it (frames 2, 5 and 31) are left over from keying magenta: clear them.
+7. **The back view of stormglass-belt is a plain blurred purple slab** (frames 28-36), with none of the front's silver links or
+   crystal. A design shows its own detail from every side; never fill an area with a flat or blurred colour.
+8. **The pants are patched with the hero's khaki.** On the back leg in frames 29-35 and in frames 20, 22 and 26, khaki shows
+   through the grey trousers in ragged, moth-eaten patches. Black dots are painted on the hands in frames 1, 3 and 30-35: the
+   pants overlay has pixels outside the legs.
+9. **Leftover outlines.** cyber-chest (31 frames), cyber-pants (all 36) and cyber-boots (23 frames) carry thin dark lines and
+   specks that are not part of the piece: the old body's outline along the arms below the sleeves, around the hands beside the
+   pants, and whiskers rising from every boot top. On the worn hero they draw black lines across his arms and trouser legs.
+   Delete every pixel that is not the piece. Check by showing it alone on magenta: there must be nothing else.
+10. **Pinholes and specks round the helmets.** Every helmet has 100-165 transparent pixels enclosed inside it per frame (the
+   hair and skin show through as dots), and 30-130 loose pixels per frame round its outline (the white and yellow specks on
+   the dark ground). A helmet is solid: fill the holes, delete the specks. The pants (holes in 34 frames) and boots (28
+   frames) have the same holes.
+11. **Keying green** is still on cyber-chest: 751 dark green, half-transparent pixels on its edges in 32 of 36 frames. (Claude's
+   Round 701 note was wrong about chronoguard-helm: its green is its eye glow, which is meant to be there.)
+12. **Soft edges.** cyber-boots (17% of pixels part-transparent), cyber-belt (22%) and stormglass-belt (34%) are blurry next to
+   the hero. Keep the soft pixels to the one-pixel rim.
+
+### Before every hand-off, check each look like this
+
+- Show it alone on magenta and worn on the hero, all 36 frames, at 2x. Anything that isn't the piece, any hole, any blur or
+  smear, any patch of the hero's old clothing: fix it first.
+- Rows 2 and 3 are true profiles at the body part's real angle (head level, belt round the waist, boot sole on the ground);
+  row 4 is the piece's back with its own detail.
+- Compare each frame with the hero's frame under it, not with the frame before.
+
 ## Round 701 (Dec 10): review of PR #526 (the twelve refits) and PR #523 (graphite kit)
 
 **#526 is a real step forward, and not yet the fit the owner asked for.** Measured on the live hero with the whole cyber kit and

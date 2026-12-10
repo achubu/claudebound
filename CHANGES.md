@@ -11953,6 +11953,21 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 702: every gear look reviewed frame by frame; notes for ChatGPT
+
+The owner: ChatGPT "keeps generating things at bad angles or filling it with random textures". Claude rendered all twelve
+looks of PR #526 (and the gauntlet) in all 36 frames, each worn on the hero and alone on magenta, and measured them
+(review sheets in `tools/art-refresh/reviews/gear-r702/`). The findings, with frame numbers, are in `CHATGPT-NOTES.md`
+Round 702. In short:
+- **Angles:** every helmet's side view is pitched 10-18 degrees nose-down (stormcaller 5) while the head is level, and is a
+  three-quarter view rather than a profile; each helmet row is one picture slid along; side-view belts lose their strap; some
+  boots in the walk and back rows are flat panels or stacked blocks.
+- **Textures:** the gloves have no fingers (a drooping smear, 32% part-transparent pixels, purple keying left); the stormglass
+  belt's back is a blurred purple slab; the pants are patched with the hero's khaki on the back leg; old outlines are left as
+  dark lines on the chest, pants and boots; pinholes and loose specks on every helmet; keying green on the chest's edges.
+- Correction: Round 701 counted chronoguard-helm's green eye glow as keying green; it is meant to be there.
+Nothing comes into the game this round: PR #526 stays open for ChatGPT to fix on its branch.
+
 ## Round 701: duel card art, and ChatGPT's gear refits reviewed
 
 **Card art.** Canva paintings (private to the owner's account) for Thorn Carapace, Warden's Crush and Withering Thorn, on top of
