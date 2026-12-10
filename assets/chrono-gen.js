@@ -383,7 +383,7 @@ const GEN_THEMES = {
 // water sellers, copper domes). Oases are the parks: oasis grass, palms, the oasis rim. A preview only for now: Solaris
 // is still played on its tile world until the owner has seen it.
 // =====================================================================
-GEN_THEMES.solaris = Object.assign({}, GEN_THEMES.city, { id: 'solaris', furnitureAspect: { 'sign-traffic': 0.52 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/solaris-gen/', version: () => '541' /* Round 541: landmarks re-cut at full size */,
+GEN_THEMES.solaris = Object.assign({}, GEN_THEMES.city, { id: 'solaris', squareCells: undefined, squareFit: false /* (Round 697's squares are the city's trial only; every other world inherits from here) */, furnitureAspect: { 'sign-traffic': 0.52 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/solaris-gen/', version: () => '541' /* Round 541: landmarks re-cut at full size */,
   exits: key => { const r = typeof SOLARIS_LAYOUT !== 'undefined' && SOLARIS_LAYOUT[key]; return r ? Object.assign({}, r.exits) : null; },
   world: key => key.split(',').map(Number),
   bossRooms: () => ['5,2', '8,0', '8,5'].filter(k => typeof SOLARIS_LAYOUT !== 'undefined' && SOLARIS_LAYOUT[k]),
