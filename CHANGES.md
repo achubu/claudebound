@@ -11953,6 +11953,17 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 696: a new base hero made for gear
+
+Owner: "Let's have it design a character sprite that is very simple to overlay, so there isn't any extra stuff hanging off to
+cut around" and "But it will still need to be the same or similar male character." The beltless job (Rounds 693-695) is
+replaced by a bigger one for ChatGPT (`CHATGPT-NOTES.md`, Round 696): the same man on exactly today's 36 poses, in a plain
+fitted T-shirt, plain trousers and plain shoes, hair close to the head, with no belt, pouch, cable, wristbands or gauntlet
+(`protagonist-walk9-simple.png`); the Aetherlink gauntlet comes separately as a look drawn on him always
+(`looks/aetherlink/overlay.png`). Keeping the poses keeps today's helmets, gloves and boots fitting. New
+`tools/base_hero_check.py` fails a frame whose head or feet move more than 2px, whose centre moves more than 3px, or whose
+silhouette overlaps today's less than 0.85, and draws a review of all 36 frames; `tests/base-hero-check.test.cjs`.
+
 ## Round 695: the hero loses the pouch for good
 
 Owner: "We need a new sheet with no pouch so it is easy to just add a belt to every frame, and pants will be easier." The

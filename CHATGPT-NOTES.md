@@ -3,6 +3,41 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 696 (Dec 10): job: a new base hero made for gear (replaces the Round 693-695 beltless job)
+
+The owner: **"Let's have it design a character sprite that is very simple to overlay, so there isn't any extra stuff hanging
+off to cut around"** and **"But it will still need to be the same or similar male character."** So: the same hero, redrawn in
+simple clothes, on exactly today's poses. Stop the beltless edit; this replaces it.
+
+**Keep (so he is the same man, and every fitted helmet, glove and boot still sits right):**
+- Today's sheet layout: one PNG, 2304x1024, 9 columns x 4 rows of 256px cells, transparent background; row 1 faces you,
+  row 2 left, row 3 right, row 4 away; in each row the standing frame then the 8 walk steps, the same steps as today.
+- **The same pose in every cell**: trace over `assets/characters/protagonist-walk9.png` cell by cell. The head, hands and feet
+  stay where they are (within 2px), the same height, build and proportions.
+- **The same face**: his features, skin tone and expression. Hair: the same colour and a similar cut, but kept close to the
+  head (no strands sticking out past the skull) so helmets cover it.
+- The Owner's character rule (Round 665): a conservative look, natural hair, practical clothes in muted colours.
+
+**Change (nothing hanging off, nothing to cut round):**
+- **No belt, buckle, pouch, cable, wristbands or Aetherlink gauntlet** drawn on him.
+- **Top:** a plain fitted short-sleeved T-shirt in today's navy, round neck, no collar, pocket or buttons, tucked in, its hem
+  a clean line at the waist.
+- **Trousers:** plain fitted khaki trousers, no pockets, flaps or cargo pockets; straight hems that end at the ankle.
+- **Shoes:** plain low dark-brown shoes, flat soles, no laces or detail.
+- Clean edges and flat, even shading, the same from frame to frame, so pieces can be laid over him without shimmer.
+
+**Send in one PR:**
+1. `assets/characters/protagonist-walk9-simple.png`, the new base hero.
+2. `assets/characters/looks/aetherlink/overlay.png` (2304x1024, transparent elsewhere): today's Aetherlink gauntlet alone,
+   copied from today's hero in every frame. The game draws it on him always, over whatever gloves he wears.
+3. A review picture from the check below.
+
+**Check before sending:** `python3 tools/base_hero_check.py assets/characters/protagonist-walk9-simple.png review.png` must
+print OK (head top and feet within 2px, figure centre within 3px, silhouette overlap at least 0.85 in every frame). Then look
+at `review.png`: today's hero with your outline over it, beside yours, for all 36 frames. The face must read as the same man.
+
+After this, Claude wires him in, and the gear pieces are refitted to him one piece per PR, under the Round 692 rule.
+
 ## Round 695 (Dec 10): the job changed: the hero loses the pouch for good
 
 The owner: **"We need a new sheet with no pouch so it is easy to just add a belt to every frame, and pants will be easier."**
