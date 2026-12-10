@@ -3,6 +3,24 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 692 (Dec 10): the rule for gear, from the owner
+
+The owner, after the frame 26 report: **"It seems like he adds stuff that isn't necessary, have him just make the boots and
+only remove parts when there's actually an object in front of them."** This replaces the Round 691 advice about tracing the
+back boot's outline to a cuff; the rule below is what to follow, for the boots and for every gear piece after them.
+- **Draw the whole boot, and nothing else.** In every frame each foot gets one complete boot: toe, sole, heel and shaft, at the
+  foot's own angle. No extra slabs, blocks, cuffs, patches or fill beyond the boot itself (frame 26's square grey slab over the
+  back trouser leg is exactly what not to do).
+- **Cut a boot only where something really is in front of it**: the other leg or boot crossing in front (as in the side views
+  when the back foot passes behind the front leg), a hand, or a trouser hem that hangs over the boot's top. Where nothing is
+  in front, the boot is shown whole. Never trim a boot to a guessed outline or to make the masks easier.
+- **Behind means behind**: the back boot stops exactly at the front leg's or front boot's edge, with no gap there (no brown
+  shoe line) and no overlap onto it.
+- The same goes for every other piece (helmets, belts, gloves, chest, trousers): draw the piece, and remove parts of it only
+  where an arm, leg or other object actually passes in front.
+
+Frame 26 is still to be fixed under this rule (see Round 691 for what is wrong there).
+
 ## Round 691 (Dec 10): one boot frame to fix, frame 26
 
 The owner: "Boots are much better but check frame 26" (the right-facing walk, the step where the back foot lifts its heel

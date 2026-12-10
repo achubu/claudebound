@@ -7,7 +7,7 @@ gallery; `arena.html` is a standalone prototype and is left untouched.
 **`CODEX-NOTES.md`** records Codex's generation review and recommendations for Claude; check its pinned baseline before acting.
 
 **`NOTES.md`** holds the owner's ideas for later (not to build until asked); remind the owner of them when
-relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 691) is
+relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 692) is
 logged there with its reasoning. Add a new `## Round N:` entry for each
 change set.
 
@@ -360,6 +360,7 @@ A playtest flagged these and the owner confirmed they are intended:
   prompts when asked. Round 538 (owner): when ChatGPT makes mistakes, write them in **`CHATGPT-NOTES.md`** (newest first, with
   how to avoid them) for it to learn from.
 - **Characters (owner, Round 665): "we want a conservative look for our characters"**: natural hair colours and ordinary cuts (no rainbow or neon hair), practical clothes in muted colours with glow as small accents, no uniforms or insignia that read as a political movement. Put it in every character prompt.
+- **Gear art (owner, Round 692):** ChatGPT draws the whole piece in every frame with nothing extra, and cuts it only where something is really in front of it (`CHATGPT-NOTES.md`, `tools/gear-fits/README.md`).
 - **Canva at full size (Round 665):** the connector shows only a 133x200 preview of a generated image. For the full picture: `create-design` with the image's media id as its one reference and a format of the image's own shape (1024x1536 portrait: `Pinterest Pin`), then `export-design` as PNG with `width` 1024, then `python3 tools/canva_fetch.py out.png <urls...> --expect=1024x1536` (keeps the page with the picture; exports often add a blank page). Then key it as usual. `.claude/settings.json` allows the Canva tools. Round 667: use the format `Instagram Post (Square)` for a square image (plain `Instagram Post` came out 4:5, once stretched) and say in the brief to add no title, text or background (one design turned a sheet into a poster); check every export's shape (`--expect`). The Canva connector's own tool permissions (claude.ai/customize/connectors) are what stop the approval prompts. Buildings: four to a square sheet (2x2, `GRID=2 tools/cut_building_sheet.py`) and the words "seen from HIGH ABOVE ... the roof fills the top half", or Canva draws them head-on; `tools/degreen_props.py` turns leftover keying green into cyan.
 - Art comes from the owner's image generator (Gemini). When integrating, skip
   `.DS_Store` files and duplicate top-level folders.

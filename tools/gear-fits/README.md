@@ -10,6 +10,12 @@ From the repository root, with Python, Pillow, NumPy and SciPy installed:
 
 Open the reference comparison and check the cuff, buckle, laces, toe lights and tread. Play the walk strip through the wrap from step eight to step one. Inspect the four numbered 4× sheets to compare the bare and equipped foot in every pose. Check where toes lift, heels leave the ground, legs cross or the underside faces the viewer. These are visual decisions. A coverage pass alone cannot approve them.
 
+## The owner's rule (Round 692)
+
+Draw the whole piece in every frame, and nothing beyond it: no extra slabs, cuffs or fill. Remove part of it only where
+something is really in front of it (the other leg or boot, an arm, a hand, a hanging trouser hem). Where nothing is in front,
+the piece shows whole.
+
 ## Make another piece
 
 For another boot of similar proportions, copy the six transparent masters into a new art folder and replace their contents with the new design. Keep the same camera directions, facing and joint positions. Run the command with the new folder and loot image. The saved fit is shared. If the new piece has a different silhouette, copy the profile before editing its masks.
