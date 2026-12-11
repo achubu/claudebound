@@ -11953,6 +11953,24 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 706: boots laid on the hero's soles, bent to his feet, cut at the trouser hem
+
+Owner, in turn: "Are you able to distort instead of resize", "Match the soles of the shoe and then distort it to fit",
+"Can we cut the shoe at the edge of the pants". `tools/gear_place.py` now runs, in order:
+- `--soles` (`match_soles`): each boot takes its own shoe (the pairing of boots and shoe blobs that covers most, nearest
+  when a boot covers none, so two boots never land on one foot) and is turned and moved so its sole lies on the hero's:
+  the line along the underside, through his dark sole, toe and heel ends left out. Side views match slope and middle
+  (turn at most 15 degrees); front and back views only the height and middle, since a sole seen end-on is a curve.
+- `--fit` with a small `--shift`/`--reach` to nudge it over what is left.
+- `--warp N` (`fit_warp`, `warp_layer`): each boot is bent to the hero's foot grown by N pixels: seen from the foot's
+  centre, pushed out or pulled in by a factor every 5 degrees (smoothed, 0.85-1.3), one smooth field resampled once.
+  The boot's own top is never pulled in.
+- `--under pants` (`UNDER`, `under_mask`, `under_cut`): the boot is cut along the hero's trousers and everything above
+  each leg's hem within 12 columns (no sliver beside the leg), never on the foot; scraps under 5px across or 120px are dropped.
+The target is the foot (`COVER` `foot`: the shoe and the bare ankle below the hem). Live cyber-boots v8: 16 foot pixels
+show in all 36 frames (at most 11 in one, against 66 for Round 704's), nothing on the trousers past a 2px seam at the hem.
+They now read as boots under the trouser legs. `tests/gear-place.test.cjs` checks the cut, the bend and the cover.
+
 ## Round 705: gear can be stretched and leaned; the boots stay as they are
 
 Owner: "Can you distort or transform the boot and other gear to fit?" `tools/gear_place.py` now takes, per part, `sx`
