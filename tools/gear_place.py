@@ -45,15 +45,29 @@ def load_art(folder):
     return art
 
 
-def place(piece, anchor, scale, deg, mirror):
-    """The picture scaled by one factor, mirrored, turned about its anchor. Returns (image, anchor in image)."""
+def place(piece, anchor, scale, deg, mirror, sx=1.0, sy=1.0, skew=0.0):
+    """The picture scaled, mirrored, stretched, leaned and turned about its anchor. Returns (image, anchor in image).
+
+    Round 705 (owner: "Can you distort or transform the boot and other gear to fit?"): sx and sy stretch the picture
+    across and along itself, skew leans it (degrees; its top moves right for positive values, its anchor stays put).
+    Each is one smooth transform of the whole clean picture, resampled once, so edges stay clean (the Round 703 jagged
+    edges came from tracing outlines pixel by pixel, not from transforming)."""
     im, ax, ay = piece, anchor[0], anchor[1]
     if mirror:
         im, ax = ImageOps.mirror(im), im.width - 1 - ax
-    if scale != 1:
-        w, h = max(1, round(im.width * scale)), max(1, round(im.height * scale))
+    if scale != 1 or sx != 1 or sy != 1:
+        w, h = max(1, round(im.width * scale * sx)), max(1, round(im.height * scale * sy))
         ax, ay = ax * w / im.width, ay * h / im.height
         im = im.resize((w, h), Image.Resampling.LANCZOS)
+    if skew:
+        k = np.tan(np.deg2rad(skew))
+        pad = int(np.ceil(abs(k) * im.height)) + 2
+        canvas = Image.new("RGBA", (im.width + 2 * pad, im.height))
+        canvas.paste(im, (pad, 0))
+        # output (X, Y) reads input (X + k * (Y - ay), Y): rows above the anchor shift right when k > 0
+        im = canvas.transform(canvas.size, Image.Transform.AFFINE, (1, k, -k * ay, 0, 1, 0),
+                              resample=Image.Resampling.BICUBIC)
+        ax += pad
     if deg:
         # Turn on a canvas big enough that nothing is clipped, then find where the anchor went.
         d = int(np.ceil(np.hypot(im.width, im.height))) + 4
@@ -80,7 +94,8 @@ def render(spec, art):
             anchor = spec["anchor"].get(view, spec["anchor"].get(base))
             # Round 704 (owner: "resize the shoes instead of cutting them to fit"): a part may be resized ("size"), by one
             # factor for both sides (never stretched), so it covers its spot without running past it or off the frame.
-            im, ax, ay = place(art[view], anchor, scale * p.get("size", 1), p.get("deg", 0), p.get("mirror", False))
+            im, ax, ay = place(art[view], anchor, scale * p.get("size", 1), p.get("deg", 0), p.get("mirror", False),
+                               p.get("sx", 1), p.get("sy", 1), p.get("skew", 0))
             layer = Image.new("RGBA", (CELL, CELL))
             layer.paste(im, (round(p["x"] - ax), round(p["y"] - ay)), im)
             if p.get("cut"):
@@ -164,7 +179,8 @@ def views_like(art, view):
     return [v for v in art if v.split("-")[0] == fam]
 
 
-def fit(spec, art, target_name, ymin, grow=1.0, step=3, reach=30, shift=14, sizes=(1.0,), area_cost=0.0):
+def fit(spec, art, target_name, ymin, grow=1.0, step=3, reach=30, shift=14, sizes=(1.0,), area_cost=0.0,
+        stretches=((1.0, 1.0, 0.0),), frames=None):
     """Move, turn and choose each part's picture so it covers its share of the target (e.g. the hero's shoe)."""
     from scipy import ndimage, signal
     target = cover_target(target_name, ymin)
@@ -172,6 +188,8 @@ def fit(spec, art, target_name, ymin, grow=1.0, step=3, reach=30, shift=14, size
     spec["art_scale"] = {k: round(v, 3) for k, v in scale.items()}
     report = []
     for f, parts in enumerate(spec["frames"]):
+        if frames and f + 1 not in frames:
+            continue
         row, col = divmod(f, COLS)
         T = target[row * CELL:(row + 1) * CELL, col * CELL:(col + 1) * CELL]
         if not parts:
@@ -189,15 +207,16 @@ def fit(spec, art, target_name, ymin, grow=1.0, step=3, reach=30, shift=14, size
             best = None
             for view in views_like(art, p["view"]):
                 anc = spec["anchor"].get(view, spec["anchor"].get(view.split("-")[0]))
-                for size in sizes:
+                for size, (sx, sy, sk) in [(z, st) for z in sizes for st in stretches]:
                     sc = scale.get(view, scale.get(view.split("-")[0], 1)) * size
                     for deg in np.arange(p.get("deg", 0) - reach, p.get("deg", 0) + reach + .1, step):
-                        im, ax, ay = place(art[view], anc, sc, deg, p.get("mirror", False))
+                        im, ax, ay = place(art[view], anc, sc, deg, p.get("mirror", False), sx, sy, sk)
                         A = (np.asarray(im.getchannel("A")) > 128).astype(float)
                         # Covered target for every placement of the anchor near the current spot: one correlation.
                         cov = signal.correlate(mine, A, mode="full", method="fft")
                         # the picture's top-left at (ox, oy) reads cov[oy + h - 1, ox + w - 1]
                         h, w = A.shape
+                        ys, xs = np.nonzero(A)
                         best_here = None
                         for dy in range(-shift, shift + 1):
                             for dx in range(-shift, shift + 1):
@@ -207,7 +226,6 @@ def fit(spec, art, target_name, ymin, grow=1.0, step=3, reach=30, shift=14, size
                                 if not (0 <= iy < cov.shape[0] and 0 <= ix < cov.shape[1]):
                                     continue
                                 # (never off the frame: it would be cut; only the drawn part of the picture counts)
-                                ys, xs = np.nonzero(A)
                                 if ox + xs.min() < 0 or oy + ys.min() < 0 or ox + xs.max() >= CELL or oy + ys.max() >= CELL:
                                     continue
                                 miss = mine.sum() - cov[iy, ix]
@@ -216,12 +234,18 @@ def fit(spec, art, target_name, ymin, grow=1.0, step=3, reach=30, shift=14, size
                                 if best_here is None or cost < best_here[0]:
                                     best_here = (cost, miss, dx, dy)
                         if best_here and (best is None or best_here[0] < best[0]):
-                            best = best_here + (view, float(deg), size)
+                            best = best_here + (view, float(deg), size, (sx, sy, sk))
             if best:
-                cost, miss, dx, dy, view, deg, size = best
+                cost, miss, dx, dy, view, deg, size, (sx, sy, sk) = best
                 p.update(view=view, deg=round(deg, 1), x=round(p["x"] + dx, 1), y=round(p["y"] + dy, 1))
                 if len(sizes) > 1 or size != 1:
                     p["size"] = round(float(size), 3)
+                for key, v, plain in (("sx", sx, 1), ("sy", sy, 1), ("skew", sk, 0)):
+                    if len(stretches) > 1:
+                        if v == plain:
+                            p.pop(key, None)
+                        else:
+                            p[key] = round(float(v), 3)
                 report.append((f + 1, i, int(round(miss)), int(mine.sum())))
     return spec, report
 
@@ -265,6 +289,11 @@ def main():
     ap.add_argument("--resize", default="", help="sizes each part may take, as factors of its view's size, e.g. 0.8:1.2:0.05;"
                     " the smallest that covers wins (one factor for both sides: never stretched)")
     ap.add_argument("--reach", type=float, default=30, help="turn each part up to this many degrees from where it is")
+    ap.add_argument("--stretch", default="", help="Round 705: stretch across and along each part (sx, sy) and lean it,"
+                    " as lo:hi:step for the stretch and a list of degrees for the lean, e.g. 0.85:1.2:0.05/-10,0,10;"
+                    " a bigger picture costs a little, so the stretch that covers with least gear wins")
+    ap.add_argument("--shift", type=int, default=14, help="move each part up to this many pixels")
+    ap.add_argument("--frames", default="", help="fit only these frames (1-36), e.g. 5,9")
     a = ap.parse_args()
     art = load_art(a.art)
     if a.seed_from:
@@ -276,7 +305,17 @@ def main():
         if a.resize:
             lo, hi, st = (float(v) for v in a.resize.split(":"))
             sizes, area_cost = tuple(float(v) for v in np.round(np.arange(lo, hi + st / 2, st), 3)), 0.004
-        spec, report = fit(spec, art, a.fit, a.ymin, a.grow, reach=a.reach, sizes=sizes, area_cost=area_cost)
+        stretches = ((1.0, 1.0, 0.0),)
+        if a.stretch:
+            rng, _, leans = a.stretch.partition("/")
+            lo, hi, st = (float(v) for v in rng.split(":"))
+            f = [float(v) for v in np.round(np.arange(lo, hi + st / 2, st), 3)]
+            leans = [float(v) for v in leans.split(",")] if leans else [0.0]
+            stretches = tuple((x, y, k) for x in f for y in f for k in leans)
+            area_cost = max(area_cost, 0.004)
+        frames = {int(v) for v in a.frames.split(",")} if a.frames else None
+        spec, report = fit(spec, art, a.fit, a.ymin, a.grow, reach=a.reach, shift=a.shift, sizes=sizes,
+                           area_cost=area_cost, stretches=stretches, frames=frames)
         a.placement.write_text(json.dumps(spec, indent=1))
         bad = [r for r in report if r[2] > 3]
         print(f"fitted {len(report)} parts; parts leaving more than 3 {a.fit} pixels showing: {bad}")
