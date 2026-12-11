@@ -34,7 +34,14 @@ for r in range(4):
     for c in range(9):
         A = a[r*256:(r+1)*256, c*256:(c+1)*256] > 0
         edge += int(A[0].any() or A[-1].any() or A[:, 0].any() or A[:, -1].any())
-print(json.dumps(dict(diff=diff, showing=showing, worst=max(per), on_gauntlet=on_gauntlet, soft_share=soft / max(1, solid),
+# Round 705: a stretched and leaned picture is one smooth transform: its anchor stays put and its edge stays crisp.
+im, ax, ay = g.place(art['side'], spec['anchor']['side'], 0.42, 0, False, 1.15, 0.85, 8)
+im0, ax0, ay0 = g.place(art['side'], spec['anchor']['side'], 0.42, 0, False)
+sa = np.asarray(im.getchannel('A')).astype(int)
+stretch_soft = int(((sa > 0) & (sa < 200)).sum()) / max(1, int((sa >= 200).sum()))
+stretch_w = im.getbbox()[2] - im.getbbox()[0]
+print_extra = dict(stretch_soft=stretch_soft, anchor_dy=abs(ay - ay0 * 0.85), widened=stretch_w > im0.width)
+print(json.dumps(dict(**print_extra, diff=diff, showing=showing, worst=max(per), on_gauntlet=on_gauntlet, soft_share=soft / max(1, solid),
                       sized=sized, edge=edge)))
 `;
 const r = JSON.parse(execFileSync('python3', ['-c', py], { cwd: root }).toString());
@@ -44,6 +51,8 @@ check(r.diff < 50, `the saved placement re-renders the live boots (${r.diff} pix
 check(r.showing <= 90 && r.worst <= 20, `the hero's shoe is covered (${r.showing} pixels show in all 36 frames, at most ${r.worst} in one)`);
 check(r.sized === 0, `one size per view, nothing cut (${r.sized} parts resized or cut on their own)`);
 check(r.edge === 0, `no frame's boots touch the cell's edge (${r.edge} frames do)`);
+check(r.widened && r.anchor_dy < 1.5, 'a stretched part widens and keeps its anchor (the sole) where it was');
+check(r.stretch_soft < 0.2, `a stretched, leaned picture keeps a crisp edge (${(r.stretch_soft * 100).toFixed(1)}% soft)`);
 check(r.on_gauntlet === 0, 'the boots never paint over the gauntlet');
 check(r.soft_share < 0.12, `crisp pictures, soft only at the rim (${(r.soft_share * 100).toFixed(1)}% part-transparent)`);
 fs.rmSync(out, { recursive: true, force: true });

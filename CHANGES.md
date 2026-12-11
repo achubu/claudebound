@@ -11953,6 +11953,18 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 705: gear can be stretched and leaned; the boots stay as they are
+
+Owner: "Can you distort or transform the boot and other gear to fit?" `tools/gear_place.py` now takes, per part, `sx`
+(stretch across), `sy` (stretch along) and `skew` (lean, in degrees, about the anchor), each one smooth transform of the
+whole clean picture resampled once, so the edges stay crisp (Round 703's jagged edges came from tracing outlines pixel by
+pixel, not from transforming). `--stretch lo:hi:step/leans` searches them while fitting (a bigger picture costs a little),
+`--shift` and `--frames` limit the search. A free fit of the boots with stretch 0.85-1.15 and leans of -8/0/8 was tried and
+not used: it gave each frame its own shape (one boot squat, the next tall, the next wide), which flickers as he walks, and left
+more of the shoe showing (154 pixels against 66), because the boots already cover the shoe at one size per direction. Stretching
+is for the pieces that must follow a limb (trousers, sleeves, gloves), next. Round 704's count was 66 shoe pixels showing, not
+74. `tests/gear-place.test.cjs` checks a stretched, leaned picture keeps its anchor and a crisp edge.
+
 ## Round 704: the boots are resized, not cut
 
 Owner: "Can you resize the shoes instead of cutting them to fit?" The Round 703 boots were never cut (no `cut` polygons),
