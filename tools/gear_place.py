@@ -82,6 +82,195 @@ def place(piece, anchor, scale, deg, mirror, sx=1.0, sy=1.0, skew=0.0):
     return im, ax, ay
 
 
+WARP_BINS = 72
+
+
+def warp_layer(layer, warp):
+    """Round 706 (owner: "Are you able to distort instead of resize"): bend a placed part to a new outline.
+
+    warp = {"c": [x, y], "s": [WARP_BINS factors]}: seen from the centre c, the part is pushed out or pulled in by its
+    factor in each direction (one every 5 degrees, smoothed), so its outline becomes the hero's own (the shoe, the leg).
+    A smooth field over the whole picture, resampled once: inside detail bends with it, edges stay clean."""
+    from scipy import ndimage
+    cx, cy = warp["c"]
+    sv = np.asarray(warp["s"], float)
+    Y, X = np.mgrid[0:CELL, 0:CELL].astype(float)
+    dx, dy = X - cx, Y - cy
+    t = (np.arctan2(dy, dx) % (2 * np.pi)) / (2 * np.pi) * len(sv)
+    i0 = np.floor(t).astype(int) % len(sv)
+    fr = t - np.floor(t)
+    k = sv[i0] * (1 - fr) + sv[(i0 + 1) % len(sv)] * fr
+    sx, sy = cx + dx / k, cy + dy / k
+    a = np.asarray(layer).astype(float)
+    al = a[..., 3:4] / 255
+    pre = np.concatenate([a[..., :3] * al, a[..., 3:4]], axis=2)
+    out = np.stack([ndimage.map_coordinates(pre[..., c], [sy, sx], order=1, mode="constant") for c in range(4)], axis=2)
+    alpha = np.clip(out[..., 3], 0, 255)
+    rgb = out[..., :3] / np.maximum(alpha[..., None] / 255, 1e-6)
+    res = np.concatenate([np.clip(rgb, 0, 255), alpha[..., None]], axis=2)
+    res[alpha < 1] = 0
+    return Image.fromarray(res.round().astype(np.uint8))
+
+
+def ray_reach(mask, cx, cy, bins=WARP_BINS):
+    """How far the mask reaches from (cx, cy) in each direction (its outermost pixel along the ray)."""
+    r = np.arange(0, 130, 0.5)
+    out = np.zeros(bins)
+    for b in range(bins):
+        t = 2 * np.pi * (b + 0.5) / bins
+        xs = np.round(cx + r * np.cos(t)).astype(int)
+        ys = np.round(cy + r * np.sin(t)).astype(int)
+        ok = (xs >= 0) & (xs < CELL) & (ys >= 0) & (ys < CELL)
+        hit = np.zeros(len(r), bool)
+        hit[ok] = mask[ys[ok], xs[ok]]
+        out[b] = r[hit].max() if hit.any() else 0
+    return out
+
+
+def fit_warp(spec, art, target_name, ymin, margin=2, lo=0.85, hi=1.3, smooth=2.0, frames=None):
+    """Bend each part so its outline is the target's (its share of the hero's shoe) grown by margin pixels."""
+    from scipy import ndimage
+    target = cover_target(target_name, ymin)
+    report = []
+    for f, parts in enumerate(spec["frames"]):
+        if frames and f + 1 not in frames or not parts:
+            continue
+        row, col = divmod(f, COLS)
+        T = target[row * CELL:(row + 1) * CELL, col * CELL:(col + 1) * CELL]
+        seeds = np.zeros((CELL, CELL), int)
+        for i, p in enumerate(parts, 1):
+            seeds[min(CELL - 1, int(p["y"])) - 6, min(CELL - 1, max(0, int(p["x"])))] = i
+        _, idx = ndimage.distance_transform_edt(seeds == 0, return_indices=True)
+        owner = seeds[idx[0], idx[1]]
+        for i, p in enumerate(parts, 1):
+            p.pop("warp", None)
+            mine = T & (owner == i)
+            if mine.sum() < 40:
+                continue
+            one = {"art_scale": spec["art_scale"], "anchor": spec["anchor"], "frames": [[p]]}
+            B = np.asarray(render_cell(one, art, p))[..., 3] > 128
+            G = ndimage.binary_dilation(mine, iterations=margin) if margin else mine
+            cy, cx = (float(v) for v in ndimage.center_of_mass(G))
+            rb, rg = ray_reach(B, cx, cy), ray_reach(G, cx, cy)
+            sv = np.where(rb > 0, rg / np.maximum(rb, 1e-6), 1.0)
+            # The piece's own top (a boot's shaft over the trouser leg) is the piece's, not the hero's: it is never pulled
+            # in, only pushed out where the hero shows past it.
+            up = np.sin(2 * np.pi * (np.arange(WARP_BINS) + 0.5) / WARP_BINS) < -0.35
+            sv[up] = np.maximum(sv[up], 1.0)
+            sv = ndimage.gaussian_filter1d(np.clip(sv, lo, hi), smooth, mode="wrap")
+            p["warp"] = {"c": [round(cx, 1), round(cy, 1)], "s": [round(float(v), 3) for v in sv]}
+            report.append((f + 1, i, round(float(sv.min()), 2), round(float(sv.max()), 2)))
+    return spec, report
+
+
+def sole_line(mask, alpha=None, dark=None):
+    """The line along a foot's underside: each column's lowest pixel (walking on down through the hero's dark sole
+    when alpha and dark are given), the toe and heel's rounded ends left out. Returns (slope, x mid, y at mid) or None."""
+    cols = np.nonzero(mask.any(axis=0))[0]
+    if len(cols) < 8:
+        return None
+    xs, ys = [], []
+    for x in cols:
+        y = int(np.nonzero(mask[:, x])[0].max())
+        if alpha is not None:
+            while y + 1 < CELL and alpha[y + 1, x] > 100 and dark[y + 1, x]:
+                y += 1
+        xs.append(x); ys.append(y)
+    xs, ys = np.asarray(xs, float), np.asarray(ys, float)
+    lo, hi = np.percentile(xs, 12), np.percentile(xs, 88)
+    keep = (xs >= lo) & (xs <= hi)
+    if keep.sum() < 5:
+        return None
+    k, b = np.polyfit(xs[keep], ys[keep], 1)
+    xm = (lo + hi) / 2
+    return float(k), float(xm), float(k * xm + b)
+
+
+def match_soles(spec, art, target_name, ymin, max_turn=15, frames=None):
+    """Round 706 (owner: "Match the soles of the shoe and then distort it to fit"): turn and move each part so its sole
+    lies on the hero's sole (same slope, same middle point), before any warp."""
+    from scipy import ndimage
+    target = cover_target(target_name, ymin)
+    hero = np.asarray(Image.open(HERO).convert("RGBA")).astype(int)
+    report = []
+    for f, parts in enumerate(spec["frames"]):
+        if frames and f + 1 not in frames or not parts:
+            continue
+        row, col = divmod(f, COLS)
+        sl = (slice(row * CELL, (row + 1) * CELL), slice(col * CELL, (col + 1) * CELL))
+        T, H = target[sl], hero[sl]
+        dark = H[..., :3].sum(axis=2) < 260
+        one = {"art_scale": spec["art_scale"], "anchor": spec["anchor"]}
+        lab, _ = ndimage.label(T)
+        masks = []
+        for p in parts:
+            q = dict(p); q.pop("warp", None)
+            masks.append(np.asarray(render_cell(one, art, q))[..., 3] > 128)
+        # Each part takes its own shoe: the pairing of parts and shoe blobs that covers most (nearest when a part
+        # covers none), so two boots are never laid on one shoe while the other foot goes bare.
+        nb = int(lab.max())
+        score = np.zeros((len(parts), nb + 1))
+        for j, m in enumerate(masks):
+            cy0, cx0 = np.argwhere(m).mean(axis=0) if m.any() else (parts[j]["y"], parts[j]["x"])
+            for k in range(1, nb + 1):
+                blob = lab == k
+                by, bx = np.argwhere(blob).mean(axis=0)
+                score[j, k] = (blob & m).sum() - 0.5 * np.hypot(by - cy0, bx - cx0)
+        import itertools
+        pick = [int(np.argmax(score[j, 1:])) + 1 if nb else 0 for j in range(len(parts))]
+        if nb >= len(parts) > 1:
+            pick = list(max(itertools.permutations(range(1, nb + 1), len(parts)),
+                            key=lambda ks: sum(score[j, k] for j, k in enumerate(ks))))
+        for i, p in enumerate(parts, 1):
+            # Where both feet are one blob, the side nearer this part.
+            if not pick[i - 1]:
+                continue
+            k = pick[i - 1]
+            mine = lab == k
+            others = [masks[j] for j in range(len(parts)) if j != i - 1]
+            if pick.count(k) > 1:
+                d_me = ndimage.distance_transform_edt(~masks[i - 1])
+                d_other = np.min([ndimage.distance_transform_edt(~o) for o in others], axis=0)
+                mine &= d_me <= d_other
+            if mine.sum() < 40:
+                continue
+            side = p["view"].startswith("side")
+            shoe = sole_line(mine, H[..., 3], dark)
+            if not shoe:
+                continue
+            before = (p["deg"] if "deg" in p else 0, p["x"], p["y"])
+            for _ in range(3):
+                q = dict(p); q.pop("warp", None)
+                boot = sole_line(np.asarray(render_cell(one, art, q))[..., 3] > 128)
+                if not boot:
+                    break
+                # Seen from the front or back a sole is a short curve with no slope worth trusting: only its height
+                # and middle are matched there.
+                turn = float(np.degrees(np.arctan(shoe[0]) - np.arctan(boot[0]))) if side else 0.0
+                p["deg"] = round(float(np.clip(p.get("deg", 0) + turn, before[0] - max_turn, before[0] + max_turn)), 1)
+                q = dict(p); q.pop("warp", None)
+                boot = sole_line(np.asarray(render_cell(one, art, q))[..., 3] > 128)
+                if not boot:
+                    break
+                p["x"] = round(p["x"] + shoe[1] - boot[1], 1)
+                p["y"] = round(p["y"] + shoe[2] - boot[2], 1)
+            report.append((f + 1, i, round(p.get("deg", 0) - before[0], 1), round(p["x"] - before[1], 1), round(p["y"] - before[2], 1)))
+    return spec, report
+
+
+def render_cell(spec, art, p):
+    """One part alone in its cell, before any warp."""
+    view = p["view"]
+    base = view.split("-")[0]
+    scale = spec["art_scale"].get(view, spec["art_scale"].get(base, 1))
+    anchor = spec["anchor"].get(view, spec["anchor"].get(base))
+    im, ax, ay = place(art[view], anchor, scale * p.get("size", 1), p.get("deg", 0), p.get("mirror", False),
+                       p.get("sx", 1), p.get("sy", 1), p.get("skew", 0))
+    layer = Image.new("RGBA", (CELL, CELL))
+    layer.paste(im, (round(p["x"] - ax), round(p["y"] - ay)), im)
+    return layer
+
+
 def render(spec, art):
     out = Image.new("RGBA", (CELL * COLS, CELL * ROWS))
     for f, parts in enumerate(spec["frames"]):
@@ -98,6 +287,8 @@ def render(spec, art):
                                p.get("sx", 1), p.get("sy", 1), p.get("skew", 0))
             layer = Image.new("RGBA", (CELL, CELL))
             layer.paste(im, (round(p["x"] - ax), round(p["y"] - ay)), im)
+            if p.get("warp"):
+                layer = warp_layer(layer, p["warp"])
             if p.get("cut"):
                 keep = Image.new("L", (CELL, CELL), 255)
                 draw = ImageDraw.Draw(keep)
@@ -108,6 +299,23 @@ def render(spec, art):
                 layer.putalpha(Image.fromarray(a.astype(np.uint8)))
             cell = Image.alpha_composite(cell, layer)
         out.paste(cell, (col * CELL, row * CELL))
+    # A piece worn under another of the hero's parts (boots under the trouser leg) is cut along its edge.
+    if spec.get("under"):
+        from scipy import ndimage
+        keep = ndimage.binary_dilation(cover_target(spec.get("target", "shoe"), spec.get("ymin", 0)), iterations=2)
+        m = Image.fromarray((under_cut(spec["under"], keep) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.6))
+        a = np.asarray(out).copy()
+        a[..., 3] = (a[..., 3].astype(float) * (1 - np.asarray(m) / 255)).round().astype(np.uint8)
+        # Slivers left beside the cut (a strip of the shaft past the hem's reach, a spike along the leg's edge) are
+        # dropped: anything under 5px across goes, the rest keeps its own soft rim.
+        solid = a[..., 3] > 0
+        body = ndimage.binary_dilation(ndimage.binary_opening(solid, np.ones((5, 5))), iterations=1)
+        a[solid & ~body] = 0
+        lab, n = ndimage.label(a[..., 3] > 0)
+        if n:
+            sizes = ndimage.sum(a[..., 3] > 0, lab, range(1, n + 1))
+            a[np.isin(lab, 1 + np.where(sizes < 120)[0])] = 0
+        out = Image.fromarray(a)
     # Never paint over the gauntlet.
     g = np.asarray(Image.open(GAUNTLET).convert("RGBA").getchannel("A")) > 0
     a = np.asarray(out).copy()
@@ -153,11 +361,58 @@ def seed(profile, art):
 COVER = {
     "shoe": lambda r, g, b: (r < 160) & (r > g * 1.6) & (r > b + 12),
 }
+# Round 706 (owner: "Can we cut the shoe at the edge of the pants"): what a piece goes under. The hero's trousers are
+# khaki; skin is redder (r - g over 45) and the shoe far redder still.
+UNDER = {
+    "pants": lambda r, g, b: (r > 70) & (g > 52) & (b > 30) & (r - b > 25) & (r - g >= 5) & (r - g <= 46) & (g - b > 10),
+}
+
+
+def under_mask(name):
+    """The hero's pixels of that kind, as solid areas (stray specks and thin lines left out)."""
+    from scipy import ndimage
+    hero = np.asarray(Image.open(HERO).convert("RGBA")).astype(int)
+    r, g, b, a = (hero[..., i] for i in range(4))
+    t = UNDER[name](r, g, b) & (a > 100)
+    t = ndimage.binary_closing(ndimage.binary_opening(t, np.ones((2, 2))), np.ones((5, 5)))
+    lab, n = ndimage.label(t)
+    if n:
+        sizes = ndimage.sum(t, lab, range(1, n + 1))
+        t = np.isin(lab, 1 + np.where(sizes >= 150)[0])
+    return ndimage.binary_fill_holes(t) & (a > 100)
+
+
+def under_cut(name, keep, reach=12):
+    """Where a piece worn under the hero's part is cut away: that part itself, and everything above its lower edge
+    (its hem) within reach columns, so no sliver of the piece shows beside it; never the keep pixels (the hero's shoe)."""
+    from scipy import ndimage
+    m = under_mask(name)
+    cut = m.copy()
+    ys = np.arange(m.shape[0])[:, None] % CELL
+    for r in range(ROWS):
+        band = m[r * CELL:(r + 1) * CELL]
+        low = np.where(band.any(axis=0), (band * np.arange(CELL)[:, None]).max(axis=0), -1)
+        hem = ndimage.maximum_filter1d(low, 2 * reach + 1)
+        cut[r * CELL:(r + 1) * CELL] |= ys[r * CELL:(r + 1) * CELL] < hem[None, :]
+    return cut & ~keep
+
+
 # Thin lines of the target's colour (an outline, a shaded fold) are not the thing to cover.
 COVER_MIN_BLOB = 30
 
 
 def cover_target(name, ymin):
+    if name == "foot":
+        # Round 706: the shoe and the bare ankle between it and the trouser hem (skin below the leg's hem).
+        hero = np.asarray(Image.open(HERO).convert("RGBA")).astype(int)
+        r, g, b, a = (hero[..., i] for i in range(4))
+        skin = (r > 170) & (r - g > 40) & (g - b > 12) & (a > 100) & ~((r < 160) & (r > g * 1.6))
+        from scipy import ndimage
+        shoe = cover_target("shoe", ymin)
+        near = ndimage.binary_dilation(shoe, iterations=6)
+        pants = under_mask("pants")
+        ys = np.arange(hero.shape[0])[:, None] % CELL
+        return shoe | (skin & near & ~pants & (ys >= ymin))
     hero = np.asarray(Image.open(HERO).convert("RGBA")).astype(int)
     r, g, b, a = (hero[..., i] for i in range(4))
     t = COVER[name](r, g, b) & (a > 100)
@@ -293,6 +548,12 @@ def main():
                     " as lo:hi:step for the stretch and a list of degrees for the lean, e.g. 0.85:1.2:0.05/-10,0,10;"
                     " a bigger picture costs a little, so the stretch that covers with least gear wins")
     ap.add_argument("--shift", type=int, default=14, help="move each part up to this many pixels")
+    ap.add_argument("--soles", action="store_true", help="Round 706: first lay each part's sole on the hero's sole")
+    ap.add_argument("--warp", type=int, default=-1, help="Round 706: bend each part to the target's outline grown by this"
+                    " many pixels (after any --fit); 0 hugs it exactly")
+    ap.add_argument("--target", default="shoe", help="what --soles and --warp follow when --fit is not given (shoe, foot)")
+    ap.add_argument("--under", default="", help="Round 706: the hero's part this piece goes under (pants): it is cut along"
+                    " that part's edge, e.g. boots stop at the trouser hem")
     ap.add_argument("--frames", default="", help="fit only these frames (1-36), e.g. 5,9")
     a = ap.parse_args()
     art = load_art(a.art)
@@ -300,6 +561,14 @@ def main():
         a.placement.parent.mkdir(parents=True, exist_ok=True)
         a.placement.write_text(json.dumps(seed(a.seed_from, art), indent=1))
     spec = json.loads(a.placement.read_text())
+    frames = {int(v) for v in a.frames.split(",")} if a.frames else None
+    target = a.fit or a.target
+    # Round 706 (owner): the steps run in this order: lay the soles on the hero's, nudge to cover, bend to the outline,
+    # and cut along the trouser hem when the piece goes under them (that cut is made when drawing, from spec["under"]).
+    if a.soles:
+        spec, report = match_soles(spec, art, target, a.ymin, frames=frames)
+        big = [r for r in report if abs(r[2]) > 10 or abs(r[3]) > 8 or abs(r[4]) > 8]
+        print(f"matched {len(report)} soles; big moves (frame, part, turn, dx, dy): {big}")
     if a.fit:
         sizes, area_cost = (1.0,), 0.0
         if a.resize:
@@ -313,12 +582,16 @@ def main():
             leans = [float(v) for v in leans.split(",")] if leans else [0.0]
             stretches = tuple((x, y, k) for x in f for y in f for k in leans)
             area_cost = max(area_cost, 0.004)
-        frames = {int(v) for v in a.frames.split(",")} if a.frames else None
         spec, report = fit(spec, art, a.fit, a.ymin, a.grow, reach=a.reach, shift=a.shift, sizes=sizes,
                            area_cost=area_cost, stretches=stretches, frames=frames)
-        a.placement.write_text(json.dumps(spec, indent=1))
         bad = [r for r in report if r[2] > 3]
         print(f"fitted {len(report)} parts; parts leaving more than 3 {a.fit} pixels showing: {bad}")
+    if a.warp >= 0:
+        spec, report = fit_warp(spec, art, target, a.ymin, margin=a.warp, frames=frames)
+        print(f"bent {len(report)} parts; factor range {min(r[2] for r in report)}-{max(r[3] for r in report)}")
+    if a.under:
+        spec.update(under=a.under, target=target, ymin=a.ymin)
+    a.placement.write_text(json.dumps(spec, indent=1))
     overlay = render(spec, art)
     a.out.mkdir(parents=True, exist_ok=True)
     overlay.save(a.out / "overlay.png")
