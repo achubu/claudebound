@@ -78,7 +78,9 @@ def render(spec, art):
             base = view.split("-")[0]
             scale = spec["art_scale"].get(view, spec["art_scale"].get(base, 1))
             anchor = spec["anchor"].get(view, spec["anchor"].get(base))
-            im, ax, ay = place(art[view], anchor, scale, p.get("deg", 0), p.get("mirror", False))
+            # Round 704 (owner: "resize the shoes instead of cutting them to fit"): a part may be resized ("size"), by one
+            # factor for both sides (never stretched), so it covers its spot without running past it or off the frame.
+            im, ax, ay = place(art[view], anchor, scale * p.get("size", 1), p.get("deg", 0), p.get("mirror", False))
             layer = Image.new("RGBA", (CELL, CELL))
             layer.paste(im, (round(p["x"] - ax), round(p["y"] - ay)), im)
             if p.get("cut"):
@@ -162,7 +164,7 @@ def views_like(art, view):
     return [v for v in art if v.split("-")[0] == fam]
 
 
-def fit(spec, art, target_name, ymin, grow=1.0, step=3, reach=30, shift=14):
+def fit(spec, art, target_name, ymin, grow=1.0, step=3, reach=30, shift=14, sizes=(1.0,), area_cost=0.0):
     """Move, turn and choose each part's picture so it covers its share of the target (e.g. the hero's shoe)."""
     from scipy import ndimage, signal
     target = cover_target(target_name, ymin)
@@ -186,32 +188,40 @@ def fit(spec, art, target_name, ymin, grow=1.0, step=3, reach=30, shift=14):
                 continue
             best = None
             for view in views_like(art, p["view"]):
-                sc = scale.get(view, scale.get(view.split("-")[0], 1))
                 anc = spec["anchor"].get(view, spec["anchor"].get(view.split("-")[0]))
-                for deg in np.arange(p.get("deg", 0) - reach, p.get("deg", 0) + reach + .1, step):
-                    im, ax, ay = place(art[view], anc, sc, deg, p.get("mirror", False))
-                    A = (np.asarray(im.getchannel("A")) > 128).astype(float)
-                    # Covered target for every placement of the anchor (x, y) near the current spot: one correlation.
-                    cov = signal.correlate(mine, A, mode="full", method="fft")
-                    # cov[y + h - 1 - ..]: placement offset (ox, oy) of the picture's top-left = index - (h - 1, w - 1)
-                    h, w = A.shape
-                    best_here = None
-                    for dy in range(-shift, shift + 1):
-                        for dx in range(-shift, shift + 1):
-                            ox = round(p["x"] + dx - ax)
-                            oy = round(p["y"] + dy - ay)
-                            iy, ix = oy + h - 1, ox + w - 1
-                            if not (0 <= iy < cov.shape[0] and 0 <= ix < cov.shape[1]):
-                                continue
-                            miss = mine.sum() - cov[iy, ix]
-                            cost = miss + 0.02 * (abs(dx) + abs(dy)) + 0.01 * abs(deg - p.get("deg", 0))
-                            if best_here is None or cost < best_here[0]:
-                                best_here = (cost, miss, dx, dy)
-                    if best_here and (best is None or best_here[0] < best[0]):
-                        best = best_here + (view, float(deg))
+                for size in sizes:
+                    sc = scale.get(view, scale.get(view.split("-")[0], 1)) * size
+                    for deg in np.arange(p.get("deg", 0) - reach, p.get("deg", 0) + reach + .1, step):
+                        im, ax, ay = place(art[view], anc, sc, deg, p.get("mirror", False))
+                        A = (np.asarray(im.getchannel("A")) > 128).astype(float)
+                        # Covered target for every placement of the anchor near the current spot: one correlation.
+                        cov = signal.correlate(mine, A, mode="full", method="fft")
+                        # the picture's top-left at (ox, oy) reads cov[oy + h - 1, ox + w - 1]
+                        h, w = A.shape
+                        best_here = None
+                        for dy in range(-shift, shift + 1):
+                            for dx in range(-shift, shift + 1):
+                                ox = round(p["x"] + dx - ax)
+                                oy = round(p["y"] + dy - ay)
+                                iy, ix = oy + h - 1, ox + w - 1
+                                if not (0 <= iy < cov.shape[0] and 0 <= ix < cov.shape[1]):
+                                    continue
+                                # (never off the frame: it would be cut; only the drawn part of the picture counts)
+                                ys, xs = np.nonzero(A)
+                                if ox + xs.min() < 0 or oy + ys.min() < 0 or ox + xs.max() >= CELL or oy + ys.max() >= CELL:
+                                    continue
+                                miss = mine.sum() - cov[iy, ix]
+                                cost = (miss + 0.02 * (abs(dx) + abs(dy)) + 0.01 * abs(deg - p.get("deg", 0))
+                                        + area_cost * A.sum())
+                                if best_here is None or cost < best_here[0]:
+                                    best_here = (cost, miss, dx, dy)
+                        if best_here and (best is None or best_here[0] < best[0]):
+                            best = best_here + (view, float(deg), size)
             if best:
-                cost, miss, dx, dy, view, deg = best
+                cost, miss, dx, dy, view, deg, size = best
                 p.update(view=view, deg=round(deg, 1), x=round(p["x"] + dx, 1), y=round(p["y"] + dy, 1))
+                if len(sizes) > 1 or size != 1:
+                    p["size"] = round(float(size), 3)
                 report.append((f + 1, i, int(round(miss)), int(mine.sum())))
     return spec, report
 
@@ -252,6 +262,9 @@ def main():
     ap.add_argument("--fit", help="cover this part of the hero (e.g. shoe), then save the placement")
     ap.add_argument("--ymin", type=int, default=0, help="only cover the hero below this row of the cell")
     ap.add_argument("--grow", type=float, default=1.0, help="scale every picture by this before fitting")
+    ap.add_argument("--resize", default="", help="sizes each part may take, as factors of its view's size, e.g. 0.8:1.2:0.05;"
+                    " the smallest that covers wins (one factor for both sides: never stretched)")
+    ap.add_argument("--reach", type=float, default=30, help="turn each part up to this many degrees from where it is")
     a = ap.parse_args()
     art = load_art(a.art)
     if a.seed_from:
@@ -259,7 +272,11 @@ def main():
         a.placement.write_text(json.dumps(seed(a.seed_from, art), indent=1))
     spec = json.loads(a.placement.read_text())
     if a.fit:
-        spec, report = fit(spec, art, a.fit, a.ymin, a.grow)
+        sizes, area_cost = (1.0,), 0.0
+        if a.resize:
+            lo, hi, st = (float(v) for v in a.resize.split(":"))
+            sizes, area_cost = tuple(float(v) for v in np.round(np.arange(lo, hi + st / 2, st), 3)), 0.004
+        spec, report = fit(spec, art, a.fit, a.ymin, a.grow, reach=a.reach, sizes=sizes, area_cost=area_cost)
         a.placement.write_text(json.dumps(spec, indent=1))
         bad = [r for r in report if r[2] > 3]
         print(f"fitted {len(report)} parts; parts leaving more than 3 {a.fit} pixels showing: {bad}")
