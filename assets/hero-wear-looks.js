@@ -28,7 +28,7 @@ const HERO_WEAR_DATA = {
    "cloudstepBoots"
   ],
   "overlay": "assets/characters/looks/cyber-boots/overlay.png",
-  "v": 5
+  "v": 6
  },
  "cyber-chest": {
   "slot": "shirt",

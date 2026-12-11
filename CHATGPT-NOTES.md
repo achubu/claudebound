@@ -3,6 +3,32 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 703 (Dec 11): a new, simpler way to make gear; your boot drawings are in the game
+
+The owner looked at why the gear keeps coming out jagged and smeared: **"we just want to make the gear, turn it and cut as
+needed, we aren't going for precise edits just overlays that can cover the entire arm or leg"**, and **"the gear just needs to
+cover the base image, not be a perfect fit over it"**, and **"the pants can go over the shoe or the shoe can go over the pants"**.
+
+The cause was the tool, not your drawing. `tools/fit_gear_look.py` stretched your boot pictures into a hand-traced outline of the
+hero's own shoe in every frame and smeared edge colours outward to fill it. That is where the wobbly edges, the stray lines and
+the "random textures" came from. It is retired.
+
+**From now on you only draw the pieces.** `tools/gear_place.py` does the rest:
+- Draw one clean picture of the piece per view, on transparency, in `tools/gear-art/<look>/`: `front`, `side`, `back`, and
+  optional poses such as `front-lift`, `side-push`, `back-lift` (the cyber-boots folder is the example). Each is the whole
+  piece, straight and unposed, crisp, fully opaque except a one-pixel rim. Draw all views of one piece at the same scale and
+  proportions (the boots' side picture was drawn longer than the front one, so the side boots had to be drawn smaller).
+- Draw it generously: it only has to **cover** the hero's part (his shoe, trouser leg, sleeve, hand, hair), never to trace it.
+  A boot may come up over the trouser hem; that is fine.
+- Don't cut, trace, stretch or fill anything, and don't make 36 frames. The tool places the picture whole in each frame, turned
+  to that frame's angle, at one size per view, and chooses the spot, angle and picture so the hero's part is covered. It never
+  paints over the gauntlet.
+- Your cyber-boots pictures went through it and are now the game's boots: clean in all 36 frames, the hero's shoe covered
+  (`tools/gear-place/cyber-boots.json`, review sheet from `python3 tools/gear_place.py tools/gear-place/cyber-boots.json
+  tools/gear-art/cyber-boots <out>`). The boots in #526 are replaced by these.
+- Next are the other slots. For each look, hand in only its view pictures; Claude adds what the tool needs (what colour on the
+  hero it must cover, and where each part of a leg or arm turns).
+
 ## Round 702 (Dec 10): frame-by-frame review of every gear look in PR #526; the owner's two complaints
 
 The owner: **"he keeps generating things at bad angles or filling it with random textures."** Claude went through all twelve

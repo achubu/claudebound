@@ -1,0 +1,40 @@
+// Round 703: tools/gear_place.py places whole gear pictures (turned, one size per view) so they cover the hero.
+// The live cyber-boots are its output: re-rendering the saved placement gives the same overlay, the hero's shoe is
+// covered in every frame, and the Aetherlink gauntlet is never painted over.
+const { execFileSync } = require('child_process');
+const path = require('path');
+const fs = require('fs');
+const os = require('os');
+const root = path.join(__dirname, '..');
+const out = fs.mkdtempSync(path.join(os.tmpdir(), 'gear-place-'));
+const py = `
+import sys, json, numpy as np
+sys.path.insert(0, 'tools')
+from PIL import Image
+import gear_place as g
+spec = json.load(open('tools/gear-place/cyber-boots.json'))
+art = g.load_art('tools/gear-art/cyber-boots')
+ov = g.render(spec, art)
+live = np.asarray(Image.open('assets/characters/looks/cyber-boots/overlay.png').convert('RGBA')).astype(int)
+new = np.asarray(ov).astype(int)
+diff = int((np.abs(new - live).max(axis=2) > 2).sum())
+shoe = g.cover_target('shoe', 170)
+showing = int((shoe & (new[..., 3] < 128)).sum())
+per = [int((shoe & (new[..., 3] < 128))[r*256:(r+1)*256, c*256:(c+1)*256].sum()) for r in range(4) for c in range(9)]
+gl = np.asarray(Image.open(str(g.GAUNTLET)).convert('RGBA').getchannel('A')) > 0
+on_gauntlet = int((gl & (new[..., 3] > 0)).sum())
+# Whole pictures: no part-transparent smear inside the piece (only its rim is soft).
+a = new[..., 3]
+soft = int(((a > 0) & (a < 200)).sum()); solid = int((a >= 200).sum())
+print(json.dumps(dict(diff=diff, showing=showing, worst=max(per), on_gauntlet=on_gauntlet, soft_share=soft / max(1, solid))))
+`;
+const r = JSON.parse(execFileSync('python3', ['-c', py], { cwd: root }).toString());
+let fail = 0;
+const check = (ok, msg) => { if (!ok) { fail++; console.error('FAIL', msg); } else console.log('ok', msg); };
+check(r.diff < 50, `the saved placement re-renders the live boots (${r.diff} pixels differ)`);
+check(r.showing <= 60 && r.worst <= 20, `the hero's shoe is covered (${r.showing} pixels show in all 36 frames, at most ${r.worst} in one)`);
+check(r.on_gauntlet === 0, 'the boots never paint over the gauntlet');
+check(r.soft_share < 0.12, `crisp pictures, soft only at the rim (${(r.soft_share * 100).toFixed(1)}% part-transparent)`);
+fs.rmSync(out, { recursive: true, force: true });
+if (fail) process.exit(1);
+console.log('gear-place: all checks passed');
