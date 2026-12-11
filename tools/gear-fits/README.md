@@ -1,5 +1,14 @@
 # Fitting gear to the walking hero
 
+**Round 703 (owner): this process is replaced.** "We just want to make the gear, turn it and cut as needed ... overlays that can
+cover the entire arm or leg"; "the gear just needs to cover the base image, not be a perfect fit over it". `tools/fit_gear_look.py`
+below stretched each picture into a hand-traced outline of the hero's own body in every frame and smeared edge colours to fill
+it, which made the jagged edges and stray textures. Use **`tools/gear_place.py`** instead: each piece is a few clean pictures
+(one per view, `tools/gear-art/<look>/`), placed whole in every frame, turned to that frame's angle, at one size per view, and
+fitted automatically so it covers what it should (`--fit shoe`); the placement is saved in `tools/gear-place/<look>.json` and
+can be corrected by hand. Run `python3 tools/gear_place.py --help` for its use. The old process is kept below for
+reference only.
+
 Use the approved loot picture as the design reference. The live hero has four rows (front, left, right, back), each with an idle followed by eight walking frames. A fit profile records where each visible part sits in those frames. A separate art folder holds the images that give the parts their appearance.
 
 ## Build and inspect the boot example

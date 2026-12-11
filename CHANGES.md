@@ -11953,6 +11953,24 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 703: gear is placed whole and turned, not traced; new cyber-boots
+
+The owner, on the jagged edges: "we just want to make the gear, turn it and cut as needed, we aren't going for precise edits
+just overlays that can cover the entire arm or leg"; "the gear just needs to cover the base image, not be a perfect fit over it";
+"the pants can go over the shoe or the shoe can go over the pants, whichever is easier".
+- Why it was jagged: `tools/fit_gear_look.py` stretched each picture into a hand-traced outline of the hero's own body part in
+  every frame and smeared edge colours outward to fill it.
+- **`tools/gear_place.py`** replaces it. A piece is a few clean pictures, one per view. In each of the 36 frames each part is
+  drawn whole, turned about an anchor, at one size per view (never stretched), with optional cut polygons where something is
+  in front, and never over the gauntlet. `--fit <target>` moves, turns and picks each part's picture so it covers the hero's
+  own part, found by colour (`COVER`; thin lines of the colour, such as the trousers' outline, are ignored); it searches every
+  shift within 14px for each angle with one correlation. `--seed-from` starts a placement from an old fit profile.
+- **The cyber-boots are its first look**: ChatGPT's six boot pictures, one size for front and back and a smaller one for the
+  side (its picture is drawn longer), boots over the pants (the game's slot order). The hero's shoe shows in 44 pixels
+  across all 36 frames (it was smeared and traced before). Placement in `tools/gear-place/cyber-boots.json`.
+- `tests/gear-place.test.cjs`: the saved placement re-renders the live boots exactly, the shoe is covered, the gauntlet is
+  untouched, the pictures are crisp. `CHATGPT-NOTES.md` Round 703 tells ChatGPT to hand in only clean view pictures.
+
 ## Round 702: every gear look reviewed frame by frame; notes for ChatGPT
 
 The owner: ChatGPT "keeps generating things at bad angles or filling it with random textures". Claude rendered all twelve

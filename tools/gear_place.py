@@ -1,0 +1,274 @@
+"""Place gear pictures on the walking hero: whole, turned, cut only where something is in front.
+
+Round 703 (owner): "we just want to make the gear, turn it and cut as needed, we aren't going for precise edits
+just overlays that can cover the entire arm or leg". This replaces tools/fit_gear_look.py, which stretched each
+picture into a hand-traced outline of the hero's own body in every frame and smeared edge colours to fill it
+(the jagged edges and stray textures).
+
+Here a piece is a few clean pictures (one per view: front, side, back, and a lifted or pushing pose if wanted).
+A placement file says, for each of the 36 frames, which picture goes where:
+
+    {"art_scale": {"front": 0.5, ...},          # one size per view for the whole look: never stretched
+     "anchor":    {"front": [40, 127], ...},     # the picture's point that sits on the frame's anchor (in picture pixels)
+     "frames": [[{"view": "front", "x": 110, "y": 238, "deg": 0, "mirror": false, "z": 0}, ...], ...]}
+
+x, y is the anchor in the frame's 256px cell, deg turns the picture (positive clockwise) about its anchor,
+z orders the parts (higher is in front). "cut" (optional, per part) is a list of polygons in cell pixels where
+something stands in front of that part; the picture is removed there with a soft one-pixel edge. The Aetherlink
+gauntlet is always left uncovered.
+
+    python3 tools/gear_place.py <placement.json> <art folder> <out folder> [--seed-from tools/gear-fits/boots]
+
+--seed-from writes a first placement from an old fit profile (its part outlines give each part's spot, its
+records the view and angle), so a slot starts close and is then corrected by hand in the JSON.
+"""
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
+
+CELL, COLS, ROWS = 256, 9, 4
+ROOT = Path(__file__).resolve().parent.parent
+HERO = ROOT / "assets/characters/protagonist-walk9.png"
+GAUNTLET = ROOT / "assets/characters/looks/aetherlink/overlay.png"
+ROW_NAMES = ("front", "left", "right", "back")
+
+
+def load_art(folder):
+    art = {}
+    for p in sorted(Path(folder).glob("*.png")):
+        im = Image.open(p).convert("RGBA")
+        box = im.getchannel("A").getbbox()
+        art[p.stem] = im.crop(box) if box else im
+    return art
+
+
+def place(piece, anchor, scale, deg, mirror):
+    """The picture scaled by one factor, mirrored, turned about its anchor. Returns (image, anchor in image)."""
+    im, ax, ay = piece, anchor[0], anchor[1]
+    if mirror:
+        im, ax = ImageOps.mirror(im), im.width - 1 - ax
+    if scale != 1:
+        w, h = max(1, round(im.width * scale)), max(1, round(im.height * scale))
+        ax, ay = ax * w / im.width, ay * h / im.height
+        im = im.resize((w, h), Image.Resampling.LANCZOS)
+    if deg:
+        # Turn on a canvas big enough that nothing is clipped, then find where the anchor went.
+        d = int(np.ceil(np.hypot(im.width, im.height))) + 4
+        canvas = Image.new("RGBA", (d, d))
+        ox, oy = (d - im.width) // 2, (d - im.height) // 2
+        canvas.paste(im, (ox, oy))
+        cx, cy = d / 2, d / 2
+        im = canvas.rotate(-deg, resample=Image.Resampling.BICUBIC, center=(cx, cy))
+        t = np.deg2rad(deg)
+        px, py = ax + ox - cx, ay + oy - cy
+        ax, ay = cx + px * np.cos(t) - py * np.sin(t), cy + px * np.sin(t) + py * np.cos(t)
+    return im, ax, ay
+
+
+def render(spec, art):
+    out = Image.new("RGBA", (CELL * COLS, CELL * ROWS))
+    for f, parts in enumerate(spec["frames"]):
+        row, col = divmod(f, COLS)
+        cell = Image.new("RGBA", (CELL, CELL))
+        for p in sorted(parts, key=lambda p: p.get("z", 0)):
+            view = p["view"]
+            base = view.split("-")[0]
+            scale = spec["art_scale"].get(view, spec["art_scale"].get(base, 1))
+            anchor = spec["anchor"].get(view, spec["anchor"].get(base))
+            im, ax, ay = place(art[view], anchor, scale, p.get("deg", 0), p.get("mirror", False))
+            layer = Image.new("RGBA", (CELL, CELL))
+            layer.paste(im, (round(p["x"] - ax), round(p["y"] - ay)), im)
+            if p.get("cut"):
+                keep = Image.new("L", (CELL, CELL), 255)
+                draw = ImageDraw.Draw(keep)
+                for poly in p["cut"]:
+                    draw.polygon([tuple(pt) for pt in poly], fill=0)
+                keep = keep.filter(ImageFilter.GaussianBlur(0.6))
+                a = np.minimum(np.asarray(layer.getchannel("A")), np.asarray(keep))
+                layer.putalpha(Image.fromarray(a.astype(np.uint8)))
+            cell = Image.alpha_composite(cell, layer)
+        out.paste(cell, (col * CELL, row * CELL))
+    # Never paint over the gauntlet.
+    g = np.asarray(Image.open(GAUNTLET).convert("RGBA").getchannel("A")) > 0
+    a = np.asarray(out).copy()
+    a[g, 3] = 0
+    return Image.fromarray(a)
+
+
+def seed(profile, art):
+    """A first placement from an old fit profile: each part's outline gives its spot, the record its view and angle."""
+    fit = json.loads((Path(profile) / "fit.json").read_text())
+    ids = np.asarray(Image.open(Path(profile) / "parts.png"))[:, :, 0]
+    width = {}
+    frames = []
+    for f, recs in enumerate(fit["frames"]):
+        row, col = divmod(f, COLS)
+        lab = ids[row * CELL:(row + 1) * CELL, col * CELL:(col + 1) * CELL]
+        parts = []
+        for i, r in enumerate(recs, 1):
+            ys, xs = np.where(lab == i)
+            if not len(xs):
+                continue
+            # Anchor: bottom centre of the part (the sole for a boot).
+            bottom = ys.max()
+            low = xs[ys >= bottom - 3]
+            parts.append({"view": r["view"], "x": round(float(low.mean()), 1), "y": int(bottom),
+                          "deg": r.get("degrees", 0), "mirror": r.get("mirror", False), "z": int(bottom)})
+            width.setdefault(r["view"].split("-")[0], []).append(np.ptp(xs) + 1)
+        frames.append(parts)
+    scale, anchor = {}, {}
+    for view, im in art.items():
+        base = view.split("-")[0]
+        a = np.asarray(im.getchannel("A")) > 0
+        ys, xs = np.where(a)
+        low = xs[ys >= ys.max() - 3]
+        anchor[view] = [round(float(low.mean()), 1), int(ys.max())]
+        if base in width and base not in scale:
+            scale[base] = round(float(np.median(width[base])) / im.width, 3)
+    return {"art_scale": scale, "anchor": anchor, "frames": frames}
+
+
+# What a slot must cover on the hero, by colour (base sheet pixels). Round 703 (owner): "the gear just needs to cover the
+# base image, not be a perfect fit over it".
+COVER = {
+    "shoe": lambda r, g, b: (r < 160) & (r > g * 1.6) & (r > b + 12),
+}
+# Thin lines of the target's colour (an outline, a shaded fold) are not the thing to cover.
+COVER_MIN_BLOB = 30
+
+
+def cover_target(name, ymin):
+    hero = np.asarray(Image.open(HERO).convert("RGBA")).astype(int)
+    r, g, b, a = (hero[..., i] for i in range(4))
+    t = COVER[name](r, g, b) & (a > 100)
+    ys = np.arange(t.shape[0]) % CELL
+    t &= (ys >= ymin)[:, None]
+    from scipy import ndimage
+    t = ndimage.binary_opening(t, np.ones((3, 3)))
+    lab, n = ndimage.label(t)
+    if n:
+        sizes = ndimage.sum(t, lab, range(1, n + 1))
+        t = np.isin(lab, 1 + np.where(sizes >= COVER_MIN_BLOB)[0])
+    t = ndimage.binary_dilation(t, iterations=1) & (a > 100)
+    gl = np.asarray(Image.open(GAUNTLET).convert("RGBA").getchannel("A")) > 0
+    return t & ~gl
+
+
+def views_like(art, view):
+    fam = view.split("-")[0]
+    return [v for v in art if v.split("-")[0] == fam]
+
+
+def fit(spec, art, target_name, ymin, grow=1.0, step=3, reach=30, shift=14):
+    """Move, turn and choose each part's picture so it covers its share of the target (e.g. the hero's shoe)."""
+    from scipy import ndimage, signal
+    target = cover_target(target_name, ymin)
+    scale = {k: v * grow for k, v in spec["art_scale"].items()}
+    spec["art_scale"] = {k: round(v, 3) for k, v in scale.items()}
+    report = []
+    for f, parts in enumerate(spec["frames"]):
+        row, col = divmod(f, COLS)
+        T = target[row * CELL:(row + 1) * CELL, col * CELL:(col + 1) * CELL]
+        if not parts:
+            continue
+        # Each target pixel belongs to the nearest part (by its current spot).
+        seeds = np.zeros((CELL, CELL), int)
+        for i, p in enumerate(parts, 1):
+            seeds[min(CELL - 1, int(p["y"])) - 6, min(CELL - 1, max(0, int(p["x"])))] = i
+        _, idx = ndimage.distance_transform_edt(seeds == 0, return_indices=True)
+        owner = seeds[idx[0], idx[1]]
+        for i, p in enumerate(parts, 1):
+            mine = (T & (owner == i)).astype(float)
+            if not mine.any():
+                continue
+            best = None
+            for view in views_like(art, p["view"]):
+                sc = scale.get(view, scale.get(view.split("-")[0], 1))
+                anc = spec["anchor"].get(view, spec["anchor"].get(view.split("-")[0]))
+                for deg in np.arange(p.get("deg", 0) - reach, p.get("deg", 0) + reach + .1, step):
+                    im, ax, ay = place(art[view], anc, sc, deg, p.get("mirror", False))
+                    A = (np.asarray(im.getchannel("A")) > 128).astype(float)
+                    # Covered target for every placement of the anchor (x, y) near the current spot: one correlation.
+                    cov = signal.correlate(mine, A, mode="full", method="fft")
+                    # cov[y + h - 1 - ..]: placement offset (ox, oy) of the picture's top-left = index - (h - 1, w - 1)
+                    h, w = A.shape
+                    best_here = None
+                    for dy in range(-shift, shift + 1):
+                        for dx in range(-shift, shift + 1):
+                            ox = round(p["x"] + dx - ax)
+                            oy = round(p["y"] + dy - ay)
+                            iy, ix = oy + h - 1, ox + w - 1
+                            if not (0 <= iy < cov.shape[0] and 0 <= ix < cov.shape[1]):
+                                continue
+                            miss = mine.sum() - cov[iy, ix]
+                            cost = miss + 0.02 * (abs(dx) + abs(dy)) + 0.01 * abs(deg - p.get("deg", 0))
+                            if best_here is None or cost < best_here[0]:
+                                best_here = (cost, miss, dx, dy)
+                    if best_here and (best is None or best_here[0] < best[0]):
+                        best = best_here + (view, float(deg))
+            if best:
+                cost, miss, dx, dy, view, deg = best
+                p.update(view=view, deg=round(deg, 1), x=round(p["x"] + dx, 1), y=round(p["y"] + dy, 1))
+                report.append((f + 1, i, int(round(miss)), int(mine.sum())))
+    return spec, report
+
+
+def review(overlay, out):
+    hero = Image.open(HERO).convert("RGBA")
+    worn = Image.alpha_composite(hero, overlay)
+    box = [CELL, CELL, 0, 0]
+    for r in range(ROWS):
+        for c in range(COLS):
+            b = overlay.crop((c * CELL, r * CELL, (c + 1) * CELL, (r + 1) * CELL)).getbbox()
+            if b:
+                box = [min(box[0], b[0]), min(box[1], b[1]), max(box[2], b[2]), max(box[3], b[3])]
+    x0, y0 = max(0, box[0] - 8), max(0, box[1] - 8)
+    x1, y1 = min(CELL, box[2] + 8), min(CELL, box[3] + 8)
+    w, h = x1 - x0, y1 - y0
+    k = 3
+    sheet = Image.new("RGBA", (COLS * (w * k + 4) + 4, ROWS * 2 * (h * k + 4) + 4), (40, 40, 40, 255))
+    draw = ImageDraw.Draw(sheet)
+    magenta = Image.alpha_composite(Image.new("RGBA", overlay.size, (255, 0, 255, 255)), overlay)
+    for r in range(ROWS):
+        for c in range(COLS):
+            for j, src in enumerate((worn, magenta)):
+                t = src.crop((c * CELL + x0, r * CELL + y0, c * CELL + x1, r * CELL + y1))
+                t = t.resize((w * k, h * k), Image.Resampling.NEAREST)
+                X, Y = 4 + c * (w * k + 4), 4 + (r * 2 + j) * (h * k + 4)
+                sheet.paste(t, (X, Y))
+                draw.text((X + 2, Y + 1), str(r * COLS + c + 1), fill=(255, 255, 0, 255))
+    sheet.save(out / "review.png")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("placement", type=Path)
+    ap.add_argument("art", type=Path)
+    ap.add_argument("out", type=Path)
+    ap.add_argument("--seed-from", type=Path)
+    ap.add_argument("--fit", help="cover this part of the hero (e.g. shoe), then save the placement")
+    ap.add_argument("--ymin", type=int, default=0, help="only cover the hero below this row of the cell")
+    ap.add_argument("--grow", type=float, default=1.0, help="scale every picture by this before fitting")
+    a = ap.parse_args()
+    art = load_art(a.art)
+    if a.seed_from:
+        a.placement.parent.mkdir(parents=True, exist_ok=True)
+        a.placement.write_text(json.dumps(seed(a.seed_from, art), indent=1))
+    spec = json.loads(a.placement.read_text())
+    if a.fit:
+        spec, report = fit(spec, art, a.fit, a.ymin, a.grow)
+        a.placement.write_text(json.dumps(spec, indent=1))
+        bad = [r for r in report if r[2] > 3]
+        print(f"fitted {len(report)} parts; parts leaving more than 3 {a.fit} pixels showing: {bad}")
+    overlay = render(spec, art)
+    a.out.mkdir(parents=True, exist_ok=True)
+    overlay.save(a.out / "overlay.png")
+    review(overlay, a.out)
+    print("wrote", a.out / "overlay.png", "and", a.out / "review.png")
+
+
+if __name__ == "__main__":
+    main()
