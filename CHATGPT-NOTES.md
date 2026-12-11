@@ -3,6 +3,24 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 707 (Dec 11): new task: draw the hero wearing each piece, in all 36 frames
+
+The owner wants a change of method: **"generate all 36 frames of the character with each piece of gear on and overlay the head as
+necessary"**. Placing one picture per view (Round 703 above) is fine for boots, but no tool can bend a sleeve at the elbow or a
+trouser leg at the knee the way a drawing can. So now:
+
+- **You draw the hero wearing one piece, pose by pose.** Everything is in `tools/gear-sheets/README.md`: the four reference grids
+  (`tools/gear-sheets/ref/<front|left|right|back>-grid.png`, the game's hero, 9 frames per direction in a 3x3 grid on magenta,
+  1024x1024), the full prompt, and where to put the results (`tools/gear-sheets/<look>/<front|left|right|back>.png`, same size,
+  same layout).
+- **Change nothing but the piece.** Same poses, same frame positions, same head, hands, gauntlet and tee. Claude lifts only the
+  piece out and lays it on the game's own hero, so the head never has to match (a helmet is the one piece whose head area is used).
+- **Start with `cyber-boots`** (the trial against today's boots), then the rest of the looks in `assets/characters/looks/`, one
+  look per set of four images. Don't combine pieces in one set.
+- Avoid what went wrong before (Round 702 below): the piece drawn at the frame's own angle (no nose-down or three-quarter views),
+  the same design in every frame, no stray textures, no keying colour left inside the piece, a flat magenta background.
+- Push them on a branch in `achubu/claudebound` (or the owner hands them over); Claude brings them in.
+
 ## Round 703 (Dec 11): a new, simpler way to make gear; your boot drawings are in the game
 
 The owner looked at why the gear keeps coming out jagged and smeared: **"we just want to make the gear, turn it and cut as

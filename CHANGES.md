@@ -11953,6 +11953,16 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 707: a task for ChatGPT: draw the hero wearing each piece in all 36 frames
+
+Owner: "Maybe we need to generate all 36 frames of the character with each piece of gear on and overlay the head as necessary",
+then "Can't you just give it a note and I'll tell it to check". `tools/gear-sheets/` holds the hand-off: the game's hero as four
+reference grids (one per direction, nine frames in a 3x3 grid on magenta, 1024x1024, since an image generator can't draw the
+2304x1024 sheet), the full prompt, where the drawings go and the checks. Only the piece will be lifted from each drawing and laid
+on the game's hero (the drawn head, hands and gauntlet are never used, a helmet's head excepted), so the hero stays the same and
+pieces still mix. `cyber-boots` first, as a trial against Round 706's placed boots. CHATGPT-NOTES.md Round 707 tells ChatGPT. The
+tool that brings the drawings in is written when the first set arrives.
+
 ## Round 706: boots laid on the hero's soles, bent to his feet, cut at the trouser hem
 
 Owner, in turn: "Are you able to distort instead of resize", "Match the soles of the shoe and then distort it to fit",
