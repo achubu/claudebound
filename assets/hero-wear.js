@@ -13,7 +13,7 @@
 // only: gear/legacy-looks.js).
 // Round 603 (owner: roll back the gear and start again from the base sheet): the original hero again, 2304 x 1024 (9 columns:
 // idle and an 8-step walk); HERO_WEAR_GRID gives the grid, and no looks yet.
-const HERO_WEAR_VERSION = '698'; // (raise when the hero sheets change)
+const HERO_WEAR_VERSION = '707-link'; // (raise when the hero sheets change)
 const HERO_SHEET_W = typeof HERO_WEAR_GRID !== 'undefined' ? HERO_WEAR_GRID[0] : 2304, HERO_SHEET_H = typeof HERO_WEAR_GRID !== 'undefined' ? HERO_WEAR_GRID[1] : 1024;
 const HERO_BASE_SHEET = (typeof HERO_WEAR_BASE === 'string' ? HERO_WEAR_BASE : 'assets/characters/protagonist-walk9.png') + '?v=' + HERO_WEAR_VERSION;
 const HERO_WEAR_LOOKS = typeof HERO_WEAR_DATA === 'object' ? HERO_WEAR_DATA : {};
