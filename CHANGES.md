@@ -11953,6 +11953,17 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 704: the boots are resized, not cut
+
+Owner: "Can you resize the shoes instead of cutting them to fit?" The Round 703 boots were never cut (no `cut` polygons),
+but they were drawn bigger than the shoe needed. `tools/gear_place.py` can now size a part (`size`, one factor for both
+sides) and fit with `--resize lo:hi:step` (the smallest size that covers wins) and `--reach` (how far it may turn). A
+size picked frame by frame varied between feet and steps (it would flicker), so the boots take one size per direction
+instead: front 0.466, back 0.461, side 0.418, 14-28% smaller than before, then refitted at that size. A candidate whose
+drawn pixels would leave the 256px cell is never chosen (the frame's edge would cut it). Frame 36's raised foot uses the
+`back-lift` picture on its own shoe. 74 shoe pixels show across all 36 frames (at most 17 in one); `tests/gear-place.test.cjs`
+now also checks one size per view, nothing cut, and no frame touching the cell's edge. Live cyber-boots v7.
+
 ## Round 703: gear is placed whole and turned, not traced; new cyber-boots
 
 The owner, on the jagged edges: "we just want to make the gear, turn it and cut as needed, we aren't going for precise edits
