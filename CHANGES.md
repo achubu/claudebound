@@ -11953,6 +11953,15 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 714: the owner reviews each base-hero task numbered 1 to 6 and signs off on each frame
+
+Owner: "I'll also need to review them numbered 1 to 6" and "I'll need to sign off on each". New
+**`tools/hero_task_review.py <task>`** draws the review picture for one ChatGPT task: frames numbered 1-6, the original above
+the edit (whole figure and the waist enlarged), the legs against the original, pixels changed outside the waist, Claude's
+verdict and the owner's sign-off (`tools/hero-sheets/r712/signoff.json`). Only frames the owner signed off go into the new
+hero; redos come back as tasks of their own, numbered the same way. `CHATGPT-NOTES.md` Round 713 says so, and asks ChatGPT to
+add no numbers or labels to its images.
+
 ## Round 713: the new base hero is ChatGPT's, one small task at a time
 
 Owner: "Just give gpt small tasks and let's review 1 to 6 frames at a time". `CHATGPT-NOTES.md` Round 713 gives ChatGPT task 1
