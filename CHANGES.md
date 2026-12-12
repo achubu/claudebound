@@ -11953,6 +11953,17 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 712: the simple hero's hips are measured against the original's; a new base hero, six frames at a time
+
+Owner, on the simple hero (Round 696): "that's not clean it's screwed up", then "Can we try to generate a new 36 frame sprite
+6 frames at a time with no pouch and belt". Compared with the original hero, the simple hero's trousers bulge 100-580px past
+the original's legs in every direction and its hips change size from frame to frame. New **`tools/hero_hips_check.py`**
+measures each frame's trousers below the waist against the original's legs (the parts the original's belt, pouch and gauntlet
+hide are not judged): the original passes 36 of 36, the simple hero 18. `--guides` draws the original's leg outline over a
+sheet's frames in the reference-grid layout. The new hero is made from the original by taking the belt, pouch, cable and
+wristbands away in Canva, six frames to an image (`tools/hero-sheets/README.md`, inputs in `tools/hero-sheets/r712/`). The
+boots wait for it (Round 711's note to ChatGPT is on hold).
+
 ## Round 711: boots only, until all 36 frames are right; a frame-by-frame review for ChatGPT
 
 Owner: "we are only working on the boots for now, and let's work it until we have 36 perfect frames". A close look at the
