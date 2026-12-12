@@ -11953,6 +11953,14 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 710: the gear-sheet prompt asks for the same light and detail, and the art is checked at game size
+
+The owner shared a summary of advice on AI-made gear for 2D sprites. Most of it is the Round 707 method already (the base
+sheet as the reference, one piece swapped, poses kept). Two points were missing from `tools/gear-sheets/README.md`: the prompt
+now asks for the same light, shading, level of detail and outline thickness as the hero, and the checks include looking at
+game size (84px for a 256px frame) for stray pixels and detail that turns to noise. Inpainting (the generator allowed to
+change only the piece's area) is the fallback if a sheet ever moves the rest of the hero.
+
 ## Round 709: ChatGPT's 36-frame cyber-boots are the live boots; the Aetherlink cuff refitted
 
 ChatGPT answered Round 707's hand-off: the hero wearing the cyber-boots in all 36 frames (PR #534,

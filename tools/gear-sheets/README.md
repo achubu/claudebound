@@ -32,7 +32,8 @@ Edit the attached image. It is a sprite sheet of one game hero, <facing the view
 right | seen from behind>, in nine animation frames laid out in a 3x3 grid on a flat magenta (#FF00FF) background: an idle pose
 and an eight-step walk. Keep everything exactly as it is: the same nine poses, the same frame positions and sizes, the same body
 proportions, the same head, face and hair, the same arms and hands, the same glowing blue Aetherlink gauntlet on his arm, the
-same plain tee, the same camera angle and the same flat magenta background. The only change: in every one of the nine frames the
+same plain tee, the same camera angle, the same light (from the same side, with the same soft shading as the rest of
+the hero), the same level of detail and outline thickness, and the same flat magenta background. The only change: in every one of the nine frames the
 hero now wears <the piece, described>. Draw it to follow each frame's body exactly: the same angle, the same bend and the same
 place as the part it covers, so that part is completely covered. Draw nothing else: no extra props, shadows, text, frame lines
 or labels, and do not move, resize or redraw any frame. Conservative, practical look in muted colours with glow only as small
@@ -47,6 +48,8 @@ just above the ankle, with the trouser legs falling over the top of them".
 - The piece covers its part in all nine frames (no brown shoe, bare ankle or old sleeve showing).
 - One piece, the same design in every frame (no strap that comes and goes, no colour drift).
 - Flat magenta background, nothing else added.
+- Looked at game size too (the hero is drawn at about a third of the sheet's size, 84px for a 256px frame): no stray
+  pixels, no detail that turns to noise, outlines as thick as the hero's own (Round 710, from the owner's notes on AI gear art).
 
 ## Bringing a look in (Claude, Round 709)
 
