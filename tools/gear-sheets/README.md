@@ -47,3 +47,15 @@ just above the ankle, with the trouser legs falling over the top of them".
 - The piece covers its part in all nine frames (no brown shoe, bare ankle or old sleeve showing).
 - One piece, the same design in every frame (no strap that comes and goes, no colour drift).
 - Flat magenta background, nothing else added.
+
+## Bringing a look in (Claude, Round 709)
+
+    python3 tools/gear_sheet_lift.py <look> --cover <part> --report
+
+ChatGPT's picture is compared with each reference grid rebuilt from today's hero sheet; what changed, below the knee line
+(`--ymin 140`; a helmet takes `--head`), is the piece. Around the part it replaces (`--cover`: `foot` for boots, the shoe
+and bare ankle) every changed pixel is taken, even in a colour close to the old one; a one- to three-pixel sliver of the old
+part's outline is filled from the piece; magenta at the piece's edge is taken out; nothing goes over the gauntlet, and pixels
+ChatGPT left as they were (the trousers over a boot top) are not taken, so the piece goes under them. Then bump the look's
+`v` in `look.json`, run `python3 tools/hero_look_add.py --rebuild`, and add the look to `tests/gear-sheet-lift.test.cjs`.
+If the hero sheet changes, rebuild the reference grids (the same layout as `ref_grid` in the tool) before asking for more.

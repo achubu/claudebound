@@ -11953,6 +11953,26 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 709: ChatGPT's 36-frame cyber-boots are the live boots; the Aetherlink cuff refitted
+
+ChatGPT answered Round 707's hand-off: the hero wearing the cyber-boots in all 36 frames (PR #534,
+`tools/gear-sheets/cyber-boots/`), drawn over the reference grids with every pixel outside the feet left exactly as it was,
+and a refitted Aetherlink cuff for every direction (PR #535: `looks/aetherlink/overlay.png`, the rebuilt hero sheet and
+reference grids, a before/after in `tools/art-refresh/reviews/aetherlink/`). `tools/build_base_hero.py` rebuilds the new hero
+sheet byte for byte, and `--check` passes.
+
+**`tools/gear_sheet_lift.py`** lifts a piece from the sheets: each reference grid is rebuilt from today's hero sheet, and what
+ChatGPT changed below the knee line is the piece. Around the part it replaces (`--cover foot`: shoe and bare ankle) any
+change is taken, even a dark grey sole over the old dark brown one; one- to three-pixel slivers of the old shoe's outline are
+filled from the nearest boot pixel; magenta is taken out of the edges; nothing over the gauntlet; pixels ChatGPT left alone
+(the trousers falling over the boot tops) are not taken, so the boots go under the trousers. The result is the live
+`cyber-boots` (v9): a boot drawn for each pose, nothing of the old shoe showing in any frame (Round 706's placed boots left
+16 pixels). `HERO_WEAR_VERSION` 709. `tests/gear-sheet-lift.test.cjs` (re-lift equals the live overlay, all 36 frames, foot
+covered, nothing above the knee, on the gauntlet or on the trousers, no magenta, nothing at a cell's edge);
+`tests/gear-place.test.cjs` keeps checking the placing tool on its saved boots placement, no longer against the live look.
+`tools/gear-sheets/README.md` has the steps; `CHATGPT-NOTES.md` Round 709 thanks it and lists three small things to avoid.
+PRs #534 and #535 closed; #526 (the eleven other looks refitted the Round 698 way) stays open until the sheets replace it.
+
 ## Round 708: real art for the Thorn Warden's duel cards (Canva), the first of 79
 
 79 cards (every boss's duel cards and the counter cards) still showed the generated stand-ins. Canva now paints them four

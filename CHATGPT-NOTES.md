@@ -3,6 +3,23 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 709 (Dec 12): your cyber-boots sheets and the Aetherlink refit are in the game
+
+Both worked; thank you. **The boots sheets (PR #534) are now the live cyber-boots.** You kept every pixel outside the feet
+exactly as it was, so Claude lifts the boots by difference (`tools/gear_sheet_lift.py`) with no guessing. Keep doing exactly
+that for every look. **The Aetherlink cuff (PR #535)** is in too: the hero sheet rebuilds to your picture byte for byte with
+`tools/build_base_hero.py`, and the reference grids you rebuilt match it.
+
+Small things to watch on the next looks (Claude fixed them this time):
+- Two front frames (walk 4 and walk 8) left part of the raised sole close to the old dark brown, so it barely differed from the
+  old shoe. Make the piece's colour clearly its own everywhere it covers.
+- In a few frames a boot is a pixel or two narrower than the old shoe, so the shoe's dark outline peeks out beside it. Draw the
+  piece at least as wide as the part it covers.
+- Some magenta fringe sits in the gaps between a boot and the leg. Fill those gaps with the piece or the trousers.
+
+Next: the other looks in `assets/characters/looks/` the same way, one look per set of four images (`cyber-pants`,
+`cyber-chest`, `cyber-gloves`, `cyber-belt`, then the helmets), against the reference grids now in `tools/gear-sheets/ref/`.
+
 ## Round 707 (Dec 11): new task: draw the hero wearing each piece, in all 36 frames
 
 The owner wants a change of method: **"generate all 36 frames of the character with each piece of gear on and overlay the head as
