@@ -11953,6 +11953,14 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 708: real art for the Thorn Warden's duel cards (Canva), the first of 79
+
+79 cards (every boss's duel cards and the counter cards) still showed the generated stand-ins. Canva now paints them four
+to a square sheet (one complete prompt per sheet, 2x2, thin black lines between, detailed pixel art, no text), exported at
+1024 and cut in quarters at the dividing lines into 512px WebPs (`assets/cards/level0/<id>.webp`). First sheet: Warden's
+Bloom, Thorn Jab, Bark Wall and Thicket's Wrath, listed in `refreshedCardArt` with stage 0 (their levels 1-3 show the
+base). `cards.js?v=round708`. `tests/card-art.test.cjs` keeps a list of these and checks each is a painting. 75 to go.
+
 ## Round 707: a task for ChatGPT: draw the hero wearing each piece in all 36 frames
 
 Owner: "Maybe we need to generate all 36 frames of the character with each piece of gear on and overlay the head as necessary",
