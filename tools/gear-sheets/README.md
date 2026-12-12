@@ -6,6 +6,10 @@ sleeve at the elbow or a trouser leg at the knee. So each piece is drawn on the 
 piece out of the drawing and lays it on the game's hero. The drawn head, face, arms and gauntlet are never used (except a
 helmet's head), so the hero stays the same whatever he wears, and pieces still mix freely.
 
+
+**Round 711 (owner): only the boots for now, until all 36 frames are right.** The current review is
+`cyber-boots/review/frames-r711.png`; what to redo is in `CHATGPT-NOTES.md`, Round 711. Other looks wait.
+
 ## The reference grids (`ref/`)
 
 The game's hero, `assets/characters/protagonist-walk9.png`, is 2304x1024: 9 frames (idle, then an 8-step walk) in 4 rows
