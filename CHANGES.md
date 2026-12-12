@@ -11953,6 +11953,15 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 717: ChatGPT's base-hero task 1 is in for the owner's review
+
+ChatGPT pushed task 1 (`art/r715-task1-review`): six new front-facing frames, `tools/hero-sheets/r712/out-1.png`.
+`tools/hero_task_review.py 1` drew `review-1.png` for the owner. What it does well: no belt, pouch, wristbands or Aetherlink,
+plain clothes in one colour each, crisp sleeve hems, waistline, trouser hems and shoe tops, and every pose, head and foot in
+the guide's place. What the measure flags: the trousers sit a little wider than the original's legs at the hips and thighs
+(228-425px of trouser past the original's outline per frame, about 1-3px each side at game size; worst in frames 3 and 6),
+and he is drawn more muscular than the original. The owner signs off frame by frame before anything is kept.
+
 ## Round 716: no Aetherlink on the base hero
 
 Owner: "No aetherlink either" and "We will add that separately as well". The Round 715 prompt and task in `CHATGPT-NOTES.md`
