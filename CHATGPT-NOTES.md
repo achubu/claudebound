@@ -28,8 +28,9 @@ magenta, 1536x1024). Prompt (complete on its own):
 Hand back `tools/hero-sheets/r712/out-1.png`, the same size (1536x1024) and layout, on a branch in `achubu/claudebound`.
 As with the boots, change nothing outside the belt, pouch, cable and wristbands: Claude takes your pixels only there and
 checks the rest is untouched. Claude then measures each frame's trousers against the original's legs
-(`tools/hero_hips_check.py`) and looks at every frame up close. Frames that pass are kept for good; any that fail come back as
-a task of their own (one to six frames). Tasks 2-6 (`in-2.png` ... `in-6.png`) follow one at a time.
+(`tools/hero_hips_check.py`) and looks at every frame up close. The owner reviews the six frames numbered 1 to 6 (Claude's
+review picture) and signs off on each one; only signed-off frames are kept, for good. Any that fail come back as a task of
+their own (one to six frames, numbered the same way). Don't write numbers or labels on your images: Claude's review adds them. Tasks 2-6 (`in-2.png` ... `in-6.png`) follow one at a time.
 
 ## Round 711 (Dec 12): boots only, until all 36 frames are right
 

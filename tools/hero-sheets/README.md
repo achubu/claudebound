@@ -13,3 +13,8 @@ lost the original's clean hips and legs, so the new one is made from the origina
 - Results come back as `r712/out-<n>.png`; each frame is checked by `python3 tools/hero_hips_check.py <sheet>` (the
   trousers must follow the original's legs: overlap >= 0.9, at most 80px outside them) and by eye. A failed frame is sent
   again on its own until all 36 pass.
+
+**Review and sign-off (owner, Round 714: "I'll also need to review them numbered 1 to 6", "I'll need to sign off on each").**
+`python3 tools/hero_task_review.py <task>` draws `r712/review-<task>.png`: frames 1-6, each with the original above the edit
+(whole figure and the waist enlarged) and Claude's measures. The owner signs off frame by frame; approvals go in
+`r712/signoff.json` (`{"<task>": {"<frame>": "signed off"}}`). Only signed-off frames are built into the new hero.
