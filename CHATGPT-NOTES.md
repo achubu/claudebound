@@ -12,8 +12,8 @@ so we can easily generate replacement gear".** Ignore Round 713's edit task. You
 **What he is:** the same young man as today's hero, in the same 36 poses, wearing only plain clothes:
 - natural blond hair in an ordinary short cut (conservative look, no bright colours);
 - a plain short-sleeved navy T-shirt, tucked in;
-- bare forearms and hands, with **nothing on the wrists** (no wristbands, no gauntlet: the Aetherlink becomes a separate
-  piece later);
+- bare forearms and hands, with **nothing on the wrists**: no wristbands and **no Aetherlink gauntlet** (the base hero has no
+  Aetherlink at all; it is added later as a separate piece, like the gear);
 - plain slim khaki trousers with a plain waistband: **no belt, no belt loops, no pouch, no cable**, no pockets or flaps;
 - plain dark brown shoes.
 
@@ -36,7 +36,7 @@ each frame 512px). It is **only a pose guide.** Prompt (complete on its own):
 > the same size: the same head, face and natural blond short hair, the same build with slim hips and straight legs, in the
 > same painted pixel-art style, lighting and outline thickness. Dress him only in a plain short-sleeved navy T-shirt tucked
 > into plain slim khaki trousers with a plain waistband, and plain dark brown shoes. His forearms and hands are bare, with
-> nothing on the wrists. Leave out the belt, buckle, pouch, cable, wristbands and the glowing gauntlet completely, and add no
+> nothing on the wrists. Leave out the belt, buckle, pouch, cable, wristbands and the glowing blue Aetherlink gauntlet completely, and add no
 > belt loops, pockets, flaps or other details. Clean divisions: each piece of clothing is one solid colour with simple
 > shading and a clear dark outline where it meets the next, and in every frame the sleeve hem, the waistline, the trouser
 > hem at the ankle and the top of the shoe are crisp, clear lines that nothing hangs over or crosses. Conservative, natural
