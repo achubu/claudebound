@@ -3,6 +3,34 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 713 (Dec 12): a new base hero, one small task at a time (boots on hold)
+
+**The owner: small tasks, reviewed 1 to 6 frames at a time.** Do only the task named here, hand it back, and wait for
+Claude's review before the next. The boots (Round 711 below) are on hold until the new hero is done.
+
+**Why:** the simple hero (Round 696) lost the original's clean hips and legs: its trousers bulge 100-580px past the
+original's legs and change size from frame to frame. The new base hero is made from the original hero by taking things away,
+not by redrawing him.
+
+**Task 1: `tools/hero-sheets/r712/in-1.png`** (the original hero's front view, frames 0-5, six frames in a 3x2 grid on
+magenta, 1536x1024). Prompt (complete on its own):
+
+> Edit the attached image. It is a game sprite sheet: six animation frames of the same young man walking toward the viewer,
+> laid out in a 3x2 grid on a flat magenta (#FF00FF) background. Remove only these things from every frame: the brown leather
+> belt and its buckle, the brown leather pouch hanging at his hip, the coiled blue cable hanging from the pouch, and the dark
+> wristbands. Where they were, continue what is underneath: the plain navy T-shirt tucked into the khaki trousers at the
+> waist, and the khaki trousers with a plain waistband. Keep everything else exactly as it is, pixel for pixel: the same six
+> poses, the same frame positions and sizes, the same body shape, the same slim hips and straight legs, the same head, face
+> and hair, the same arms and hands, the same glowing blue Aetherlink gauntlet on his forearm, the same brown shoes, the same
+> lighting, outline thickness and level of detail, and the same flat magenta background. Do not redraw, reshape, widen or
+> move the hips, trousers or legs. Draw nothing new: no shadows, text, labels or frame lines.
+
+Hand back `tools/hero-sheets/r712/out-1.png`, the same size (1536x1024) and layout, on a branch in `achubu/claudebound`.
+As with the boots, change nothing outside the belt, pouch, cable and wristbands: Claude takes your pixels only there and
+checks the rest is untouched. Claude then measures each frame's trousers against the original's legs
+(`tools/hero_hips_check.py`) and looks at every frame up close. Frames that pass are kept for good; any that fail come back as
+a task of their own (one to six frames). Tasks 2-6 (`in-2.png` ... `in-6.png`) follow one at a time.
+
 ## Round 711 (Dec 12): boots only, until all 36 frames are right
 
 **The owner: we are only working on the boots for now, and we keep going until all 36 frames are perfect.** Please hold the

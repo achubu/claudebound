@@ -11953,6 +11953,15 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 713: the new base hero is ChatGPT's, one small task at a time
+
+Owner: "Just give gpt small tasks and let's review 1 to 6 frames at a time". `CHATGPT-NOTES.md` Round 713 gives ChatGPT task 1
+only (`tools/hero-sheets/r712/in-1.png`, the front view's frames 0-5) with its complete prompt: take away the belt, pouch,
+cable and wristbands, continue the tee and trousers, change nothing else; hand back `out-1.png`. Claude keeps its pixels only
+where those were, checks the rest is untouched, measures the legs (`tools/hero_hips_check.py`), reviews every frame up close,
+and sends back passes and redos before task 2. Canva was tried for this batch but its credit cooldown stopped the download;
+the scheduled retry was cancelled. The boots stay on hold.
+
 ## Round 712: the simple hero's hips are measured against the original's; a new base hero, six frames at a time
 
 Owner, on the simple hero (Round 696): "that's not clean it's screwed up", then "Can we try to generate a new 36 frame sprite
