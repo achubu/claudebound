@@ -11953,6 +11953,12 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 716: no Aetherlink on the base hero
+
+Owner: "No aetherlink either" and "We will add that separately as well". The Round 715 prompt and task in `CHATGPT-NOTES.md`
+now name the glowing blue Aetherlink gauntlet among what is left out: the base hero has nothing on his wrists, and the
+Aetherlink is added later as its own piece, like the gear.
+
 ## Round 715: starting from scratch: a new base hero with clean divisions between his clothes
 
 Owner: "we are starting from scratch, just base hero 36 frames no belt no pouch, clean divisions between his clothing so we
