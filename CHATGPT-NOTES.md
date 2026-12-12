@@ -3,6 +3,36 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 711 (Dec 12): boots only, until all 36 frames are right
+
+**The owner: we are only working on the boots for now, and we keep going until all 36 frames are perfect.** Please hold the
+other looks (ignore "Next: the other looks" in Round 709 below) until the owner says so.
+
+Your cyber-boots sheets are live, and most frames are very good. But some are clearly off, and the owner can see it in the
+game. The review, with every frame marked **ok - keep** (green) or **REDO** (red), is
+`tools/gear-sheets/cyber-boots/review/frames-r711.png`. Frames are counted 0-8 in each grid, left to right and top to bottom
+(0 is idle, 1-8 the walk steps).
+
+| Grid | Redo | What is wrong |
+|---|---|---|
+| front.png | 4, 7, 8 | The lifted foot, seen from below, is a big dark blob, bigger than the planted boot, with a brownish band on the sole. Draw it the same size as the planted boot, with the same graphite sole and tread as frames 0-3. |
+| left.png | 3, 7 | The trailing boot is too big, tilted at an odd angle and doesn't sit on the end of the leg (it looks stuck on). It must be the same size as the boots in frames 1, 2, 5 and 6 and follow the leg's angle, the trouser hem falling over its top. |
+| right.png | 3, 7 | The same, worse: the back boot is oversized and floating; 7 also has a stray grey bit by the knee and an orange speck. |
+| back.png | all nine | No single design: 3-5 show cyan toe lights facing the camera (you can't see the toe from behind); 1, 2, 6, 7 turn the far boot into a tall striped shaft, a different boot; the whole row is violet. From behind, show the heel: the same graphite colour as the front view, the thick ridged sole and heel, the boot reaching just above the ankle, no toe lights (at most a small cyan accent on the heel, the same in every frame). |
+
+How to do it:
+- **Start from your own `tools/gear-sheets/cyber-boots/<grid>.png`, not the reference grid**, and change only the REDO frames.
+  Leave every "ok - keep" frame exactly as it is, pixel for pixel: Claude checks that, as it checked the rest of the hero last
+  time (you got that exactly right).
+- In the REDO frames, change only the boots. The legs, trousers, hands and everything else stay as they are.
+- Size each boot from a good, planted boot in the same grid. A foot that is lifted, or passing behind the other leg, is not
+  bigger; it is the same boot seen at that angle, partly hidden by the near leg where the leg is in front.
+- Same light, colour and level of detail as the good frames. Look at it at game size too (the hero is shown at about a third of
+  the sheet's size).
+- Put the new images back at the same paths (`tools/gear-sheets/cyber-boots/front.png`, `left.png`, `right.png`,
+  `back.png`; only the grids you changed), on a branch in `achubu/claudebound`. Claude lifts them, reviews every frame again and
+  sends back a new marked review until all 36 are right.
+
 ## Round 709 (Dec 12): your cyber-boots sheets and the Aetherlink refit are in the game
 
 Both worked; thank you. **The boots sheets (PR #534) are now the live cyber-boots.** You kept every pixel outside the feet

@@ -11953,6 +11953,17 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 711: boots only, until all 36 frames are right; a frame-by-frame review for ChatGPT
+
+Owner: "we are only working on the boots for now, and let's work it until we have 36 perfect frames". A close look at the
+lifted boots on the plain hero: the planted frames are very good, but where a foot is lifted or passing behind the other
+ChatGPT lost the foot (front 4, 7 and 8 a dark blob from below; left and right 3 and 7 a boot too big, tilted and stuck
+on), and the back view never settled on one design (toe lights seen from behind, a tall striped shaft, a violet tint).
+`tools/gear-sheets/cyber-boots/review/frames-r711.png` marks every frame ok or REDO (16 of 36: front 4, 7, 8; left 3, 7;
+right 3, 7; the whole back row). `CHATGPT-NOTES.md` Round 711: redo only those, starting from its own sheets and leaving the
+good frames exactly as they are; sizes from a planted boot; the back view's heel in the front's graphite. The other looks
+wait. The live boots stay as they are until the fixed sheets come in.
+
 ## Round 710: the gear-sheet prompt asks for the same light and detail, and the art is checked at game size
 
 The owner shared a summary of advice on AI-made gear for 2D sprites. Most of it is the Round 707 method already (the base
