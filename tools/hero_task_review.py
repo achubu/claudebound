@@ -58,7 +58,7 @@ def main():
         x = i * 340
         a, b = src[i], new[i]
         outside, iou, extra = measure(a, b)
-        ok = outside < 400 and iou >= H.MIN_IOU and extra <= H.MAX_EXTRA
+        ok = iou >= H.MIN_IOU and extra <= H.MAX_EXTRA  # Round 715: a new drawing, so changes elsewhere are expected
         dr.rectangle((x + 4, 4, x + 335, Hh - 4), outline=(70, 200, 110) if ok else (255, 70, 70), width=3)
         try:
             big = ImageFont.load_default(size=26)
@@ -73,7 +73,7 @@ def main():
             dr.text((x + 12 + k * 165, 354), 'original' if k == 0 else 'edit', fill=(200, 200, 200))
         page.paste(b.resize((320, 320), Image.LANCZOS), (x + 10, 372))
         lines = [f'legs vs original: {iou:.2f} (need {H.MIN_IOU})', f'trouser outside legs: {extra}px (max {H.MAX_EXTRA})',
-                 f'changed outside the waist: {outside}px', 'Claude: ' + ('looks right' if ok else 'REDO'),
+                 f'differs from the guide outside the waist: {outside}px', 'Claude: ' + ('looks right' if ok else 'REDO'),
                  'owner: ' + sign.get(str(i + 1), 'not signed off yet')]
         for j, t in enumerate(lines):
             dr.text((x + 12, 698 + j * 11), t, fill=(230, 230, 230))

@@ -3,34 +3,48 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
-## Round 713 (Dec 12): a new base hero, one small task at a time (boots on hold)
+## Round 715 (Dec 12): START FROM SCRATCH: a new base hero, 36 frames, one small task at a time (replaces Round 713)
 
-**The owner: small tasks, reviewed 1 to 6 frames at a time.** Do only the task named here, hand it back, and wait for
-Claude's review before the next. The boots (Round 711 below) are on hold until the new hero is done.
+**The owner: "we are starting from scratch, just base hero 36 frames no belt no pouch, clean divisions between his clothing
+so we can easily generate replacement gear".** Ignore Round 713's edit task. You draw a **new** base hero. The boots (Round
+711 below) are on hold until he is done.
 
-**Why:** the simple hero (Round 696) lost the original's clean hips and legs: its trousers bulge 100-580px past the
-original's legs and change size from frame to frame. The new base hero is made from the original hero by taking things away,
-not by redrawing him.
+**What he is:** the same young man as today's hero, in the same 36 poses, wearing only plain clothes:
+- natural blond hair in an ordinary short cut (conservative look, no bright colours);
+- a plain short-sleeved navy T-shirt, tucked in;
+- bare forearms and hands, with **nothing on the wrists** (no wristbands, no gauntlet: the Aetherlink becomes a separate
+  piece later);
+- plain slim khaki trousers with a plain waistband: **no belt, no belt loops, no pouch, no cable**, no pockets or flaps;
+- plain dark brown shoes.
 
-**Task 1: `tools/hero-sheets/r712/in-1.png`** (the original hero's front view, frames 0-5, six frames in a 3x2 grid on
-magenta, 1536x1024). Prompt (complete on its own):
+**Clean divisions (the point of the whole job):** every piece of clothing is one solid colour with simple shading and a clear
+dark outline where it meets the next. In every frame these four lines are crisp and easy to find: the **sleeve hem** on the
+upper arm, the **waistline** (tee into trousers), the **trouser hem** at the ankle, and the **top of the shoe**. Nothing hangs
+over or crosses one of these lines. Then each gear slot (shirt, trousers, shoes, gloves, helmet) can be drawn over its own
+area and swapped on its own.
 
-> Edit the attached image. It is a game sprite sheet: six animation frames of the same young man walking toward the viewer,
-> laid out in a 3x2 grid on a flat magenta (#FF00FF) background. Remove only these things from every frame: the brown leather
-> belt and its buckle, the brown leather pouch hanging at his hip, the coiled blue cable hanging from the pouch, and the dark
-> wristbands. Where they were, continue what is underneath: the plain navy T-shirt tucked into the khaki trousers at the
-> waist, and the khaki trousers with a plain waistband. Keep everything else exactly as it is, pixel for pixel: the same six
-> poses, the same frame positions and sizes, the same body shape, the same slim hips and straight legs, the same head, face
-> and hair, the same arms and hands, the same glowing blue Aetherlink gauntlet on his forearm, the same brown shoes, the same
-> lighting, outline thickness and level of detail, and the same flat magenta background. Do not redraw, reshape, widen or
-> move the hips, trousers or legs. Draw nothing new: no shadows, text, labels or frame lines.
+**How:** one small task at a time; hand it back and wait for the review. The owner reviews every task's frames numbered 1 to
+6 and signs off on each; only signed-off frames are kept; any that fail come back as a task of their own. Add no numbers or
+labels to your images: Claude's review adds them.
 
-Hand back `tools/hero-sheets/r712/out-1.png`, the same size (1536x1024) and layout, on a branch in `achubu/claudebound`.
-As with the boots, change nothing outside the belt, pouch, cable and wristbands: Claude takes your pixels only there and
-checks the rest is untouched. Claude then measures each frame's trousers against the original's legs
-(`tools/hero_hips_check.py`) and looks at every frame up close. The owner reviews the six frames numbered 1 to 6 (Claude's
-review picture) and signs off on each one; only signed-off frames are kept, for good. Any that fail come back as a task of
-their own (one to six frames, numbered the same way). Don't write numbers or labels on your images: Claude's review adds them. Tasks 2-6 (`in-2.png` ... `in-6.png`) follow one at a time.
+**Task 1: `tools/hero-sheets/r712/in-1.png`** (today's hero's front view, frames 1-6, in a 3x2 grid on magenta, 1536x1024,
+each frame 512px). It is **only a pose guide.** Prompt (complete on its own):
+
+> Draw a new game sprite sheet. The attached image shows six animation frames of a game hero walking toward the viewer,
+> laid out in a 3x2 grid on a flat magenta (#FF00FF) background. Use it only as the guide for each frame's pose, body
+> proportions, size and position. Redraw the same young man in exactly the same six poses, at the same frame positions and
+> the same size: the same head, face and natural blond short hair, the same build with slim hips and straight legs, in the
+> same painted pixel-art style, lighting and outline thickness. Dress him only in a plain short-sleeved navy T-shirt tucked
+> into plain slim khaki trousers with a plain waistband, and plain dark brown shoes. His forearms and hands are bare, with
+> nothing on the wrists. Leave out the belt, buckle, pouch, cable, wristbands and the glowing gauntlet completely, and add no
+> belt loops, pockets, flaps or other details. Clean divisions: each piece of clothing is one solid colour with simple
+> shading and a clear dark outline where it meets the next, and in every frame the sleeve hem, the waistline, the trouser
+> hem at the ankle and the top of the shoe are crisp, clear lines that nothing hangs over or crosses. Conservative, natural
+> look in muted colours. Flat magenta background. No shadows, text, numbers, labels or frame lines.
+
+Hand back `tools/hero-sheets/r712/out-1.png` (1536x1024, the same layout) on a branch in `achubu/claudebound`. Claude checks
+each frame against the pose guide (head, feet and centre in place; legs following the guide's legs,
+`tools/hero_hips_check.py`) and the four division lines, then sends the owner the numbered review. Tasks 2-6 come after.
 
 ## Round 711 (Dec 12): boots only, until all 36 frames are right
 

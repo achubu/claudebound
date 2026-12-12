@@ -1,4 +1,10 @@
-# A new base hero, six frames at a time (Round 712)
+# A new base hero, six frames at a time (Rounds 712-715)
+
+**Round 715 (owner): "we are starting from scratch, just base hero 36 frames no belt no pouch, clean divisions between his
+clothing so we can easily generate replacement gear".** ChatGPT draws a new hero; the `in-<n>.png` images are only pose
+guides. Plain navy tee, khaki trousers with no belt, dark brown shoes, bare wrists (no gauntlet); crisp sleeve hem,
+waistline, trouser hem and shoe top in every frame. Task and prompt: `CHATGPT-NOTES.md`, Round 715. Below is the earlier plan
+(Rounds 712-714: an edit of the original), kept for the record.
 
 Owner: "Can we try to generate a new 36 frame sprite 6 frames at a time with no pouch and belt". The simple hero (Round 696)
 lost the original's clean hips and legs, so the new one is made from the original hero

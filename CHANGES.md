@@ -11953,6 +11953,17 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 715: starting from scratch: a new base hero with clean divisions between his clothes
+
+Owner: "we are starting from scratch, just base hero 36 frames no belt no pouch, clean divisions between his clothing so we
+can easily generate replacement gear". `CHATGPT-NOTES.md` Round 715 replaces Round 713's edit task: ChatGPT draws a new hero
+in today's 36 poses (the six-frame images in `tools/hero-sheets/r712/` are now pose guides only), dressed in a plain navy tee
+tucked into plain khaki trousers with no belt, loops or pouch, plain dark brown shoes and bare wrists (no wristbands; the
+Aetherlink becomes a separate piece later), each garment one solid colour with a clear outline, and the sleeve hem,
+waistline, trouser hem and top of the shoe crisp in every frame, so each gear slot has its own area. Task 1 only, front frames
+1-6, with its complete prompt; the owner signs off frame by frame on the numbered review (`tools/hero_task_review.py`, whose
+verdict no longer counts changes outside the waist, as the whole figure is new).
+
 ## Round 714: the owner reviews each base-hero task numbered 1 to 6 and signs off on each frame
 
 Owner: "I'll also need to review them numbered 1 to 6" and "I'll need to sign off on each". New
