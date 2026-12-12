@@ -11953,6 +11953,16 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 718: task 1 of the new base hero signed off; task 2 for ChatGPT
+
+- The owner signed off all six frames of task 1 ("they all look good"): `tools/hero-sheets/r712/signoff.json`.
+- `tools/hero_task_review.py`'s verdict was measuring the new drawing's trousers against the old hero's legs, which is the wrong
+  test for a new drawing (he is drawn a little more solid, 1-3px a side at game size). It now checks only the pose against the
+  guide: the top of the head, the feet and the centre, each within 4px at 2x (2px in the game); it also shows the waistline's
+  row. All six frames of task 1 pass (head 0/-1, feet -1/-2, centre -1 to -4). `review-1.png` regenerated.
+- `CHATGPT-NOTES.md` Round 718: task 2 (`in-2.png`: front frames 7-9 and left frames 1-3), with `out-1.png` attached as the
+  reference for who he is, and a complete prompt.
+
 ## Round 717: ChatGPT's base-hero task 1 is in for the owner's review
 
 ChatGPT pushed task 1 (`art/r715-task1-review`): six new front-facing frames, `tools/hero-sheets/r712/out-1.png`.

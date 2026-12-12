@@ -30,17 +30,27 @@ def cells(path):
     return [im.crop(((i % 3) * CELL, (i // 3) * CELL, (i % 3 + 1) * CELL, (i // 3 + 1) * CELL)) for i in range(6)]
 
 
+POSE_TOL = 4  # px in the 2x frame (2px at game size) for the head top, feet and centre
+
+
+def figure(im):
+    A = np.asarray(im).astype(int)
+    return ~((A[..., 0] > 200) & (A[..., 1] < 90) & (A[..., 2] > 200))
+
+
 def measure(a, b):
-    A, B = (np.asarray(x).astype(int) for x in (a, b))
-    changed = np.abs(A - B).max(2) > 40
-    band = np.zeros_like(changed); band[WAIST[0]:WAIST[1]] = True
-    outside = int((changed & ~ndimage.binary_dilation(band, iterations=0 or 1)).sum())
-    to_rgba = lambda x: np.dstack([np.asarray(x.resize((256, 256), Image.LANCZOS)), np.full((256, 256), 255)]).astype(int)
-    ko, ke = H.khaki(to_rgba(a)), H.khaki(to_rgba(b))
-    ko[:H.YMIN] = ke[:H.YMIN] = False
-    iou = (ko & ke).sum() / max(1, (ko | ke).sum())
-    extra = int((ke & ~ndimage.binary_dilation(ko, iterations=2)).sum())
-    return outside, float(iou), extra
+    """Round 718 (owner: the new hero is a new drawing): the pose must stay where the guide has it (head top, feet, centre),
+    in 2x pixels; the trouser shape is no longer judged against the original's (gear is drawn on the new hero)."""
+    fa, fb = figure(a), figure(b)
+    ya, yb = np.where(fa.any(1))[0], np.where(fb.any(1))[0]
+    xa, xb = np.where(fa.any(0))[0], np.where(fb.any(0))[0]
+    head, feet = int(yb.min() - ya.min()), int(yb.max() - ya.max())
+    centre = int((xb.min() + xb.max()) // 2 - (xa.min() + xa.max()) // 2)
+    B = np.asarray(b).astype(int)
+    navy = (B[..., 2] > B[..., 0] + 15) & (B[..., 2] > 60)
+    rows = np.where(navy.sum(1) > 20)[0]
+    waist = int(rows.max()) if len(rows) else -1
+    return head, feet, centre, waist
 
 
 def main():
@@ -57,8 +67,8 @@ def main():
     for i in range(6):
         x = i * 340
         a, b = src[i], new[i]
-        outside, iou, extra = measure(a, b)
-        ok = iou >= H.MIN_IOU and extra <= H.MAX_EXTRA  # Round 715: a new drawing, so changes elsewhere are expected
+        head, feet, centre, waist = measure(a, b)
+        ok = max(abs(head), abs(feet), abs(centre)) <= POSE_TOL
         dr.rectangle((x + 4, 4, x + 335, Hh - 4), outline=(70, 200, 110) if ok else (255, 70, 70), width=3)
         try:
             big = ImageFont.load_default(size=26)
@@ -72,8 +82,8 @@ def main():
             page.paste(im.crop((128, WAIST[0] - 40, 384, WAIST[1] + 60)).resize((160, 150), Image.LANCZOS), (x + 10 + k * 165, 200))
             dr.text((x + 12 + k * 165, 354), 'original' if k == 0 else 'edit', fill=(200, 200, 200))
         page.paste(b.resize((320, 320), Image.LANCZOS), (x + 10, 372))
-        lines = [f'legs vs original: {iou:.2f} (need {H.MIN_IOU})', f'trouser outside legs: {extra}px (max {H.MAX_EXTRA})',
-                 f'differs from the guide outside the waist: {outside}px', 'Claude: ' + ('looks right' if ok else 'REDO'),
+        lines = [f'pose vs guide (2x px): head {head:+d}, feet {feet:+d}, centre {centre:+d}', f'(allowed {POSE_TOL} each)',
+                 f'waistline at row {waist} of 512', 'Claude: ' + ('pose in place' if ok else 'pose moved: REDO'),
                  'owner: ' + sign.get(str(i + 1), 'not signed off yet')]
         for j, t in enumerate(lines):
             dr.text((x + 12, 698 + j * 11), t, fill=(230, 230, 230))
