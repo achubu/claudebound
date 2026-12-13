@@ -11953,6 +11953,11 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 722: Canva art for the Crown Sentinel's four duel cards
+
+Sentinel Aegis, Sentinel Repair, Judgement Bolt and Final Judgement now have paintings (`refreshedCardArt` stage 0,
+`cards.js?v=round722`), cut with `tools/cut_card_sheet.py`. 63 to go.
+
 ## Round 721: Canva art for four Neon Aftermath duel cards; the cutter handles banded dividers
 
 Canva's pause lifted (an hourly check-in the owner asked for). Night Baton, Gauntlet Blow, Crown Edict and Crown Ward now have
