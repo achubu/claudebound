@@ -11953,6 +11953,14 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 719: real art for the Lunar Enforcer's duel cards (Canva); a sheet cutter
+
+Owner: "Card art". Canva's pause on saving designs had lifted, so the Lunar Enforcer's sheet (painted in Round 708's session)
+was saved at full size: Tide Cleaver, Moon Shackle, Crescent Guard and Tidal Surge now have paintings (`refreshedCardArt`,
+stage 0; `cards.js?v=round719`). New `tools/cut_card_sheet.py sheet.png id1 id2 id3 id4` cuts a 2x2 sheet at its dividing
+lines (the near-black rows and columns near the middle; the first try also took the dark painting beside a line) into 512px
+WebPs. `tests/card-art.test.cjs` lists the eight. 71 to go.
+
 ## Round 718: task 1 of the new base hero signed off; task 2 for ChatGPT
 
 - The owner signed off all six frames of task 1 ("they all look good"): `tools/hero-sheets/r712/signoff.json`.
