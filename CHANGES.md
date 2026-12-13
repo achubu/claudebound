@@ -11953,6 +11953,30 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 720: duel balance check; the Thorn Warden and the Tidebound Warden back in range
+
+Owner: yes to a balance check of every duel boss. Lab: `DUEL=1 COUNTERS=1 TEMPER=1 node tests/difficulty-report.cjs`, bosses and
+mini-bosses only, against the owner's duel target from Round 681 (an average build wins about 25-30%; the best 60-75%).
+Typical win rates, 6 fights per build and style:
+
+| World | Mini-boss | Mini-boss | Boss |
+|---|---|---|---|
+| Neon Aftermath | Lunar Enforcer 25% | Crown Sentinel 30% | Thorn Warden **16%** |
+| Solaris | Cistern Warden 27% | Noon Toller 29% | Sun Pharaoh 26% |
+| Sky Isles | Stormbell Warden 26% | Featherfall Matriarch 26% | Zenith Roc 26% |
+| Elaris | Tidebound Warden **22%** | Gale Sovereign 31% | Bloom Tyrant 24% |
+| Vespera | Arc Sentinel 26% | Resonant Phantom 23% | Tempest Colossus 29% |
+| Chronospire | Clockwarden 24% | Paradox Twin 25% | Chronarch 27% |
+
+Repeat runs move a boss by about 5 points, so only clear outliers were changed:
+- **Thorn Warden** health 0.565 → 0.51 of normal (he had dropped from 29% when Round 700 gave bosses three-card hands, and was
+  left there): 26% at 16 fights per build (0.48 gave 34%).
+- **Tidebound Warden** 0.62 → 0.59: 27%.
+- Resonant Phantom stays at 0.39 (23%, then 35% and 33% at 0.37-0.38: noise).
+
+Still open (for the owner): the best build against most bosses wins 80-100%, above the 60-75% asked for in Round 681.
+`duel-boss.js?v=round720`.
+
 ## Round 719: real art for the Lunar Enforcer's duel cards (Canva); a sheet cutter
 
 Owner: "Card art". Canva's pause on saving designs had lifted, so the Lunar Enforcer's sheet (painted in Round 708's session)
