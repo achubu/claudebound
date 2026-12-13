@@ -11953,6 +11953,14 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 721: Canva art for four Neon Aftermath duel cards; the cutter handles banded dividers
+
+Canva's pause lifted (an hourly check-in the owner asked for). Night Baton, Gauntlet Blow, Crown Edict and Crown Ward now have
+paintings (`refreshedCardArt` stage 0; `cards.js?v=round721`). This sheet's divider was a pale band between two thin black
+lines, and `tools/cut_card_sheet.py` took only one of the lines, leaving the band on a card's edge: it now cuts out everything
+between the dark rows/columns within 16px of the darkest one. Round 719's Lunar Enforcer sheet was re-cut with it (no band
+there; its edges moved a pixel or two). 67 to go.
+
 ## Round 720: duel balance check; the Thorn Warden and the Tidebound Warden back in range
 
 Owner: yes to a balance check of every duel boss. Lab: `DUEL=1 COUNTERS=1 TEMPER=1 node tests/difficulty-report.cjs`, bosses and
