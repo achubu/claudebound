@@ -16,11 +16,11 @@ def divider(lum, axis):
     n = len(prof)
     lo, hi = int(n * 0.42), int(n * 0.58)
     c = lo + int(np.argmin(prof[lo:hi]))
-    dark = prof[c] + 3  # the line is near black; the paintings beside it can be dark too
-    a = c
-    while a > lo and prof[a - 1] <= dark: a -= 1
-    b = c
-    while b < hi and prof[b + 1] <= dark: b += 1
+    dark = prof[c] + 6  # the line is near black; the paintings beside it can be dark too
+    # Some sheets draw the divider as a pale band between two black lines: take everything between the dark
+    # rows/columns that lie within 16px of the darkest one.
+    near = [i for i in range(max(lo, c - 16), min(hi, c + 17)) if prof[i] <= dark]
+    a, b = min(near), max(near)
     return a, b + 1
 
 
