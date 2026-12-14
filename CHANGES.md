@@ -11953,6 +11953,12 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 723: Canva art for Neon Aftermath's four counter cards
+
+Crownbreaker, Insulated Cloak, Nightbreaker and Silver Mirror now have paintings (`refreshedCardArt` stage 0,
+`cards.js?v=round723`), cut with `tools/cut_card_sheet.py`. Every Neon Aftermath duel and counter card is now painted.
+59 to go (worlds 2-6).
+
 ## Round 722: Canva art for the Crown Sentinel's four duel cards
 
 Sentinel Aegis, Sentinel Repair, Judgement Bolt and Final Judgement now have paintings (`refreshedCardArt` stage 0,
