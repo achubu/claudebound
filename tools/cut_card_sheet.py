@@ -15,6 +15,11 @@ def divider(lum, axis):
     prof = lum.mean(axis=axis)
     n = len(prof)
     lo, hi = int(n * 0.42), int(n * 0.58)
+    # Round 724: some sheets draw the divider white; a near-white row/column in the middle is the line.
+    w = lo + int(np.argmax(prof[lo:hi]))
+    if prof[w] >= 235:
+        near = [i for i in range(max(lo, w - 8), min(hi, w + 9)) if prof[i] >= 180]
+        return min(near), max(near) + 1
     c = lo + int(np.argmin(prof[lo:hi]))
     dark = prof[c] + 6  # the line is near black; the paintings beside it can be dark too
     # Some sheets draw the divider as a pale band between two black lines: take everything between the dark

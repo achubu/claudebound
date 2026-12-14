@@ -11953,6 +11953,12 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 724: Solaris's first duel-card paintings
+
+- Dune Jab, Sandstone Ward, High Noon and Pharaoh's Eclipse have paintings (one Canva sheet, cut by `tools/cut_card_sheet.py`).
+- `tools/cut_card_sheet.py` also finds white dividers: a near-white row or column in the middle of the sheet is the line, taken whole.
+- `cards.js?v=round724`; `tests/card-art.test.cjs` checks the four are paintings.
+
 ## Round 723: Canva art for Neon Aftermath's four counter cards
 
 Crownbreaker, Insulated Cloak, Nightbreaker and Silver Mirror now have paintings (`refreshedCardArt` stage 0,
