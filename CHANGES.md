@@ -11953,6 +11953,11 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 726: four Aetherbloom card paintings
+
+- Owner: paint the Aetherbloom cards too. Thornbreaker, Heartwood Aegis, Mossward Purge and Bramble Mirror have paintings (one Canva sheet, `tools/cut_card_sheet.py`); Sapwell Bloom and Rootward Anchor go on a later Elaris sheet.
+- `cards.js?v=round726`; `tests/card-art.test.cjs` checks the four are paintings; `tests/hybrid-card-face.cjs` still finds nothing on the card covered.
+
 ## Round 725: Neon Aftermath's last duel-card paintings
 
 - Tide Ward, Eclipse Tide and Lunar Rally (the Lunar Enforcer's) and Static Verdict (the Crown Sentinel's) have paintings (one Canva sheet, `tools/cut_card_sheet.py`). Every Neon Aftermath card is now painted.
