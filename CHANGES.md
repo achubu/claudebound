@@ -11953,6 +11953,11 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 728: Solaris's finisher and counter-card paintings
+
+- Cistern Flood (the Cistern Warden's finisher) and the counter cards Noonshade Veil, Sunpiercer and Anchor Chain have paintings (one Canva sheet, `tools/cut_card_sheet.py`).
+- `cards.js?v=round728`; `tests/card-art.test.cjs` checks the four are paintings.
+
 ## Round 727: the last Aetherbloom paintings and Elaris's duel basics
 
 - Sapwell Bloom and Rootward Anchor (the last two Aetherbloom cards) and Bramble Strike and Moss Guard (Elaris's duel basics) have paintings (one Canva sheet, `tools/cut_card_sheet.py`). All six Aetherbloom cards are now painted.
