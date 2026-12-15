@@ -18,7 +18,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HERO = os.path.join(ROOT, 'unused assets/characters/protagonist-walk9-r695.png')  # Round 734: the helmets are fitted to the original hero's head; refit them to the new base hero once its back row (task 6) is drawn
+HERO = os.path.join(ROOT, 'assets/characters/protagonist-walk9.png')
 LOOKS = os.path.join(ROOT, 'assets/characters/looks')
 KEEP = os.path.join(ROOT, 'tools/art-refresh/helm-back-fit')
 CELL, COLS, FRONT, BACK = 256, 9, 0, 3
@@ -48,10 +48,9 @@ def placed(cell, k):  # the cell's helmet scaled by k, on its own neck rim, cent
     out.alpha_composite(piece.resize((nw, nh), Image.LANCZOS), (round((x0 + x1) / 2 - nw / 2), y1 - nh)); return out
 
 
-def fit(name):
-    path = os.path.join(LOOKS, name, 'overlay.png'); im = Image.open(path).convert('RGBA')
-    os.makedirs(KEEP, exist_ok=True); keep = os.path.join(KEEP, name + '.png')
-    if not os.path.exists(keep): im.crop((0, BACK * CELL, COLS * CELL, (BACK + 1) * CELL)).save(keep)
+def fitted(name, im):  # the helmet's back row fitted from its kept original; im is changed in place, the factors returned
+    keep = os.path.join(KEEP, name + '.png')
+    if not os.path.exists(keep): os.makedirs(KEEP, exist_ok=True); im.crop((0, BACK * CELL, COLS * CELL, (BACK + 1) * CELL)).save(keep)
     orig = Image.open(keep).convert('RGBA'); a = np.asarray(im)[..., 3]
     target = ratio(a, FRONT); ks = []
     for c in range(COLS):
@@ -59,6 +58,12 @@ def fit(name):
         x0, _, x1, _ = box(oa > 40); k = min(1.0, target * head_w(BACK, c) / (x1 - x0))
         while k < 1 and int(((oa > 200) & (np.asarray(placed(cell, k))[..., 3] < 30) & (hb > 200)).sum()): k = min(1.0, k + 0.005)
         im.paste(placed(cell, k), (c * CELL, BACK * CELL)); ks.append(round(k, 3))
+    return ks, target
+
+
+def fit(name):
+    path = os.path.join(LOOKS, name, 'overlay.png'); im = Image.open(path).convert('RGBA')
+    ks, target = fitted(name, im)
     im.save(path)
     meta_p = os.path.join(LOOKS, name, 'look.json'); meta = json.load(open(meta_p)); meta['v'] = meta.get('v', 1) + 1
     json.dump(meta, open(meta_p, 'w'), indent=1); open(meta_p, 'a').write('\n')
@@ -74,7 +79,11 @@ if __name__ == '__main__':
         bad = []
         for n in helmets():
             a = np.asarray(Image.open(os.path.join(LOOKS, n, 'overlay.png')).convert('RGBA'))[..., 3]; f, b = ratio(a, FRONT), ratio(a, BACK)
-            if b > f * SLACK: bad.append(f'{n}: back {b:.3f} x the head, front {f:.3f}')
+            if b > f * SLACK:
+                # Round 735: a back the fit could make no narrower without uncovering the head (the new base hero's head is
+                # narrower from behind than the original's, its hair less bushy) passes; one it could make narrower fails.
+                best = Image.open(os.path.join(LOOKS, n, 'overlay.png')).convert('RGBA'); fitted(n, best)
+                if b > ratio(np.asarray(best)[..., 3], BACK) + 0.005: bad.append(f'{n}: back {b:.3f} x the head, front {f:.3f}')
         print('\n'.join(bad) or 'every helmet\'s back fits the head as its front does'); sys.exit(1 if bad else 0)
     for n in helmets(): fit(n)
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools/hero_look_add.py'), '--rebuild'], check=True)

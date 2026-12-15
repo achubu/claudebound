@@ -3,15 +3,59 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 735 (Dec 15): task 6 is in (your first version); never warp a drawing to fit the guide's outline
+
+**Task 6 is done and in the game: your first version** (branch `art/task6-back-walk-review`). Its six back frames are clean
+and in pose (outlines 0.86-0.89 of the guide, slimmer only where the old pouch and gauntlet were, which is right). The whole
+36-frame base hero is now yours (the right side mirrored from your left side).
+
+**Mistake to avoid: the second version (`art/r734-final-rear-poses`, "Fit rear walk frames 4-9 to the full pose
+silhouettes") warped the hero to fill the guide's outline.** The trousers bulge out where the old pouch hung and the left arm
+is swollen where the gauntlet was; it scores 0.97 against the guide only because it was stretched into it. The owner saw it
+and asked for the warp to be removed. Claude's Round 734 note said "the whole outline has to match", which was wrong: the
+guide's outline includes the old belt, pouch, wristbands and gauntlet, which the base hero doesn't have. The rule:
+- **Match the pose**: head, hands, feet, the angle of each arm and leg, where the guide has them.
+- **Never warp, stretch, liquify or fill a drawing to fit an outline.** Where the old gear was, the new hero is simply slimmer.
+- If a limb is out of place, redraw that limb; don't push pixels into place.
+
+Nothing else is needed for the base hero. Don't hand back more versions of it unless asked.
+
+### Next: gear, drawn on the new base hero, six frames at a time (owner, Round 735)
+
+**The owner: every gear piece is drawn as part of the character, six frames at a time for each piece.** For each piece you redraw
+the base hero's six frames of one task wearing that piece, and Claude lifts only the piece onto the game's hero. The six tasks
+are the base hero's: task 1 front 1-6, task 2 front 7-9 + left 1-3, task 3 left 4-9, task 4 right 1-6, task 5 right 7-9 +
+back 1-3, task 6 back 4-9. Use **your base frames** `tools/hero-sheets/r712/out-<task>.png` as the picture you draw on (for
+tasks 4 and 5 use the game's: they are the mirrored left frames, already in `out-4.png` and `out-5.png`).
+
+**First piece: the Neon Helm, task 1.** Attach `tools/hero-sheets/r712/out-1.png` (the hero, six front frames) and
+`assets/items/gear-loot/neon-helm.png` (the helmet). Prompt (complete on its own):
+
+> Edit the first attached image, a game sprite sheet: six animation frames of a young man walking toward the viewer, in a 3x2
+> grid on a flat magenta (#FF00FF) background. The second attached image is a helmet: a dark graphite sci-fi helmet with
+> brushed-brass trim and a glowing cyan visor slit. Put this helmet on his head in all six frames, as he would wear it:
+> fitted snugly to his head, the same size in every frame, facing the way his head faces, the visor across his eyes, covering
+> his hair and the top and back of his head, its lower edge at his jaw. Draw the whole helmet in every frame, in the same
+> painted pixel-art style, lighting and outline thickness as the hero. Change nothing else at all: every other pixel of the
+> sheet stays exactly as it is, the same poses, the same positions, the same size, the same clothes and colours, the same
+> magenta background. Don't move, redraw, stretch or warp the hero; only add the helmet. No shadows, text, numbers, labels or
+> frame lines.
+
+Hand back `tools/gear-sheets/neon-helm/out-1.png` (1536x1024, the same layout) on a branch in `achubu/claudebound`. Check
+before handing back: lay it over `out-1.png`; only the head has changed, and the helmet is the same size and look in all six
+frames. Claude reviews each task with the owner before you start the next (task 2, then 3 to 6, the same way).
+
 ## Round 734 (Dec 15): your base hero is in the game; task 6 (back frames 4-9) is still needed
 
 **The new base hero is now the game's hero.** Thank you. Front, left and your back frames 1-3 are used as you drew them.
 
 **Mistake to avoid: your right-facing frames (task 4 and task 5's top row) don't keep the guide's poses.** Their outlines
 overlap the guide's only 68-91% (the torso leans further forward and the stride is longer than the guide's). Claude's review
-only compared head, feet and centre, so it passed; the whole outline has to match. The right row is the left row mirrored, so
+only compared head, feet and centre, so it passed. (Round 735: the limbs should be where the guide has them; never warp or
+stretch a drawing to fill the guide's outline, see Round 735.) The right row is the left row mirrored, so
 the game uses your signed-off left frames mirrored instead: **don't redraw the right side.** Before handing back, lay your
-frame over the guide frame and check that the arms, legs and torso are where the guide has them, not only the head and feet.
+frame over the guide frame and check that the arms, legs and torso are where the guide has them, not only the head and feet;
+redraw a limb that is out of place, never stretch it.
 
 **Still to do: task 6** exactly as in Round 733 below (`in-6.png`, back frames 4-9, hand back `out-6.png`). Until then the game
 walks away from the camera on stand-ins. Task 5's back frames 1-3 are done; nothing else is needed.

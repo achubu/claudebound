@@ -11953,6 +11953,25 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 735: the hero's back view is complete; the warped version left out
+
+- ChatGPT drew task 6 (back frames 4-9) twice. The first version (`art/task6-back-walk-review`) is clean and in pose
+  (outline overlap 0.86-0.89 with the guide, slimmer only where the old pouch and gauntlet were); it is now
+  `tools/hero-sheets/r712/out-6.png`, and the game's sheet is rebuilt from it: all 36 frames drawn, no stand-ins.
+- The second version (`art/r734-final-rear-poses`, "fit rear walk frames 4-9 to the full pose silhouettes") was **warped**:
+  stretched to fill the old hero's outline, trousers bulging where the pouch hung and the left arm swollen where the
+  gauntlet was. Owner: "Find what warped the character and let's remove that". The cause was Claude's Round 734 note to
+  ChatGPT ("the whole outline has to match"): the guide's outline includes the old gear. The note is corrected, and Round 735
+  in `CHATGPT-NOTES.md` says to match the pose but never warp a drawing to an outline. The warped frames are not used.
+- Every frame now keeps the original's pose (`tools/base_hero_check.py`); only back frames 28-30 dip below the overlap mark,
+  being slimmer without the gear, with no head, foot or centre moved (`tests/base-hero-check.test.cjs`).
+- Helmets: their back views are refitted to the new head (`tools/helm_back_fit.py`, measuring the game's hero again). The new
+  head is narrower from behind (less bushy hair), so a back can't come down to the front's proportion without uncovering the
+  head; `--check` now passes a back the fit can make no narrower, and still fails one it could.
+- Owner: every gear piece is drawn as part of the character, six frames at a time for each piece. ChatGPT's first gear task
+  is the Neon Helm on the new hero's task 1 frames (`CHATGPT-NOTES.md`, Round 735), handed back as
+  `tools/gear-sheets/neon-helm/out-1.png`; Claude lifts the piece onto the game's hero once frames are signed off.
+
 ## Round 734: the new base hero is in the game
 
 - Owner: "Gpt is done, put the new base character sheet in game". The game's hero sheet
