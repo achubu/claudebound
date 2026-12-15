@@ -11953,6 +11953,15 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 732: base-hero tasks 2 and 3 in for review; four more card paintings
+
+- ChatGPT delivered task 2 (front frames 7-9, left frames 1-3; `art/r718-task2-review`) and, unasked, task 3 (left frames 4-9;
+  `art/task3-left-walk-review`): `tools/hero-sheets/r712/out-2.png`, `out-3.png`. `tools/hero_task_review.py` drew `review-2.png` and
+  `review-3.png`: every frame's head, feet and centre are within 1px of the guide, with no belt, pouch, wristbands or gauntlet and crisp
+  hems. The owner signs off frame by frame (`signoff.json`) before anything is kept.
+- Grounding Rod and Plucking Hook (Sky Isles counter cards, blue and steel) and Sovereign's Tempest and Tyrant's Bloom (Elaris) have
+  paintings (one Canva sheet, `tools/cut_card_sheet.py`); `cards.js?v=round732`; `tests/card-art.test.cjs` checks them.
+
 ## Round 731: the original hero is back in the game
 
 Owner: "Put the clean 36 frame main character back in please when you can".
