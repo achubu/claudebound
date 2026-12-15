@@ -11953,6 +11953,20 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 731: the original hero is back in the game
+
+Owner: "Put the clean 36 frame main character back in please when you can".
+
+- The game draws the original 36-frame hero again (`assets/characters/protagonist-walk9.png`, the sheet from before Round 698,
+  which was kept as `unused assets/characters/protagonist-walk9-r695.png`). The simple hero with the Aetherlink gauntlet (Rounds 698-709)
+  is kept as `unused assets/characters/protagonist-walk9-r709.png`. `HERO_WEAR_VERSION` and the CSS sheet's `?v=` are 731, so browsers fetch it.
+- The gear is still drawn on the simple hero, so `tools/gear_sheet_lift.py` and `tools/gear_place.py` lift and place against the kept
+  copy, and `tools/build_base_hero.py` writes it (it would otherwise overwrite the restored sheet). The live cyber-boots sit right on the
+  original hero in all 36 frames; the chest and trousers were first fitted to this body.
+- The new base hero (ChatGPT's Round 715 job, task 2 pending) is unaffected.
+- Tests: base-hero-check (the simple hero still keeps the original's poses; the kept copy exists), beltless-check, hero-wear (harness
+  and browser), hero-wear-renderer, hero-walk, helmets, gear, gear-page, gear-sheet, gear-sheet-lift, gear-place, radiant-gear, scale.
+
 ## Round 730: four more Sky Isles paintings
 
 - Matriarch's Dive, Zenith Strike and the counter cards Smoked Glass and Roc Snare (Sky Isles) have paintings (one Canva sheet, `tools/cut_card_sheet.py`), all blue and cool steel.

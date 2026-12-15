@@ -22,7 +22,7 @@ from PIL import Image
 from scipy import ndimage
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HERO = os.path.join(ROOT, 'assets/characters/protagonist-walk9.png')
+HERO = os.path.join(ROOT, 'unused assets/characters/protagonist-walk9-r709.png')  # Round 731: the gear is drawn and lifted on the simple hero (the game draws the original again)
 GAUNTLET = os.path.join(ROOT, 'assets/characters/looks/aetherlink/overlay.png')  # never painted over
 DIRS = ['front', 'left', 'right', 'back']
 CELL, COLS, GRID, BIG = 256, 9, 768, 1024
