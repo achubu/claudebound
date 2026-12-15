@@ -11953,6 +11953,17 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 733: hero tasks 2 and 3 signed off; the right-facing frames mirrored from the left
+
+- The owner signed off all twelve frames of ChatGPT's base-hero tasks 2 and 3 ("They all look good";
+  `tools/hero-sheets/r712/signoff.json`). With task 1, the front and left views (18 frames) are done.
+- The original hero's right-facing row is his left-facing row mirrored (silhouette overlap 1.00 and 94-95% of pixels
+  the same in all nine columns), so ChatGPT is not asked to draw it: task 4 (`out-4.png`, right frames 1-6) and the top
+  row of task 5 (`out-5-top.png`, right frames 7-9) are the signed-off left frames mirrored. Task 4's review
+  (`review-4.png`) has every frame's head, feet and centre within 1px of the guide.
+- ChatGPT's next task is the back view only: task 6 (`in-6.png`, back frames 4-9), then the bottom row of `in-5.png`
+  (back frames 1-3). Prompt in `CHATGPT-NOTES.md`, Round 733.
+
 ## Round 732: base-hero tasks 2 and 3 in for review; four more card paintings
 
 - ChatGPT delivered task 2 (front frames 7-9, left frames 1-3; `art/r718-task2-review`) and, unasked, task 3 (left frames 4-9;
