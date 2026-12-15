@@ -10,7 +10,7 @@ const HERO_WEAR_DATA = {
    "chronoguardHelm"
   ],
   "overlay": "assets/characters/looks/chronoguard-helm/overlay.png",
-  "v": 4
+  "v": 5
  },
  "cyber-belt": {
   "slot": "belt",
@@ -64,7 +64,7 @@ const HERO_WEAR_DATA = {
    "galecrestHelm"
   ],
   "overlay": "assets/characters/looks/galecrest-helm/overlay.png",
-  "v": 4
+  "v": 5
  },
  "neon-helm": {
   "slot": "helmet",
@@ -72,7 +72,7 @@ const HERO_WEAR_DATA = {
    "neonVisor"
   ],
   "overlay": "assets/characters/looks/neon-helm/overlay.png",
-  "v": 5
+  "v": 6
  },
  "stormcaller-helm": {
   "slot": "helmet",
@@ -80,7 +80,7 @@ const HERO_WEAR_DATA = {
    "stormcallerHelm"
   ],
   "overlay": "assets/characters/looks/stormcaller-helm/overlay.png",
-  "v": 4
+  "v": 5
  },
  "stormglass-belt": {
   "slot": "belt",
@@ -96,7 +96,7 @@ const HERO_WEAR_DATA = {
    "sunforgedHelm"
   ],
   "overlay": "assets/characters/looks/sunforged-helm/overlay.png",
-  "v": 4
+  "v": 5
  },
  "thornward-helm": {
   "slot": "helmet",
@@ -104,6 +104,6 @@ const HERO_WEAR_DATA = {
    "thornwardHelm"
   ],
   "overlay": "assets/characters/looks/thornward-helm/overlay.png",
-  "v": 4
+  "v": 5
  }
 };

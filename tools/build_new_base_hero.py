@@ -7,7 +7,7 @@ Reads tools/hero-sheets/r712/out-<task>.png (six 512px frames each, 3x2 on magen
 which are the original hero's cells at 2x) and writes assets/characters/protagonist-walk9.png (2304x1024: 9 columns, idle +
 an 8-step walk; rows front, left, right, back), each frame keyed off magenta and halved back to its 256px cell, in place.
 
-A task with no out-<task>.png yet is stood in for: task 6 (back frames 4-9) repeats the drawn back walk frames 2 and 3
+A task with no out-<task>.png is stood in for (since Round 735 all six are drawn): task 6 (back frames 4-9) repeats the drawn back walk frames 2 and 3
 (task 5's bottom row) in the order that best matches the original's silhouettes (BACK_STANDIN), until ChatGPT draws it.
 """
 import os

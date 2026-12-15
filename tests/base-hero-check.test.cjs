@@ -18,13 +18,14 @@ assert(failed, 'a moved hero must fail');
 execFileSync('python3', [tool, 'assets/characters/protagonist-walk9-simple.png'], { cwd });
 assert(fs.existsSync(path.join(cwd, 'unused assets/characters/protagonist-walk9-r709.png')), 'the Round 698-709 sheet is kept');
 // Round 734: the game draws ChatGPT's new base hero (tools/build_new_base_hero.py from tools/hero-sheets/r712/out-*.png). It keeps
-// the original's poses in every front, left and right frame; the back row (frames 28-36) is slimmer without the gauntlet and,
-// until task 6 is drawn, walks on stand-ins. The builder must reproduce the committed sheet.
+// the original's poses in every frame (Round 735: task 6's back frames are in, no stand-ins). The builder must reproduce the committed sheet.
 let report = '';
 try { execFileSync('python3', [tool, 'assets/characters/protagonist-walk9.png'], { cwd, stdio: 'pipe' }); }
 catch (e) { report = String(e.stdout); }
 const bad = [...report.matchAll(/frame (\d+):/g)].map(m => +m[1]);
-assert(bad.every(n => n >= 28), 'front, left and right frames keep the original poses: ' + bad);
+assert(bad.every(n => n >= 28 && n <= 30), 'every frame keeps the original pose: ' + bad);
+// Round 735: the back frames 28-30 are slimmer where the gauntlet and pouch were, but no head, foot or centre moves anywhere
+assert(!/head top|lowest foot|centre moved/.test(report), report);
 const rebuilt = path.join(path.dirname(tmp), 'rebuilt.png');
 execFileSync('python3', ['tools/build_new_base_hero.py', rebuilt], { cwd });
 const same = execFileSync('python3', ['-c', `
