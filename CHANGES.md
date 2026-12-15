@@ -11953,6 +11953,12 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 736: four more Elaris card paintings
+
+- Canva painted Drowning Tide and three Elaris counter cards (Root Cutter, Seed of Defiance, Mooring Spike) on one square
+  sheet, cut in quarters with `tools/cut_card_sheet.py` into `assets/cards/level0/`; each checked by eye. Listed in
+  `refreshedCardArt` and the card-art test's `canvaBase`; `cards.js?v=round736`.
+
 ## Round 735: the hero's back view is complete; the warped version left out
 
 - ChatGPT drew task 6 (back frames 4-9) twice. The first version (`art/task6-back-walk-review`) is clean and in pose
