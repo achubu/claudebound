@@ -3,11 +3,12 @@ const { execFileSync } = require('child_process');
 const fs = require('fs'), os = require('os'), path = require('path');
 const assert = require('assert');
 const cwd = path.join(__dirname, '..'), tool = path.join(cwd, 'tools', 'base_hero_check.py');
-execFileSync('python3', [tool, 'assets/characters/protagonist-walk9.png'], { cwd });
+const ORIG = 'unused assets/characters/protagonist-walk9-r695.png';
+execFileSync('python3', [tool, ORIG], { cwd });
 const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'basehero-')), 'moved.png');
 execFileSync('python3', ['-c', `
 from PIL import Image
-im = Image.open('assets/characters/protagonist-walk9.png'); out = Image.new('RGBA', im.size); out.paste(im, (0, 6)); out.save('${tmp}')`], { cwd });
+im = Image.open('${ORIG}'); out = Image.new('RGBA', im.size); out.paste(im, (0, 6)); out.save('${tmp}')`], { cwd });
 let failed = false;
 try { execFileSync('python3', [tool, tmp], { cwd, stdio: 'pipe' }); } catch (e) { failed = /head top/.test(String(e.stdout)); }
 assert(failed, 'a moved hero must fail');
@@ -16,4 +17,20 @@ assert(failed, 'a moved hero must fail');
 // the original's poses.
 execFileSync('python3', [tool, 'assets/characters/protagonist-walk9-simple.png'], { cwd });
 assert(fs.existsSync(path.join(cwd, 'unused assets/characters/protagonist-walk9-r709.png')), 'the Round 698-709 sheet is kept');
+// Round 734: the game draws ChatGPT's new base hero (tools/build_new_base_hero.py from tools/hero-sheets/r712/out-*.png). It keeps
+// the original's poses in every front, left and right frame; the back row (frames 28-36) is slimmer without the gauntlet and,
+// until task 6 is drawn, walks on stand-ins. The builder must reproduce the committed sheet.
+let report = '';
+try { execFileSync('python3', [tool, 'assets/characters/protagonist-walk9.png'], { cwd, stdio: 'pipe' }); }
+catch (e) { report = String(e.stdout); }
+const bad = [...report.matchAll(/frame (\d+):/g)].map(m => +m[1]);
+assert(bad.every(n => n >= 28), 'front, left and right frames keep the original poses: ' + bad);
+const rebuilt = path.join(path.dirname(tmp), 'rebuilt.png');
+execFileSync('python3', ['tools/build_new_base_hero.py', rebuilt], { cwd });
+const same = execFileSync('python3', ['-c', `
+import numpy as np
+from PIL import Image
+a, b = (np.asarray(Image.open(p).convert('RGBA')) for p in ('assets/characters/protagonist-walk9.png', '${rebuilt}'))
+print(int(a.shape == b.shape and (a == b).all()))`], { cwd }).toString().trim();
+assert.strictEqual(same, '1', 'the game sheet is what tools/build_new_base_hero.py builds');
 console.log('base-hero-check ok');

@@ -18,7 +18,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HERO = os.path.join(ROOT, 'assets/characters/protagonist-walk9.png')
+HERO = os.path.join(ROOT, 'unused assets/characters/protagonist-walk9-r695.png')  # Round 734: the helmets are fitted to the original hero's head; refit them to the new base hero once its back row (task 6) is drawn
 LOOKS = os.path.join(ROOT, 'assets/characters/looks')
 KEEP = os.path.join(ROOT, 'tools/art-refresh/helm-back-fit')
 CELL, COLS, FRONT, BACK = 256, 9, 0, 3
