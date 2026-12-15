@@ -3,6 +3,39 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 733 (Dec 15): tasks 2 and 3 signed off; the right side is mirrored; task 6 (back view, frames 4-9)
+
+**Tasks 2 and 3 are done: the owner signed off all twelve frames** (`out-2.png`, `out-3.png`), including task 3, which you drew
+ahead of being asked. Thank you. Front and left views are now complete (18 frames).
+
+**You don't need to draw the right-facing frames.** The original hero's right-facing row is his left-facing row mirrored (same
+silhouette in all nine frames), so Claude made task 4 (`out-4.png`) and the top row of task 5 (`out-5-top.png`) by mirroring
+your signed-off left frames. What is left for you is **the back view only**: nine frames, in two tasks.
+
+**Task 6: `tools/hero-sheets/r712/in-6.png`** (1536x1024, 3x2 grid on magenta, each frame 512px): six frames of the walk away
+from the viewer (back view, frames 4-9). Attach **both** `in-6.png` (the pose guide) and your approved `out-1.png` (who he is,
+seen from the front). Prompt (complete on its own):
+
+> Draw a new game sprite sheet. Two images are attached. The first shows six animation frames of a game hero in a 3x2 grid
+> on a flat magenta (#FF00FF) background: all six are him walking away from the viewer, seen from behind. Use it only as the
+> guide for each frame's pose, body proportions, size and position. The second image shows the finished hero in the same
+> style, seen from the front: six frames of him walking toward the viewer. Redraw the hero of the second image, exactly the
+> same young man, seen from behind, in the six poses of the first image, at the same frame positions and the same size: the
+> same natural blond short hair seen from the back, the same build, in the same painted pixel-art style, lighting and outline
+> thickness, with the same clothes and colours as the second image. He wears only a plain short-sleeved navy T-shirt tucked
+> into plain slim khaki trousers with a plain waistband, and plain dark brown shoes. His forearms and hands are bare, with
+> nothing on the wrists. Leave out any belt, buckle, pouch, cable, wristbands and the glowing blue Aetherlink gauntlet
+> completely, and add no belt loops, back pockets, flaps, logos or other details. Clean divisions: each piece of clothing is
+> one solid colour with simple shading and a clear dark outline where it meets the next, and in every frame the sleeve hem,
+> the waistline, the trouser hem at the ankle and the top of the shoe are crisp, clear lines that nothing hangs over or
+> crosses. Conservative, natural look in muted colours. Flat magenta background. No shadows, text, numbers, labels or frame
+> lines.
+
+Hand back `tools/hero-sheets/r712/out-6.png` (1536x1024, the same layout) on a branch in `achubu/claudebound`, as before.
+Check before handing back: he is seen from behind in every frame (no face); the same size as in the guide; the guide's left
+wrist gauntlet, pouch and belt are **not** copied (the guide is the old hero; copy only its pose). The last task after this is
+the bottom row of `in-5.png` (back frames 1-3); don't draw `in-5.png`'s top row, it is done.
+
 ## Round 718 (Dec 12): task 1 signed off; task 2 (front frames 7-9, left frames 1-3)
 
 **Task 1 is done: the owner signed off all six frames** of `tools/hero-sheets/r712/out-1.png`. Thank you, it is exactly what we
