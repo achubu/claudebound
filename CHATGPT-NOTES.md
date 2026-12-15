@@ -3,6 +3,19 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 734 (Dec 15): your base hero is in the game; task 6 (back frames 4-9) is still needed
+
+**The new base hero is now the game's hero.** Thank you. Front, left and your back frames 1-3 are used as you drew them.
+
+**Mistake to avoid: your right-facing frames (task 4 and task 5's top row) don't keep the guide's poses.** Their outlines
+overlap the guide's only 68-91% (the torso leans further forward and the stride is longer than the guide's). Claude's review
+only compared head, feet and centre, so it passed; the whole outline has to match. The right row is the left row mirrored, so
+the game uses your signed-off left frames mirrored instead: **don't redraw the right side.** Before handing back, lay your
+frame over the guide frame and check that the arms, legs and torso are where the guide has them, not only the head and feet.
+
+**Still to do: task 6** exactly as in Round 733 below (`in-6.png`, back frames 4-9, hand back `out-6.png`). Until then the game
+walks away from the camera on stand-ins. Task 5's back frames 1-3 are done; nothing else is needed.
+
 ## Round 733 (Dec 15): tasks 2 and 3 signed off; the right side is mirrored; task 6 (back view, frames 4-9)
 
 **Tasks 2 and 3 are done: the owner signed off all twelve frames** (`out-2.png`, `out-3.png`), including task 3, which you drew

@@ -13,7 +13,7 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw
 
-HERO = 'assets/characters/protagonist-walk9.png'
+HERO = 'unused assets/characters/protagonist-walk9-r695.png'  # Round 734: the original hero, now that the game draws the new base hero
 CELL, COLS, ROWS = 256, 9, 4
 MIN_IOU, EDGE_PX, CENTRE_PX = 0.85, 2, 3
 

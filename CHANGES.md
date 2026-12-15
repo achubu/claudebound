@@ -11953,6 +11953,26 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 734: the new base hero is in the game
+
+- Owner: "Gpt is done, put the new base character sheet in game". The game's hero sheet
+  (`assets/characters/protagonist-walk9.png`) is now ChatGPT's new base hero: plain navy tee, khaki trousers, brown shoes,
+  nothing on the wrists, no belt or pouch. `tools/build_new_base_hero.py` builds it from the task sheets
+  (`tools/hero-sheets/r712/out-*.png`): each 512px frame keyed off magenta, the magenta fringe taken out (despill at the edge
+  and of trapped purple), halved back into its 256px cell in place. The original hero is kept in
+  `unused assets/characters/protagonist-walk9-r695.png`.
+- ChatGPT drew tasks 4 and 5 (branches `art/task4-right-walk-review`, `art/task5-right-back-review`), but its right-facing
+  frames strayed from the guide (silhouette overlap 0.68-0.91 against it; the head/feet/centre review missed it). The original's
+  right row is its left row mirrored, so the right row is the signed-off left frames mirrored (Round 733's `out-4.png` and
+  `out-5-top.png`); ChatGPT's back frames 1-3 (task 5's bottom row) are used as drawn.
+- ChatGPT has not drawn task 6 (back frames 4-9) yet. Until it does, those six frames repeat the drawn back frames 2 and 3
+  in the order closest to the original's silhouettes (`BACK_STANDIN`), so walking away from the camera is a simpler step.
+- Front, left and right frames keep the original's poses (`tools/base_hero_check.py`, now measured against the kept
+  original); `tests/base-hero-check.test.cjs` checks that and that the builder reproduces the game's sheet.
+- Helmets were fitted to the original's head; the new hero's back-view hair is less bushy, so `tools/helm_back_fit.py`
+  measures against the original until the back row is final (they look the same on both). Hero sprite `?v=round734`,
+  `HERO_WEAR_VERSION` 734.
+
 ## Round 733: hero tasks 2 and 3 signed off; the right-facing frames mirrored from the left
 
 - The owner signed off all twelve frames of ChatGPT's base-hero tasks 2 and 3 ("They all look good";
