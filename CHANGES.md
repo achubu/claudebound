@@ -11953,6 +11953,11 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 730: four more Sky Isles paintings
+
+- Matriarch's Dive, Zenith Strike and the counter cards Smoked Glass and Roc Snare (Sky Isles) have paintings (one Canva sheet, `tools/cut_card_sheet.py`), all blue and cool steel.
+- `cards.js?v=round730`; `tests/card-art.test.cjs` checks the four are paintings.
+
 ## Round 729: Bell Silencer and three Sky Isles paintings
 
 - Bell Silencer (Solaris's last counter card), Bell of Thunder, Gale Jab and Cloud Guard (Sky Isles) have paintings (one Canva sheet, `tools/cut_card_sheet.py`); the Sky Isles ones are blue and cool steel.
