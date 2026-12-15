@@ -31,7 +31,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 CELL, COLS, ROWS = 256, 9, 4
 ROOT = Path(__file__).resolve().parent.parent
-HERO = ROOT / "assets/characters/protagonist-walk9.png"
+HERO = ROOT / "unused assets/characters/protagonist-walk9-r709.png"  # Round 731: the gear is drawn and lifted on the simple hero (the game draws the original again)
 GAUNTLET = ROOT / "assets/characters/looks/aetherlink/overlay.png"
 ROW_NAMES = ("front", "left", "right", "back")
 

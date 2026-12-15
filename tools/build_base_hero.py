@@ -15,7 +15,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIMPLE = os.path.join(ROOT, 'assets/characters/protagonist-walk9-simple.png')
 GAUNTLET = os.path.join(ROOT, 'assets/characters/looks/aetherlink/overlay.png')
-OUT = os.path.join(ROOT, 'assets/characters/protagonist-walk9.png')
+OUT = os.path.join(ROOT, 'unused assets/characters/protagonist-walk9-r709.png')  # Round 731: the game draws the original hero again; this builds the kept copy
 
 
 def build():
