@@ -11953,6 +11953,10 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 740: Neon Helm task 1 signed off; task 2 for ChatGPT
+
+The owner signed off on Neon Helm task 1 ("Look good"). ChatGPT's hand-back is copied into `tools/gear-sheets/neon-helm/out-1.png`. `CHATGPT-NOTES.md` Round 740 has the complete task 2 prompt (front frames 7-9, left frames 1-3), with the signed-off task 1 attached so the helmet matches.
+
 ## Round 739: Neon Helm task 1 review
 
 ChatGPT handed back Neon Helm task 1 (branch `art/r735-neon-helm-task1`, the six front frames of the new base hero wearing the helm). Only the head changed in every frame; the close-up for the owner's sign-off is `tools/gear-sheets/neon-helm/review/task1.png` (base above, helm below). The hand-back comes in once the owner signs off; a few dark specks at the jaw (frames 2, 4, 5) are to be cleaned when the helm is lifted.
