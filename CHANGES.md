@@ -11953,6 +11953,10 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 738: Vespera card art (calmEye, tempestFall, squallJab, breakwaterWard)
+
+Four more cards that had only placeholder symbols get Canva base art: one 2x2 sheet, kept private in the owner's Canva, exported at 1024px (`tools/canva_fetch.py`) and cut in quarters (`tools/cut_card_sheet.py`) into `assets/cards/level0/`. Listed in `refreshedCardArt` and the card-art test's `canvaBase`; `cards.js?v=round738`.
+
 ## Round 737: walking away, the hero's left arm is to swing
 
 - Owner: "when the character walks up, his left arm doesn't move." In every back-view walk frame the hero's left arm hangs
