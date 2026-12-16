@@ -3,6 +3,44 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 737 (Dec 16): walking away, his left arm doesn't swing; redraw it (before the Neon Helm)
+
+**The owner: "when the character walks up, his left arm doesn't move."** In every back-view walk frame his left arm (on the
+left of the picture, since we see his back) hangs still at his side while his right arm swings. The old guide held that arm
+still because it wore the Aetherlink gauntlet; the base hero has no gauntlet, so the arm must swing like the other one. Do this
+before the Neon Helm (Round 735 below), since the helmet is drawn on these frames.
+
+**Task A: `tools/hero-sheets/r712/arm-a-in.png`** (1536x1024, 3x2 on magenta: your back frames 4-9). Attach it alone. Prompt
+(complete on its own):
+
+> Edit the attached game sprite sheet: six animation frames of a young man walking away from the viewer, seen from behind, in
+> a 3x2 grid on a flat magenta (#FF00FF) background. In every frame his left arm (on the left side of the picture) hangs still
+> at his side while his right arm swings. Redraw only his left arm so that it swings naturally as he walks, like his right arm
+> but in the opposite direction: when his right arm swings forward his left arm swings back, and when his right arm swings back
+> his left arm swings forward, in step with his legs (each arm swings forward with the opposite leg). Keep the same arm: the same
+> size, the same muscular build, the same skin colour and shading, the same navy short sleeve, the same bare forearm and hand
+> with nothing on the wrist, in the same painted pixel-art style and outline thickness. Change nothing else at all: his head,
+> hair, shirt, trousers, shoes, right arm, legs, size and position in each frame stay exactly as they are, and the background
+> stays flat magenta. Don't stretch or warp anything; redraw the arm. No shadows, text, numbers, labels or frame lines.
+
+Hand back `tools/hero-sheets/r712/arm-a-out.png` (1536x1024, the same layout).
+
+**Task B: `tools/hero-sheets/r712/arm-b-in.png`** (1024x512, two frames side by side on magenta: your back frames 2-3). Attach
+it and your Task A result (`arm-a-out.png`, so the swing matches). Prompt (complete on its own):
+
+> Edit the first attached game sprite sheet: two animation frames, side by side, of a young man walking away from the viewer,
+> seen from behind, on a flat magenta (#FF00FF) background. In both frames his left arm (on the left side of the picture) hangs
+> still at his side while his right arm swings. Redraw only his left arm so that it swings naturally as he walks, like his right
+> arm but in the opposite direction, in step with his legs (each arm swings forward with the opposite leg), the same way as in
+> the second attached image, which shows the same young man in the later frames of the same walk with both arms swinging. Keep
+> the same arm: the same size, build, skin colour and shading, navy short sleeve, bare forearm and hand with nothing on the
+> wrist, in the same painted pixel-art style and outline thickness. Change nothing else at all: his head, hair, shirt, trousers,
+> shoes, right arm, legs, size and position stay exactly as they are, and the background stays flat magenta. Don't stretch or
+> warp anything; redraw the arm. No shadows, text, numbers, labels or frame lines.
+
+Hand back `tools/hero-sheets/r712/arm-b-out.png` (1024x512, the same layout). Check both before handing back: lay each frame over
+its input; only the left arm has changed, and across frames 2-9 it swings back and forth, opposite to the right arm.
+
 ## Round 735 (Dec 15): task 6 is in (your first version); never warp a drawing to fit the guide's outline
 
 **Task 6 is done and in the game: your first version** (branch `art/task6-back-walk-review`). Its six back frames are clean

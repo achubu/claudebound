@@ -31,6 +31,7 @@ TASKS = {
 }
 # Back walk frames 4-9 (columns 3-8) while task 6 is missing: the drawn column (1 or 2) whose silhouette is closest in the
 # original hero (overlap 0.81-0.88).
+ARM_REDRAW = {'arm-a-out.png': [(3, c) for c in range(3, 9)], 'arm-b-out.png': [(3, 1), (3, 2)]}
 BACK_STANDIN = {3: 2, 4: 2, 5: 1, 6: 2, 7: 2, 8: 1}
 MAGENTA = np.array([255, 0, 255], float)
 LO, HI = 60.0, 150.0     # distance from magenta: below LO is background, above HI solid
@@ -102,6 +103,14 @@ def main():
                 cells[(r, c)] = cells[(3, BACK_STANDIN[c])]
             else:
                 sys.exit(f'task {task}: no out-{task}.png and no stand-in for row {r} column {c}')
+    # Round 737 (owner: walking up, his left arm doesn't move): redrawn back frames with both arms swinging replace the task
+    # frames once they exist: arm-a-out.png (3x2, back frames 4-9) and arm-b-out.png (2x1, back frames 2-3).
+    for name, where in ARM_REDRAW.items():
+        path = os.path.join(DIR, name)
+        if os.path.exists(path):
+            im = Image.open(path)
+            for i, (r, c) in enumerate(where):
+                cells[(r, c)] = halve(key(im.crop(((i % 3) * 512, (i // 3) * 512, (i % 3) * 512 + 512, (i // 3) * 512 + 512))))
     for (r, c), im in cells.items():
         sheet.paste(im, (c * CELL, r * CELL))
     sheet.save(out, optimize=True)
