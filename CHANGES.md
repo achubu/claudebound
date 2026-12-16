@@ -11953,6 +11953,16 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 737: walking away, the hero's left arm is to swing
+
+- Owner: "when the character walks up, his left arm doesn't move." In every back-view walk frame the hero's left arm hangs
+  still while the right swings: the original hero held that arm still because it wore the Aetherlink gauntlet, and ChatGPT's
+  base hero kept the pose. The front and side views swing both arms.
+- ChatGPT is asked to redraw only that arm, swinging opposite to the right arm in step with the legs, in two tasks
+  (`CHATGPT-NOTES.md`, Round 737): `arm-a-in.png` (back frames 4-9) and `arm-b-in.png` (back frames 2-3), in
+  `tools/hero-sheets/r712/`. `tools/build_new_base_hero.py` uses `arm-a-out.png` / `arm-b-out.png` in place of those frames
+  once they exist (`ARM_REDRAW`); until then the sheet is unchanged.
+
 ## Round 736: four more Elaris card paintings
 
 - Canva painted Drowning Tide and three Elaris counter cards (Root Cutter, Seed of Defiance, Mooring Spike) on one square
