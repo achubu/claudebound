@@ -11953,6 +11953,10 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 741: Vespera card art (phantomChorus, arcOverload, groundWire, eyeOfTheStorm)
+
+Canva base art for the Resonant Phantom's and the Arc Sentinel's finishers (Phantom Chorus, Arc Overload) and two Storm Tyrant counters (Ground Wire, Eye of the Storm): one private 2x2 sheet, exported at 1024px and cut in quarters into `assets/cards/level0/`. Listed in `refreshedCardArt` and `canvaBase`; `cards.js?v=round741`. The sheet took two tries (Canva errored once, then was slow).
+
 ## Round 740: Neon Helm task 1 signed off; task 2 for ChatGPT
 
 The owner signed off on Neon Helm task 1 ("Look good"). ChatGPT's hand-back is copied into `tools/gear-sheets/neon-helm/out-1.png`. `CHATGPT-NOTES.md` Round 740 has the complete task 2 prompt (front frames 7-9, left frames 1-3), with the signed-off task 1 attached so the helmet matches.
