@@ -11953,6 +11953,13 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 761: Steadfast Second's painting
+
+Canva's cooldown lifted, so the Chronarch counter card Steadfast Second (`assets/counter-cards.js`) has its painting: an armoured
+clockwork knight raising a sun shield against a burst of time-sparks. Generated in Canva (kept private), exported at 1024 and
+saved as `assets/cards/level0/steadfastSecond.webp` (512px); listed in `refreshedCardArt` and the card-art test,
+`cards.js?v=round761`.
+
 ## Round 760: ChatGPT's PR #595 reviewed
 
 ChatGPT repaired the front walk's joins and drew the left walk (PR #595, branch `art/r759-front-joins-left-walk`). Front frames
