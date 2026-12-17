@@ -11953,6 +11953,17 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 754: a small task file for ChatGPT (owner: "we need to fix the connection")
+
+ChatGPT could not read `CHATGPT-NOTES.md` from GitHub any more; the last hand-off it saw was Round 750. The file had grown to
+144 KB over 31 rounds. Now:
+
+- `CHATGPT-TASK.md` (11 KB) holds only the task in hand, the walk redraw's Task 1 with its full prompt, with raw links to itself
+  and to the picture to attach.
+- `CHATGPT-NOTES.md` keeps Rounds 750-753 (17 KB) and points to the task file; Rounds 747 and older are in
+  `CHATGPT-NOTES-ARCHIVE.md`, unchanged.
+- `tests/chatgpt-notes-size.test.cjs` keeps both files small (20 KB and 40 KB).
+
 ## Round 753: the hero's walk to be redrawn so arms and legs alternate (owner)
 
 The owner asked whether the arms and legs alternate as a person's do when walking. They don't: in the front view frame 3 puts the
