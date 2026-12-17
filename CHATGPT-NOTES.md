@@ -6,6 +6,12 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 **Start with `CHATGPT-TASK.md`**: it holds only your current task and is kept short. Older rounds are in
 `CHATGPT-NOTES-ARCHIVE.md`.
 
+## Round 760 (Dec 17): PR #595 reviewed
+
+Front joins mostly fixed (1, 2, 5, 7, 8 clean); frames 3, 4 and 6 still have pink specks or a flat-cut hip. Left walk good: arms
+and legs alternate, sides swap, steady size. Lesson: a walk's passing leg stays low (foot about a shoe's height up); frames 4
+and 8 lifted the knee like climbing a stair. Zoom in on every join before sending. The task is in `CHATGPT-TASK.md`.
+
 ## Round 759 (Dec 17): front walk joins sent back
 
 The owner found cuts in your front walk redo (#591): a magenta notch at the hip in frame 4, pink lines at the waistband in frames

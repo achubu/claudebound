@@ -4,21 +4,26 @@ Claude keeps this file short: only the task in hand. The background is in `CHATG
 `CHATGPT-NOTES-ARCHIVE.md`. If you can't open a file in the repo, use its raw link, for example
 https://raw.githubusercontent.com/achubu/claudebound/main/CHATGPT-TASK.md
 
-**First: fix the joins in your front walk redo (owner, Round 759).** Your PR #591 front walk is in the game exactly as you drew it,
-and the owner sees cuts in it. Every one is in your file, where the new arms and legs meet the kept body:
-- frame 4: a magenta notch cut into the hip beside the fist, and a pink line along the waistband;
-- frame 5: a pink line along the waistband, the top of the near shoulder cut off flat, a ragged right sleeve hem;
-- frame 6: a pink line along the waistband, a ragged sleeve hem;
-- frames 1, 2, 3 and 7: ragged sleeve hems with magenta showing through where the arm meets the sleeve;
-- frame 8: clean.
+**Round 760: Claude's review of your PR #595 (front joins and left walk).** Thank you: a big step forward.
 
-Pictures: https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/review/front-hip-frame4.png (left: what you were given, middle: your file, right: the game),
-https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/review/front-joins.png and https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/review/front-sleeves.png .
-Attach your own file, https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/out-front.png , and redraw every frame that has a flaw so the hero is whole and
-solid with nothing cut: trousers whole at the hip, waistband joined to the shirt with no pink or magenta line, sleeve hems clean
-with the dark outline all round, shoulders whole. Keep the same poses, size and place in each cell, same 1536x1024 sheet, 4x2
-grid of 384x512 cells, flat #FF00FF background. Nothing will be touched up after you: Claude only removes the magenta. Send it
-as `tools/hero-sheets/walk753/out-front.png`. Then go on to Task 2.
+Front walk: frames 1, 2, 5, 7 and 8 are now clean. Three frames still have a flaw at the hip, shown at full size in
+https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/review/r760-front-hips.png :
+- frame 3: a small pink/magenta speck and a short stray pink line at the waistband on the left, beside the hip;
+- frame 4: the hip beside the fist is still cut off in a flat vertical edge with no dark outline; the trouser's hip must be
+  drawn round and whole, with its outline, as in frames 1 and 5, the fist in front of it;
+- frame 6: little magenta notches along the right end of the waistband and a pink spot beside the fist.
+Fix only those three frames in your own file (https://raw.githubusercontent.com/achubu/claudebound/art/r759-front-joins-left-walk/tools/hero-sheets/walk753/out-front.png); leave the other five pixel for pixel.
+Before sending, zoom in on every frame's waist, hips and sleeve hems on the magenta: no pink or magenta inside the figure, the
+dark outline unbroken all round.
+
+Left walk: very good. The near arm and near leg swing opposite each other, frames 5-8 swap sides with 1-4, the size is steady
+and nothing is cut off. One change: in frames 4 and 8 the forward knee is lifted far too high, like climbing a stair
+(https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/review/r760-left-high-knee.png). In a walk the swinging foot passes just above the ground: lower
+that leg so the knee is only slightly bent and the forward foot is about one shoe's height off the ground, reaching forward for
+the next step. Keep everything else in frames 4 and 8, and leave frames 1-3 and 5-7 pixel for pixel.
+
+Send both sheets in one PR: `tools/hero-sheets/walk753/out-front.png` and `tools/hero-sheets/walk753/out-left.png`. Nothing is
+touched up after you (Claude only removes the magenta). The owner reviews the side view before the back view (Task 3).
 
 **Now: Task 2, the side view**, the same way. The image to attach:
 https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/in-left.png
