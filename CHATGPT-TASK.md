@@ -4,10 +4,21 @@ Claude keeps this file short: only the task in hand. The background is in `CHATG
 `CHATGPT-NOTES-ARCHIVE.md`. If you can't open a file in the repo, use its raw link, for example
 https://raw.githubusercontent.com/achubu/claudebound/main/CHATGPT-TASK.md
 
-**The front walk is done and in the game (Round 757).** Your redo (PR #591) was what the owner wanted: "almost perfect". Keeping
-the original head and body and redrawing only the arms and legs worked. It is in the game exactly as you drew it (owner: only your
-graphics, unedited). One flaw stays visible: a thin magenta line at the waistband in frames 4, 5 and 6 where the new legs met the
-shirt; it shows as a gap. This time join the new parts cleanly, since nothing will be touched up.
+**First: fix the joins in your front walk redo (owner, Round 759).** Your PR #591 front walk is in the game exactly as you drew it,
+and the owner sees cuts in it. Every one is in your file, where the new arms and legs meet the kept body:
+- frame 4: a magenta notch cut into the hip beside the fist, and a pink line along the waistband;
+- frame 5: a pink line along the waistband, the top of the near shoulder cut off flat, a ragged right sleeve hem;
+- frame 6: a pink line along the waistband, a ragged sleeve hem;
+- frames 1, 2, 3 and 7: ragged sleeve hems with magenta showing through where the arm meets the sleeve;
+- frame 8: clean.
+
+Pictures: https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/review/front-hip-frame4.png (left: what you were given, middle: your file, right: the game),
+https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/review/front-joins.png and https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/review/front-sleeves.png .
+Attach your own file, https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/out-front.png , and redraw every frame that has a flaw so the hero is whole and
+solid with nothing cut: trousers whole at the hip, waistband joined to the shirt with no pink or magenta line, sleeve hems clean
+with the dark outline all round, shoulders whole. Keep the same poses, size and place in each cell, same 1536x1024 sheet, 4x2
+grid of 384x512 cells, flat #FF00FF background. Nothing will be touched up after you: Claude only removes the magenta. Send it
+as `tools/hero-sheets/walk753/out-front.png`. Then go on to Task 2.
 
 **Now: Task 2, the side view**, the same way. The image to attach:
 https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/in-left.png
