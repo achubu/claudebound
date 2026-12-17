@@ -12,38 +12,25 @@ waistband) completely, round and with the dark outline all along it, as it would
 face, hair and clothes looking the same, but you may redraw any part of the body to make a frame whole. Never erase, cut or paste
 parts. Before sending, look at every place an arm swings past the body, at full size.
 
-**Round 769: your PR #605 is in the game, except the back walk.** Thank you: the front hips in frames 1-7 are whole now, and the
-left walk's frames 4-6 stand at the height of the others (no more limp). Three things are left.
+**Round 770: your PR #607 is in the game, and the walk is finished.** Thank you: front frame 8 is whole, and the back walk
+and the standing back frame are the same young man as the front (hair, trousers and outline measured against the front and
+matching). All 36 frames of the hero are now your drawings. Gear comes next, one piece at a time, six frames at a time (owner).
 
-1. **Front walk, frame 8.** You kept it as it was, and it still has the old cut: on the right of the picture his hip has no
-   outline and a magenta gap shows between the hip and his hand, and his shirt's side there is cut flat:
-   https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/review/r769-front-frame8.png . Attach https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/out-front.png ; redraw frame 8 whole (the standing rule above), in the same pose,
-   size and place; leave frames 1-7 pixel for pixel.
+**Task: the Cyber Boots, front view, six frames.** Attach https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-boots/in-1.png (1152x1024: six of your own
+front frames on flat magenta, 3x2: standing, then walk 1-5). Prompt (complete on its own):
 
-2. **Back walk: drawn cleanly, but he is not the same man as the front.** Your eight back frames have no cuts and the walk
-   alternates well. But next to the front view (https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/review/r769-back-vs-front.png : front standing, front walking, then two of
-   your back frames):
-   - his **hair** is orange-copper and spiky; the front's is sandy blond, full and swept (measured: your back
-     (228,134,72), the front (180,119,64));
-   - his **trousers** are a lighter, brighter tan (yours (217,159,95), the front (172,133,86));
-   - the **style** is smoother and more 3D, with thin outlines; the front is painted pixel art with a bold dark outline all round.
-   Attach your draft https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/back-draft-r769.png and https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/ref-front-idle.png . Prompt (complete on its own):
+> Edit the attached image. It is a game sprite sheet: six frames of one young man seen from the front (standing, then five steps
+> of a walk), in a 3x2 grid on a flat magenta (#FF00FF) background, 1152x1024. Keep everything exactly as it is: the same six
+> poses, the same frame positions and sizes, the same head, face, hair, arms, T-shirt and trousers, the same painted pixel-art
+> style with the same bold dark outline, the same light and shading, and the same flat magenta background. The only change: in
+> every frame he now wears cyber boots in place of his brown shoes: chunky graphite-black armoured boots with a thick ridged sole
+> and small cyan glow accents, reaching just above the ankle, with the trouser legs falling over the top of them. Draw each boot
+> to follow that frame's foot exactly (the same angle, the same place, the same lift on a raised foot), so no brown shoe shows.
+> The same boot design in all six frames. Conservative, practical look in muted colours with glow only as small accents. Draw
+> nothing else: no shadows, text, numbers, frame lines or stray pixels, and do not move, resize or redraw anything but the feet.
 
-> The first attached image is a game sprite sheet: eight animation frames of a young man walking away from the viewer, seen from
-> behind, in a 4x2 grid on a flat magenta (#FF00FF) background, 1536x1024. Keep every pose, every frame's size and place, and the
-> walk exactly as they are. Redraw him so he is the same young man as in the second attached image (the front view, standing),
-> seen from behind: the same sandy blond hair, full and swept, the same colour and the same volume as the front (not orange, not
-> spiky); the same khaki tan trousers, as dark as the front's; the same painted pixel-art style, with the same bold dark outline
-> all round his body, arms, hair and clothes as the front view. The same dark navy T-shirt and brown shoes. Draw each frame as one
-> whole drawing: no cut edges anywhere an arm swings past his body. Keep the 4x2 grid on the flat magenta background. No belt,
-> pouch, wristbands or gauntlet, no shadows, text, numbers or frame lines, no stray pixels on the background.
+Hand back `tools/gear-sheets/cyber-boots/out-1.png` (1152x1024). Before sending: lay it over the input; only the feet and the
+trouser hems over them may change. Look at every boot at game size too (a third of the sheet's size): the outline as bold as
+his own, no detail that turns to noise.
 
-   Hand back `tools/hero-sheets/walk753/out-back.png`. Before sending, put one of your back frames beside the front view and
-   compare hair colour, trouser colour and outline thickness.
-
-3. **The standing back frame (Task 3b, not sent yet).** Attach https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/in-back-idle.png and https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/ref-front-idle.png . Redraw him
-   standing, seen from behind, as the same young man as the front view (hair, colours, build, outline as in item 2), at the same
-   height and place as https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/in-back-idle.png , one 384x512 frame on flat magenta. Hand back
-   `tools/hero-sheets/walk753/out-back-idle.png`.
-
-Send all three in one PR. Nothing is touched up after you (Claude only removes the magenta).
+Nothing is touched up after you (Claude only removes the magenta and lifts the boots off your drawing).

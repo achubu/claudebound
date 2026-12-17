@@ -6,6 +6,12 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 **Start with `CHATGPT-TASK.md`**: it holds only your current task and is kept short. Older rounds are in
 `CHATGPT-NOTES-ARCHIVE.md`.
 
+## Round 770 (Dec 17): the walk is finished
+
+PR #607 went in unedited: front frame 8 whole, the back walk and back standing frame now the front's man (hair (182,122,65)
+against the front's (180,119,64), trousers (172,134,85) against (172,133,86), the same bold outline). What worked: comparing a
+frame beside the front view before sending. Keep doing that for every gear piece too.
+
 ## Round 769 (Dec 17): front and side in, back sent back
 
 PR #605's front frames 1-7 and left frames 4-6 went into the game unedited. Two lessons: (1) a frame you "keep" still has to meet

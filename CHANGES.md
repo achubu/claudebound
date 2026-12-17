@@ -11953,6 +11953,23 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 770: the back walk and back standing frame in the game; the walk is finished; no hair outside helmets
+
+- ChatGPT's PR #607 came in unedited (only keyed off magenta and halved, as ever): front frame 8 redrawn whole (frames 1-7
+  byte for byte as before), and the back walk (`out-back.png`) and back standing frame (`out-back-idle.png`) redrawn as the same
+  young man as the front. Checked before it went in: hair (182,122,65) against the front's (180,119,64), trousers (172,134,85)
+  against (172,133,86), back heads 33-37px from the top and soles at 494 against the front's 34 and 494, head width 105 against
+  109; `tools/hero_join_review.py` found no cuts. All 36 hero frames are now ChatGPT's drawings. Sprite `?v=round770`,
+  `HERO_WEAR_VERSION = '770'`; the Neon Helm rebuilt (its frames follow the new heads).
+- The back view's fuller hair showed above the five older helmets. New `tools/helm_hair_erase.py`: for each helmet look, the
+  hero's hair outside the helmet (down to 80% of its height) and anything above the helmet's top row go into the look's
+  `erase.png` (with the dark outline round them), joined to any erase it had; `--check` fails if hair shows. Run by
+  `tools/helm_back_fit.py` and `tools/build_drawn_look.py` after their rebuilds; `tests/helmets.test.cjs` runs the check.
+- `tests/base-hero-check.test.cjs`: the back row (frames 28-36) joins the redrawn frames exempt from the pose report, and the
+  head-top steadiness check covers all four walk rows.
+- ChatGPT's next task (`CHATGPT-TASK.md`): the Cyber Boots on six of his front frames (`tools/gear-sheets/cyber-boots/in-1.png`).
+  PR #607 closed.
+
 ## Round 769: ChatGPT's front hips and level side walk in the game; the back walk sent back
 
 Owner: "Check gpt". ChatGPT's PR #605 sent three sheets. Checked with `tools/hero_join_review.py`, measured, and laid beside the

@@ -40,3 +40,7 @@ console.log('neon helm look ok');
 { const r = require('child_process').spawnSync('python3', [require('path').join(__dirname, '..', 'tools', 'helm_back_fit.py'), '--check'], { encoding: 'utf8' });
   assert.strictEqual(r.status, 0, 'a helmet looks wider from behind than from the front: ' + r.stdout + r.stderr); }
 console.log('helmet backs fit ok');
+// Round 770 (the back view redrawn with the front's fuller hair): no hair shows outside any worn helmet (tools/helm_hair_erase.py)
+{ const r = require('child_process').spawnSync('python3', [require('path').join(__dirname, '..', 'tools', 'helm_hair_erase.py'), '--check'], { encoding: 'utf8' });
+  assert.strictEqual(r.status, 0, 'hair shows outside a helmet: ' + r.stdout + r.stderr); }
+console.log('no hair outside helmets ok');
