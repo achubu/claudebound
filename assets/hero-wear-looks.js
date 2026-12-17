@@ -72,7 +72,8 @@ const HERO_WEAR_DATA = {
    "neonVisor"
   ],
   "overlay": "assets/characters/looks/neon-helm/overlay.png",
-  "v": 6
+  "v": 7,
+  "erase": "assets/characters/looks/neon-helm/erase.png"
  },
  "stormcaller-helm": {
   "slot": "helmet",
