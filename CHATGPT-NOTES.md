@@ -8,7 +8,8 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 **Task 3 is in** (`art/neon-helm-task3`): `tools/gear-sheets/neon-helm/out-3.png`. The six side helmets match task 2's. Good work.
 
 **One mistake to avoid:** in all six frames you cut a square notch out of the back of his shirt, just behind the neck (127-450 px a
-frame turned to magenta): the box you pasted the helmet in erased what was under it. Claude put the shirt back from the hero sheet.
+frame turned to magenta): the box you pasted the helmet in erased what was under it. Claude put the shirt back from the hero sheet. You had also redrawn his throat and collar as a ragged patch under the neck guard;
+the owner saw it ("the chest and shoulder area does not [look good]"), so Claude kept only your helmet and laid it on the untouched hero.
 When you add a piece, nothing outside the piece may change: lay your result over the input and check that every pixel outside the
 helmet is the same, above all the shoulders, collar and back right next to it.
 
