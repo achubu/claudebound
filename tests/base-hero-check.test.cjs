@@ -22,6 +22,11 @@ assert(fs.existsSync(path.join(cwd, 'unused assets/characters/protagonist-walk9-
 let report = '';
 try { execFileSync('python3', [tool, 'assets/characters/protagonist-walk9.png'], { cwd, stdio: 'pipe' }); }
 catch (e) { report = String(e.stdout); }
+// Round 757: the front walk (frames 2-9) is ChatGPT's redraw (tools/hero-sheets/walk753/out-front.png): its arms and legs
+// alternate as a person's do, so its silhouette and centre may differ from the original; its head may not move.
+const redrawn = n => n >= 2 && n <= 9;
+const lines = report.split('\n').filter(l => { const m = /frame (\d+):/.exec(l); return !(m && redrawn(+m[1]) && !/head top/.test(l)); });
+report = lines.join('\n');
 const bad = [...report.matchAll(/frame (\d+):/g)].map(m => +m[1]);
 // Round 743: the walking-away frames (28-36) swing the left arm the original held still (ARM_REDRAW), so only their outline may differ.
 assert(bad.every(n => n >= 28 && n <= 36), 'every frame keeps the original pose: ' + bad);

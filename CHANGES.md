@@ -11953,6 +11953,17 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 757: ChatGPT's front walk in the game, unedited
+
+ChatGPT's redo of the front walk (PR #591, the original head and body kept, arms and legs redrawn so they alternate) is
+`tools/hero-sheets/walk753/out-front.png` and is built into the hero sheet. The owner called it "almost perfect" and asked for a
+clean-up. Claude tried filling a magenta line at the waistband and restoring outlines, but the owner said: "Let's only use gpt
+graphics, you are cutting them and adjusting them in ways that's making them look bad". So the frames go in as ChatGPT drew them:
+only the magenta background is keyed out and each frame is halved to the game's 256px cell. The clean-up tool was dropped, and
+CLAUDE.md records the rule. The waistband line in frames 4-6 stays (it shows as a thin gap), and ChatGPT is told to join parts
+cleanly in the side view, its next task (`CHATGPT-TASK.md`). `tests/base-hero-check.test.cjs` no longer measures the redrawn front
+walk frames against the old hero's poses (head height still checked).
+
 ## Round 756: four more Chronospire card paintings
 
 Canva's last Chronospire sheet finished after a long wait: Fixed Moment (raindrops and a leaf held in a golden sphere), Causal Lock
