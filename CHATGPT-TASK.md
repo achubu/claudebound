@@ -10,10 +10,22 @@ each. Do Task 1 first and hand it back; the owner reviews it before you start th
 
 Image to attach for Task 1: https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/in-front.png
 
+**Task 1 again: the front view (Round 755, owner: "lots of size issues and parts cut off, scale issues").** Your first front
+view (PR #588) got the arms and legs alternating right, thank you, but the owner turned it down:
+- **Size and scale change from frame to frame.** In frames 3 and 7 he is a slimmer man with thinner arms and a smaller head, and
+  in frames 1, 4, 5 and 8 the near foot and fist are blown up as if they were close to a camera. In a game sprite he must stay
+  exactly one size: no perspective, no foreshortening, nothing bigger because it comes forward.
+- **Parts cut off.** Some hands, feet and the edges of the body are clipped or merged where they should be drawn whole.
+- Frames 5-8 were frames 1-4 flipped. Don't flip: draw all eight.
+
+**How to do it this time: redraw only his arms and legs.** His head, hair, face, neck and T-shirt body (everything from the
+waistband up, apart from the arms) stay exactly as they are in the attached frames: the same size, shape and place in the frame.
+Draw the arms and legs over them, the same thickness and size in every frame.
+
 **Task 1: the front view.** Attach `tools/hero-sheets/walk753/in-front.png` (his walk today, eight frames walking toward the viewer, facing the viewer). Prompt
 (complete on its own):
 
-> Redraw the attached image, a game sprite sheet: eight animation frames of a young man walking toward the viewer, facing the viewer, in a 4x2 grid (frames 1-4 in the
+> Redraw the arms and legs in the attached image, a game sprite sheet: eight animation frames of a young man walking toward the viewer, facing the viewer, in a 4x2 grid (frames 1-4 in the
 > top row, 5-8 in the bottom row, left to right) on a flat magenta (#FF00FF) background. Today his arms and legs don't alternate
 > the way a person's do; redraw his arms and legs in all eight frames as described here. His right side is on the left of the picture, since he faces us.
 > The eight frames are one full walking step cycle, played in order and then looped from frame 8 back to frame 1, so frame 8
@@ -29,7 +41,7 @@ Image to attach for Task 1: https://raw.githubusercontent.com/achubu/claudebound
 > swapped: Frame 5 (contact): his left foot forward with its heel down, his right foot behind on its toes; his right arm forward and
 > his left arm back. Frame 6 (down): weight onto the left foot. Frame 7 (passing): the left leg straight under him, the right foot
 > passing it. Frame 8 (up): rising onto the left foot as the right leg swings forward, ready to land in frame 1.
-> Keep him exactly the same young man as in the attached image: the same face, the same blond hair, the same navy T-shirt, tan
+> Redraw only his arms (from the shoulders) and legs (from the waistband); his head, hair, face, neck and the body of his T-shirt stay exactly as they are in each frame of the attached image, pixel for pixel, the same size and in the same place. Draw him at one fixed size with no perspective: a foot or fist coming forward is never drawn bigger, and his arms, legs, hands and shoes are the same thickness and size in every frame. Draw every part whole: no hand, foot or edge of the body cut off, clipped or merged into another part. Draw all eight frames; don't copy or flip frames 1-4 to make 5-8. Keep him exactly the same young man as in the attached image: the same face, the same blond hair, the same navy T-shirt, tan
 > trousers and brown shoes, the same colours, the same painted pixel-art style, lighting and outline thickness, the same height and
 > size in every frame, his head at the same height in all eight frames (bobbing at most a few pixels), his feet on the same ground
 > line, each figure centred in its frame and kept wholly inside it with some magenta all round. Keep the 4x2 grid of eight frames

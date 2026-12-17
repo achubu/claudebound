@@ -11953,6 +11953,14 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 755: the front walk sent back to ChatGPT
+
+ChatGPT's front walk (PR #588) got the arms and legs alternating, but the owner turned it down: "lots of size issues and parts cut
+off, scale issues" (frames 3 and 7 a slimmer man with a smaller head, near feet and fists enlarged, parts clipped, frames 5-8 flipped
+copies of 1-4). `CHATGPT-TASK.md` now asks for the arms and legs alone to be redrawn over the frames given, with the head and body
+unchanged, one fixed size with no perspective, every part whole and all eight frames drawn; `CHATGPT-NOTES.md` Round 755 records it.
+PR #588 is closed; nothing from it is used.
+
 ## Round 754: a small task file for ChatGPT (owner: "we need to fix the connection")
 
 ChatGPT could not read `CHATGPT-NOTES.md` from GitHub any more; the last hand-off it saw was Round 750. The file had grown to

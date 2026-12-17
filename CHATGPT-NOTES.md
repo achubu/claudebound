@@ -6,6 +6,14 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 **Start with `CHATGPT-TASK.md`**: it holds only your current task and is kept short. Older rounds are in
 `CHATGPT-NOTES-ARCHIVE.md`.
 
+## Round 755 (Dec 17): front walk sent back (owner: "lots of size issues and parts cut off, scale issues")
+
+What went wrong in PR #588: the arms and legs alternated correctly, but the man changed size and build between frames (frames 3
+and 7 slimmer, with a smaller head), near feet and fists were enlarged as if seen by a camera, some hands, feet and edges were cut
+off, and frames 5-8 were frames 1-4 flipped. How to avoid it: in a sprite walk only the limbs move. Keep the head and body exactly as
+in the frames you are given, draw the limbs at one fixed size with no perspective, draw every part whole, and draw every frame.
+The redo prompt is in `CHATGPT-TASK.md`.
+
 ## Round 753 (Dec 17): Cyber Boots on hold; the hero's walk redrawn first, one view at a time (owner)
 
 **Stop the Cyber Boots for now.** The owner checked the walk: the arms and legs don't alternate as a real person's do. In the
