@@ -11953,6 +11953,13 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 749: Neon Helm task 3 redrawn, task 4 in
+
+ChatGPT's branch `art/r747-neon-helm-side-rear` (PR #580): task 3 (left walk 4-9) redrawn from the bare hero and task 4 (back frames
+1-6, on `in-4.png`) added, in `tools/gear-sheets/neon-helm/out-3.png` and `out-4.png`. Checked against the inputs: in every frame the
+only change is one piece around the head (rows 21-152 of 512); neck, collar, shoulders and back are the hero's own pixels. Reviews for
+the owner's sign-off in `review/task3.png` and `review/task4.png`. Three back frames (7-9) are left.
+
 ## Round 748: four Chronospire cards painted
 
 Canva base art (one 2x2 sheet, cut by `tools/cut_card_sheet.py`) for Stopped Clock (a frozen, cracked brass clock face), Paradox
