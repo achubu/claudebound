@@ -11953,6 +11953,13 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 747: Neon Helm task 3 sent back to ChatGPT
+
+Owner: "neck has strange stuff on it too", "I think he may need to remake the frames". Task 3 is to be redrawn: `CHATGPT-NOTES.md`
+Round 747 lists what went wrong (shirt notch, ragged throat and collar, specks on the neck) and gives a redo prompt that keeps
+everything below the helmet's edge pixel for pixel. `out-3.png` stays in the repo only until the redraw replaces it; the owner has
+not signed it off.
+
 ## Round 746: Neon Helm task 3 rebuilt from the base
 
 Owner: "helmets look good but the chest and shoulder area does not". Besides the notch, ChatGPT had redrawn the throat and
