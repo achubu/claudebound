@@ -34,10 +34,10 @@ TASKS = {
 ARM_REDRAW = {'arm-a-out.png': [(3, c) for c in range(3, 9)], 'arm-b-out.png': [(3, 1), (3, 2)]}
 BACK_STANDIN = {3: 2, 4: 2, 5: 1, 6: 2, 7: 2, 8: 1}
 MAGENTA = np.array([255, 0, 255], float)
-LO, HI = 60.0, 150.0     # distance from magenta: below LO is background, above HI solid
+LO, HI = 20.0, 60.0      # distance from magenta: below LO is background, above HI solid (Round 758, owner: keep every pixel ChatGPT drew)
 EDGE = 4                 # despill this many pixels (at 512px) in from the edge
 TRAPPED = 25             # inside the figure, despill only pixels whose red and blue stand this far above green
-SPECK = 40               # connected bits smaller than this (in 512px pixels) are stray paint, dropped
+SPECK = 8                # connected bits smaller than this (in 512px pixels) are stray paint, dropped
 
 
 def key(frame):

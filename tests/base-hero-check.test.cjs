@@ -31,7 +31,8 @@ const bad = [...report.matchAll(/frame (\d+):/g)].map(m => +m[1]);
 // Round 743: the walking-away frames (28-36) swing the left arm the original held still (ARM_REDRAW), so only their outline may differ.
 assert(bad.every(n => n >= 28 && n <= 36), 'every frame keeps the original pose: ' + bad);
 // Round 735: the back frames 28-30 are slimmer where the gauntlet and pouch were, but no head, foot or centre moves anywhere
-assert(!/head top|lowest foot|centre moved/.test(report), report);
+// Round 758 (owner: keep every pixel ChatGPT drew): the soft edge pixels kept now move a back walk frame's measured centre by up to 3px.
+assert(!/head top|lowest foot|centre moved ([4-9]|\d\d)/.test(report), report);
 const rebuilt = path.join(path.dirname(tmp), 'rebuilt.png');
 execFileSync('python3', ['tools/build_new_base_hero.py', rebuilt], { cwd });
 const same = execFileSync('python3', ['-c', `
