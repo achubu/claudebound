@@ -88,3 +88,4 @@ if __name__ == '__main__':
         print('\n'.join(bad) or 'every helmet\'s back fits the head as its front does'); sys.exit(1 if bad else 0)
     for n in helmets(): fit(n)
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools/hero_look_add.py'), '--rebuild'], check=True)
+    subprocess.run([sys.executable, os.path.join(ROOT, 'tools/helm_hair_erase.py')], check=True)  # Round 770: hair outside the refitted backs hidden
