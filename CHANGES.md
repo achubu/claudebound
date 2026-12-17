@@ -11953,6 +11953,14 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 768: the full suite again; helmet backs refitted, the placement report's test updated
+
+A full run of `tests/*.test.cjs` while ChatGPT is away found three failures:
+
+- **`helmets`**: since Round 762's redrawn front walk the hero's front head measures slightly differently, so five helmet looks (Chronoguard, Galecrest, Stormcaller, Sunforged, Thornward) read as wider from behind than from the front. `python3 tools/helm_back_fit.py` refits their back rows from the kept originals, each frame by one factor (never distorted); `--check` passes. The Neon Helm (ChatGPT's drawn look) is untouched.
+- **`placement-report`**: it pinned seed 1's city 4,5 waypoint as a placement that needed the edge gap relaxed. Since the fitted squares (Round 697) every object on seeds 1, 2, 3, 9 and 77 finds a spot that breaks no rule, so the report is empty. The test now checks that, and still exercises the logging by covering the whole screen with the HUD so one object can only stand by letting the HUD and margin give way.
+- **`aether-deck`**: its known rare flake (two Counter cards); passed three runs in a row.
+
 ## Round 767: Brass Ward's painting
 
 The other Chronospire duel basic, Brass Ward (`assets/duel-boss.js`), gets its Canva base painting once the design cooldown lifted: a brass tower shield with cog bosses, clock hands glancing off it. Same pipeline as Round 766; `assets/cards/level0/brassWard.webp`, listed in `refreshedCardArt` and `canvaBase`; `cards.js?v=round767`.
