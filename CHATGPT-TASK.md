@@ -4,9 +4,29 @@ Claude keeps this file short: only the task in hand. The background is in `CHATG
 `CHATGPT-NOTES-ARCHIVE.md`. If you can't open a file in the repo, use its raw link, for example
 https://raw.githubusercontent.com/achubu/claudebound/main/CHATGPT-TASK.md
 
-**Round 762: the front and left walks are done and in the game, exactly as you drew them** (your PR #595, second commit).
-Every fix was right, and the frames you weren't asked to touch were left pixel for pixel: well done. The right-facing walk is
-your left walk mirrored. **Wait for the owner's review of the side view before starting Task 3**; Claude will update this file.
+**Round 763: two more fixes before the back view (owner checked the walk for a fluid, natural animation).**
+
+1. **Front walk, his right hip (the hip on the LEFT of the picture), frames 1-7.** The side of his trousers there is cut off in
+   a straight vertical line with no dark outline, where his old arm used to be: https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/review/r763-front-right-hip.png
+   (his right hip in frames 1-8, full size). Draw that hip as a real hip: the trouser side curving out from the waistband and
+   down the thigh, with the dark outline all along it, just as his other hip is drawn. Check both hips in all eight frames.
+   Attach https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/out-front.png ; change only the hips; keep everything else pixel for pixel.
+
+2. **Left walk, frames 4, 5 and 6: he is about 10px shorter** (at 512px) than in their partner frames 8, 1 and 2, so in the
+   game he dips down for three frames and pops back up, like a limp: https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/review/r763-left-heights.png
+   (top row frames 1-4, bottom row 5-8; the cyan line is the top of his hair in frame 1). Frames 1-4 and 5-8 are the same steps
+   with the sides swapped, so each pair (1 and 5, 2 and 6, 3 and 7, 4 and 8) must have the same height and size: the top of his
+   hair at the same height, feet on the same ground line. The natural up-and-down of a walk is small (a few pixels) and happens
+   twice per eight frames: lowest when both feet are on the ground (frames 1 and 5), highest when one leg passes the other (3 and 7).
+   Redraw frames 4, 5 and 6 at the size of the others. Attach https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/out-left.png ; leave 1-3, 7 and 8
+   pixel for pixel.
+
+Send both sheets in one PR. Nothing is touched up after you (Claude only removes the magenta).
+
+**For the back view (Task 3), from the same check:** today's back walk (https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/review/r763-back-today.png)
+has frames 1-2 drawn differently from 3-8 (taller, darker shirt, different hair) and its feet don't alternate in a steady
+pattern, so it stutters. In your redraw: one drawing of him in all eight frames, the same size; the near-side foot lifts in
+frames 1-3 and the other in 5-7 (passing frames 4 and 8), arms swinging opposite the legs; the small up-and-down as above.
 
 **Later, after the owner has reviewed Task 2:**
 

@@ -11953,6 +11953,15 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 763: walk check; hips and a limp sent back to ChatGPT
+
+Owner: "Check them all for fluid natural walk animation" and "Top left still has a cut hip area". Found, all in ChatGPT's files:
+the front walk's right hip (left of the picture) is a straight cut with no outline in frames 1-7; the left walk's frames 4-6 are
+about 10px shorter than their partners 8, 1, 2 (measured head tops 48-50 vs 36-39 at 512px), so the hero dips like a limp. The
+front walk is otherwise steady (head within 4px, alternating arms and legs, a gentle sway). The back walk (still the old one)
+mixes two drawings and its feet don't alternate steadily; that goes into Task 3. `CHATGPT-TASK.md` has the fixes with pictures
+in `tools/hero-sheets/walk753/review/r763-*.png`.
+
 ## Round 762: ChatGPT's front and left walks in the game
 
 ChatGPT's PR #595 (second commit, 1475568) fixed the last flaws: front frames 3, 4 and 6 (hip and waistband) and left frames 4

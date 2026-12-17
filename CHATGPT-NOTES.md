@@ -6,6 +6,13 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 **Start with `CHATGPT-TASK.md`**: it holds only your current task and is kept short. Older rounds are in
 `CHATGPT-NOTES-ARCHIVE.md`.
 
+## Round 763 (Dec 17): hips and a limp
+
+The owner still saw a cut hip: in the front walk your right hip (left of the picture) is a straight vertical line with no
+outline in frames 1-7, where the old arm was removed. When you remove or move a part, redraw what was behind it in full, with its
+outline. The left walk's frames 4-6 are drawn about 10px shorter than 8, 1, 2, so the hero limps; pairs of frames with the sides
+swapped must be the same size. Measure: the top of the hair and the soles on the same lines across all eight frames.
+
 ## Round 762 (Dec 17): front and left walks in the game
 
 Your second commit on PR #595 fixed exactly what was asked (front frames 3, 4, 6; left frames 4, 8) and left every other frame
