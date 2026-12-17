@@ -13,7 +13,7 @@
 // only: gear/legacy-looks.js).
 // Round 603 (owner: roll back the gear and start again from the base sheet): the original hero again, 2304 x 1024 (9 columns:
 // idle and an 8-step walk); HERO_WEAR_GRID gives the grid, and no looks yet.
-const HERO_WEAR_VERSION = '743'; // (raise when the hero sheets change)
+const HERO_WEAR_VERSION = '752'; // (raise when the hero sheets change)
 const HERO_SHEET_W = typeof HERO_WEAR_GRID !== 'undefined' ? HERO_WEAR_GRID[0] : 2304, HERO_SHEET_H = typeof HERO_WEAR_GRID !== 'undefined' ? HERO_WEAR_GRID[1] : 1024;
 const HERO_BASE_SHEET = (typeof HERO_WEAR_BASE === 'string' ? HERO_WEAR_BASE : 'assets/characters/protagonist-walk9.png') + '?v=' + HERO_WEAR_VERSION;
 const HERO_WEAR_LOOKS = typeof HERO_WEAR_DATA === 'object' ? HERO_WEAR_DATA : {};
@@ -72,14 +72,18 @@ function heroWearApply() {
   const ver = l => '?v=' + HERO_WEAR_VERSION + '.' + (HERO_WEAR_LOOKS[l].v || 1); // (a look's art version: tools/hero_look_add.py raises it on every update)
   const belted = looks.some(l => HERO_WEAR_LOOKS[l].slot === 'belt');
   const base = belted && typeof HERO_WEAR_BELTLESS === 'string' ? HERO_WEAR_BELTLESS + '?v=' + HERO_WEAR_VERSION : HERO_BASE_SHEET;
-  const srcs = [base, ...looks.map(l => HERO_WEAR_LOOKS[l].overlay + ver(l))]; // (looks come in slot order: later over earlier)
+  // (Round 752: a look drawn by ChatGPT on every frame may carry an erase picture, what the piece hides, such as hair outside a
+  // helmet: cleared from the hero, destination-out, just before that look's overlay)
+  const steps = []; for (const l of looks) { if (HERO_WEAR_LOOKS[l].erase) steps.push({ look: l, erase: true, src: HERO_WEAR_LOOKS[l].erase + ver(l) }); steps.push({ look: l, src: HERO_WEAR_LOOKS[l].overlay + ver(l) }); }
+  const srcs = [base, ...steps.map(st => st.src)]; // (looks come in slot order: later over earlier)
   Promise.all(srcs.map(src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('failed to load ' + src)); i.src = src; })))
     .then(imgs => {
       const odd = srcs.filter((s, i) => imgs[i].naturalWidth !== HERO_SHEET_W || imgs[i].naturalHeight !== HERO_SHEET_H);
       if (odd.length) throw new Error('not on the hero\'s ' + HERO_SHEET_W + ' x ' + HERO_SHEET_H + ' grid: ' + odd.join(', ')); // (a misplaced picture would cache a misregistered outfit)
       if (key !== heroWearKey) { heroWearPending.delete(key); return; } // (no longer wanted: not encoded)
       const c = document.createElement('canvas'); c.width = HERO_SHEET_W; c.height = HERO_SHEET_H; const g = c.getContext('2d');
-      imgs.forEach((im, i) => { const L = i && HERO_WEAR_LOOKS[looks[i - 1]], f = L && L.filter; if (f) g.filter = f; g.drawImage(im, 0, 0); if (f) g.filter = 'none'; }); // (Round 663: a radiant piece is recoloured and glows)
+      imgs.forEach((im, i) => { const st = i && steps[i - 1]; if (st && st.erase) { g.globalCompositeOperation = 'destination-out'; g.drawImage(im, 0, 0); g.globalCompositeOperation = 'source-over'; return; }
+        const L = st && HERO_WEAR_LOOKS[st.look], f = L && L.filter; if (f) g.filter = f; g.drawImage(im, 0, 0); if (f) g.filter = 'none'; }); // (Round 663: a radiant piece is recoloured and glows)
       c.toBlob(b => { try {
         if (!b) return heroWearFail(key, 'no image from the canvas');
         heroWearPending.delete(key); heroWearFailed.delete(key); const url = URL.createObjectURL(b); heroWearStore(key, url);

@@ -71,7 +71,8 @@ def fit(name):
 
 
 def helmets():
-    return sorted(n for n in os.listdir(LOOKS) if os.path.exists(os.path.join(LOOKS, n, 'look.json')) and json.load(open(os.path.join(LOOKS, n, 'look.json')))['slot'] == 'helmet')
+    # (Round 752: a helmet ChatGPT drew on every frame, "drawn": true, stays as drawn)
+    return sorted(n for n in os.listdir(LOOKS) if os.path.exists(os.path.join(LOOKS, n, 'look.json')) and (lambda m: m['slot'] == 'helmet' and not m.get('drawn'))(json.load(open(os.path.join(LOOKS, n, 'look.json')))))
 
 
 if __name__ == '__main__':

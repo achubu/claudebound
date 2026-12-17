@@ -3,6 +3,35 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 752 (Dec 17): the Neon Helm is in the game; next piece: Cyber Boots, task 1 (front frames 1-6)
+
+**The Neon Helm is worn in the game now**, from your five sheets. Claude lifts only the piece you add (what changed against the
+frames you were given), so each piece can be worn with any other. That is why nothing else may change: anything else you change
+gets lifted with it, or shows a gap.
+
+**Next piece: the Cyber Boots** (the Briarstep Boots and Cloudstep Boots), the same way: six frames at a time, five tasks, the same
+frames as the helmet (task 1 front 1-6, task 2 front 7-9 and left 1-3, task 3 left 4-9, task 4 back 1-6, task 5 back 7-9).
+
+**Task 1.** Attach `tools/hero-sheets/r712/out-1.png` (the hero, six frames facing the viewer) and
+`assets/items/gear-loot/cyber-boots.png` (the boots). Prompt (complete on its own):
+
+> Edit the first attached image, a game sprite sheet: six animation frames of a young man facing the viewer, standing and walking
+> toward the viewer, in a 3x2 grid on a flat magenta (#FF00FF) background. The second attached image is a pair of boots: dark
+> graphite armoured sci-fi boots with brushed-brass trim and small glowing cyan accents. Put these boots on his feet in all six
+> frames, as he would wear them: replacing his brown shoes completely, fitted to his feet, the same size in every frame, following
+> each foot's angle and step, the boot tops coming up over the bottom of his trouser legs to just above the ankle, so the trouser hem
+> tucks into or sits over the boot top in one clean, smooth outlined edge. Remove every pixel of the old brown shoes the boots don't
+> cover, outline included, back to flat magenta. Above the boot tops his trousers, legs and everything else stay exactly as they are
+> in the first image, pixel for pixel: don't redraw, smudge, patch or erase anything there. Draw the whole boot in every frame, in
+> the same painted pixel-art style, lighting and outline thickness as the hero. Change nothing else at all: the same poses, the same
+> positions, the same size, the same clothes and colours, the same magenta background. Don't move, redraw, stretch or warp the hero;
+> only add the boots. No stray pixels or leftover outlines anywhere on the background. No shadows, text, numbers, labels or frame
+> lines.
+
+Hand back `tools/gear-sheets/cyber-boots/out-1.png` (1536x1024, the same layout) on a branch in `achubu/claudebound`. Check before
+handing back: lay it over `tools/hero-sheets/r712/out-1.png`; only the feet and the bottom of the trouser legs have changed, no brown
+shoe shows anywhere, and the six pairs of boots match each other.
+
 ## Round 751 (Dec 17): Neon Helm finished
 
 Task 5 is in (`art/r750-neon-helm-final`): clean, nothing outside the helmet changed and no hair left showing. Every Neon Helm frame is

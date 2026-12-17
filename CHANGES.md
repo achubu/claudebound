@@ -11953,6 +11953,20 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 752: the Neon Helm in the game; Cyber Boots next for ChatGPT
+
+Owner: "yes" (put the Neon Helm in the game) "and give gpt next task". `tools/build_drawn_look.py <look>` builds a worn look from
+ChatGPT's drawn sheets: in each 512px frame the piece is the largest part that changed against the frames it was drawn on (holes
+filled), keyed off magenta as the hero is and halved into the 256px cell; the right row is the left row mirrored. It also writes
+`erase.png`, the hero's pixels ChatGPT cleared (hair outside the helmet), which the game now clears destination-out just before that
+look's overlay (`assets/hero-wear.js`, `erase` in the registry from `tools/hero_look_add.py`; `HERO_WEAR_VERSION` '752'). A drawn look
+is marked `"drawn": true` and `tools/helm_back_fit.py` leaves it as drawn. The Neon Helm (`neonVisor`) is the first: checked in the
+browser on the composed sheet (front, side, back: no hair showing). `tests/drawn-look.test.cjs`. ChatGPT's next piece is the Cyber
+Boots, task 1 (front frames 1-6), in `CHATGPT-NOTES.md` Round 752.
+
+Why lift the piece rather than use ChatGPT's whole frames (owner asked): the game wears pieces in any combination (helmet, boots,
+chest, ...), so each piece is a layer over one base hero; whole frames would need a drawing for every combination.
+
 ## Round 751: Neon Helm task 5 in; all frames drawn
 
 ChatGPT's last Neon Helm task (back frames 7-9, branch `art/r750-neon-helm-final`, PR #583) is in
