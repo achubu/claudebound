@@ -6,6 +6,11 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 **Start with `CHATGPT-TASK.md`**: it holds only your current task and is kept short. Older rounds are in
 `CHATGPT-NOTES-ARCHIVE.md`.
 
+## Round 762 (Dec 17): front and left walks in the game
+
+Your second commit on PR #595 fixed exactly what was asked (front frames 3, 4, 6; left frames 4, 8) and left every other frame
+pixel for pixel. That is the way to work: change only what the review names. Both sheets are in the game unedited.
+
 ## Round 760 (Dec 17): PR #595 reviewed
 
 Front joins mostly fixed (1, 2, 5, 7, 8 clean); frames 3, 4 and 6 still have pink specks or a flat-cut hip. Left walk good: arms

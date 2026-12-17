@@ -24,7 +24,8 @@ try { execFileSync('python3', [tool, 'assets/characters/protagonist-walk9.png'],
 catch (e) { report = String(e.stdout); }
 // Round 757: the front walk (frames 2-9) is ChatGPT's redraw (tools/hero-sheets/walk753/out-front.png): its arms and legs
 // alternate as a person's do, so its silhouette and centre may differ from the original; its head may not move.
-const redrawn = n => n >= 2 && n <= 9;
+// Round 762: the left walk (frames 11-18) and its mirror, the right walk (20-27), are ChatGPT's redraw too.
+const redrawn = n => (n >= 2 && n <= 9) || (n >= 11 && n <= 18) || (n >= 20 && n <= 27);
 const lines = report.split('\n').filter(l => { const m = /frame (\d+):/.exec(l); return !(m && redrawn(+m[1]) && !/head top/.test(l)); });
 report = lines.join('\n');
 const bad = [...report.matchAll(/frame (\d+):/g)].map(m => +m[1]);
