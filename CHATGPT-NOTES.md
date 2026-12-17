@@ -3,6 +3,33 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 750 (Dec 17): Neon Helm tasks 3 and 4 signed off; task 5 (back frames 7-9), the last
+
+**Both are in and the owner signed them off** (`art/r747-neon-helm-side-rear`). The neck, collar and shoulders are untouched this
+time. Well done. One small thing Claude cleaned: in the side view, about 80-100 pixels a frame of the hero's hair outline were left
+showing just behind the helmet's back edge. When the helmet covers the hair, remove every hair pixel outside it, outline included,
+back to flat #FF00FF.
+
+**Next: Neon Helm task 5**, the last three frames seen from behind. Attach `tools/gear-sheets/neon-helm/in-5.png` (the hero walking
+away, three frames in the top row; the bottom row is empty magenta), `assets/items/gear-loot/neon-helm.png` (the helmet) and
+`tools/gear-sheets/neon-helm/out-4.png` (the helmet as you drew it on task 4, seen from behind). Prompt (complete on its own):
+
+> Edit the first attached image, a game sprite sheet: three animation frames of a young man seen from behind, walking away from the
+> viewer, in the top row of a 3x2 grid on a flat magenta (#FF00FF) background; the bottom row is empty magenta and stays empty. The
+> second attached image is a helmet: a dark graphite sci-fi helmet with brushed-brass trim and a glowing cyan visor slit. The third
+> attached image shows the same young man wearing this helmet, seen from behind: draw the helmet exactly like that, the same size,
+> shape, colours and detail. Put this helmet on his head in all three frames, as he would wear it: fitted snugly to his head, the
+> same size in every frame, its back and sides covering all of his hair and the back of his head, its lower edge at the nape of his
+> neck in one clean, smooth outlined edge. Remove every hair pixel the helmet doesn't cover, outline included, back to flat magenta.
+> Below the helmet's edge his neck, T-shirt collar, shoulders and back stay exactly as they are, pixel for pixel: don't redraw,
+> smudge, patch or erase anything there. Draw the whole helmet in every frame, in the same painted pixel-art style, lighting and
+> outline thickness as the hero. Change nothing else at all: the same poses, positions, size, clothes and colours, the same magenta
+> background. Don't move, redraw, stretch or warp the hero; only add the helmet. No stray pixels or leftover outlines anywhere on
+> the background. No shadows, text, numbers, labels or frame lines.
+
+Hand back `tools/gear-sheets/neon-helm/out-5.png` (1536x1024, the same layout) on a branch in `achubu/claudebound`. Check before
+handing back: lay it over `in-5.png`; only the helmet's own area has changed, and the three helmets match task 4's.
+
 ## Round 747 (Dec 17): Neon Helm task 3 to be redrawn (owner)
 
 The owner looked at task 3 and wants it remade: the helmets are good, but the neck, chest and shoulders are not. What went wrong:

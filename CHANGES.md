@@ -11953,6 +11953,13 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 750: Neon Helm tasks 3 and 4 signed off and cleaned; task 5 set
+
+Owner: "seems good to me but clean up anytime you see wrong". Cleaned: the hero's hair outline left showing just behind the side
+helmet's back edge (79-105px a frame in task 3, 0-5px in task 4) is cleared to magenta, and a few one-pixel specks round the helmet
+are put back to the hero. Task 5, the last (back frames 7-9, the Round 743 arm redraw's last three), has its guide
+`tools/gear-sheets/neon-helm/in-5.png` and its prompt in `CHATGPT-NOTES.md` Round 750.
+
 ## Round 749: Neon Helm task 3 redrawn, task 4 in
 
 ChatGPT's branch `art/r747-neon-helm-side-rear` (PR #580): task 3 (left walk 4-9) redrawn from the bare hero and task 4 (back frames
