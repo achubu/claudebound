@@ -11953,6 +11953,16 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 758: every pixel ChatGPT drew kept in the hero sheet
+
+Owner: "His characters are perfect missing nothing, your 36 frames are choppy and missing pieces of the character". The keying
+in `tools/build_new_base_hero.py` treated anything within 150 of magenta as partly see-through and dropped bits under 40px, so
+250-1200 of ChatGPT's edge pixels per frame were lost (20,536 over the sheet). It now clears only near-pure magenta (`LO, HI = 20,
+60`) and drops only specks under 8px: 13 drawn pixels lost in all, with no magenta fringe (checked on a dark background). In the
+game the hero was also drawn with `image-rendering:pixelated`, which shrinks the 256px cell to 84px by skipping pixels; it is now
+`auto` (smoothed). `HERO_WEAR_VERSION` '758', sprite `?v=round758`. `tests/base-hero-check.test.cjs` allows a back walk frame's
+measured centre to move up to 3px (the soft edges kept widen its outline).
+
 ## Round 757: ChatGPT's front walk in the game, unedited
 
 ChatGPT's redo of the front walk (PR #591, the original head and body kept, arms and legs redrawn so they alternate) is
