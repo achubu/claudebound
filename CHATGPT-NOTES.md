@@ -6,6 +6,12 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 **Start with `CHATGPT-TASK.md`**: it holds only your current task and is kept short. Older rounds are in
 `CHATGPT-NOTES-ARCHIVE.md`.
 
+## Round 764 (Dec 17): why the cuts keep coming, and the rule that stops them
+
+Every cut so far (hips, waistband, sleeves) came from the same place: keeping the old body pixel for pixel and pasting new arms
+and legs on it, so whatever the old arm covered was left cut off. From now on draw each frame as one whole drawing; redraw
+anything a moving limb uncovers, with its outline. The standing rule is at the top of `CHATGPT-TASK.md`.
+
 ## Round 763 (Dec 17): hips and a limp
 
 The owner still saw a cut hip: in the front walk your right hip (left of the picture) is a straight vertical line with no

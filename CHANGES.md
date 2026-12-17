@@ -11953,6 +11953,15 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 764: the arm-swing cuts, fixed at their cause
+
+Owner: "There are always cuts around where the arm swings, we need that fixed permanently". The cause is the instruction ChatGPT
+was given: keep the old head and body pixel for pixel and redraw only the arms and legs, so whatever the old arm covered (hip,
+trouser side, waistband, sleeve) was left cut. `CHATGPT-TASK.md` now opens with a standing rule: each frame is one whole drawing,
+anything a moving limb uncovers is redrawn with its outline, and nothing is erased, cut or pasted; the Task 2/3 prompts say the
+same. `tools/hero_join_review.py` makes close-ups of the arm-swing band of every frame, checked by eye on every sheet before it
+goes in. (An automatic cut detector was tried and dropped: it flagged soft edges and missed the hip.)
+
 ## Round 763: walk check; hips and a limp sent back to ChatGPT
 
 Owner: "Check them all for fluid natural walk animation" and "Top left still has a cut hip area". Found, all in ChatGPT's files:
