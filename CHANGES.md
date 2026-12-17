@@ -11953,6 +11953,10 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 767: Brass Ward's painting
+
+The other Chronospire duel basic, Brass Ward (`assets/duel-boss.js`), gets its Canva base painting once the design cooldown lifted: a brass tower shield with cog bosses, clock hands glancing off it. Same pipeline as Round 766; `assets/cards/level0/brassWard.webp`, listed in `refreshedCardArt` and `canvaBase`; `cards.js?v=round767`.
+
 ## Round 766: Cog Strike's painting
 
 While ChatGPT is away, the Chronospire duel basic Cog Strike (`assets/duel-boss.js`), which showed a placeholder symbol, gets its base painting from Canva: an armoured clockwork arm smashing a brass cog in a clock tower. Same pipeline as Round 761 (Instagram Post (Square) page, PNG export at 1024, `tools/canva_fetch.py --expect=1024x1024`, 512px WebP in `assets/cards/level0/cogStrike.webp`), listed in `refreshedCardArt` and the test's `canvaBase`; `cards.js?v=round766`. Brass Ward's painting is generated and waits for Canva's design cooldown.
