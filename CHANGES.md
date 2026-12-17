@@ -11953,6 +11953,14 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 746: Neon Helm task 3 rebuilt from the base
+
+Owner: "helmets look good but the chest and shoulder area does not". Besides the notch, ChatGPT had redrawn the throat and
+collar as a ragged patch, and Round 745's repair left a step at the back of the shoulder. `out-3.png` is now rebuilt from the base
+hero (`tools/hero-sheets/r712/out-3.png`) with only ChatGPT's helmet laid on it (the largest changed piece that isn't skin or
+magenta, holes filled); the base's hair and face above the neck guard are cleared to magenta, and the cut gets a dark outline. Chest,
+collar, throat and shoulders are the base's own pixels. `review/task3.png` redone.
+
 ## Round 745: Neon Helm task 3 in; task 4 set
 
 ChatGPT's Neon Helm task 3 (left walk frames 4-9, branch `art/neon-helm-task3`, PR #574) is in
