@@ -11953,6 +11953,24 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 744: leftover key green cleared
+
+Owner: "I saw some uncut green background in our graphics", "on a building in Solaris for sure". The cutters key the green
+background from the outside in, so pockets trapped inside a picture (between columns, under awnings, behind railings) stayed
+opaque bright green.
+
+- `tools/clear_key_green.py`: finds pockets of the flat key green (high green, almost no red or blue; plants and blue-green
+  glows fall outside it), makes them transparent and takes the green spill off the 2px round them. `--check` lists,
+  `--review` draws before/after. Opaque pictures (textures, card art) are skipped.
+- Cleared 33 pictures: ten Solaris buildings (spice shop, terrace house, well house, relay house, sun temple, domed bathhouse,
+  oasis house, cistern house, observatory, thatch hut) and 23 city buildings and park pictures (battery depot, karaoke bar,
+  tenement, hydro farm, tattoo parlour, walk-up flats, micro tower, pod block, noodle bar, shanty block, container block,
+  robotics workshop, data relay, roof-garden block, food court, shrine hall, cyber repair, lantern court, boarding house, tea
+  house, bamboo grove, shrine garden, veg garden). Every before/after pair was checked by eye.
+- Left alone: the city shrine (`assets/items/poi/city-shrine.webp`), whose crystal stands in a green glow (`KEEP`).
+- `tests/key-green.test.cjs` checks `assets/environment`, `assets/items` and `assets/monsters`; the Textures page manifest
+  was rebuilt.
+
 ## Round 743: the hero's left arm swings when he walks away; Neon Helm task 2 in
 
 ChatGPT's back-view arm redraw (`tools/hero-sheets/r712/arm-a-out.png`, `arm-b-out.png`, branch `art/r737-rear-left-arm`, PR #571) is in: `tools/build_new_base_hero.py` puts it in the back row's walk frames (`ARM_REDRAW`), so the left arm now swings opposite the right instead of hanging still (owner: "when the character walks up, his left arm doesn't move"). Owner: "clean up any artifacts around the arm and character": the faint outline of the old hand ChatGPT left on the magenta (358px) and hairline dark spurs (17px) are painted out of the source files themselves, and the whole 36-frame sheet was checked: no loose pieces, no faint pixels away from the body, no magenta fringe. `HERO_WEAR_VERSION` '743', sprite `?v=round743`; `tests/base-hero-check.test.cjs` lets frames 28-36 differ in outline only (no head, foot or centre move). Neon Helm task 2 (front 7-9, left 1-3) is in `tools/gear-sheets/neon-helm/out-2.png`, review in `review/task2.png`; `CHATGPT-NOTES.md` Round 743 has task 3 and the leftover-outline mistake.

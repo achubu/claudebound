@@ -668,22 +668,22 @@
         {
          "name": "hydro-farm",
          "src": "assets/environment/city-gen/props/building-garden/hydro-farm.webp",
-         "bytes": 28352
+         "bytes": 101858
         },
         {
          "name": "lantern-court",
          "src": "assets/environment/city-gen/props/building-garden/lantern-court.webp",
-         "bytes": 46216
+         "bytes": 153238
         },
         {
          "name": "shrine-hall",
          "src": "assets/environment/city-gen/props/building-garden/shrine-hall.webp",
-         "bytes": 49846
+         "bytes": 168966
         },
         {
          "name": "tea-house",
          "src": "assets/environment/city-gen/props/building-garden/tea-house.webp",
-         "bytes": 45732
+         "bytes": 173616
         },
         {
          "name": "temple-hall",
@@ -703,42 +703,42 @@
         {
          "name": "boarding-house",
          "src": "assets/environment/city-gen/props/building-homes/boarding-house.webp",
-         "bytes": 31608
+         "bytes": 113868
         },
         {
          "name": "container-block",
          "src": "assets/environment/city-gen/props/building-homes/container-block.webp",
-         "bytes": 28962
+         "bytes": 119780
         },
         {
          "name": "micro-tower",
          "src": "assets/environment/city-gen/props/building-homes/micro-tower.webp",
-         "bytes": 21650
+         "bytes": 69262
         },
         {
          "name": "pod-block",
          "src": "assets/environment/city-gen/props/building-homes/pod-block.webp",
-         "bytes": 28492
+         "bytes": 102676
         },
         {
          "name": "roof-garden-block",
          "src": "assets/environment/city-gen/props/building-homes/roof-garden-block.webp",
-         "bytes": 44408
+         "bytes": 147486
         },
         {
          "name": "shanty-block",
          "src": "assets/environment/city-gen/props/building-homes/shanty-block.webp",
-         "bytes": 20110
+         "bytes": 79372
         },
         {
          "name": "tenement",
          "src": "assets/environment/city-gen/props/building-homes/tenement.webp",
-         "bytes": 34294
+         "bytes": 132042
         },
         {
          "name": "walkup-flats",
          "src": "assets/environment/city-gen/props/building-homes/walkup-flats.webp",
-         "bytes": 42656
+         "bytes": 142742
         }
        ]
       },
@@ -763,22 +763,22 @@
         {
          "name": "cyber-repair",
          "src": "assets/environment/city-gen/props/building-market/cyber-repair.webp",
-         "bytes": 25586
+         "bytes": 91562
         },
         {
          "name": "food-court",
          "src": "assets/environment/city-gen/props/building-market/food-court.webp",
-         "bytes": 35572
+         "bytes": 115048
         },
         {
          "name": "karaoke-bar",
          "src": "assets/environment/city-gen/props/building-market/karaoke-bar.webp",
-         "bytes": 34008
+         "bytes": 123438
         },
         {
          "name": "noodle-bar",
          "src": "assets/environment/city-gen/props/building-market/noodle-bar.webp",
-         "bytes": 36040
+         "bytes": 136960
         },
         {
          "name": "pawn-shop",
@@ -788,7 +788,7 @@
         {
          "name": "tattoo-parlour",
          "src": "assets/environment/city-gen/props/building-market/tattoo-parlour.webp",
-         "bytes": 20264
+         "bytes": 72558
         }
        ]
       },
@@ -803,12 +803,12 @@
         {
          "name": "battery-depot",
          "src": "assets/environment/city-gen/props/building-tech/battery-depot.webp",
-         "bytes": 25214
+         "bytes": 94112
         },
         {
          "name": "data-relay",
          "src": "assets/environment/city-gen/props/building-tech/data-relay.webp",
-         "bytes": 18034
+         "bytes": 61370
         },
         {
          "name": "drone-hangar",
@@ -828,7 +828,7 @@
         {
          "name": "robotics-workshop",
          "src": "assets/environment/city-gen/props/building-tech/robotics-workshop.webp",
-         "bytes": 23740
+         "bytes": 97294
         },
         {
          "name": "server-block",
@@ -1062,7 +1062,7 @@
         {
          "name": "bamboo-grove",
          "src": "assets/environment/city-gen/props/parkpic-garden/bamboo-grove.webp",
-         "bytes": 35858
+         "bytes": 118520
         },
         {
          "name": "koi-garden",
@@ -1077,7 +1077,7 @@
         {
          "name": "shrine-garden",
          "src": "assets/environment/city-gen/props/parkpic-garden/shrine-garden.webp",
-         "bytes": 45570
+         "bytes": 192240
         }
        ]
       },
@@ -1107,7 +1107,7 @@
         {
          "name": "veg-garden",
          "src": "assets/environment/city-gen/props/parkpic-homes/veg-garden.webp",
-         "bytes": 57382
+         "bytes": 208206
         }
        ]
       },
