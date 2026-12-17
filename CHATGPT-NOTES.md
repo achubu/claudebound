@@ -6,6 +6,15 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 **Start with `CHATGPT-TASK.md`**: it holds only your current task and is kept short. Older rounds are in
 `CHATGPT-NOTES-ARCHIVE.md`.
 
+## Round 757 (Dec 17): front walk in the game; side view next
+
+Your redo of the front walk (PR #591) is in the game; the owner: "almost perfect". What worked: the head and body kept exactly as
+given, only the arms and legs redrawn, all eight frames drawn, one size throughout. What to avoid next time: a thin magenta line was
+left at the waistband in frames 4-6 where the new legs met the shirt, and a few sleeve hems were ragged where new arms met them.
+The owner wants your frames used unedited, so the line stays in the game as a gap. Join new parts to the kept body cleanly. Also: the first try (PR #588) had a hard
+cut across the chin in frames 4-6, where a redrawn face was pasted onto the body. Never paste parts of a face or head.
+Next: the side view, in `CHATGPT-TASK.md`.
+
 ## Round 755 (Dec 17): front walk sent back (owner: "lots of size issues and parts cut off, scale issues")
 
 What went wrong in PR #588: the arms and legs alternated correctly, but the man changed size and build between frames (frames 3
