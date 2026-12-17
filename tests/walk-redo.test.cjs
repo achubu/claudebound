@@ -31,3 +31,16 @@ for (const [k, r] of Object.entries(res)) {
   r.cells.forEach((n, i) => assert.ok(n > 20000, `${k} frame ${i + 1} is empty (${n} px)`));
 }
 console.log('walk redo sheets ok:', Object.keys(res).join(', '));
+// Round 765: a redrawn idle frame (out-<view>-idle.png) and its reference are one 384x512 cell.
+{
+  const dir = path.join(root, 'tools', 'hero-sheets', 'walk753');
+  const sizes = JSON.parse(execFileSync('python3', ['-c', `
+import os, json
+from PIL import Image
+d = ${JSON.stringify(dir)}
+print(json.dumps({f: Image.open(os.path.join(d, f)).size for f in os.listdir(d) if f.endswith('-idle.png')}))
+`]).toString());
+  assert.ok(sizes['in-back-idle.png'] && sizes['ref-front-idle.png'], 'idle references exist');
+  for (const [f, s] of Object.entries(sizes)) assert.deepStrictEqual(s, [384, 512], f + ' size');
+}
+console.log('walk-redo idle frames ok');

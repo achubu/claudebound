@@ -11953,6 +11953,17 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 765: the back view to match the front
+
+Owner: "The character looks very different from the front vs from the back can you check on that and make them the same size and
+shape", then "Assign everything to gpt to fix". Measured on the sheet: the same height (228-231px), but from behind the head is
+about 20% narrower (43-47px against 53-54), the hair short and tight against the front's full swept hair, the shirt a lighter,
+purpler blue ((59, 53, 94) against (45, 46, 79)) and the build slimmer. Under the Round 757 rule ChatGPT redraws it: Task 3 (the
+back walk) no longer waits for the side review and now asks for the front's head, hair, shirt colour and build, with the front
+standing frame as a second reference (`tools/hero-sheets/walk753/ref-front-idle.png`), and Task 3b redraws the standing back frame
+(`in-back-idle.png` → `out-back-idle.png`). `tools/build_walk_redo.py` puts a redrawn `out-<view>-idle.png` in column 0;
+`tests/walk-redo.test.cjs` checks the idle pictures are one 384x512 cell. Comparison: `review/r765-front-vs-back.png`.
+
 ## Round 764: the arm-swing cuts, fixed at their cause
 
 Owner: "There are always cuts around where the arm swings, we need that fixed permanently". The cause is the instruction ChatGPT
