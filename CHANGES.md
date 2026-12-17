@@ -11953,6 +11953,10 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 766: Cog Strike's painting
+
+While ChatGPT is away, the Chronospire duel basic Cog Strike (`assets/duel-boss.js`), which showed a placeholder symbol, gets its base painting from Canva: an armoured clockwork arm smashing a brass cog in a clock tower. Same pipeline as Round 761 (Instagram Post (Square) page, PNG export at 1024, `tools/canva_fetch.py --expect=1024x1024`, 512px WebP in `assets/cards/level0/cogStrike.webp`), listed in `refreshedCardArt` and the test's `canvaBase`; `cards.js?v=round766`. Brass Ward's painting is generated and waits for Canva's design cooldown.
+
 ## Round 765: the back view to match the front
 
 Owner: "The character looks very different from the front vs from the back can you check on that and make them the same size and
