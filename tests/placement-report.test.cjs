@@ -21,7 +21,15 @@ for (const W of ['city', 'elaris']) {
   }
   console.log(W + ': ' + list.length + ' relaxed placements' + (list.length ? ': ' + list.slice(0, 6).map(e => e.room + ' ' + e.type + ' (' + e.gave.join(', ') + ')').join('; ') : ''));
 }
-if (process.env.SEED === '1') assert(r.city.some(e => e.room === '4,5' && e.type === 'nexus' && e.gave.includes('edge gap')), 'seed 1: the city 4,5 waypoint is listed'); // (Round 540: since the seeded shuffle, seed 1's Solaris merchant finds a clean spot)
+// Round 768: since the fitted squares (Round 697) every object on seeds 1, 2, 3, 9 and 77 finds a clean spot, so seed 1 lists
+// nothing; the logging is still exercised: with the HUD covering the whole screen, an object can only stand by letting the HUD
+// and margin give way, and that is written down
+if (process.env.SEED === '1') assert(r.city.length === 0 && r.elaris.length === 0, 'seed 1: every object placed without relaxing a rule ' + JSON.stringify(r));
+const forced = JSON.parse(run(`(() => { state.region = 'city'; configureRegion('city'); cityGenEnsure(); const key = Object.keys(rooms).find(k => k !== state.room && !rooms[k].boss) || Object.keys(rooms)[0];
+  const sc = globalThis.screenCovered; globalThis.screenCovered = () => true;
+  try { cityFixSpot(key, { type: 'reportTest', x: 400, y: 250 }); } finally { globalThis.screenCovered = sc; }
+  return JSON.stringify(cityPlacementReport().filter(e => e.type === 'reportTest')); })()`));
+assert(forced.length === 1 && forced[0].gave.includes('HUD and margin') && forced[0].gave.every(g => /^(on the street|HUD and margin|edge gap|patrols .*px)$/.test(g)), 'a relaxed placement is listed with the rule that gave way ' + JSON.stringify(forced));
 // the report is per world: the city's entries are not Solaris's
 assert(r.city.every(e => !r.elaris.includes(e)), 'per world');
 console.log('placement-report: ok');
