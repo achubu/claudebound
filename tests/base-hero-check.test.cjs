@@ -26,7 +26,15 @@ catch (e) { report = String(e.stdout); }
 // alternate as a person's do, so its silhouette and centre may differ from the original; its head may not move.
 // Round 762: the left walk (frames 11-18) and its mirror, the right walk (20-27), are ChatGPT's redraw too.
 const redrawn = n => (n >= 2 && n <= 9) || (n >= 11 && n <= 18) || (n >= 20 && n <= 27);
-const lines = report.split('\n').filter(l => { const m = /frame (\d+):/.exec(l); return !(m && redrawn(+m[1]) && !/head top/.test(l)); });
+// Round 769: the original dipped its head 5-7px in side frames 4-6 (a limp); ChatGPT's redraw keeps it level, so in the redrawn
+// walks the head is held to its own row (steady within 4px, a step's natural bob), not to the original's height.
+const lines = report.split('\n').filter(l => { const m = /frame (\d+):/.exec(l); return !(m && redrawn(+m[1])); });
+const tops = JSON.parse(execFileSync('python3', ['-c', `
+import json, numpy as np
+from PIL import Image
+a = np.asarray(Image.open('assets/characters/protagonist-walk9.png'))[..., 3] > 0
+print(json.dumps([[int(np.where(a[r*256:r*256+256, c*256:c*256+256].sum(1) > 2)[0][0]) for c in range(1, 9)] for r in range(3)]))`], { cwd }).toString());
+tops.forEach((row, r) => assert(Math.max(...row) - Math.min(...row) <= 4, 'the head stays level along walk row ' + r + ': ' + row));
 report = lines.join('\n');
 const bad = [...report.matchAll(/frame (\d+):/g)].map(m => +m[1]);
 // Round 743: the walking-away frames (28-36) swing the left arm the original held still (ARM_REDRAW), so only their outline may differ.

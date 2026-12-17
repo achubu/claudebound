@@ -11953,6 +11953,32 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 769: ChatGPT's front hips and level side walk in the game; the back walk sent back
+
+Owner: "Check gpt". ChatGPT's PR #605 sent three sheets. Checked with `tools/hero_join_review.py`, measured, and laid beside the
+front view:
+
+- **Front walk (`out-front.png`)**: frames 1-7 redrawn whole: both hips round with their outline, no jagged arm seams. Frame 8
+  was kept as it was and still has its cut hip and a magenta gap by the hand (sent back).
+- **Left walk (`out-left.png`)**: frames 4-6 now stand at their partners' height (hair top 39-40 against 38-39 at 512px; they
+  were 48-50), so the limp is gone; frames 1-3, 7, 8 pixel for pixel as before.
+- **Back walk (`out-back.png`)**: clean, alternating, the front's size, but not the same man: copper spiky hair, lighter
+  trousers and a smoother style with thin outlines. Not used; kept as `tools/hero-sheets/walk753/back-draft-r769.png` for his redo.
+  The standing back frame (`out-back-idle.png`) wasn't sent.
+
+The front and left sheets went in unedited (`tools/build_new_base_hero.py`; sprite `?v=round769`, `HERO_WEAR_VERSION` 769).
+
+- **The Neon Helm follows the head.** It was drawn on the earlier frames, so in side frames 4-6 (and their mirrors) it sat 4-6px
+  below the raised head. `tools/build_drawn_look.py` now moves each frame's piece and erase, in whole pixels, by how far the
+  head moved between the frame ChatGPT drew on and the game's frame (moves under 2px are the two measures' soft edges and are
+  left), and clips the erase to the hero. Rebuilt (v10): frames 14-16 and 23-25 moved up 4-6px; no hair shows on any redrawn
+  frame. `tests/drawn-look.test.cjs`: along each row the helmet's top keeps within 3px of the same height over the hero's.
+- **`tests/base-hero-check.test.cjs`**: the redrawn walks are no longer held to the original hero's head height (the original
+  dipped 5-7px in side frames 4-6, the limp); instead the head must stay level along each walk row within 4px (a step's bob).
+- **ChatGPT's next task** (`CHATGPT-TASK.md`): front frame 8 whole; the back walk redrawn as the front's man (hair colour and
+  shape, trouser colour, outline weight, measured); the standing back frame. Review pictures `review/r769-*.png`; lesson in
+  `CHATGPT-NOTES.md`. PR #605 closed.
+
 ## Round 768: the full suite again; helmet backs refitted, the placement report's test updated
 
 A full run of `tests/*.test.cjs` while ChatGPT is away found three failures:

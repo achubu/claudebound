@@ -12,6 +12,9 @@ Two pictures go to assets/characters/looks/<look>/:
   overlay.png  the piece, drawn over the hero
   erase.png    what the piece hides: base pixels ChatGPT turned to magenta (hair outside a helmet), cleared from the hero
                before the overlay (the game draws it destination-out)
+Round 769: each frame's piece follows the head. When the game's hero frame has since been redrawn (the walk, Round 753 on), the
+piece and its erase are moved, in whole pixels, by how far the head moved between the frame ChatGPT drew on and the frame the
+game draws (its top and the middle of its top 30 rows); the piece's own pixels are never changed.
 look.json gets "drawn": true (tools/helm_back_fit.py leaves a drawn helmet as ChatGPT drew it) and its art version goes up.
 """
 import json, os, subprocess, sys
@@ -55,6 +58,24 @@ def piece(out, base):
     return ndimage.binary_fill_holes(lab == sz.argmax()) & ~mag(out)
 
 
+def head(alpha):
+    """(top row, centre x of the top 30 rows) of a figure's alpha in one cell"""
+    rows = np.where((alpha > 0).sum(1) > 2)[0]
+    if not len(rows):
+        return None
+    t = rows[0]; ys, xs = np.nonzero(alpha[t:t + 30] > 0)
+    return t, xs.mean()
+
+
+def shifted(a, dy, dx):
+    out = np.zeros_like(a)
+    h, w = a.shape[:2]
+    ys, yd = (slice(0, h - dy), slice(dy, h)) if dy >= 0 else (slice(-dy, h), slice(0, h + dy))
+    xs, xd = (slice(0, w - dx), slice(dx, w)) if dx >= 0 else (slice(-dx, w), slice(0, w + dx))
+    out[yd, xd] = a[ys, xs]
+    return out
+
+
 def build(look):
     d = os.path.join(ROOT, 'tools', 'gear-sheets', look)
     over = np.zeros((ROWS * CELL, COLS * CELL, 4), np.uint8)
@@ -74,14 +95,25 @@ def build(look):
             e = np.zeros((512, 512, 4), np.uint8); e[gone] = (0, 0, 0, 255)
             ecell = np.asarray(Image.fromarray(e).resize((CELL, CELL), Image.BOX))
             ecell = np.where(ecell[..., 3:] >= 64, np.array([0, 0, 0, 255], np.uint8), 0).astype(np.uint8)
-            done[(r, c)] = (cell, ecell)
+            drawn_on = head(np.asarray(halve(np.dstack([b, (~mag(b)) * 255]).astype(np.uint8)))[..., 3])
+            done[(r, c)] = (cell, ecell, drawn_on)
+    game = np.asarray(Image.open(os.path.join(ROOT, 'assets', 'characters', 'protagonist-walk9.png')).convert('RGBA'))[..., 3]
     for c in range(COLS):  # right-facing row: the left row mirrored
         if (1, c) in done:
-            done[(2, c)] = tuple(np.ascontiguousarray(a[:, ::-1]) for a in done[(1, c)])
+            cell, ecell, h = done[(1, c)]
+            done[(2, c)] = (np.ascontiguousarray(cell[:, ::-1]), np.ascontiguousarray(ecell[:, ::-1]), h and (h[0], CELL - 1 - h[1]))
     missing = [(r, c) for r in range(ROWS) for c in range(COLS) if (r, c) not in done]
     if missing:
         sys.exit(f'{look}: no drawing for cells {missing}')
-    for (r, c), (cell, ecell) in done.items():
+    moved = []
+    for (r, c), (cell, ecell, was) in done.items():
+        now = head(game[r * CELL:(r + 1) * CELL, c * CELL:(c + 1) * CELL])
+        if was and now:
+            dy, dx = int(now[0] - was[0]), int(round(now[1] - was[1]))
+            if abs(dy) >= 2 or abs(dx) >= 2:  # (a 1px difference is the two measures' soft edges, not a move)
+                cell, ecell = shifted(cell, dy, dx), shifted(ecell, dy, dx); moved.append(f'{r * COLS + c + 1}:{dx:+d},{dy:+d}')
+        # (the erase only clears the hero: where the game's frame was redrawn since, what lay under the old hair can be empty now)
+        ecell = ecell * (game[r * CELL:(r + 1) * CELL, c * CELL:(c + 1) * CELL, None] > 0)
         over[r * CELL:(r + 1) * CELL, c * CELL:(c + 1) * CELL] = cell
         erase[r * CELL:(r + 1) * CELL, c * CELL:(c + 1) * CELL] = ecell
     ld = os.path.join(ROOT, 'assets', 'characters', 'looks', look)
@@ -91,7 +123,7 @@ def build(look):
     meta['drawn'] = True; meta['v'] = meta.get('v', 1) + 1
     json.dump(meta, open(mp, 'w'), indent=1); open(mp, 'a').write('\n')
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'hero_look_add.py'), '--rebuild'], check=True)
-    print(f'{look}: overlay and erase written, v{meta["v"]}')
+    print(f'{look}: overlay and erase written, v{meta["v"]}' + (f'; moved to follow the head (frame:dx,dy) {" ".join(moved)}' if moved else ''))
     return over, erase
 
 

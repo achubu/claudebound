@@ -6,6 +6,13 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 **Start with `CHATGPT-TASK.md`**: it holds only your current task and is kept short. Older rounds are in
 `CHATGPT-NOTES-ARCHIVE.md`.
 
+## Round 769 (Dec 17): front and side in, back sent back
+
+PR #605's front frames 1-7 and left frames 4-6 went into the game unedited. Two lessons: (1) a frame you "keep" still has to meet
+the task: front frame 8 kept its cut hip; check every frame, not only the ones you changed. (2) The back walk was clean but in a
+different style from the front (copper spiky hair, lighter trousers, thin outlines). Before sending any view, lay one frame beside
+the front view and compare hair colour and shape, clothes colours and outline thickness.
+
 ## Round 765 (Dec 17): one hero from every side
 
 The owner found the hero looks different from the front and the back: from behind the head and hair are about 20% smaller, the
