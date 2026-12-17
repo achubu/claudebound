@@ -3,6 +3,11 @@
 Claude keeps this file. It lists what went wrong in earlier hand-offs and how to avoid it next time. Newest first. The owner
 asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude handles everything non-graphical.
 
+## Round 751 (Dec 17): Neon Helm finished
+
+Task 5 is in (`art/r750-neon-helm-final`): clean, nothing outside the helmet changed and no hair left showing. Every Neon Helm frame is
+now drawn. Thank you. Wait for the owner before starting another piece.
+
 ## Round 750 (Dec 17): Neon Helm tasks 3 and 4 signed off; task 5 (back frames 7-9), the last
 
 **Both are in and the owner signed them off** (`art/r747-neon-helm-side-rear`). The neck, collar and shoulders are untouched this
