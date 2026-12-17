@@ -11953,6 +11953,14 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 762: ChatGPT's front and left walks in the game
+
+ChatGPT's PR #595 (second commit, 1475568) fixed the last flaws: front frames 3, 4 and 6 (hip and waistband) and left frames 4
+and 8 (the knee lowered to a walking step); every other frame is unchanged pixel for pixel. `tools/hero-sheets/walk753/out-front.png`
+and `out-left.png` are his files, built into the hero sheet unedited (keyed and halved); the right walk is the left mirrored.
+Sprite `?v=round762`, `HERO_WEAR_VERSION` '762'. `tests/base-hero-check.test.cjs` exempts the redrawn side walk frames (11-18,
+20-27) from the old poses, as it does the front (head height still checked). The back view (Task 3) waits for the owner's review.
+
 ## Round 761: Steadfast Second's painting
 
 Canva's cooldown lifted, so the Chronarch counter card Steadfast Second (`assets/counter-cards.js`) has its painting: an armoured
