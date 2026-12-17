@@ -11953,6 +11953,10 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 742: card art (arcBreaker, dampeningField, mainspringSnap, spannerInTheWorks)
+
+Canva base art for Vespera's last two counters (Arc Breaker, Dampening Field) and two Chronospire cards (Mainspring Snap, Spanner in the Works): one private 2x2 sheet, exported at 1024px and cut in quarters into `assets/cards/level0/`. Listed in `refreshedCardArt` and `canvaBase`; `cards.js?v=round742`. Every Vespera card now has art; the Chronospire's nine others are next.
+
 ## Round 741: Vespera card art (phantomChorus, arcOverload, groundWire, eyeOfTheStorm)
 
 Canva base art for the Resonant Phantom's and the Arc Sentinel's finishers (Phantom Chorus, Arc Overload) and two Storm Tyrant counters (Ground Wire, Eye of the Storm): one private 2x2 sheet, exported at 1024px and cut in quarters into `assets/cards/level0/`. Listed in `refreshedCardArt` and `canvaBase`; `cards.js?v=round741`. The sheet took two tries (Canva errored once, then was slow).
