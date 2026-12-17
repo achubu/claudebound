@@ -18,6 +18,14 @@ for look in ['neon-helm']:
         for c in range(9):
             sl = (slice(r*256, r*256+256), slice(c*256, c*256+256))
             if (o[sl] > 128).sum() < 500: bad.append(f'{look} {r},{c}: no piece')
+    # Round 769: the piece follows the head when a frame is redrawn (the side walk's frames 4-6 rose 6px): along each row the
+    # helmet's top keeps within 3px of the same height over the hero's
+    for r in range(4):
+        d = []
+        for c in range(9):
+            sl = (slice(r*256, r*256+256), slice(c*256, c*256+256))
+            d.append(int(np.where((o[sl] > 128).sum(1) > 2)[0][0]) - int(np.where((h[sl] > 0).sum(1) > 2)[0][0]))
+        if max(d) - min(d) > 3: bad.append(f'{look} row {r}: the piece does not follow the head {d}')
     stray = ((e > 0) & (h == 0)).sum()
     if stray > 0.05 * max(1, (e > 0).sum()): bad.append(f'{look}: erase reaches past the hero ({stray} px)')
 print(json.dumps(bad))
