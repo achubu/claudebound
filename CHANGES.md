@@ -11953,6 +11953,16 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 745: Neon Helm task 3 in; task 4 set
+
+ChatGPT's Neon Helm task 3 (left walk frames 4-9, branch `art/neon-helm-task3`, PR #574) is in
+`tools/gear-sheets/neon-helm/out-3.png`. Its helmets match task 2's side view, but in all six frames the paste had cut a square
+notch out of the back of the shirt behind the neck (127-450px a frame); those pixels were put back from the hero sheet
+(`tools/hero-sheets/r712/out-3.png`; only magenta below the head, never hair). Review for the owner's sign-off:
+`review/task3.png` (base above, helm below). The right-facing row needs no task (the game mirrors the left row), so task 4 is the
+first six back frames: `tools/gear-sheets/neon-helm/in-4.png` is built from the frames the game draws (task 5's back frame 1, the
+Round 743 arm redraws for 2-9). `CHATGPT-NOTES.md` Round 745 has the notch mistake and the task 4 prompt.
+
 ## Round 744: leftover key green cleared
 
 Owner: "I saw some uncut green background in our graphics", "on a building in Solaris for sure". The cutters key the green
