@@ -11953,6 +11953,23 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 753: the hero's walk to be redrawn so arms and legs alternate (owner)
+
+The owner asked whether the arms and legs alternate as a person's do when walking. They don't: in the front view frame 3 puts the
+right arm forward with the right leg and the forward leg flips from frame to frame; in the back view frame 7 pairs the left arm
+with the left leg and frame 3 has a misshapen left elbow (owner: "Frame 3 had a weird elbow"); in the side view frames 1 and 5 have
+nearly the same arms, so the near arm never swings forward. The owner chose a redraw by ChatGPT over reordering frames.
+
+- `tools/build_walk_redo.py --inputs` writes three reference sheets, `tools/hero-sheets/walk753/in-{front,left,back}.png`: each
+  view's eight walk frames together (4x2, 384x512 cells cut from the 512px frames ChatGPT drew), so a whole step cycle is drawn in
+  one picture.
+- `tools/build_new_base_hero.py` uses a redrawn `out-<view>.png` wherever one exists; a redrawn left view is mirrored into the
+  right row. With none handed back yet, the sheet is unchanged (checked pixel for pixel).
+- `CHATGPT-NOTES.md` Round 753: the Cyber Boots are on hold; three complete prompts that describe the eight-frame cycle step by
+  step (opposite arm and leg, contact, down, passing, up, mirrored for 5-8).
+- The Neon Helm was drawn on the old walk frames, so once the new walk is in, it is redrawn on those frames before the boots.
+- `tests/walk-redo.test.cjs`: the sheets' size and that every frame is filled.
+
 ## Round 752: the Neon Helm in the game; Cyber Boots next for ChatGPT
 
 Owner: "yes" (put the Neon Helm in the game) "and give gpt next task". `tools/build_drawn_look.py <look>` builds a worn look from

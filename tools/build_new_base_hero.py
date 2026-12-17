@@ -111,6 +111,13 @@ def main():
             im = Image.open(path)
             for i, (r, c) in enumerate(where):
                 cells[(r, c)] = halve(key(im.crop(((i % 3) * 512, (i // 3) * 512, (i % 3) * 512 + 512, (i // 3) * 512 + 512))))
+    # Round 753 (owner: arms and legs must alternate as a person's do): a view's eight walk frames redrawn by ChatGPT
+    # (tools/hero-sheets/walk753/out-<view>.png) replace them; a redrawn left row is mirrored into the right row.
+    from build_walk_redo import redrawn
+    for (r, c), f in redrawn().items():
+        cells[(r, c)] = halve(key(f))
+        if r == 1:
+            cells[(2, c)] = cells[(r, c)].transpose(Image.FLIP_LEFT_RIGHT)
     for (r, c), im in cells.items():
         sheet.paste(im, (c * CELL, r * CELL))
     sheet.save(out, optimize=True)
