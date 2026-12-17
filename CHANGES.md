@@ -11953,6 +11953,13 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 759: front walk joins sent back to ChatGPT
+
+The owner saw a cut at the hero's waist. It is in ChatGPT's own file (PR #591, untouched): a magenta notch at the hip in front
+frame 4. Checking every frame at full size found flaws at the joins in all but frame 8 (waistband lines 4-6, a flat-cut
+shoulder in 5, ragged sleeve hems 1-3, 5-7). Owner: "Have him fix any and all frames that are like that one". `CHATGPT-TASK.md`
+now asks for that first, with pictures in `tools/hero-sheets/walk753/review/`; `CHATGPT-NOTES.md` Round 759 has the lesson.
+
 ## Round 758: every pixel ChatGPT drew kept in the hero sheet
 
 Owner: "His characters are perfect missing nothing, your 36 frames are choppy and missing pieces of the character". The keying

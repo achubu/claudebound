@@ -6,6 +6,13 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 **Start with `CHATGPT-TASK.md`**: it holds only your current task and is kept short. Older rounds are in
 `CHATGPT-NOTES-ARCHIVE.md`.
 
+## Round 759 (Dec 17): front walk joins sent back
+
+The owner found cuts in your front walk redo (#591): a magenta notch at the hip in frame 4, pink lines at the waistband in frames
+4-6, the shoulder top cut flat in frame 5, ragged sleeve hems in frames 1-3, 5-7. All were in your file, where new parts met the
+kept body. Before sending, look at every join at full size on the magenta: the figure must be solid and whole there, outline
+unbroken. The task is in `CHATGPT-TASK.md`.
+
 ## Round 757 (Dec 17): front walk in the game; side view next
 
 Your redo of the front walk (PR #591) is in the game; the owner: "almost perfect". What worked: the head and body kept exactly as
