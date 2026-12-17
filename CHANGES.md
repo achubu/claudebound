@@ -11953,6 +11953,14 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 760: ChatGPT's PR #595 reviewed
+
+ChatGPT repaired the front walk's joins and drew the left walk (PR #595, branch `art/r759-front-joins-left-walk`). Front frames
+1, 2, 5, 7, 8 are clean; 3, 4 and 6 still have pink specks or a hip cut flat with no outline. The left walk alternates properly
+but frames 4 and 8 lift the knee like climbing a stair. Under the Round 757 rule (his frames go in unedited) nothing is brought
+in yet: `CHATGPT-TASK.md` asks for those five frames, with close-ups in `tools/hero-sheets/walk753/review/r760-*.png`, and
+both sheets in one new PR. PR #595 stays open until that arrives.
+
 ## Round 759: front walk joins sent back to ChatGPT
 
 The owner saw a cut at the hero's waist. It is in ChatGPT's own file (PR #591, untouched): a magenta notch at the hip in front
