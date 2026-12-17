@@ -11953,6 +11953,13 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 756: four more Chronospire card paintings
+
+Canva's last Chronospire sheet finished after a long wait: Fixed Moment (raindrops and a leaf held in a golden sphere), Causal Lock
+(a padlock of gears bound by chains of light), Borrowed Hour (a hand holding a pocket watch spilling sand) and Hourglass Shard (a
+glowing shard of hourglass glass held like a dagger). Cut with `tools/cut_card_sheet.py` into `assets/cards/level0/`, listed in
+`refreshedCardArt` and the card-art test's `canvaBase`; `cards.js?v=round756`. Steadfast Second is the last one left.
+
 ## Round 755: the front walk sent back to ChatGPT
 
 ChatGPT's front walk (PR #588) got the arms and legs alternating, but the owner turned it down: "lots of size issues and parts cut
