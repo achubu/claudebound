@@ -4,13 +4,21 @@ Claude keeps this file short: only the task in hand. The background is in `CHATG
 `CHATGPT-NOTES-ARCHIVE.md`. If you can't open a file in the repo, use its raw link, for example
 https://raw.githubusercontent.com/achubu/claudebound/main/CHATGPT-TASK.md
 
+**Standing rule for every hero frame (owner, Round 764: "there are always cuts around where the arm swings, we need that
+fixed permanently").** The cuts come from keeping the old body pixel for pixel and pasting new arms on it: when an arm moves, the
+hip, trouser side or shirt side that was behind it is left cut off. So: **draw each frame as one whole drawing of the hero.**
+Wherever an arm or leg moves, redraw everything it uncovers (the hip, the side of the trousers, the side of the shirt, the
+waistband) completely, round and with the dark outline all along it, as it would look if the arm had never been there. Keep his
+face, hair and clothes looking the same, but you may redraw any part of the body to make a frame whole. Never erase, cut or paste
+parts. Before sending, look at every place an arm swings past the body, at full size.
+
 **Round 763: two more fixes before the back view (owner checked the walk for a fluid, natural animation).**
 
 1. **Front walk, his right hip (the hip on the LEFT of the picture), frames 1-7.** The side of his trousers there is cut off in
    a straight vertical line with no dark outline, where his old arm used to be: https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/review/r763-front-right-hip.png
    (his right hip in frames 1-8, full size). Draw that hip as a real hip: the trouser side curving out from the waistband and
    down the thigh, with the dark outline all along it, just as his other hip is drawn. Check both hips in all eight frames.
-   Attach https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/out-front.png ; change only the hips; keep everything else pixel for pixel.
+   Attach https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/out-front.png ; redraw those frames so each hip is whole (you may redraw the body around it); keep the poses, size and place of each frame.
 
 2. **Left walk, frames 4, 5 and 6: he is about 10px shorter** (at 512px) than in their partner frames 8, 1 and 2, so in the
    game he dips down for three frames and pops back up, like a limp: https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/review/r763-left-heights.png
@@ -49,7 +57,7 @@ frames 1-3 and the other in 5-7 (passing frames 4 and 8), arms swinging opposite
 > swapped: Frame 5 (contact): his left foot forward with its heel down, his right foot behind on its toes; his right arm forward and
 > his left arm back. Frame 6 (down): weight onto the left foot. Frame 7 (passing): the left leg straight under him, the right foot
 > passing it. Frame 8 (up): rising onto the left foot as the right leg swings forward, ready to land in frame 1.
-> Redraw only his arms (from the shoulders) and legs (from the waistband); his head, hair, face, neck and the body of his T-shirt stay exactly as they are in each frame of the attached image, pixel for pixel, the same size and in the same place. Join the new arms and legs to the body cleanly: no magenta or pink line, gap or ragged edge where a new part meets the shirt, sleeve or waistband. Draw him at one fixed size with no perspective: a foot or fist coming forward is never drawn bigger, and his arms, legs, hands and shoes are the same thickness and size in every frame. Draw every part whole: no hand, foot or edge of the body cut off, clipped or merged into another part. Draw all eight frames; don't copy or flip frames 1-4 to make 5-8. Keep him exactly the same young man as in the attached image: the same face, the same blond hair, the same navy T-shirt, tan
+> Draw each frame as one whole, finished drawing of him: his head, hair and face stay the same as in the attached image, the same size and in the same place, and wherever an arm or leg moves you redraw everything it uncovers (hips, the sides of his shirt and trousers, the waistband) completely, with the dark outline all along it. Nothing is erased, cut or pasted: no magenta or pink line, gap, notch, straight cut or ragged edge anywhere on him. Draw him at one fixed size with no perspective: a foot or fist coming forward is never drawn bigger, and his arms, legs, hands and shoes are the same thickness and size in every frame. Draw every part whole: no hand, foot or edge of the body cut off, clipped or merged into another part. Draw all eight frames; don't copy or flip frames 1-4 to make 5-8. Keep him exactly the same young man as in the attached image: the same face, the same blond hair, the same navy T-shirt, tan
 > trousers and brown shoes, the same colours, the same painted pixel-art style, lighting and outline thickness, the same height and
 > size in every frame, his head at the same height in all eight frames (bobbing at most a few pixels), his feet on the same ground
 > line, each figure centred in its frame and kept wholly inside it with some magenta all round. Keep the 4x2 grid of eight frames
