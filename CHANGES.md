@@ -11953,6 +11953,13 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 748: four Chronospire cards painted
+
+Canva base art (one 2x2 sheet, cut by `tools/cut_card_sheet.py`) for Stopped Clock (a frozen, cracked brass clock face), Paradox
+Collapse (two mirrored ghostly figures breaking into shards of light), Hollow Toll (a bronze bell in an empty tower) and End of Time
+(a clock tower falling into a void). Wired in `refreshedCardArt` and `canvaBase`; `cards.js?v=round748`. One sheet is left:
+fixedMoment, causalLock, borrowedHour, hourglassShard, then steadfastSecond.
+
 ## Round 747: Neon Helm task 3 sent back to ChatGPT
 
 Owner: "neck has strange stuff on it too", "I think he may need to remake the frames". Task 3 is to be redrawn: `CHATGPT-NOTES.md`
