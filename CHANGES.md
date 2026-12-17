@@ -11953,6 +11953,10 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 743: the hero's left arm swings when he walks away; Neon Helm task 2 in
+
+ChatGPT's back-view arm redraw (`tools/hero-sheets/r712/arm-a-out.png`, `arm-b-out.png`, branch `art/r737-rear-left-arm`, PR #571) is in: `tools/build_new_base_hero.py` puts it in the back row's walk frames (`ARM_REDRAW`), so the left arm now swings opposite the right instead of hanging still (owner: "when the character walks up, his left arm doesn't move"). Owner: "clean up any artifacts around the arm and character": the faint outline of the old hand ChatGPT left on the magenta (358px) and hairline dark spurs (17px) are painted out of the source files themselves, and the whole 36-frame sheet was checked: no loose pieces, no faint pixels away from the body, no magenta fringe. `HERO_WEAR_VERSION` '743', sprite `?v=round743`; `tests/base-hero-check.test.cjs` lets frames 28-36 differ in outline only (no head, foot or centre move). Neon Helm task 2 (front 7-9, left 1-3) is in `tools/gear-sheets/neon-helm/out-2.png`, review in `review/task2.png`; `CHATGPT-NOTES.md` Round 743 has task 3 and the leftover-outline mistake.
+
 ## Round 742: card art (arcBreaker, dampeningField, mainspringSnap, spannerInTheWorks)
 
 Canva base art for Vespera's last two counters (Arc Breaker, Dampening Field) and two Chronospire cards (Mainspring Snap, Spanner in the Works): one private 2x2 sheet, exported at 1024px and cut in quarters into `assets/cards/level0/`. Listed in `refreshedCardArt` and `canvaBase`; `cards.js?v=round742`. Every Vespera card now has art; the Chronospire's nine others are next.
