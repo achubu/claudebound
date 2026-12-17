@@ -62,6 +62,16 @@ def redrawn():
             f = Image.new('RGB', (512, 512), (255, 0, 255))
             f.paste(im.crop(((i % 4) * CW, (i // 4) * CH, (i % 4) * CW + CW, (i // 4) * CH + CH)), (X0, 0))
             cells[(r, c)] = f
+        # Round 765 (owner: the hero looks very different from the front and the back): a view's idle frame redrawn to match
+        # the others (out-<view>-idle.png, one 384x512 cell) replaces column 0.
+        idle = os.path.join(DIR, f'out-{view}-idle.png')
+        if os.path.exists(idle):
+            im = Image.open(idle).convert('RGB')
+            if im.size != (CW, CH):
+                sys.exit(f'{idle}: size {im.size}, expected {CW}x{CH}')
+            f = Image.new('RGB', (512, 512), (255, 0, 255))
+            f.paste(im, (X0, 0))
+            cells[(r, 0)] = f
     return cells
 
 

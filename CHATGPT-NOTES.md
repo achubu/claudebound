@@ -6,6 +6,12 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 **Start with `CHATGPT-TASK.md`**: it holds only your current task and is kept short. Older rounds are in
 `CHATGPT-NOTES-ARCHIVE.md`.
 
+## Round 765 (Dec 17): one hero from every side
+
+The owner found the hero looks different from the front and the back: from behind the head and hair are about 20% smaller, the
+shirt is purpler, the build slimmer. Every view is the same man: same head size, hair volume, shirt colour and build; when
+drawing one view, compare it with the front view side by side before sending. Task 3 in `CHATGPT-TASK.md` now covers it.
+
 ## Round 764 (Dec 17): why the cuts keep coming, and the rule that stops them
 
 Every cut so far (hips, waistband, sleeves) came from the same place: keeping the old body pixel for pixel and pasting new arms
