@@ -44,3 +44,33 @@ Before sending: lay each result over its input (only the trousers may change) an
 swings past the hip: the trouser side behind it must be whole, with its outline.
 
 Nothing is touched up after you (Claude only removes the magenta and lifts the pants off your drawing).
+
+**Round 783, queued after the pants: the Cyber Chest, the same six sheets, the same way.** Match your own loot picture:
+https://raw.githubusercontent.com/achubu/claudebound/main/assets/items/gear-loot/cyber-chest.png
+Input sheets `https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-chest/in-1.png` to `in-6.png` (the same frames as the pants: 1 front standing + walk 1-5, 2 front walk 6-8, 3-4 left side, 5-6 back); hand each back as `tools/gear-sheets/cyber-chest/out-<n>.png`, same size as its input.
+Prompt (complete on its own; attach the input sheet first and the loot picture second):
+> Edit the first attached image. It is a game sprite sheet of one young man on a flat magenta (#FF00FF) background. Keep
+> everything exactly as it is: the same poses, the same frame positions and sizes, the same head, face, hair, arms, hands, trousers and shoes,
+> the same painted style with the same bold dark outline, the same light and shading, and the same flat magenta background.
+> The only change: in every frame he now wears the armoured top from the second attached image in place of his T-shirt: the same dark graphite
+> fabric, the same chest and shoulder plates, the same small cyan accents, from the collar to the waistband and down each
+> sleeve to where the T-shirt sleeve ends, following each arm's swing in that frame, so none of the T-shirt shows.
+> Conservative, practical look in muted colours with glow only as small accents. Draw nothing else: no shadows, text, numbers,
+> frame lines or stray pixels, and do not move, resize or redraw anything but the chest.
+Before sending: lay each result over its input (only the shirt may change); where an arm swings past the body the chest behind it must be whole, with its outline, and the neck must be clean.
+
+**Round 783, queued after the pants: the Cyber Gloves, the same six sheets, the same way.** Match your own loot picture:
+https://raw.githubusercontent.com/achubu/claudebound/main/assets/items/gear-loot/cyber-gloves.png
+Input sheets `https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-gloves/in-1.png` to `in-6.png` (the same frames as the pants: 1 front standing + walk 1-5, 2 front walk 6-8, 3-4 left side, 5-6 back); hand each back as `tools/gear-sheets/cyber-gloves/out-<n>.png`, same size as its input.
+Prompt (complete on its own; attach the input sheet first and the loot picture second):
+> Edit the first attached image. It is a game sprite sheet of one young man on a flat magenta (#FF00FF) background. Keep
+> everything exactly as it is: the same poses, the same frame positions and sizes, the same head, face, hair, T-shirt, trousers and shoes,
+> the same painted style with the same bold dark outline, the same light and shading, and the same flat magenta background.
+> The only change: in every frame he now wears the armoured gloves from the second attached image on both hands: the same dark graphite, the
+> same knuckle plates, the same small cyan accents, covering each hand and wrist, in the same pose as the hand in that frame (a
+> hand behind the body stays behind it).
+> Conservative, practical look in muted colours with glow only as small accents. Draw nothing else: no shadows, text, numbers,
+> frame lines or stray pixels, and do not move, resize or redraw anything but the gloves.
+Before sending: lay each result over its input (only the hands may change) and check each glove at full size; a hand hidden behind the body stays hidden.
+
+One PR per piece (or per sheet) is fine. Claude reviews each sheet and puts it in with `tools/build_sheet_look.py`.
