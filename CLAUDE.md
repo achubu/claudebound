@@ -7,7 +7,7 @@ gallery; `arena.html` is a standalone prototype and is left untouched.
 **`CODEX-NOTES.md`** records Codex's generation review and recommendations for Claude; check its pinned baseline before acting.
 
 **`NOTES.md`** holds the owner's ideas for later (not to build until asked); remind the owner of them when
-relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 781) is
+relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 782) is
 logged there with its reasoning. Add a new `## Round N:` entry for each
 change set.
 
@@ -282,7 +282,9 @@ change set.
   plus image folders `cards/`, `characters/`, `environment/`, `items/`,
   `monsters/` and `talents/`.
 - `unused assets/`: only what tools or tests still read (its README lists it). Round 780 (owner: "Delete old graphics if we
-  don't use them"): graphics the game stops using are deleted (git history keeps them), not moved here. Don't reference it
+  don't use them"): graphics the game stops using are deleted (git history keeps them), not moved here. Round 782 (owner): **except card
+  art, which is archived here** (`cards/`, `assets/cards/`), and archived card art may stand in as placeholder art while new
+  graphics are made (copy it into `assets/`; the game never loads from here). Don't reference it
   from game code.
 - `tests/` and `tools/`.
 - Don't add top-level copies of `assets/` folders. Owner uploads sometimes
