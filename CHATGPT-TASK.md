@@ -12,28 +12,32 @@ waistband) completely, round and with the dark outline all along it, as it would
 face, hair and clothes looking the same, but you may redraw any part of the body to make a frame whole. Never erase, cut or paste
 parts. Before sending, look at every place an arm swings past the body, at full size.
 
-**Round 777: your side boots are right now; two frames still show brown.** Your new `out-4.png` and `out-3.png` are the
-front boot turned to the side, as asked: kept, thank you. In two frames of `out-4.png` a piece of the old brown shoe still
-shows on the back foot: **frame 1** (left column) at the heel and collar, between the trouser hem and the boot, and **frame 3**
-(right column) at the back of the boot, behind the heel. Close-up (left: frame 1, middle: frame 3, right: frame 2, which is
-right): https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-boots/review/r777-side-brown.png
+**Round 778 (owner: "the boots look horrible from the side"): the side boots are redone from one approved drawing.**
+Your PR #617 side boots are not the front boot. Close-up, front boot on the left, your side boots in the middle and right:
+https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-boots/review/r778-front-vs-side.png
 
-**Task: fix frames 1 and 3 of out-4.png.** Attach
-https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-boots/out-4.png and hand back the same file,
-1152x512, with only those two back boots finished. Frame 2 stays exactly as it is.
+What is wrong with them, against the front boot:
+- The surface: the front boot is a few **large smooth plates** of satin gunmetal grey with soft highlights. The side boots are
+  covered in many small overlapping scales, like reptile skin or a tyre tread, and are nearly black.
+- The shape: the front boot is tall and chunky, with a **rounded toe cap** and laces over the instep, reaching above the
+  ankle. The side boots are long, flat and low, like a slipper or a sneaker.
+- The sole: the front boot has a thick **dark brown** lugged sole. The side soles are black and run into the upper.
+- The lights: the front has **two short clean cyan slits** at the toe corners. The side ones are smeared cyan scribbles.
+- Frames 1 and 3 of out-4.png still show brown from the old shoe on the back foot.
 
-Prompt (complete on its own):
+**Step 1 (do this first and stop): one side view of the boot, for the owner to approve.** Attach
+https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-boots/out-1.png (front boots) and hand back
+`tools/gear-sheets/cyber-boots/side-ref.png`, 512x512.
 
-> Edit the attached image. It is a game sprite sheet of one young man seen from the side, facing left, wearing dark graphite
-> armoured cyber boots with thin cyan slit lights, on a flat magenta (#FF00FF) background, in three frames side by side. Keep
-> everything exactly as it is, the same poses, positions, sizes, style, outline and background, except one thing: in the
-> first frame and the third frame, the boot on his back foot still shows a little of an old brown leather shoe (at the heel
-> and the ankle collar, between the trouser hem and the boot). Redraw that boot whole, in the same dark graphite armour plates
-> and colour as his other boots, so no brown shows anywhere and the trouser hem falls over the top of the boot. Do not change
-> the middle frame. Draw nothing else: no shadows, text, numbers, frame lines or stray pixels.
+> Draw one boot on a flat magenta (#FF00FF) background, seen exactly from the side (toe pointing left), standing flat, large and
+> centred. It is the same boot as the cyber boots in the attached image, only turned to the side: a chunky boot reaching just above
+> the ankle, made of a few large smooth armour plates of satin gunmetal grey with soft highlights (not black, no small scales, no
+> tread pattern on the upper), a rounded toe cap, laces over the instep, a thick dark brown lugged sole that stands out from the
+> grey upper, and two short, clean, thin cyan glow slits near the toe. Painted 2D game-sprite style with a bold dark outline, the
+> same as the attached image. Draw nothing else: no foot, no leg, no shadow, no text.
 
-Before sending: look at both feet in every frame at full size; nothing brown may remain.
-
-**Next (after this):** the back view's boots, nine frames, given here when this is in.
+**Step 2 (only after the owner approves side-ref.png):** redo `in-4.png` -> `out-4.png` and `in-3.png` -> `out-3.png` with
+side-ref.png attached as the boot to match, so every side frame shows that boot, following each foot's angle, with nothing brown
+left of the old shoe on either foot. The prompt for step 2 will be given here with the approval.
 
 Nothing is touched up after you (Claude only removes the magenta and lifts the boots off your drawing).

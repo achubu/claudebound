@@ -11953,6 +11953,14 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 778: side boots rejected; one side drawing first
+
+Owner: "The boots look horrible from the side". Compared with the front boot (`review/r778-front-vs-side.png`), ChatGPT's side
+boots from Round 777 have small scales instead of large smooth gunmetal plates, are nearly black, long and flat, with a black sole
+instead of the dark brown one and smeared lights. `CHATGPT-TASK.md` now asks first for one side view of the boot alone
+(`side-ref.png`) for the owner to approve, then the side frames matched to it. The Round 777 `out-3.png`/`out-4.png` stay in the
+folder only as the rejected attempt; nothing goes in the game.
+
 ## Round 777: ChatGPT's side boots kept; two frames sent back
 
 ChatGPT's PR #617 redrew the side boots (`tools/gear-sheets/cyber-boots/out-4.png`, left walk 1-3; `out-3.png`, left idle and
