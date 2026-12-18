@@ -26,6 +26,15 @@ async function session(name, ctxOpts) {
     await page.goto(BASE + 'index.html', { waitUntil: 'networkidle' });
     await shot('00-start'); await overflow('start screen');
     await page.click('#newBtn'); await sleep(800);
+    // Round 776: a new journey opens the guide and the starting-deck pick (Round 226); go through it as a player does.
+    if (await page.$('#tutSkip')) {
+      await page.click('#tutSkip'); await sleep(300);
+      for (let i = 0; i < 20 && await page.$eval('#tutStart', b => b.disabled); i++) {
+        const cards = await page.$$('#tutorialCards > *:not(.tutorial-picked)'); if (!cards.length) break;
+        await cards[0].click(); await sleep(120);
+      }
+      await page.click('#tutStart'); await sleep(500);
+    }
     await shot('01-world'); await overflow('world');
 
     // Movement: hold a direction key and verify the player moves.
@@ -45,8 +54,8 @@ async function session(name, ctxOpts) {
       if (!open) issues.push(`[ui] ${label} menu did not open`);
       await shot(`02-${label}`); await overflow(label + ' menu');
       const ret = await page.$('#mapReturn');
-      if (ret) { const vis = await ret.evaluate(e => { const r = e.getBoundingClientRect(), m = document.getElementById('menuModal').getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), modalBottom: Math.round(m.bottom), vh: innerHeight, modalScroll: document.getElementById('menuModal').scrollHeight - document.getElementById('menuModal').clientHeight }; }); log.push(label + ' return button: ' + JSON.stringify(vis)); if (vis.bottom > vis.vh || vis.bottom > vis.modalBottom) issues.push(`[ui] ${label} Return button is off-screen without scrolling ${JSON.stringify(vis)}`); await ret.click(); await sleep(250); continue; }
-      const closer = await page.$('#closeMenu');
+      if (ret) { const vis = await ret.evaluate(e => { const r = e.getBoundingClientRect(), m = document.getElementById('menuModal').getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), modalBottom: Math.round(m.bottom), vh: innerHeight, modalScroll: document.getElementById('menuModal').scrollHeight - document.getElementById('menuModal').clientHeight }; }); log.push(label + ' return button: ' + JSON.stringify(vis)); if ((vis.bottom > vis.vh || vis.bottom > vis.modalBottom) && !await page.$('#menuModal .menu-x')) issues.push(`[ui] ${label} Return button is off-screen without scrolling ${JSON.stringify(vis)}`); await ret.click(); await sleep(250); continue; }
+      const closer = await page.$('#closeMenu') || await page.$('#menuModal .menu-x');  // Round 776: the ✕ every top-bar screen has (Round 294)
       if (closer) await closer.click(); else { issues.push(`[ui] ${label} menu has no #closeMenu button`); await page.evaluate(() => closeMenu()); }
       await sleep(250);
     }
@@ -72,7 +81,10 @@ async function session(name, ctxOpts) {
         if (phase !== 'fight') break;
         // Play every affordable card by clicking it.
         for (let g = 0; g < 12; g++) {
-          const btn = await page.$('#hand .card:not([disabled])');
+          // Round 776: on a phone every card is tappable (to select it); only the cards you can afford are playable.
+          const playable = await page.evaluate(() => state.battle.hand.map((c, i) => stat(c).cost <= state.battle.energy ? i : -1).filter(i => i >= 0));
+          if (!playable.length) break;
+          const btn = (await page.$$('#hand .card'))[playable[0]];
           if (!btn) break;
           const before = await page.evaluate(() => state.battle && state.battle.hand.length + ':' + state.battle.energy);
           await btn.click(); await sleep(120);
