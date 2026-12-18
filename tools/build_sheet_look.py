@@ -64,13 +64,28 @@ def piece(out, base):
 def build(look):
     d = os.path.join(ROOT, 'tools', 'gear-sheets', look)
     plan = json.load(open(os.path.join(d, 'sheets.json')))
+    # Round 784: "_on": <look> means the input frames are the hero already wearing that look, as ChatGPT drew it (its own
+    # out sheets, cells rearranged, never edited); the piece is what changed on top of it, and the game draws this look
+    # after that one when both are worn (look.json "with")
+    on = plan.pop('_on', None)
+    ref = {}
+    if on:
+        od = os.path.join(ROOT, 'tools', 'gear-sheets', on); omap = json.load(open(os.path.join(od, 'sheets.json')))
+        for oname, owhere in omap.items():
+            if oname.startswith('_'): continue
+            for (r, c), cell, base in zip(owhere, cells(os.path.join(od, oname + '.png')),
+                                          cells(os.path.join(od, oname.replace('out-', 'in-') + '.png'))):
+                if np.abs(game_frame(r, c) - base).mean() <= 0.5: ref[(r, c)] = cell.astype(int)
     done, stale = {}, []
     for name, where in plan.items():
+        if not os.path.exists(os.path.join(d, name + '.png')):
+            continue  # (Round 784: a sheet ChatGPT hasn't drawn yet; its rows wait)
         outs, ins = cells(os.path.join(d, name + '.png')), cells(os.path.join(d, name.replace('out-', 'in-') + '.png'))
         if len(outs) != len(ins) or len(where) > len(outs):
             sys.exit(f'{look}/{name}: {len(outs)} frames drawn, {len(ins)} given, {len(where)} listed')
         for (r, c), o, b in zip(where, outs, ins):
-            if np.abs(game_frame(r, c) - b).mean() > 0.5:
+            want = ref.get((r, c)) if on else game_frame(r, c)
+            if want is None or np.abs(want - b).mean() > 0.5:
                 stale.append(f'{name}: row {r} column {c}')
                 continue
             m = piece(o, b)
@@ -106,6 +121,7 @@ def build(look):
         os.remove(ep)
     mp = os.path.join(ld, 'look.json'); meta = json.load(open(mp))
     meta['drawn'] = True; meta['v'] = meta.get('v', 1) + 1
+    if on: meta['with'] = on
     if rows == list(range(ROWS)):
         meta.pop('rows', None)
     else:

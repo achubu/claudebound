@@ -7,6 +7,15 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 `CHATGPT-NOTES-ARCHIVE.md`.
 
 
+
+## Round 784 (Claude): front pants in; pants over boots added to the queue
+
+Pants sheets 1-2 came in clean (only the trousers changed, hips whole). Worn together with the boots, the khaki hem you drew over
+the boot tops showed as a tan strip under the new pants. That was not a mistake in the boots task; it is what overlapping pieces
+do. Lesson for every overlapping piece (pants and boots, shirt and gloves, chest and belt): the piece drawn later decides the
+seam, so it is drawn on the hero already wearing the other piece. Until the pants-over-boots sheets come in, the game shows the
+boots and leaves the pants off when both are worn.
+
 ## Round 783 (Claude): chest and gloves queued after the pants
 
 The pants are still the task in hand; the Cyber Chest and Cyber Gloves follow, each on the same six input sheets (the game's

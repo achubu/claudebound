@@ -16,6 +16,9 @@ parts. Before sending, look at every place an arm swings past the body, at full 
 #623's back boots and frame list are in; #620's side reference and redrawn side sheets were for the withdrawn Round 778 task and
 are not used: the owner kept your first side boots.)
 
+**Round 784: Cyber Pants sheets 1 and 2 (front) are in the game, exactly as you drew them. Thank you: whole hips where the arms
+swing, no khaki left. Carry on with sheets 3-6 below.** (PR #627 closed: its two sheets are in.)
+
 **Next piece: the Cyber Pants, six frames at a time, the same way.** The old pants picture was cut for an earlier hero and has been
 removed, so this is a fresh drawing on today's hero. The look to match is your own loot picture:
 https://raw.githubusercontent.com/achubu/claudebound/main/assets/items/gear-loot/cyber-pants.png
@@ -44,6 +47,29 @@ Before sending: lay each result over its input (only the trousers may change) an
 swings past the hip: the trouser side behind it must be whole, with its outline.
 
 Nothing is touched up after you (Claude only removes the magenta and lifts the pants off your drawing).
+
+**Round 784, right after pants sheets 3-6: the Cyber Pants once more, on the hero wearing your Cyber Boots.** Your boots were
+drawn under the old khaki trouser hem, so worn with the Cyber Pants a strip of khaki shows between them (nothing wrong with your
+boots). The fix is the pants drawn over the boots. The input sheets are your own boot frames, put in the same order as the pants
+sheets: `https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-pants-booted/in-1.png` to `in-6.png` (1 front standing + walk 1-5, 2 front walk 6-8, 3-4 left
+side, 5-6 back); hand each back as `tools/gear-sheets/cyber-pants-booted/out-<n>.png`, same size as its input. You can reuse your
+own pants drawings from the cyber-pants sheets for the legs; what matters is the hem.
+
+Prompt (complete on its own; attach the input sheet first and the loot picture second,
+https://raw.githubusercontent.com/achubu/claudebound/main/assets/items/gear-loot/cyber-pants.png):
+
+> Edit the first attached image. It is a game sprite sheet of one young man on a flat magenta (#FF00FF) background, wearing dark
+> armoured boots. Keep everything exactly as it is: the same poses, the same frame positions and sizes, the same head, face, hair,
+> arms, T-shirt and boots, the same painted style with the same bold dark outline, the same light and shading, and the same flat
+> magenta background. The only change: in every frame he now wears the armoured trousers from the second attached image in place
+> of his khaki trousers: the same dark graphite fabric, the same armour plates on the thighs and knees, the same small cyan
+> accents, from the waistband down to the top of the boots, fitted to each leg's pose in that frame, so no khaki shows anywhere,
+> including the strip of khaki trouser hem lying over the top of each boot, which becomes the graphite trouser hem. The boots
+> below the hem stay exactly as they are. Conservative, practical look in muted colours with glow only as small accents. Draw
+> nothing else: no shadows, text, numbers, frame lines or stray pixels, and do not move, resize or redraw anything but the trousers.
+
+Before sending: lay each result over its input (only the trousers and their hem over the boot top may change) and check there is
+no khaki left at the ankles.
 
 **Round 783, queued after the pants: the Cyber Chest, the same six sheets, the same way.** Match your own loot picture:
 https://raw.githubusercontent.com/achubu/claudebound/main/assets/items/gear-loot/cyber-chest.png
@@ -74,3 +100,23 @@ Prompt (complete on its own; attach the input sheet first and the loot picture s
 Before sending: lay each result over its input (only the hands may change) and check each glove at full size; a hand hidden behind the body stays hidden.
 
 One PR per piece (or per sheet) is fine. Claude reviews each sheet and puts it in with `tools/build_sheet_look.py`.
+
+**Round 784, queued after the gloves: the Cyber Belt, the same six sheets, the same way.** Match your own loot picture:
+https://raw.githubusercontent.com/achubu/claudebound/main/assets/items/gear-loot/cyber-belt.png
+Input sheets `https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-belt/in-1.png` to `in-6.png` (the same frames as the pants); hand each back as
+`tools/gear-sheets/cyber-belt/out-<n>.png`, same size as its input.
+
+Prompt (complete on its own; attach the input sheet first and the loot picture second):
+
+> Edit the first attached image. It is a game sprite sheet of one young man on a flat magenta (#FF00FF) background. Keep
+> everything exactly as it is: the same poses, the same frame positions and sizes, the same head, face, hair, arms, T-shirt,
+> trousers and shoes, the same painted style with the same bold dark outline, the same light and shading, and the same flat
+> magenta background. The only change: in every frame he now wears the belt from the second attached image round his waist, on
+> the trouser waistband: the same dark graphite strap, the same buckle, the same small cyan accents, following the waist's turn in
+> that frame (a part hidden behind an arm stays hidden). Conservative, practical look in muted colours with glow only as small
+> accents. Draw nothing else: no shadows, text, numbers, frame lines or stray pixels, and do not move, resize or redraw anything
+> but the belt.
+
+Before sending: lay each result over its input (only the belt may change), and where an arm swings in front of the waist the arm
+stays whole in front of the belt.
+

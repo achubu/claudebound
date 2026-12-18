@@ -16,7 +16,7 @@ tmp = tempfile.mkdtemp(); shutil.copytree(h.LOOKS, tmp, dirs_exist_ok=True)
 m = json.load(open(os.path.join(tmp, 'cyber-boots', 'look.json'))); m['hero'] = 'not-this-hero'
 json.dump(m, open(os.path.join(tmp, 'cyber-boots', 'look.json'), 'w'))
 h.LOOKS = tmp; h.REGISTRY = os.path.join(tmp, 'reg.js'); h.rebuild()
-print('IN_REGISTRY', 'cyber-boots' in open(h.REGISTRY).read())
+print('IN_REGISTRY', '"cyber-boots": {' in open(h.REGISTRY).read())
 buf = io.StringIO()
 with contextlib.redirect_stdout(buf): bad = h.check()
 print('CHECK', bad, 'another hero sheet' in buf.getvalue())
