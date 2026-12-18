@@ -11953,6 +11953,17 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 782: card art archived, not deleted
+
+Owner: "You can delete art that has been replaced unless it's card art, archive that", and "You can use archived card art as
+placeholder art as needed while we generate new graphics".
+
+- The 331 card pictures Round 780 deleted are back in `unused assets/cards/` (Round 677's originals and replaced paintings)
+  and `unused assets/assets/cards/` (older level art).
+- The rule in CLAUDE.md and `unused assets/README.md`: other replaced graphics are deleted; card art is archived, and may be
+  copied into `assets/` as a stand-in while new art is made. Every card has art today (`tests/card-art.test.cjs`), so none
+  is in use as a stand-in yet.
+
 ## Round 781: the boots finished; the pants next; Solaris's new look started
 
 - ChatGPT's back-view boots (PR #623: `out-5.png`, `out-6.png`, the frame list) are in: `tools/build_sheet_look.py cyber-boots`
