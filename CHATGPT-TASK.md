@@ -12,31 +12,35 @@ waistband) completely, round and with the dark outline all along it, as it would
 face, hair and clothes looking the same, but you may redraw any part of the body to make a frame whole. Never erase, cut or paste
 parts. Before sending, look at every place an arm swings past the body, at full size.
 
-**Round 779: your side boots are in the game; Claude's Round 778 rejection was wrong.** The owner checked your side boots
-and they are right. What looked bad was Claude's: the game was still drawing an old boot overlay cut for an earlier hero. That is
-fixed: the game now draws your front and side boots exactly as you drew them (`tools/build_sheet_look.py`), and ignore the Round
-778 task. Nothing in your drawing is changed.
+**Round 781: the boots are finished and in the game, all 36 frames, as you drew them. Thank you.** (PRs #620 and #623 closed:
+#623's back boots and frame list are in; #620's side reference and redrawn side sheets were for the withdrawn Round 778 task and
+are not used: the owner kept your first side boots.)
 
-**Task: the back view's boots, nine frames, in two sheets.** These are the game's own back frames (standing, then the walk).
+**Next piece: the Cyber Pants, six frames at a time, the same way.** The old pants picture was cut for an earlier hero and has been
+removed, so this is a fresh drawing on today's hero. The look to match is your own loot picture:
+https://raw.githubusercontent.com/achubu/claudebound/main/assets/items/gear-loot/cyber-pants.png
 
-1. Attach https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-boots/in-5.png (1152x1024: back
-   standing, back walk 1-5) and, as the boot to match, https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-boots/out-1.png (your front boots).
-   Hand back `tools/gear-sheets/cyber-boots/out-5.png` (1152x1024).
-2. Then attach https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-boots/in-6.png (1152x512: back
-   walk 6-8) and your out-5.png as the boot to match. Hand back `tools/gear-sheets/cyber-boots/out-6.png` (1152x512).
+Six sheets, one at a time, each handed back as `tools/gear-sheets/cyber-pants/out-<n>.png` at the same size as its input:
 
-Prompt (complete on its own; use it for both, saying which file is the boot to match):
+1. https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-pants/in-1.png (front: standing, walk 1-5; 1152x1024)
+2. https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-pants/in-2.png (front: walk 6-8; 1152x512)
+3. https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-pants/in-3.png (left side: standing, walk 1-5)
+4. https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-pants/in-4.png (left side: walk 6-8)
+5. https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-pants/in-5.png (back: standing, walk 1-5)
+6. https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-pants/in-6.png (back: walk 6-8)
 
-> Edit the first attached image. It is a game sprite sheet of one young man seen from behind, walking away from the viewer, on a
-> flat magenta (#FF00FF) background. Keep everything exactly as it is: the same poses, the same frame positions and sizes, the
-> same head, hair, arms, T-shirt and trousers, the same painted style with the same bold dark outline, the same light and shading,
-> and the same flat magenta background. The only change: in every frame he now wears the cyber boots from the second attached
-> image in place of his brown shoes, seen from behind: the same chunky dark graphite armoured boots, the same plates and the same
-> thick ridged sole, with the heel toward the viewer, reaching just above the ankle, the trouser legs falling over the top of them.
-> Draw each boot to follow that frame's foot exactly (the same angle, place and lift on a raised foot), so no brown shoe shows.
+Prompt (complete on its own; attach the input sheet first and the loot picture second):
+
+> Edit the first attached image. It is a game sprite sheet of one young man on a flat magenta (#FF00FF) background. Keep
+> everything exactly as it is: the same poses, the same frame positions and sizes, the same head, face, hair, arms, T-shirt and
+> shoes, the same painted style with the same bold dark outline, the same light and shading, and the same flat magenta
+> background. The only change: in every frame he now wears the armoured trousers from the second attached image in place of his
+> khaki trousers: the same dark graphite fabric, the same armour plates on the thighs and knees, the same small cyan accents,
+> from the waistband down to the shoes, fitted to each leg's pose in that frame (bent where the knee bends), so no khaki shows.
 > Conservative, practical look in muted colours with glow only as small accents. Draw nothing else: no shadows, text, numbers,
-> frame lines or stray pixels, and do not move, resize or redraw anything but the feet.
+> frame lines or stray pixels, and do not move, resize or redraw anything but the trousers.
 
-Before sending: lay each result over its input (only the feet and the trouser hems over them may change).
+Before sending: lay each result over its input (only the trousers may change) and look at every frame at full size where an arm
+swings past the hip: the trouser side behind it must be whole, with its outline.
 
-Nothing is touched up after you (Claude only removes the magenta and lifts the boots off your drawing).
+Nothing is touched up after you (Claude only removes the magenta and lifts the pants off your drawing).

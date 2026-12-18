@@ -11953,6 +11953,20 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 781: the boots finished; the pants next; Solaris's new look started
+
+- ChatGPT's back-view boots (PR #623: `out-5.png`, `out-6.png`, the frame list) are in: `tools/build_sheet_look.py cyber-boots`
+  now builds all four rows, so the boots are worn in all 36 frames exactly as he drew them. The back sole is a lighter
+  orange-brown than the front's (noted for the owner). PR #620 (a side reference for the withdrawn Round 778 task) is not used;
+  both closed.
+- ChatGPT's next task (`CHATGPT-TASK.md`): the Cyber Pants on today's hero, six sheets of the game's own frames
+  (`tools/gear-sheets/cyber-pants/in-1..6.png`, `sheets.json`), matched to his loot picture.
+- Solaris (owner: not realistic or futuristic enough, not alive; daylight; bridges must join the roads seamlessly and be more
+  futuristic): the plan and every prompt are in `tools/art-refresh/solaris-future/prompts.md`. A test sheet of four high-tech
+  desert buildings (`sheet-1-buildings.png`) was tried in the game at the right scale. Bridges will be drawn as the road itself
+  carried across the river with a futuristic railing down each side (`cityBridgeDraw`'s plain mode; seamless by construction),
+  once the railing picture is made. Canva's image quota ran out after two sheets; the rest waits for it to reset.
+
 ## Round 780: old graphics deleted
 
 Owner: "Delete old graphics if we don't use them". `unused assets/` held about 400 MB of pictures the game no longer loads (old
