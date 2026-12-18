@@ -11953,6 +11953,18 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 785: Cyber Pants side and back: files sent back; task wording fixed
+
+Owner: "Gpt finished some work but is out of credits". ChatGPT's PR #629 brought pants sheets 3-6 (side and back, 18 frames).
+In seven frames the files hold patches of the input sheet's old khaki trousers (the far leg in side 5, 6, 7, 9; the hips in back 1
+and 3; an ankle in back 2), identical to the input pixel for pixel (600-2000 such pixels a frame). Owner: "I didn't see that when he
+generated it", "It's probably one of your cutting tools". Checked: the files reviewed are byte-for-byte his commit's and no tool of
+ours writes `out-*.png`; but our task told him to "lay each result over its input" as a check, which read literally merges the
+picture onto the input and leaves it showing through. That wording is replaced in every queued task with a side-by-side comparison
+and "never save a merged picture". A row goes in only when all nine frames are right, so his sheets are kept in
+`tools/gear-sheets/cyber-pants/sent-back/` (the builder doesn't read them) with a labelled review, and he is asked for the
+generated images as they are. The front row stays in the game. PR #629 closed.
+
 ## Round 784: Cyber Pants front row in; overlapping gear
 
 Owner: "Check in gpt again". ChatGPT's PR #627 brought Cyber Pants sheets 1 and 2 (all nine front frames). Only the trousers

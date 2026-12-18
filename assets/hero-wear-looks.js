@@ -30,7 +30,7 @@ const HERO_WEAR_DATA = {
    "mossweavePants"
   ],
   "overlay": "assets/characters/looks/cyber-pants/overlay.png",
-  "v": 2,
+  "v": 3,
   "clash": [
    "cyber-boots"
   ]
