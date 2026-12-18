@@ -58,21 +58,20 @@ just above the ankle, with the trouser legs falling over the top of them".
 
 ## Checks before handing back (Claude runs the same ones)
 
-- Every frame stays where it was: lay the result over the grid; the head, hands and unworn clothes should not move.
+- Round 786: hand back the picture exactly as the generator made it, as `gen-<n>.png` (any size, the generator's own background).
+  Never key, crop, resize, merge or lay it over the input sheet: Claude lines each frame up (`tools/sheet_register.py`). Fitting
+  a picture to the input's grid by hand pasted it over the input, and the old clothes showed through (Round 785).
+- Compare with the input side by side: the head, hands and unworn clothes should look the same.
 - The piece covers its part in all nine frames (no brown shoe, bare ankle or old sleeve showing).
 - One piece, the same design in every frame (no strap that comes and goes, no colour drift).
-- Flat magenta background, nothing else added.
 - Looked at game size too (the hero is drawn at about a third of the sheet's size, 84px for a 256px frame): no stray
   pixels, no detail that turns to noise, outlines as thick as the hero's own (Round 710, from the owner's notes on AI gear art).
 
-## Bringing a look in (Claude, Round 709)
+## Bringing a look in (Claude, Round 786)
 
-    python3 tools/gear_sheet_lift.py <look> --cover <part> --report
+    python3 tools/build_sheet_look.py <look> [--review out.png]
 
-ChatGPT's picture is compared with each reference grid rebuilt from today's hero sheet; what changed, below the knee line
-(`--ymin 140`; a helmet takes `--head`), is the piece. Around the part it replaces (`--cover`: `foot` for boots, the shoe
-and bare ankle) every changed pixel is taken, even in a colour close to the old one; a one- to three-pixel sliver of the old
-part's outline is filled from the piece; magenta at the piece's edge is taken out; nothing goes over the gauntlet, and pixels
-ChatGPT left as they were (the trousers over a boot top) are not taken, so the piece goes under them. Then bump the look's
-`v` in `look.json`, run `python3 tools/hero_look_add.py --rebuild`, and add the look to `tests/gear-sheet-lift.test.cjs`.
-If the hero sheet changes, rebuild the reference grids (the same layout as `ref_grid` in the tool) before asking for more.
+Reads `gen-<n>.png` (lined up frame by frame on the head and shirt, then the piece is what he drew within the look's
+`"_band"` in `sheets.json`) or an older `out-<n>.png` drawn on the input grid; refuses frames the game no longer draws; stamps
+the look. Check each sheet with `python3 tools/hero_join_review.py` and by eye before it goes in. (`gear_sheet_lift.py`, which this
+section used to describe, was deleted in Round 779.)
