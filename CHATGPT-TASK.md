@@ -19,6 +19,17 @@ are not used: the owner kept your first side boots.)
 **Round 784: Cyber Pants sheets 1 and 2 (front) are in the game, exactly as you drew them. Thank you: whole hips where the arms
 swing, no khaki left. Carry on with sheets 3-6 below.** (PR #627 closed: its two sheets are in.)
 
+**Round 785: pants sheets 3-6 (side and back). Your generated drawings were clean (the owner saw them), but in 7 of the 18
+frames the uploaded files hold patches of the input sheet's old khaki trousers, pixel for pixel identical to the input. That is
+Claude's fault: the task said "lay each result over its input" as a check, which reads as merging your picture onto the input
+sheet, and a merge leaves the input showing wherever your picture is not fully opaque.** Labelled review:
+https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-pants/sent-back/review-r785.png (S = side, B = back): the far leg in **S5, S6, S7, S9**, both hips in
+**B1, B3**, the ankle in **B2**.
+
+Please upload the generated images themselves, saved straight from the generator, never merged with or laid over the input sheet:
+`tools/gear-sheets/cyber-pants/out-3.png` to `out-6.png`, same sizes. Your current files are kept in
+`tools/gear-sheets/cyber-pants/sent-back/`.
+
 **Next piece: the Cyber Pants, six frames at a time, the same way.** The old pants picture was cut for an earlier hero and has been
 removed, so this is a fresh drawing on today's hero. The look to match is your own loot picture:
 https://raw.githubusercontent.com/achubu/claudebound/main/assets/items/gear-loot/cyber-pants.png
@@ -43,7 +54,7 @@ Prompt (complete on its own; attach the input sheet first and the loot picture s
 > Conservative, practical look in muted colours with glow only as small accents. Draw nothing else: no shadows, text, numbers,
 > frame lines or stray pixels, and do not move, resize or redraw anything but the trousers.
 
-Before sending: lay each result over its input (only the trousers may change) and look at every frame at full size where an arm
+Before sending: compare each result with its input side by side, without merging them (only the trousers may change; never lay your picture over the input or save a merged picture) and look at every frame at full size where an arm
 swings past the hip: the trouser side behind it must be whole, with its outline.
 
 Nothing is touched up after you (Claude only removes the magenta and lifts the pants off your drawing).
@@ -68,7 +79,7 @@ https://raw.githubusercontent.com/achubu/claudebound/main/assets/items/gear-loot
 > below the hem stay exactly as they are. Conservative, practical look in muted colours with glow only as small accents. Draw
 > nothing else: no shadows, text, numbers, frame lines or stray pixels, and do not move, resize or redraw anything but the trousers.
 
-Before sending: lay each result over its input (only the trousers and their hem over the boot top may change) and check there is
+Before sending: compare each result with its input side by side, without merging them (only the trousers and their hem over the boot top may change; never lay your picture over the input or save a merged picture) and check there is
 no khaki left at the ankles.
 
 **Round 783, queued after the pants: the Cyber Chest, the same six sheets, the same way.** Match your own loot picture:
@@ -83,7 +94,7 @@ Prompt (complete on its own; attach the input sheet first and the loot picture s
 > sleeve to where the T-shirt sleeve ends, following each arm's swing in that frame, so none of the T-shirt shows.
 > Conservative, practical look in muted colours with glow only as small accents. Draw nothing else: no shadows, text, numbers,
 > frame lines or stray pixels, and do not move, resize or redraw anything but the chest.
-Before sending: lay each result over its input (only the shirt may change); where an arm swings past the body the chest behind it must be whole, with its outline, and the neck must be clean.
+Before sending: compare each result with its input side by side, without merging them (only the shirt may change; never lay your picture over the input or save a merged picture); where an arm swings past the body the chest behind it must be whole, with its outline, and the neck must be clean.
 
 **Round 783, queued after the pants: the Cyber Gloves, the same six sheets, the same way.** Match your own loot picture:
 https://raw.githubusercontent.com/achubu/claudebound/main/assets/items/gear-loot/cyber-gloves.png
@@ -97,7 +108,7 @@ Prompt (complete on its own; attach the input sheet first and the loot picture s
 > hand behind the body stays behind it).
 > Conservative, practical look in muted colours with glow only as small accents. Draw nothing else: no shadows, text, numbers,
 > frame lines or stray pixels, and do not move, resize or redraw anything but the gloves.
-Before sending: lay each result over its input (only the hands may change) and check each glove at full size; a hand hidden behind the body stays hidden.
+Before sending: compare each result with its input side by side, without merging them (only the hands may change; never lay your picture over the input or save a merged picture) and check each glove at full size; a hand hidden behind the body stays hidden.
 
 One PR per piece (or per sheet) is fine. Claude reviews each sheet and puts it in with `tools/build_sheet_look.py`.
 
@@ -117,6 +128,6 @@ Prompt (complete on its own; attach the input sheet first and the loot picture s
 > accents. Draw nothing else: no shadows, text, numbers, frame lines or stray pixels, and do not move, resize or redraw anything
 > but the belt.
 
-Before sending: lay each result over its input (only the belt may change), and where an arm swings in front of the waist the arm
+Before sending: compare each result with its input side by side, without merging them (only the belt may change; never lay your picture over the input or save a merged picture), and where an arm swings in front of the waist the arm
 stays whole in front of the belt.
 

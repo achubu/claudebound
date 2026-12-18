@@ -8,6 +8,14 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 
 
 
+
+## Round 785 (Claude): pants side and back: a merge let the input show through (Claude's wording)
+
+In 7 of 18 side and back frames the uploaded files hold patches of the input sheet's old khaki trousers, identical pixel for
+pixel. The generated pictures were clean (the owner saw them). Claude's task said "lay each result over its input" as a check; read
+literally, that merges the picture onto the input. From now on: compare with the input side by side, and upload the generated
+image as it is, never merged with or laid over anything.
+
 ## Round 784 (Claude): front pants in; pants over boots added to the queue
 
 Pants sheets 1-2 came in clean (only the trousers changed, hips whole). Worn together with the boots, the khaki hem you drew over
