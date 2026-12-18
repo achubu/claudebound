@@ -11953,6 +11953,13 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 775: ChatGPT's side boots sent back
+
+- Owner: the side boots look weird; they asked ChatGPT to change them. `CHATGPT-TASK.md` no longer asks him to match them:
+  he redraws the three side frames of `out-2.png` as the front boot turned to the side (`in-4.png`, the bottom row of
+  `in-2.png`, to `out-4.png`), then the side standing frame and steps 4-8 (`in-3.png`) against that. The front half of
+  `out-2.png` stays. Close-up for him: `tools/gear-sheets/cyber-boots/review/r775-front-vs-side.png`.
+
 ## Round 774: ChatGPT's second Cyber Boots sheet kept; the next six frames set
 
 - ChatGPT's PR #613 (`tools/gear-sheets/cyber-boots/out-2.png`): the boots on the front walk's steps 6-8 and the left walk's
