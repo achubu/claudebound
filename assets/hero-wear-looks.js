@@ -23,6 +23,18 @@ const HERO_WEAR_DATA = {
   "v": 11,
   "erase": "assets/characters/looks/cyber-boots/erase.png"
  },
+ "cyber-pants": {
+  "slot": "pants",
+  "items": [
+   "galeweavePants",
+   "mossweavePants"
+  ],
+  "overlay": "assets/characters/looks/cyber-pants/overlay.png",
+  "v": 2,
+  "clash": [
+   "cyber-boots"
+  ]
+ },
  "galecrest-helm": {
   "slot": "helmet",
   "items": [

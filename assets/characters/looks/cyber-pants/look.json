@@ -1,0 +1,16 @@
+{
+ "slot": "pants",
+ "items": [
+  "galeweavePants",
+  "mossweavePants"
+ ],
+ "v": 2,
+ "drawn": true,
+ "rows": [
+  0
+ ],
+ "hero": "306298ae6e7659eb",
+ "clash": [
+  "cyber-boots"
+ ]
+}

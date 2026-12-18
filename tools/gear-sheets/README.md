@@ -3,6 +3,12 @@
 > **Round 779:** the live pipeline is `tools/build_sheet_look.py <look>` (frames listed in `<look>/sheets.json`; it refuses frames
 > the game no longer draws and stamps the look with the hero sheet). The 36-frame `front/left/right/back.png` sheets and
 > `tools/gear_sheet_lift.py` below are history and were deleted.
+>
+> **Round 784:** overlapping pieces. A `sheets.json` with `"_on": "<look>"` holds input frames of the hero already wearing that
+> look (its own out sheets, cells rearranged, never edited); the look built from it gets `"with"` and, with `"for": "<piece>"` in
+> its look.json, replaces that piece and is drawn right after `with` when both are worn (`heroWearPairs` in
+> `assets/hero-wear.js`). A look's `"clash"` leaves it off while a clashing look is worn and no pair is drawn. Missing out sheets
+> are skipped (their rows wait). First use: `cyber-pants-booted` (the pants over the boots).
 
 Owner (Round 707): "Maybe we need to generate all 36 frames of the character with each piece of gear on and overlay the
 head as necessary". Placing one picture per view (`tools/gear_place.py`, Rounds 703-706) works for boots, but it cannot bend a

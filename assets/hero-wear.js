@@ -17,7 +17,7 @@ const HERO_WEAR_VERSION = '770'; // (raise when the hero sheets change)
 const HERO_SHEET_W = typeof HERO_WEAR_GRID !== 'undefined' ? HERO_WEAR_GRID[0] : 2304, HERO_SHEET_H = typeof HERO_WEAR_GRID !== 'undefined' ? HERO_WEAR_GRID[1] : 1024;
 const HERO_BASE_SHEET = (typeof HERO_WEAR_BASE === 'string' ? HERO_WEAR_BASE : 'assets/characters/protagonist-walk9.png') + '?v=' + HERO_WEAR_VERSION;
 const HERO_WEAR_LOOKS = typeof HERO_WEAR_DATA === 'object' ? HERO_WEAR_DATA : {};
-const HERO_WEAR_ART = {}; for (const [look, d] of Object.entries(HERO_WEAR_LOOKS)) for (const id of d.items) (HERO_WEAR_ART[d.slot] = HERO_WEAR_ART[d.slot] || {})[id] = look;
+const HERO_WEAR_ART = {}; for (const [look, d] of Object.entries(HERO_WEAR_LOOKS)) if (!d.for) for (const id of d.items) (HERO_WEAR_ART[d.slot] = HERO_WEAR_ART[d.slot] || {})[id] = look;
 // Round 559 (Codex's review, tools/art-refresh/reviews/wearable-process-2026-11-25/): each composed sheet's blob URL has one
 // owner (the cache or the screen) and is revoked when neither holds it; the cache is LRU (4); one build at a time per outfit;
 // a build no longer wanted stops before it encodes; a failed build (a picture that won't load, a picture of the wrong size, no
@@ -49,12 +49,26 @@ function heroWearRecipeFor(id, slot) {
       heroWearRecipes[id] = ok ? r : null;
       if (ok) { const look = 'recipe:' + id; HERO_WEAR_LOOKS[look] = { slot, recipe: r, items: [id], v: JSON.stringify(r).split('').reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) }; heroWearApply(); } }); }
   return heroWearRecipes[id] && heroWearRecipes[id] !== 'pending' ? 'recipe:' + id : null; }
+// Round 784: two pieces that overlap (pants and boots: ChatGPT drew the boots under the old trouser hem). A look with "for" and
+// "with" is its "for" piece drawn on the hero already wearing "with": it replaces "for" and is drawn right after "with". A look
+// whose "clash" names a worn look, with no such pair drawn, is left off (the other piece shows, never a strip of the old clothes).
+function heroWearPairs(out) {
+  const base = l => l.split('~')[0]; // (a radiant copy, <look>~radiant, pairs as its plain look)
+  for (const [name, d] of Object.entries(HERO_WEAR_LOOKS)) {
+    const piece = out.find(l => base(l) === d.for), under = out.find(l => base(l) === d.with);
+    if (!d.for || !piece || !under) continue;
+    const pair = piece === d.for ? name : name + piece.slice(d.for.length);
+    if (!HERO_WEAR_LOOKS[pair]) continue;
+    out = out.filter(l => l !== piece); out.splice(out.indexOf(under) + 1, 0, pair);
+  }
+  return out.filter(l => !(HERO_WEAR_LOOKS[l].clash || []).some(c => out.some(w => base(w) === c)));
+}
 function heroWearLooks() {
   if (typeof state === 'undefined' || !state || typeof ensureGear !== 'function') return [];
   ensureGear(); const out = [], order = typeof HERO_WEAR_SLOTS !== 'undefined' ? HERO_WEAR_SLOTS : Object.keys(HERO_WEAR_ART);
   for (const slot of order) { const id = state.gear && state.gear[slot]; if (!id || (slot === 'helmet' && state.hideHelm)) continue; /* (Round 663: a hidden helm is worn, not drawn) */ const look = HERO_WEAR_ART[slot] && HERO_WEAR_ART[slot][id];
     if (look && HERO_WEAR_LOOKS[look]) out.push(look); } // (Round 598: recipes were fitted to the old 36-frame sheet: not drawn)
-  return out;
+  return heroWearPairs(out);
 }
 function heroWearPaint() { if (typeof document === 'undefined' || !document.querySelector) return; const el = document.querySelector('#player .hero-sprite'); if (el && el.style) el.style.backgroundImage = heroWearUrl ? 'url("' + heroWearUrl + '")' : ''; }
 // called whenever the world is drawn or gear changes: cheap when nothing changed

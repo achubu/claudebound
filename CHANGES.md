@@ -11953,6 +11953,26 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 784: Cyber Pants front row in; overlapping gear
+
+Owner: "Check in gpt again". ChatGPT's PR #627 brought Cyber Pants sheets 1 and 2 (all nine front frames). Only the trousers
+changed (rows 245-475 of each cell), the hips are whole where the arms swing (`hero_join_review.py`), and no khaki is left. They
+go in unedited with `tools/build_sheet_look.py cyber-pants` (front row only, look.json `rows: [0]`; the builder now skips sheets
+not drawn yet). PR #627 closed.
+
+Worn with the Cyber Boots, a tan strip showed at the ankles: ChatGPT drew the boots under the old khaki hem, so those khaki pixels
+are part of the boots overlay. His art isn't repainted (Round 757), so:
+- `heroWearPairs` (`assets/hero-wear.js`): a look with `for`/`with` (a piece drawn on the hero already wearing another) replaces
+  its piece and is drawn right after the other; a look with `clash` is left off while the clashing look is worn and no pair is
+  drawn. Radiant copies pair as their plain looks. The Cyber Pants clash with the Cyber Boots: worn together, the boots show and the
+  pants wait for the pair.
+- `build_sheet_look.py` reads `"_on": "<look>"` in `sheets.json` (input frames are that look's own out cells, rearranged; the
+  piece is what changed on top of them) and sets `with`; `hero_look_add.py` carries `for`/`with`/`clash` into the registry and
+  checks them.
+- `tools/gear-sheets/cyber-pants-booted/in-1..6.png`: the hero in ChatGPT's boots, in the pants sheets' order; queued for
+  ChatGPT in CHATGPT-TASK.md right after pants sheets 3-6, with a complete prompt.
+- `tests/look-pairs.test.cjs`; `tests/look-stamp.test.cjs` now looks for the boots' own registry entry.
+
 ## Round 783: ChatGPT's next gear queued
 
 Owner: "Check on gpt after and give him more work". ChatGPT has not sent pants yet (only old `codex/cyber-pants-*` branches fitted
