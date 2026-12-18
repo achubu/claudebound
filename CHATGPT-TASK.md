@@ -12,36 +12,28 @@ waistband) completely, round and with the dark outline all along it, as it would
 face, hair and clothes looking the same, but you may redraw any part of the body to make a frame whole. Never erase, cut or paste
 parts. Before sending, look at every place an arm swings past the body, at full size.
 
-**Round 775 (owner: the side boots look weird; redo them).** Your front boots are right. Your side boots in
-`tools/gear-sheets/cyber-boots/out-2.png` (bottom row) are not the same boot: a light steel grey (measured about 30% lighter
-than the front), a low shoe-like upper, and one round cyan dot instead of the front's slit-shaped cyan lights. Redraw them as
-**the front boot seen from the side**: the same dark graphite armour plates and colour as the front, the same chunky height
-just above the ankle, the same thick ridged dark sole, the same thin slit-shaped cyan lights. Close-up of front against side:
-https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-boots/review/r775-front-vs-side.png
+**Round 777: your side boots are right now; two frames still show brown.** Your new `out-4.png` and `out-3.png` are the
+front boot turned to the side, as asked: kept, thank you. In two frames of `out-4.png` a piece of the old brown shoe still
+shows on the back foot: **frame 1** (left column) at the heel and collar, between the trouser hem and the boot, and **frame 3**
+(right column) at the back of the boot, behind the heel. Close-up (left: frame 1, middle: frame 3, right: frame 2, which is
+right): https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-boots/review/r777-side-brown.png
 
-**Task: the side boots, six frames, then the next six.**
+**Task: fix frames 1 and 3 of out-4.png.** Attach
+https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-boots/out-4.png and hand back the same file,
+1152x512, with only those two back boots finished. Frame 2 stays exactly as it is.
 
-1. Attach https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-boots/in-4.png (your own first three side steps, without boots, 1152x512: one row of three)
-   and, as the boot to match, https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-boots/out-1.png (the front boots). Hand back
-   `tools/gear-sheets/cyber-boots/out-4.png` (1152x512).
-2. Then attach https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-boots/in-3.png (1152x1024: standing, then side steps 4-8) and your new out-4.png as
-   the boot to match. Hand back `tools/gear-sheets/cyber-boots/out-3.png`.
+Prompt (complete on its own):
 
-Prompt (complete on its own; use it for both, saying which file is the boot to match):
+> Edit the attached image. It is a game sprite sheet of one young man seen from the side, facing left, wearing dark graphite
+> armoured cyber boots with thin cyan slit lights, on a flat magenta (#FF00FF) background, in three frames side by side. Keep
+> everything exactly as it is, the same poses, positions, sizes, style, outline and background, except one thing: in the
+> first frame and the third frame, the boot on his back foot still shows a little of an old brown leather shoe (at the heel
+> and the ankle collar, between the trouser hem and the boot). Redraw that boot whole, in the same dark graphite armour plates
+> and colour as his other boots, so no brown shows anywhere and the trouser hem falls over the top of the boot. Do not change
+> the middle frame. Draw nothing else: no shadows, text, numbers, frame lines or stray pixels.
 
-> Edit the first attached image. It is a game sprite sheet of one young man seen from the side, facing left, on a flat magenta
-> (#FF00FF) background. Keep everything exactly as it is: the same poses, the same frame positions and sizes, the same head,
-> face, hair, arms, T-shirt and trousers, the same painted pixel-art style with the same bold dark outline, the same light and
-> shading, and the same flat magenta background. The only change: in every frame he now wears the cyber boots from the second
-> attached image in place of his brown shoes, seen from the side: chunky dark graphite-black armoured boots (the same dark
-> colour as in the second image, not light grey or silver), built from the same armour plates, reaching just above the ankle,
-> with the same thick ridged dark sole and the same thin slit-shaped cyan glow lights, and the trouser legs falling over the
-> top of them. They must look like the same pair of boots as in the second image, only turned to the side. Draw each boot to
-> follow that frame's foot exactly (the same angle, the same place, the same lift on a raised foot), so no brown shoe shows.
-> Conservative, practical look in muted colours with glow only as small accents. Draw nothing else: no shadows, text, numbers,
-> frame lines or stray pixels, and do not move, resize or redraw anything but the feet.
+Before sending: look at both feet in every frame at full size; nothing brown may remain.
 
-Before sending: lay each result over its input (only the feet and the trouser hems over them may change), and put one side boot
-beside a front boot from out-1.png: the same dark colour, the same plates, the same cyan slits.
+**Next (after this):** the back view's boots, nine frames, given here when this is in.
 
 Nothing is touched up after you (Claude only removes the magenta and lifts the boots off your drawing).
