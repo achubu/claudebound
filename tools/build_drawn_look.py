@@ -122,7 +122,8 @@ def build(look):
     mp = os.path.join(ld, 'look.json'); meta = json.load(open(mp))
     meta['drawn'] = True; meta['v'] = meta.get('v', 1) + 1
     json.dump(meta, open(mp, 'w'), indent=1); open(mp, 'a').write('\n')
-    subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'hero_look_add.py'), '--rebuild'], check=True)
+    # Round 779: built on (and moved to follow) today's hero frames, so stamped as fitted to today's sheet; rebuilds the registry
+    subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'hero_look_add.py'), '--stamp', look], check=True)
     if meta.get('slot') == 'helmet':  # Round 770: hair outside the helmet hidden again (this rewrote erase.png)
         subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'helm_hair_erase.py')], check=True)
     print(f'{look}: overlay and erase written, v{meta["v"]}' + (f'; moved to follow the head (frame:dx,dy) {" ".join(moved)}' if moved else ''))

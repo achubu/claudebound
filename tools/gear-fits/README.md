@@ -1,5 +1,8 @@
 # Fitting gear to the walking hero
 
+> **Round 779:** `tools/fit_gear_look.py`, `tools/gear_place.py`, `tools/gear_sheet_lift.py` and their placements were deleted
+> (they fitted gear to earlier heroes). A look drawn by ChatGPT on the walk frames goes in with `tools/build_sheet_look.py`.
+
 **Round 703 (owner): this process is replaced.** "We just want to make the gear, turn it and cut as needed ... overlays that can
 cover the entire arm or leg"; "the gear just needs to cover the base image, not be a perfect fit over it". `tools/fit_gear_look.py`
 below stretched each picture into a hand-traced outline of the hero's own body in every frame and smeared edge colours to fill
