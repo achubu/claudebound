@@ -44,3 +44,7 @@ console.log('helmet backs fit ok');
 { const r = require('child_process').spawnSync('python3', [require('path').join(__dirname, '..', 'tools', 'helm_hair_erase.py'), '--check'], { encoding: 'utf8' });
   assert.strictEqual(r.status, 0, 'hair shows outside a helmet: ' + r.stdout + r.stderr); }
 console.log('no hair outside helmets ok');
+// Round 771 (owner: the side helmets were too long or off): each older helmet's side is fitted to the head (tools/helm_side_fit.py)
+{ const r = require('child_process').spawnSync('python3', [require('path').join(__dirname, '..', 'tools', 'helm_side_fit.py'), '--check'], { encoding: 'utf8' });
+  assert.strictEqual(r.status, 0, 'a helmet side is too wide: ' + r.stdout + r.stderr); }
+console.log('helmet sides fit ok');

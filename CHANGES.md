@@ -11953,6 +11953,18 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 771: the older helmets fitted to the head from the side
+
+- Owner: "only the black helmet is good in the side view, the rest are too long or off". Measured: from the side the five
+  older helmets (Chronoguard, Galecrest, Stormcaller, Sunforged, Thornward) were about 1.43 x as wide as the hero's head and
+  reached 8-13px further down; the Neon Helm, which ChatGPT drew on the hero, is about 1.05 x.
+- New `tools/helm_side_fit.py` (as `helm_back_fit.py` does for the back): each side frame is scaled by one factor (never
+  distorted) about the top middle of the head; one size for the whole side row (a size per frame flickers, Round 704),
+  the smallest that covers each frame's head skin with a move of at most 6px; the facing-right row is its mirror. The helmets
+  are now 1.04-1.14 x the head (scaled by 0.735-0.805). Originals kept in `tools/art-refresh/helm-side-fit/`; the side rows
+  of each erase are cleared and the hair erase rebuilt. `--check` runs in `tests/helmets.test.cjs`.
+- `tools/helm_hair_erase.py` also hides small scraps of the hero (under 25px) cut off beside a helmet.
+
 ## Round 770: the back walk and back standing frame in the game; the walk is finished; no hair outside helmets
 
 - ChatGPT's PR #607 came in unedited (only keyed off magenta and halved, as ever): front frame 8 redrawn whole (frames 1-7

@@ -22,6 +22,7 @@ HERO = os.path.join(ROOT, 'assets/characters/protagonist-walk9.png')
 LOOKS = os.path.join(ROOT, 'assets/characters/looks')
 CELL, COLS, ROWS = 256, 9, 4
 REACH = 0.8  # down to this share of the helmet's height
+SCRAP = 25   # a piece of the hero smaller than this (px), cut off beside a helmet, is hidden too
 
 
 def hair(rgb, a):
@@ -46,10 +47,14 @@ def shown(look_dir, hero):
             band = np.zeros(o.shape, bool); band[:low] = True
             h = hair(rgb[sl], a[sl]) & ~o & band
             h[:ys[0]] |= a[sl][:ys[0]] > 0  # above the helmet's top only hair can be, pale highlights too
-            if not h.any():
-                continue
             lum = rgb[sl].astype(int).sum(2) / 3
             edge = ndimage.binary_dilation(h, iterations=2) & (a[sl] > 0) & (lum < 90) & ~o & band
+            # Round 771: scraps of the hero (bits of outline) cut off from the body by the helmet and the hair hidden round it
+            left = (a[sl] > 0) & ~o & ~(h | edge)
+            lab, n = ndimage.label(left, structure=np.ones((3, 3)))
+            if n:
+                size = ndimage.sum(left, lab, range(1, n + 1)); low_lab = np.unique(lab[:low][lab[:low] > 0])
+                edge |= np.isin(lab, [i for i in low_lab if size[i - 1] < SCRAP])
             out[sl] = h | edge
     return out
 
