@@ -6,6 +6,13 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 **Start with `CHATGPT-TASK.md`**: it holds only your current task and is kept short. Older rounds are in
 `CHATGPT-NOTES-ARCHIVE.md`.
 
+## Round 777: side boots kept; two frames sent back
+
+The redone side boots (PR #617) match the front boot: dark graphite plates, ridged sole, cyan slits. Mistake: in two frames
+(left walk 1 and 3) the back foot's boot did not cover the whole old shoe, so brown shows at the heel and collar. How to avoid
+it: a foot behind the other leg is easy to miss; check both feet of every frame at full size for any leftover of the old shoe
+before sending.
+
 ## Round 775 (Dec 18): the side boots sent back (owner: they look weird)
 
 The side boots in out-2.png were not the front boot turned to the side: lighter grey, a lower shoe-like upper, a round dot for
