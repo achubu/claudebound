@@ -11953,6 +11953,19 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 772: the older helmets cover the chin, and their fronts are fitted like the Neon Helm
+
+- Owner: "make sure they cover the chin" and "front view of other helmets needs to be similar to the black one as well".
+- `tools/helm_side_fit.py` now fits the front row too, and its rule is the Neon Helm (ChatGPT's, drawn on the hero): in every
+  frame a helmet must cover everything of the hero that the Neon Helm covers there (the chin included; only the dark outline
+  is left out), at the smallest size that does with a move of at most 6px, one size per row. The hair test is no longer used
+  for this: the face's shaded skin and chin read as hair, which is how Round 771 left chins showing.
+- Fixed: the move found for a scaled helmet was applied before scaling, so helmets landed short of it (Round 771 too).
+- Fronts are now 1.06-1.12 x the head (were 1.14-1.23; the Neon Helm 0.96), sides 1.12-1.39 (the Neon Helm 1.10): these side
+  drawings are wide front to back and open underneath, so covering the chin needs them that size. The backs were refitted to
+  the new fronts (`helm_back_fit.py`), and each erase rebuilt. `--check` requires the coverage and at most 1.3 x the Neon
+  Helm's width.
+
 ## Round 771: the older helmets fitted to the head from the side
 
 - Owner: "only the black helmet is good in the side view, the rest are too long or off". Measured: from the side the five
