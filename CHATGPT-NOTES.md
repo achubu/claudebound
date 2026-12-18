@@ -6,6 +6,12 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 **Start with `CHATGPT-TASK.md`**: it holds only your current task and is kept short. Older rounds are in
 `CHATGPT-NOTES-ARCHIVE.md`.
 
+## Round 775 (Dec 18): the side boots sent back (owner: they look weird)
+
+The side boots in out-2.png were not the front boot turned to the side: lighter grey, a lower shoe-like upper, a round dot for
+the slit lights. When a piece changes view, it must be the same object: same colour, same parts, same lights. Lay a new view
+beside the first before sending.
+
 ## Round 774 (Dec 18): side boots lighter than the front
 
 PR #613 passed, but the side boots came out about 30% lighter than the front ones. When a piece is drawn in a new view, measure
