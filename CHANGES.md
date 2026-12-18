@@ -11953,6 +11953,15 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 773: ChatGPT's first Cyber Boots kept; the next six frames set
+
+- ChatGPT's PR #609 (`tools/gear-sheets/cyber-boots/out-1.png`): the boots on six of his front frames (standing, walk 1-5).
+  Checked: only the feet changed (rows 373-495 of each 512px frame), one graphite boot design in all six, each following its
+  foot, the trouser hems over them, no brown shoe left. Kept for when every frame has boots (six in the game would leave brown
+  shoes on the other steps). PR #609 closed.
+- Next task (`CHATGPT-TASK.md`): `tools/gear-sheets/cyber-boots/in-2.png`, the front walk's steps 6-8 and the left walk's
+  steps 1-3 (his own frames from `tools/hero-sheets/walk753/`).
+
 ## Round 772: the older helmets cover the chin, and their fronts are fitted like the Neon Helm
 
 - Owner: "make sure they cover the chin" and "front view of other helmets needs to be similar to the black one as well".
