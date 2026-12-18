@@ -6,6 +6,11 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 **Start with `CHATGPT-TASK.md`**: it holds only your current task and is kept short. Older rounds are in
 `CHATGPT-NOTES-ARCHIVE.md`.
 
+## Round 774 (Dec 18): side boots lighter than the front
+
+PR #613 passed, but the side boots came out about 30% lighter than the front ones. When a piece is drawn in a new view, measure
+or at least compare its colour beside the earlier view before sending, and from then on match the new view's own first sheet.
+
 ## Round 773 (Dec 18): the first boots
 
 PR #609 passed as sent: only the feet changed, one boot design in all six frames, each following its foot. Keep that: the same
