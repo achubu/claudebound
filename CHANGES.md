@@ -11953,6 +11953,13 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 783: ChatGPT's next gear queued
+
+Owner: "Check on gpt after and give him more work". ChatGPT has not sent pants yet (only old `codex/cyber-pants-*` branches fitted
+to an earlier hero). After the pants, CHATGPT-TASK.md now queues the Cyber Chest and the Cyber Gloves, each with complete prompts
+and its own six input sheets in `tools/gear-sheets/<look>/` (`in-1..6.png`, `sheets.json`), copies of the pants' sheets, which
+match the game's frames exactly.
+
 ## Round 782: card art archived, not deleted
 
 Owner: "You can delete art that has been replaced unless it's card art, archive that", and "You can use archived card art as

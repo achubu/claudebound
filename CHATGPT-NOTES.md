@@ -6,6 +6,13 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 **Start with `CHATGPT-TASK.md`**: it holds only your current task and is kept short. Older rounds are in
 `CHATGPT-NOTES-ARCHIVE.md`.
 
+
+## Round 783 (Claude): chest and gloves queued after the pants
+
+The pants are still the task in hand; the Cyber Chest and Cyber Gloves follow, each on the same six input sheets (the game's
+own frames, checked: identical to what the game draws). Same rules: draw each frame whole, change only the piece, nothing
+touched up after you. The old `codex/cyber-pants-*` branches were fitted to an earlier hero and are not used.
+
 ## Round 781: boots finished
 
 All 36 boot frames are in the game as drawn (PR #623). Only note: the back view's sole is a lighter orange-brown than the front's
