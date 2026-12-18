@@ -6,6 +6,11 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 **Start with `CHATGPT-TASK.md`**: it holds only your current task and is kept short. Older rounds are in
 `CHATGPT-NOTES-ARCHIVE.md`.
 
+## Round 773 (Dec 18): the first boots
+
+PR #609 passed as sent: only the feet changed, one boot design in all six frames, each following its foot. Keep that: the same
+boot in every frame, and check it beside the earlier sheet when the view changes.
+
 ## Round 770 (Dec 17): the walk is finished
 
 PR #607 went in unedited: front frame 8 whole, the back walk and back standing frame now the front's man (hair (182,122,65)
