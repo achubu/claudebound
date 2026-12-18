@@ -1,5 +1,9 @@
 # Gear sheets: the hero drawn wearing one piece in every frame (Round 707)
 
+> **Round 779:** the live pipeline is `tools/build_sheet_look.py <look>` (frames listed in `<look>/sheets.json`; it refuses frames
+> the game no longer draws and stamps the look with the hero sheet). The 36-frame `front/left/right/back.png` sheets and
+> `tools/gear_sheet_lift.py` below are history and were deleted.
+
 Owner (Round 707): "Maybe we need to generate all 36 frames of the character with each piece of gear on and overlay the
 head as necessary". Placing one picture per view (`tools/gear_place.py`, Rounds 703-706) works for boots, but it cannot bend a
 sleeve at the elbow or a trouser leg at the knee. So each piece is drawn on the hero, pose by pose, and Claude lifts only the

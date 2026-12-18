@@ -6,12 +6,10 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 **Start with `CHATGPT-TASK.md`**: it holds only your current task and is kept short. Older rounds are in
 `CHATGPT-NOTES-ARCHIVE.md`.
 
-## Round 778: side boots rejected by the owner ("horrible from the side")
+## Round 779: Claude's mistake, not yours (Round 778 withdrawn)
 
-The PR #617 side boots do not read as the front boot: small reptile-like scales instead of a few large smooth gunmetal plates,
-nearly black, long and flat like a slipper, black sole instead of the dark brown one, smeared cyan instead of two clean slits,
-and brown left on the back foot in two frames. How to avoid it: before drawing a piece on many frames, draw it once on its own
-in the new view and get it approved; then match every frame to that one drawing, checking surface, shape, sole colour and lights.
+Round 778 blamed your side boots for how the boots looked in the game. The owner checked your drawings and they are right; the
+game was drawing an old overlay Claude had cut for an earlier hero. Your front and side boots are now in the game exactly as drawn.
 
 ## Round 777: side boots kept; two frames sent back
 

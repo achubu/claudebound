@@ -12,11 +12,7 @@ im = Image.open('${ORIG}'); out = Image.new('RGBA', im.size); out.paste(im, (0, 
 let failed = false;
 try { execFileSync('python3', [tool, tmp], { cwd, stdio: 'pipe' }); } catch (e) { failed = /head top/.test(String(e.stdout)); }
 assert(failed, 'a moved hero must fail');
-// Round 731 (owner: "put the clean 36 frame main character back in"): the game draws the original hero again; the Round 698
-// sheet (the simple hero with the gauntlet, tools/build_base_hero.py) is kept in unused assets/, and the simple hero still keeps
-// the original's poses.
-execFileSync('python3', [tool, 'assets/characters/protagonist-walk9-simple.png'], { cwd });
-assert(fs.existsSync(path.join(cwd, 'unused assets/characters/protagonist-walk9-r709.png')), 'the Round 698-709 sheet is kept');
+// (Round 779: the Round 696-709 simple hero and its gear tools were deleted; nothing used them.)
 // Round 734: the game draws ChatGPT's new base hero (tools/build_new_base_hero.py from tools/hero-sheets/r712/out-*.png). It keeps
 // the original's poses in every frame (Round 735: task 6's back frames are in, no stand-ins). The builder must reproduce the committed sheet.
 let report = '';

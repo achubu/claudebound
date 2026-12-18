@@ -11953,6 +11953,30 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 779: gear drawn on today's hero only; the boots from ChatGPT's own frames
+
+Owner: "The boots look horrible from the side", then "I checked gpt images and they are perfect so this is on you", "Review all of
+your code that involves gear to make sure this can't happen again" and "Delete old graphics if we don't use them".
+
+- The cause was Claude's: the game drew `looks/cyber-boots/overlay.png` from Round 709, lifted from a ChatGPT sheet drawn on the
+  earlier simple hero and never rebuilt when the hero was redrawn (Rounds 734-770). In the side and back views it sat off his
+  feet, with brown shoes showing. The same was true of the pants (one leg), chest, gloves and both belts. Round 778's rejection of
+  ChatGPT's side boots was wrong and is withdrawn in `CHATGPT-TASK.md`/`CHATGPT-NOTES.md`.
+- `tools/build_sheet_look.py`: builds a look from ChatGPT's frames drawn on the game's own walk frames (384x512 cells,
+  `tools/gear-sheets/<look>/sheets.json` maps each to its game cell). It refuses any frame that isn't the one the game draws today.
+  The boots now come from his front sheets (out-1, out-2) and side sheets (out-3, out-4), as drawn; the right row is the left
+  mirrored; the back row stays empty (`rows: [0, 1, 2]`) until he draws it (in-5, in-6 made; his next task).
+- So it can't happen again: every look carries the hero sheet it was fitted to (look.json `hero`, `hero_look_add.py --stamp`).
+  The registry leaves out any look fitted to another sheet and `--check` fails on it (`tests/look-stamp.test.cjs`). The helmet
+  tools (`helm_back_fit.py`, `build_drawn_look.py`) stamp what they fit; the six helmets were checked by eye on today's hero and stamped.
+- Deleted (unused or cut for an earlier hero): the pants, chest, gloves, cyber belt, Stormglass belt and Aetherlink looks; the old
+  front pictures `assets/items/gear-front/` (every piece has a loot picture; `GEAR_LOOT_ITEMS` keeps them for pieces with no
+  worn look); the old fitting tools `fit_gear_look`, `gear_place`, `gear_sheet_lift`, `build_base_hero`, `armor_frames`,
+  `gear_front_art` with their tests and inputs (`tools/gear-art/`, `tools/gear-place/`, `tools/gear-fits/boots/`, the 36-frame
+  cyber-boots sheets); `unused assets/characters/protagonist-walk9-r709.png`.
+- Tests: look-stamp, hero-wear (harness and browser), helmets, drawn-look, base-hero-check, gear-page, wearable-tool,
+  hero-wear-renderer, sprites-page.
+
 ## Round 778: side boots rejected; one side drawing first
 
 Owner: "The boots look horrible from the side". Compared with the front boot (`review/r778-front-vs-side.png`), ChatGPT's side

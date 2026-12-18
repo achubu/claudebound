@@ -408,7 +408,7 @@ if (typeof winBattle === 'function') { const winBattleBeforeHelmet = winBattle;
 // Round 657 (owner: "gear should show up next to cards when aquired as loot, put a card sized border around it and place the gear
 // front facing graphic inside"): each piece a battle gave (b.gearWon: a mini-boss's piece, a boss's or an elite's helm) shows on the
 // victory screen beside the loot cards, as a card-sized tile in its quality colour with its front view (the worn look's idle,
-// facing-the-camera frame, assets/items/gear-front/<look>.png from tools/gear_front_art.py; the gear icon where no look exists).
+// facing-the-camera frame; retired in Round 779, every piece has a loot picture; the gear icon where none exists).
 // Round 658: ChatGPT's clean, uncropped loot pictures (CHATGPT-NOTES.md) go in assets/items/gear-loot/<look>.png and are listed in
 // GEAR_LOOT_PICS; a look listed there is shown from its loot picture instead of the cut-out front frame.
 const GEAR_LOOT_PICS = [
@@ -425,10 +425,16 @@ const GEAR_LOOT_PICS = [
   'cyber-belt',
   'stormglass-belt'
 ];
+// Round 779: a loot picture belongs to its items, not to a worn look: the looks cut for an earlier hero were removed from the game
+// (the hero is drawn without them until ChatGPT redraws them), but their loot pictures still show the pieces.
+const GEAR_LOOT_ITEMS = {
+  'cyber-chest': ['sunwovenShirt', 'timewornShirt'], 'cyber-pants': ['galeweavePants', 'mossweavePants'],
+  'cyber-gloves': ['ember', 'thornhideGloves', 'tempestGloves'], 'cyber-belt': ['scarabBelt', 'hourglassBelt'], 'stormglass-belt': ['stormglassBelt']
+};
 function gearFrontArt(id) {
-  const look = typeof HERO_WEAR_DATA === 'object' ? Object.keys(HERO_WEAR_DATA).find(n => (HERO_WEAR_DATA[n].items || []).includes(id)) : null;
-  if (look && GEAR_LOOT_PICS.includes(look)) return 'assets/items/gear-loot/' + look + '.png?v=658';
-  return look ? 'assets/items/gear-front/' + look + '.png?v=657' : gearArtPath(id);
+  const look = (typeof HERO_WEAR_DATA === 'object' ? Object.keys(HERO_WEAR_DATA).find(n => (HERO_WEAR_DATA[n].items || []).includes(id)) : null)
+    || Object.keys(GEAR_LOOT_ITEMS).find(n => GEAR_LOOT_ITEMS[n].includes(id));
+  return look && GEAR_LOOT_PICS.includes(look) ? 'assets/items/gear-loot/' + look + '.png?v=658' : gearArtPath(id);
 }
 function gearCardElement(id) {
   const g = GEAR[id], wrap = document.createElement('div'); wrap.className = 'card-wrap gear-card-wrap';

@@ -87,5 +87,6 @@ if __name__ == '__main__':
                 if b > ratio(np.asarray(best)[..., 3], BACK) + 0.005: bad.append(f'{n}: back {b:.3f} x the head, front {f:.3f}')
         print('\n'.join(bad) or 'every helmet\'s back fits the head as its front does'); sys.exit(1 if bad else 0)
     for n in helmets(): fit(n)
-    subprocess.run([sys.executable, os.path.join(ROOT, 'tools/hero_look_add.py'), '--rebuild'], check=True)
+    # Round 779: the helmets were just fitted to today's hero sheet, so they are stamped as fitted to it (this rebuilds the registry)
+    subprocess.run([sys.executable, os.path.join(ROOT, 'tools/hero_look_add.py'), '--stamp'] + list(helmets()), check=True)
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools/helm_hair_erase.py')], check=True)  # Round 770: hair outside the refitted backs hidden

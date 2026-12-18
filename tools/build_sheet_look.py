@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Build a worn look from ChatGPT's gear sheets drawn on the walk frames (Round 779; the cyber boots first).
+
+    python3 tools/build_sheet_look.py cyber-boots [--review out.png]
+
+ChatGPT draws the piece on the hero's own frames, 384x512 cells (tools/hero-sheets/walk753 cells: the frame the game builds each cell
+from, without its 64px side margins), laid out in tools/gear-sheets/<look>/in-<n>.png -> out-<n>.png. Which game cell each frame is
+lives in tools/gear-sheets/<look>/sheets.json: {"out-1": [[row, col], ...], ...} in reading order; a later sheet replaces an
+earlier one's frame. Only rows 0 (front), 1 (left) and 3 (back) are drawn; row 2 (right) is the left row mirrored, as the hero's is.
+
+The rule that keeps a look on today's hero (owner, Round 779: old boots cut for an earlier hero were drawn on the new one): every
+input frame must be exactly the frame the game's cell is built from today. If the hero has been redrawn since, the build stops and
+names the frames: send them to ChatGPT again instead of building a look that no longer fits. The look is stamped with the hero sheet
+it was built for (tools/hero_look_add.py: a look built for another sheet is left out of the game).
+
+The piece is what ChatGPT changed: every part that differs from the input and isn't magenta (two boots are two parts), keyed off
+magenta and halved into the 256px cell exactly as the hero is (tools/build_new_base_hero.py). Pixels he turned to magenta (an old
+shoe the boot no longer covers) go into erase.png, cleared from the hero before the overlay. Rows he hasn't drawn yet stay empty
+and are listed in look.json "rows" (the rows the look has), so nothing half-fitted is drawn.
+"""
+import json, os, subprocess, sys
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from build_new_base_hero import key, halve  # noqa: E402
+from build_walk_redo import source_frame, redrawn, CW, CH, X0  # noqa: E402
+
+CELL, COLS, ROWS = 256, 9, 4
+MIN_PART = 40  # changed parts smaller than this (512px pixels) are stray paint, not the piece
+
+
+def mag(a):
+    return (a[..., 0] > 200) & (a[..., 1] < 80) & (a[..., 2] > 200)
+
+
+def game_frame(r, c, cache={}):
+    """the 384x512 frame the game's cell (r, c) is built from today"""
+    if 'redrawn' not in cache:
+        cache['redrawn'] = redrawn()
+    f = cache['redrawn'].get((r, c)) or source_frame(r, c)
+    return np.asarray(f.convert('RGB').crop((X0, 0, X0 + CW, CH))).astype(int)
+
+
+def cells(path):
+    a = np.asarray(Image.open(path).convert('RGB')).astype(int)
+    if a.shape[0] % CH or a.shape[1] % CW:
+        sys.exit(f'{path}: {a.shape[1]}x{a.shape[0]} is not a grid of {CW}x{CH} frames')
+    return [a[r * CH:(r + 1) * CH, c * CW:(c + 1) * CW] for r in range(a.shape[0] // CH) for c in range(a.shape[1] // CW)]
+
+
+def piece(out, base):
+    ch = (np.abs(out - base).sum(2) > 30) & ~mag(out)
+    lab, n = ndimage.label(ndimage.binary_closing(ch, iterations=2))
+    if not n:
+        return np.zeros(ch.shape, bool)
+    sz = np.bincount(lab.ravel()); sz[0] = 0
+    keep = np.isin(lab, np.where(sz >= MIN_PART)[0])
+    return ndimage.binary_fill_holes(keep) & ~mag(out)
+
+
+def build(look):
+    d = os.path.join(ROOT, 'tools', 'gear-sheets', look)
+    plan = json.load(open(os.path.join(d, 'sheets.json')))
+    done, stale = {}, []
+    for name, where in plan.items():
+        outs, ins = cells(os.path.join(d, name + '.png')), cells(os.path.join(d, name.replace('out-', 'in-') + '.png'))
+        if len(outs) != len(ins) or len(where) > len(outs):
+            sys.exit(f'{look}/{name}: {len(outs)} frames drawn, {len(ins)} given, {len(where)} listed')
+        for (r, c), o, b in zip(where, outs, ins):
+            if np.abs(game_frame(r, c) - b).mean() > 0.5:
+                stale.append(f'{name}: row {r} column {c}')
+                continue
+            m = piece(o, b)
+            frame = np.full((512, 512, 3), (255, 0, 255), np.uint8); frame[:, X0:X0 + CW] = o
+            rgba = np.asarray(key(Image.fromarray(frame))).copy()
+            pm = np.zeros((512, 512), bool); pm[:, X0:X0 + CW] = ndimage.binary_dilation(m)
+            rgba[..., 3] = rgba[..., 3] * pm
+            gone = np.zeros((512, 512), bool); gone[:, X0:X0 + CW] = mag(o) & ~mag(b)
+            e = np.zeros((512, 512, 4), np.uint8); e[gone] = (0, 0, 0, 255)
+            ecell = np.asarray(Image.fromarray(e).resize((CELL, CELL), Image.BOX))
+            ecell = np.where(ecell[..., 3:] >= 64, np.array([0, 0, 0, 255], np.uint8), 0).astype(np.uint8)
+            done[(r, c)] = (np.asarray(halve(rgba)), ecell)
+    if stale:
+        sys.exit(f'{look}: these frames were drawn on a hero the game no longer draws; send them to ChatGPT again:\n  '
+                 + '\n  '.join(stale))
+    for c in range(COLS):
+        if (1, c) in done:
+            done[(2, c)] = tuple(np.ascontiguousarray(x[:, ::-1]) for x in done[(1, c)])
+    rows = sorted({r for r in range(ROWS) if all((r, c) in done for c in range(COLS))})
+    part = sorted({r for (r, c) in done} - set(rows))
+    if part:
+        sys.exit(f'{look}: rows {part} are only partly drawn; a row goes in when all nine of its frames are drawn')
+    over = np.zeros((ROWS * CELL, COLS * CELL, 4), np.uint8); erase = over.copy()
+    for (r, c), (cell, ecell) in done.items():
+        over[r * CELL:(r + 1) * CELL, c * CELL:(c + 1) * CELL] = cell
+        erase[r * CELL:(r + 1) * CELL, c * CELL:(c + 1) * CELL] = ecell
+    ld = os.path.join(ROOT, 'assets', 'characters', 'looks', look)
+    Image.fromarray(over).save(os.path.join(ld, 'overlay.png'), optimize=True)
+    ep = os.path.join(ld, 'erase.png')
+    if erase[..., 3].any():
+        Image.fromarray(erase).save(ep, optimize=True)
+    elif os.path.exists(ep):
+        os.remove(ep)
+    mp = os.path.join(ld, 'look.json'); meta = json.load(open(mp))
+    meta['drawn'] = True; meta['v'] = meta.get('v', 1) + 1
+    if rows == list(range(ROWS)):
+        meta.pop('rows', None)
+    else:
+        meta['rows'] = rows
+    json.dump(meta, open(mp, 'w'), indent=1); open(mp, 'a').write('\n')
+    subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'hero_look_add.py'), '--stamp', look], check=True)
+    print(f'{look}: overlay written, v{meta["v"]}, rows {rows}')
+    return over, erase
+
+
+def review(over, erase, path):
+    hero = np.asarray(Image.open(os.path.join(ROOT, 'assets', 'characters', 'protagonist-walk9.png')).convert('RGBA')).copy()
+    hero[erase[..., 3] > 0] = 0
+    base = Image.fromarray(hero); base.alpha_composite(Image.fromarray(over))
+    bg = Image.new('RGBA', base.size, (70, 70, 90, 255)); bg.alpha_composite(base)
+    bg.convert('RGB').save(path)
+
+
+if __name__ == '__main__':
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    o, e = build(sys.argv[1])
+    if '--review' in sys.argv:
+        review(o, e, sys.argv[sys.argv.index('--review') + 1])
