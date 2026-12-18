@@ -11953,6 +11953,15 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 780: old graphics deleted
+
+Owner: "Delete old graphics if we don't use them". `unused assets/` held about 400 MB of pictures the game no longer loads (old
+card art, old room and district paintings, old hero and gear sheets, old copies). All of it was deleted (git history keeps it)
+except what tools and tests read: the original hero `characters/protagonist-walk9-r695.png` (`base_hero_check.py`,
+`hero_hips_check.py`) and the Sky Isles originals `environment/sky-gen-pink/` (`recolor_sky.py`). From now on, graphics the game
+stops using are deleted, not archived (CLAUDE.md, the folder's README). Round 779 had already deleted the gear looks and tools
+cut for earlier heroes. Tests: base-hero-check, sky-art, area-art, card-art, sprites-page.
+
 ## Round 779: gear drawn on today's hero only; the boots from ChatGPT's own frames
 
 Owner: "The boots look horrible from the side", then "I checked gpt images and they are perfect so this is on you", "Review all of
