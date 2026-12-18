@@ -3,6 +3,12 @@
 
     python3 tools/build_sheet_look.py cyber-boots [--review out.png]
 
+Round 786: ChatGPT uploads the picture he generated exactly as it is, as gen-<n>.png (any size, shaded background); each frame
+is lined up with its input frame by tools/sheet_register.py (one scale and a shift, fitted on the head and shirt) and the piece is
+what he drew within the look's band (sheets.json "_band": [top, bottom] rows of a 512px frame). An out-<n>.png on the input grid is
+still read (the boots and the pants' front came that way), but is no longer asked for: fitting a generated picture onto the grid
+made him paste it over the input, which let the old clothes show through (Round 785).
+
 ChatGPT draws the piece on the hero's own frames, 384x512 cells (tools/hero-sheets/walk753 cells: the frame the game builds each cell
 from, without its 64px side margins), laid out in tools/gear-sheets/<look>/in-<n>.png -> out-<n>.png. Which game cell each frame is
 lives in tools/gear-sheets/<look>/sheets.json: {"out-1": [[row, col], ...], ...} in reading order; a later sheet replaces an
@@ -27,6 +33,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from build_new_base_hero import key, halve  # noqa: E402
 from build_walk_redo import source_frame, redrawn, CW, CH, X0  # noqa: E402
+from sheet_register import register, split  # noqa: E402
 
 CELL, COLS, ROWS = 256, 9, 4
 MIN_PART = 40  # changed parts smaller than this (512px pixels) are stray paint, not the piece
@@ -61,6 +68,25 @@ def piece(out, base):
     return ndimage.binary_fill_holes(keep) & ~mag(out)
 
 
+REG_MAX = 12  # mean colour error over the head and shirt above which a generated frame is not the game's pose
+
+
+def piece_lined(out, base, band):
+    """the piece in a generated frame lined up with the game's: within the band, every part of his drawing that clearly differs
+    from the game's frame (resampling softens every pixel a little, so the threshold is higher than for a frame drawn in place),
+    holes filled: the far leg is taken whole, so nothing of the old clothes can show through"""
+    ch = (np.abs(out - base).sum(2) > 80) & ~mag(out)
+    ch[:band[0]] = False; ch[band[1]:] = False
+    lab, n = ndimage.label(ndimage.binary_closing(ch, iterations=3))
+    if not n:
+        return np.zeros(ch.shape, bool)
+    sz = ndimage.sum(ch, lab, range(1, n + 1))
+    keep = np.isin(lab, 1 + np.where(sz >= 200)[0])
+    keep = ndimage.binary_fill_holes(keep) & ~mag(out)
+    keep[:band[0]] = False; keep[band[1]:] = False
+    return keep
+
+
 def build(look):
     d = os.path.join(ROOT, 'tools', 'gear-sheets', look)
     plan = json.load(open(os.path.join(d, 'sheets.json')))
@@ -68,6 +94,7 @@ def build(look):
     # out sheets, cells rearranged, never edited); the piece is what changed on top of it, and the game draws this look
     # after that one when both are worn (look.json "with")
     on = plan.pop('_on', None)
+    band = plan.pop('_band', [0, 512])  # (Round 786: rows of a 512px frame where the piece is; a lined-up frame's piece is taken only there)
     ref = {}
     if on:
         od = os.path.join(ROOT, 'tools', 'gear-sheets', on); omap = json.load(open(os.path.join(od, 'sheets.json')))
@@ -78,9 +105,24 @@ def build(look):
                 if np.abs(game_frame(r, c) - base).mean() <= 0.5: ref[(r, c)] = cell.astype(int)
     done, stale = {}, []
     for name, where in plan.items():
-        if not os.path.exists(os.path.join(d, name + '.png')):
+        gen = os.path.join(d, name.replace('out-', 'gen-') + '.png')
+        ins = cells(os.path.join(d, name.replace('out-', 'in-') + '.png'))
+        if os.path.exists(gen):
+            # Round 786: the generated picture as ChatGPT made it (any size, shaded background); each frame is lined up with its
+            # input frame here (tools/sheet_register.py), never pasted onto the input sheet
+            ga = np.asarray(Image.open(gen).convert('RGB'))
+            outs = []
+            for gcell, b in zip(split(ga, len(where)), ins):
+                o, err, sc, dy, dx = register(gcell, b)
+                if err > REG_MAX:
+                    sys.exit(f'{look}/{os.path.basename(gen)}: frame {len(outs) + 1} does not line up with the game frame '
+                             f'(error {err:.1f} over the head and shirt): is it the same pose?')
+                outs.append(o)
+            regd = True
+        elif os.path.exists(os.path.join(d, name + '.png')):
+            outs, regd = cells(os.path.join(d, name + '.png')), False
+        else:
             continue  # (Round 784: a sheet ChatGPT hasn't drawn yet; its rows wait)
-        outs, ins = cells(os.path.join(d, name + '.png')), cells(os.path.join(d, name.replace('out-', 'in-') + '.png'))
         if len(outs) != len(ins) or len(where) > len(outs):
             sys.exit(f'{look}/{name}: {len(outs)} frames drawn, {len(ins)} given, {len(where)} listed')
         for (r, c), o, b in zip(where, outs, ins):
@@ -88,12 +130,14 @@ def build(look):
             if want is None or np.abs(want - b).mean() > 0.5:
                 stale.append(f'{name}: row {r} column {c}')
                 continue
-            m = piece(o, b)
+            m = piece_lined(o, b, band) if regd else piece(o, b)
             frame = np.full((512, 512, 3), (255, 0, 255), np.uint8); frame[:, X0:X0 + CW] = o
             rgba = np.asarray(key(Image.fromarray(frame))).copy()
             pm = np.zeros((512, 512), bool); pm[:, X0:X0 + CW] = ndimage.binary_dilation(m)
             rgba[..., 3] = rgba[..., 3] * pm
             gone = np.zeros((512, 512), bool); gone[:, X0:X0 + CW] = mag(o) & ~mag(b)
+            if regd:  # (a lined-up frame: only what he cleared within the piece's band, never a pixel's misfit elsewhere)
+                gone[:band[0]] = False
             e = np.zeros((512, 512, 4), np.uint8); e[gone] = (0, 0, 0, 255)
             ecell = np.asarray(Image.fromarray(e).resize((CELL, CELL), Image.BOX))
             ecell = np.where(ecell[..., 3:] >= 64, np.array([0, 0, 0, 255], np.uint8), 0).astype(np.uint8)

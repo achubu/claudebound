@@ -9,6 +9,13 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 
 
 
+
+## Round 786 (Claude): hand back the generated picture as it is (gen-<n>.png)
+
+The khaki in the pants' side and back came from Claude's instructions, not your drawing: they asked for each sheet at the input's
+exact size and grid, so the picture had to be keyed and laid over the input. From now on upload what the generator made, untouched,
+as `gen-<n>.png`; Claude lines the frames up (`tools/sheet_register.py`). Never key, crop, resize, merge or lay it over anything.
+
 ## Round 785 (Claude): pants side and back: a merge let the input show through (Claude's wording)
 
 In 7 of 18 side and back frames the uploaded files hold patches of the input sheet's old khaki trousers, identical pixel for

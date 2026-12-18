@@ -11953,6 +11953,25 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 786: ChatGPT's gear pictures are taken as he generates them
+
+Owner, with a screenshot of ChatGPT's side sheet (clean): "No his are perfect", "It's on your end", "Fix that for other gear as well
+if you find the issue, that tool is no good". The cause: our tasks asked for each sheet back at the input's exact size, every frame
+where it was. A generator can't place pixels on a grid, so the picture was keyed and laid over the input sheet, and wherever the key
+took his dark graphite away the input's khaki showed (Round 785).
+- `tools/sheet_register.py`: lines up a frame of a generated picture (any size, a shaded magenta background) with the game's frame:
+  one scale and a shift per frame, fitted on the head and shirt; nothing is pasted onto the input.
+- `tools/build_sheet_look.py` reads `gen-<n>.png` first (`piece_lined`: what he drew within the look's `"_band"` in sheets.json,
+  holes filled so a far leg is taken whole; erase only within the band); `out-<n>.png` on the grid still works (boots, front pants).
+  A frame that doesn't line up (error over 12 on the head and shirt) stops the build.
+- Bands: pants and pants-over-boots [200, 512], chest [100, 310], gloves [170, 370], belt [215, 305].
+- Every queued task (pants, pants over boots, chest, gloves, belt) now asks for `gen-<n>.png`, the generated picture as it is;
+  the pants' side and back need no redrawing, only the four pictures he already made. `tools/gear-sheets/README.md`'s checks
+  and its stale section on the deleted `gear_sheet_lift.py` are rewritten.
+- Checked the gear already in: the boots and front pants hold no pasted patches (a few stray pixels a frame at most).
+- `tests/sheet-register.test.cjs`: his front pants scaled 1.27x onto a shaded background line up again (scale 0.788, error under
+  5) and give the same piece as drawn in place (IoU over 0.9).
+
 ## Round 785: Cyber Pants side and back: files sent back; task wording fixed
 
 Owner: "Gpt finished some work but is out of credits". ChatGPT's PR #629 brought pants sheets 3-6 (side and back, 18 frames).
