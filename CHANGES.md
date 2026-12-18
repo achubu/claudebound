@@ -11953,6 +11953,24 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 776: playtest and code review
+
+Owner: "Can you play test the game for bugs or review the game code and make sure everything is well organized".
+
+- Played: `tests/playtest-walk.cjs` on seeds 5 and 31 walked every door and object in all six worlds (no problems, no page
+  errors); `SEED=12 tests/world1-campaign.cjs` played 88 fights (no errors); `tests/browser-playtest.cjs` on desktop and phone
+  found nothing once the script itself was brought up to date.
+- `tests/browser-playtest.cjs`: goes through the new-journey guide (skip, pick cards, start); the menu's close button is
+  `#closeMenu` or `#menuModal .menu-x`; it plays a card it can afford (on a phone every card can be selected by design, and Play
+  is what is disabled).
+- The whole suite (200 files) passed but for one flaky check: `tests/expansion.test.cjs` expected exactly one Counter card after
+  reaching Solaris, but the Thorn Warden's random reward is sometimes a Counter too (Counter is in every world's pool). It now
+  checks that arriving gives one more.
+- Removed `assets/kerb-spots.js` and `tools/kerb_spots.py` (Round 358's kerb spots; nothing has loaded them since the city went
+  generated). `assets/organic-areas.js` is also unused by the game now (each world deletes its old areas) but its tests still
+  load it, so it stays for now.
+- Review found no clashing globals and no missing asset paths.
+
 ## Round 775: ChatGPT's side boots sent back
 
 - Owner: the side boots look weird; they asked ChatGPT to change them. `CHATGPT-TASK.md` no longer asks him to match them:
