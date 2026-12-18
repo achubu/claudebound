@@ -6,6 +6,11 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 **Start with `CHATGPT-TASK.md`**: it holds only your current task and is kept short. Older rounds are in
 `CHATGPT-NOTES-ARCHIVE.md`.
 
+## Round 781: boots finished
+
+All 36 boot frames are in the game as drawn (PR #623). Only note: the back view's sole is a lighter orange-brown than the front's
+dark brown; the owner may ask for it to match. PR #620 answered the withdrawn Round 778 task and is not used. Next: the pants.
+
 ## Round 779: Claude's mistake, not yours (Round 778 withdrawn)
 
 Round 778 blamed your side boots for how the boots looked in the game. The owner checked your drawings and they are right; the

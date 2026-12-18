@@ -20,7 +20,7 @@ const HERO_WEAR_DATA = {
    "cloudstepBoots"
   ],
   "overlay": "assets/characters/looks/cyber-boots/overlay.png",
-  "v": 10,
+  "v": 11,
   "erase": "assets/characters/looks/cyber-boots/erase.png"
  },
  "galecrest-helm": {
