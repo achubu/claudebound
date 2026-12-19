@@ -11953,6 +11953,31 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 797: four more Solaris street pieces, an edge along the river beach
+
+Owner ("Sure let's put them in"): the fourth Gemini sheet's small pieces join Solaris's clutter: solar-post (a solar lamp with a
+ring bench), locker-pod, drink-fountain and comm-mast (`sheet-11-ruins-gardens-gemini-b.jpg`, row 5). They are drawn a little
+angled, which doesn't show at clutter size (Neon Aftermath's barrier and barricade are too). Heights in `clutterH`, proportions
+in `CITY_FURNITURE_ASPECT`, the stand class in `GEN_SCALE_RULES`.
+
+Owner: "Need edging for the beach touching the ground": the river's sandy beach now meets the paving along Gemini's river edge
+(the ivory coping with a teal line cut in Round 794 and kept unused in `tools/art-refresh/solaris-future/cut/river-lip.webp`),
+as the theme's `waterfront-edge`, laid along the beach's own line (`cityEdgeAlong`). The city's grid sea wall (`coastWall`) was
+tried first and turned the rivers into sand (its coast machinery is for a sea), so it stays off.
+
+Owner: "Need more modern bridge and a more futuristic desert road": Gemini prompts for both in
+`tools/art-refresh/solaris-future/texture-prompts.md`, sections 6 and 7 (the bridge prompt follows Round 585's rules).
+
+Owner, on a screenshot of the market yard: "the tiles in the small garden with the small shop ... don't like the tile", then "I like
+the second flower like texture": every yard (caravan, market, rubble) is paved in the teal flower mosaic; the saffron checks and
+the steel-and-sandstone checks were deleted. (The screenshot's sand with half-drawn edges was the first beach-edge try, already
+reverted.)
+
+Owner: "The sun dial needs to be deleted and replaced it looks bad ... the interact sun dial": the lore points' pixel-art sundial
+(`sol-sundial`), along with Solaris's merchant, Cardsmith and chest of the same style and its older painted objects, are to be
+redrawn by Gemini in one sheet (`texture-prompts.md` section 8); the sundial stays until then, since a lore point with no
+picture would show only a dot.
+
 ## Round 796: Solaris's yard pieces from Gemini
 
 Owner uploaded Gemini's yard-pieces sheet (prompt: `tools/art-refresh/solaris-future/texture-prompts.md`, section 5), drawn

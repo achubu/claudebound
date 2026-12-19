@@ -117,3 +117,63 @@ STYLE: crisp clean shapes and thin dark line work, flat colours with light, simp
 
 NOT IN THE PICTURE: no ground under the objects, no cast shadows, no glow spilling onto the green, no people, no animals, no text.
 ```
+
+## 6. The road, for Gemini (owner: "a more futuristic desert road")
+
+One seamless tile, the `road-wet` texture (`surfaces/road/`), drawn at 0.4 (`texScale`). Run `python3 tools/tile_check.py` on it.
+
+```
+One single square seamless tileable texture for a top-down 2D video game, seen from straight above: the road surface of Solaris, a bright futuristic high-tech desert city of the far future in midday sun (ivory white and warm sandstone buildings with teal glass, brushed steel, saffron sun-sails and small cyan light details). The road is a smooth, modern engineered surface: large flat interlocking panels of warm caramel-bronze composite, joined by thin straight seams of brushed steel, with a few slim inlaid strips of teal glass and tiny cyan light dots along some seams, a very light dusting of fine golden sand in the seams, and subtle sun-baked variation in tone so it never looks flat. No lane markings, no arrows, no painted lines, no text.
+
+SEAMLESS: the texture tiles perfectly in every direction: its left edge continues exactly into its right edge and its top edge into its bottom edge, with no visible border, frame, vignette or lighter or darker edges. The pattern is even all over, with no single large feature that would show as a repeat.
+
+VIEW: straight down, flat, no perspective, no horizon, no shadows of objects, no objects standing on it.
+
+STYLE: clean, crisp, modern hand-drawn game art with thin dark line work and flat colours with light, simple shading; bright, clean, saturated sun-lit colours that pop: caramel bronze, sandstone, brushed steel, teal and a little cyan; no pure bright green. No photo texture, no blur, no noise, no pixel art.
+
+The whole image is the texture, edge to edge: no background, no border, no title, no labels, no text.
+```
+
+## 7. Both bridges, for Gemini (owner: "need more modern bridge")
+
+The rules for every bridge prompt (Round 585, `tools/art-refresh/sky-gen-prompts.md`): both bridges in one picture; mirror-image ends
+ending in a flat landing; everything upright at both ends; each bridge whole and in three pieces at one scale. Replaces the grand
+sandstone bridge (`props/bridge/`: west, mid, east, north, vmid, south); measure the new pieces into the theme's bridge settings.
+
+```
+A sprite sheet of one modern futuristic river bridge drawn twice, once running east to west and once running north to south, for a top-down 2D game set in Solaris, a bright futuristic high-tech desert city of the far future in midday sun (ivory white and warm sandstone buildings with teal glass, brushed steel, saffron sun-sails, sun-gold trim and small cyan light details, its roads paved in caramel-bronze composite panels), drawn in clean, crisp game art with dark outlines. On a flat solid pure green (#00FF00) background, with no gradient, pattern or texture in the background.
+
+THE BRIDGE: a sleek modern bridge carrying a road over a turquoise desert river: a wide flat deck of caramel-bronze composite road panels with thin brushed-steel seams, a slim ivory walkway strip along both long edges, and low balustrades of clear teal glass panels in slim brushed-steel frames along both long sides, with a thin bright cyan light line along the top of each balustrade; slim white solar lamp posts with small solar panels and cyan lights stand along the balustrades at even spacing; a few small saffron sun-sail canopies may hang from the lamp posts. AT EACH END a pair of tall slim white gate pylons with sun-gold trim and a small cyan light at the top, standing ON the deck's two end corners, inside the deck's width, and a short flat landing plate of ivory paving, as wide as the bridge, that ends the deck with a straight edge. Nothing is drawn past either landing plate. THE TWO ENDS OF EACH BRIDGE ARE MIRROR IMAGES, THE SAME LENGTH AND THE SAME WIDTH AS THE DECK. Nothing old-fashioned: no stone arches, no wooden planks, no ropes, no columns.
+
+EVERYTHING STANDS UPRIGHT: every pylon, post, lamp and canopy in every piece stands the right way up, its cap, light or top at the top of the image, at both ends of both bridges. The pylons at the south end of the north-south bridge stand upright on the deck exactly like the ones at its north end: never upside down, never hanging below the deck, never mirrored top to bottom.
+
+LAYOUT: two bands, one above the other, with clear green space between every piece and round the edge of the sheet. No labels, numbers, letters or text anywhere.
+TOP BAND, THE EAST-WEST BRIDGE: its deck runs from left to right, its two long sides (with the balustrades) are its top and bottom edges. ROW 1: the whole bridge, about 4 times as wide as it is tall, centred. ROW 2: the same bridge cut into three separate pieces side by side, at exactly the same scale and height as in row 1: the WEST END (the left landing plate, the left pair of pylons and the first part of the deck; its right edge a straight vertical cut through the deck), the MIDDLE SECTION (a square length of deck with balustrades, one lamp post on each side in its middle; its left and right edges straight vertical cuts; it repeats seamlessly, its right edge continuing exactly into its left), and the EAST END (the last part of the deck, the right pair of pylons and the right landing plate; its left edge a straight vertical cut matching the middle section).
+BOTTOM BAND, THE NORTH-SOUTH BRIDGE: its deck runs from top to bottom, its two long sides (with the balustrades) are its left and right edges, straight vertical lines. COLUMN 1: the whole bridge, about 4 times as tall as it is wide. COLUMNS 2 AND 3: the same bridge cut into three separate pieces at exactly the same scale and width as in column 1: the NORTH END (top of column 2: the top landing plate, the top pair of pylons and the first part of the deck; its bottom edge a straight horizontal cut), the MIDDLE SECTION (bottom of column 2: a square length of deck, one lamp post on each side in its middle; straight horizontal cuts top and bottom; it repeats seamlessly, its top edge continuing exactly into its bottom), and the SOUTH END (column 3: the last part of the deck, the bottom pair of pylons, standing upright, and the bottom landing plate; its top edge a straight horizontal cut matching the middle section; the same length as the north end).
+
+VIEW: seen from above, tilted 30 degrees from straight down, orthographic (no perspective, no vanishing point), like the buildings: you see each deck from above, and the pylons, posts and lamps standing up with a little of their south-facing front showing, on both bridges. The decks themselves are flat, so their long edges are straight lines.
+
+STYLE: detailed 2D game art, crisp clean shapes and thin dark line work, flat colours with light, simple shading, a 1-pixel dark outline round each piece. Bright, clean, saturated sun-lit colours that pop: ivory white, sandstone, caramel bronze, sun-gold, turquoise and teal glass, brushed steel, small cyan lights. No pure bright green anywhere in the bridge, no green glow, no green outline.
+
+NOT IN THE PICTURE: no water, no river, no riverbank, no ground beyond the landing plates, no road beyond the bridges; no cast shadows; no glow spilling onto the green background; no people or vehicles; nothing floating between the pieces.
+```
+
+## 8. Solaris's interactable objects, for Gemini (Round 797, owner: "The sun dial needs to be deleted and replaced it looks bad", "the interact sun dial")
+
+Replaces the pixel-art lore sundial (`sol-sundial`), merchant, Cardsmith and map chest, and the older painted shrine, waypoint,
+sun mirror, sun vault, supply cache, campfire and sealed cache (`assets/items/poi/`, `SOLARIS_POI_ART` and `WORLD_POI_ART.elaris`
+in `assets/cardsmith.js`). A 4 x 3 grid, cut with `COLS=4 ROWS=3 MAX=256 tools/cut_object_sheet.py` into `assets/items/poi/`.
+
+```
+One sprite sheet, in a landscape picture (4:3), of 12 separate interactable objects for a top-down 2D video game set in Solaris, a bright futuristic high-tech desert city of the far future in midday sun (ivory white and warm sandstone buildings with teal glass, brushed steel, saffron sun-sails, sun-gold trim and small cyan light details), drawn in clean, crisp game art with a bold dark outline round each picture and flat clean shading, as sharp and detailed as a modern hand-drawn game.
+
+BACKGROUND AND LAYOUT: a flat solid pure green (#00FF00) background with no gradient, pattern or texture. An invisible grid of 4 columns by 3 rows of equal cells, exactly one object centred in each cell and filling about three quarters of it, clear green space between every object and on every side; nothing crosses from one cell into another. No labels, numbers, letters or text anywhere. No title, no frame, no poster layout.
+
+CAMERA: seen from HIGH ABOVE, like a top-down city game, the same view for every object: its front side facing the viewer, parallel to the bottom edge of the picture, its top seen from above, standing up with a little of its front showing. NOT isometric: no corner pointing at the viewer, no diagonal edges, no side faces.
+
+OBJECTS: Row 1: (1) a lore pillar: a slim ivory and sun-gold column with a glowing cyan holographic sun disc floating above it and a teal glass panel of light glyphs on its front; (2) a merchant's stall: a compact ivory market cart with a saffron sun-sail awning, small teal glass display cases of potions and gadgets, and a friendly merchant standing beside it in practical muted desert clothes (a light sand-coloured jacket and trousers, short natural dark hair, no uniform, no insignia); (3) a Cardsmith's workbench: an ivory and brushed-steel worktable with a small glowing cyan card press, a few blank glowing cards fanned on it and a sun-gold lamp arm; (4) a treasure chest: a sturdy ivory and sun-gold chest with teal glass inlays and a small cyan light on its lock. Row 2: (5) a waypoint: a round ivory teleport pad with a sun-gold ring and a soft cyan beam of light rising from its centre; (6) a shrine: a small ivory stone altar with a sun-gold sun emblem and a floating teal crystal above it; (7) a sun mirror: a tall brushed-steel stand holding a round polished solar mirror with a sun-gold rim, tilted toward the sky; (8) a sun vault: a small strong square vault of ivory armour plates with a round sun-gold door and cyan lights. Row 3: (9) a supply cache: a stack of white and teal cargo cases under a small saffron cover; (10) a campfire: a modern round steel fire pit with a warm orange flame, ringed by ivory stone seats; (11) a sealed cache: a heavy ivory and steel case with a glowing saffron seal across its lid; (12) a second lore pillar, a little different: a low ivory plinth with a slowly turning teal glass globe of light glyphs.
+
+STYLE: crisp clean shapes and thin dark line work, flat colours with light, simple shading, no photo texture, no blur, no noise, no pixel art. Bright, clean, saturated sun-lit colours that pop: ivory, sandstone, caramel bronze, saffron, sun-gold, turquoise and teal, brushed steel, small cyan lights; no pure bright green anywhere in the objects, no green glow, no green outline.
+
+NOT IN THE PICTURE: no ground or street under the objects, no cast shadows, no glow spilling onto the green, no text.
+```
