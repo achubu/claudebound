@@ -16,7 +16,15 @@ const r = JSON.parse(run(`JSON.stringify((() => {
   // On. The journey is saved as it stands, then nothing is written.
   state.battle = null; state.shards = 77; save();
   const saved = localStorage.getItem('aethercede-expansion-v3');
+  // Round 788: a boss gate locked before God Mode
+  const gateAt = Object.keys(rooms).map(k => [k, Object.entries(rooms[k].exits).find(([d, raw]) => raw && typeof raw === 'object' && /^gate:/.test(raw.requires))]).find(x => x[1]);
+  out.gateBefore = !!gateAt && doorLocked(gateAt[1][1]);
+  out.gearBefore = Object.keys(GEAR).filter(ownsGear).length;
   godSession = true; godFill();
+  out.gateAfter = doorLocked(gateAt[1][1]);
+  out.gearAll = Object.keys(GEAR).every(ownsGear) && Object.keys(GEAR).length > 20;
+  out.chronoOpen = hasRelic('chrono:loot1') && hasRelic('chrono:breaker2') && bossDoorOpen('gate:sky');
+  state.room = gateAt[0]; out.walkedIn = transition(gateAt[1][0]) && state.room === gateAt[1][1].to;
   out.nexusAll = Object.entries(NEXUS_POINTS).every(([r, nx]) => [nx.start, nx.mid].every(k => state.poi.nexus.includes(nexusId(r, k))));
   out.mapsAll = WORLD_ORDER.every(r => regionRoomKeys(r).every(k => state.regionVisits[r].includes(k)));
   out.visitedIsRegion = state.visited === state.regionVisits[state.region];
@@ -49,6 +57,10 @@ assert(r.off.visited <= 2 && r.off.nexus <= 1, 'without God Mode the map and way
 assert(r.nexusAll, 'every Nexus Waypoint is unlocked');
 assert(r.mapsAll, 'every room of every world is revealed');
 assert(r.visitedIsRegion && r.godFlag === true);
+assert(r.gateBefore && !r.gateAfter, 'a boss gate locked before God Mode is open in it (Round 788)');
+assert(r.walkedIn, 'and the hero walks through it');
+assert(r.chronoOpen, "the Chronospire's sealed doors and every boss door are open too");
+assert(r.gearBefore === 0 && r.gearAll, 'every gear piece is yours in God Mode');
 assert.deepStrictEqual(r.nexusOrder, r.worldOrder, 'waypoints are listed in world order (Round 203)');
 assert.deepStrictEqual(r.nexusHtmlOrder, r.worldOrder, 'and shown in world order');
 assert.deepStrictEqual(r.win, { phase: 'reward', wins: 1, hp: 0 }, 'an unaffordable card still wins the fight');
@@ -58,4 +70,4 @@ assert(r.untouched, 'nothing in God Mode reaches the save');
 assert(r.exportBlocked, 'export is off in God Mode');
 assert.equal(r.rollback.shards, 77, 'the save is the journey from before God Mode');
 assert.equal(r.rollback.wins, 0); assert.equal(r.rollback.region, 'city'); assert(r.rollback.visited <= 2);
-console.log('PASS: God Mode: any card wins (hand or side deck), every waypoint is open, every map is revealed, and nothing is saved, so leaving rolls back.');
+console.log('PASS: God Mode: any card wins (hand or side deck), every locked door and waypoint is open, every gear piece is yours, every map is revealed, and nothing is saved, so leaving rolls back.');
