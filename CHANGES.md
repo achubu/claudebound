@@ -11953,6 +11953,21 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 798: Solaris's interactable objects redrawn by Gemini
+
+The owner asked for the Solaris sundial (the lore point) to be replaced, and Round 797's prompt asked Gemini for all of Solaris's objects in
+one 4x3 sheet (`tools/art-refresh/solaris-future/sheet-13-objects-gemini.jpg`, cut with `COLS=4 ROWS=3 MAX=256 tools/cut_object_sheet.py`).
+
+- New pictures, `assets/items/poi/solf-*.webp`: lore (the glass globe of glyphs on its plinth; the first lore pillar lost its faint sun
+  hologram in keying, so the second design is used), merchant (cart and merchant), Cardsmith (workbench and card press), chest, waypoint,
+  shrine, sun mirror, sun vault, supply cache, campfire and sealed cache. Wired through `SOLARIS_POI_ART`, `WORLD_POI_ART.elaris` and the
+  Solaris chest style in `assets/cardsmith.js`.
+- New names rather than the old ones: object pictures load without a version tag, so reusing the names would leave browsers showing the
+  cached old art. The old `sol-*` and `elaris-*` object pictures are deleted (the gates and `elaris-chest`, which other code uses, stay).
+- The waypoint's pulse ring is centred on the new pad (`layout-polish.css`); `layout-polish.css` and `cardsmith.js` version tags bumped.
+- Tests: `cardsmith`, `poi-art` and `city-cardsmith-art` name the new pictures. `item-placement` fails on main too (seed 77, the merchant
+  in room 6,4 is 44px from its tap route's end); not from this round.
+
 ## Round 797: four more Solaris street pieces, an edge along the river beach
 
 Owner ("Sure let's put them in"): the fourth Gemini sheet's small pieces join Solaris's clutter: solar-post (a solar lamp with a
