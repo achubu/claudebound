@@ -11953,6 +11953,18 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 788: God Mode opens every locked door and gives every gear piece
+
+- Owner: "Allow God mode to bypass all locked doors and give the player access to all gear".
+- `assets/god-mode.js`: while God Mode is on, `doorLocked` is false, `bossDoorOpen` and `gateOpen` are true, and `hasRelic`
+  answers yes to every door token (`gate:<world>`, `chrono:<token>`), so the boss gates, the Chronospire's sealed doors and
+  their drawn gates are all open; other relics are answered as before.
+- `godFill` puts every gear piece (door pieces, helmets, radiant copies: 36) in the bags; nothing is put on. As before, none of
+  it is saved, and leaving God Mode rolls back.
+- The menu, start-screen toast and badge say so. `tests/god-mode.test.cjs`: a gate locked before God Mode opens and is walked
+  through, the Chronospire's and every boss door are open, and every piece is owned.
+- Solaris: the market sheet (sheet 4) exported from Canva at full size into `tools/art-refresh/solaris-future/`.
+
 ## Round 787: ChatGPT's Cyber Chest in all 36 frames; Cyber Pants front and sides; chest pieces lined up on the head and legs
 
 - ChatGPT uploaded his generated pictures as they came (PRs #632, #633; both closed, their files are in): the Cyber Pants side
