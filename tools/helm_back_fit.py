@@ -52,13 +52,17 @@ def fitted(name, im):  # the helmet's back row fitted from its kept original; im
     keep = os.path.join(KEEP, name + '.png')
     if not os.path.exists(keep): os.makedirs(KEEP, exist_ok=True); im.crop((0, BACK * CELL, COLS * CELL, (BACK + 1) * CELL)).save(keep)
     orig = Image.open(keep).convert('RGBA'); a = np.asarray(im)[..., 3]
-    target = ratio(a, FRONT); ks = []
+    target = ratio(a, FRONT); ks = []; cells = []
     for c in range(COLS):
         cell = orig.crop((c * CELL, 0, (c + 1) * CELL, CELL)); oa = np.asarray(cell)[..., 3]; hb = hero[BACK * CELL:(BACK + 1) * CELL, c * CELL:(c + 1) * CELL]
         x0, _, x1, _ = box(oa > 40); k = min(1.0, target * head_w(BACK, c) / (x1 - x0))
         while k < 1 and int(((oa > 200) & (np.asarray(placed(cell, k))[..., 3] < 30) & (hb > 200)).sum()): k = min(1.0, k + 0.005)
-        im.paste(placed(cell, k), (c * CELL, BACK * CELL)); ks.append(round(k, 3))
-    return ks, target
+        cells.append(cell); ks.append(round(k, 3))
+    # Round 791 (owner: "the helmet seems to pulse or change size when walking north"): one factor for the whole back row,
+    # the largest any frame needs to cover its head, so the helmet keeps one size while he walks
+    k = max(ks)
+    for c, cell in enumerate(cells): im.paste(placed(cell, k), (c * CELL, BACK * CELL))
+    return [k] * COLS, target
 
 
 def fit(name):

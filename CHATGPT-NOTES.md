@@ -10,6 +10,12 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 
 
 
+## Round 791: one size per facing
+
+The Neon Helm's side frames came from two sheets (out-2's bottom row, out-3) drawn at two sizes, 50px and 54-55px wide over the
+same head, so it pulses as the hero walks left or right. When a piece is drawn over several sheets, check that it is the same
+size in every frame of a facing (lay the sheets side by side before sending); `tests/helm-steady.test.cjs` now checks it.
+
 ## Round 787
 
 - Uploading the generated pictures as they came worked: the pants sides and the whole chest went in as you drew them.

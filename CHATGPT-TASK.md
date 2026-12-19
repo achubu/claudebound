@@ -98,3 +98,14 @@ Prompt (complete on its own; attach the input sheet first and the loot picture s
 Before sending: compare each result with its input side by side, without merging them (only the belt may change; never lay your picture over the input or save a merged picture), and where an arm swings in front of the waist the arm
 stays whole in front of the belt.
 
+
+**Round 791: after pants sheet 5, one Neon Helm fix.** The owner saw helmets change size while the hero walks. The older
+helmets were Claude's fault (fixed). Your Neon Helm also jumps, seen from the side: in the bottom row of your
+`tools/gear-sheets/neon-helm/out-2.png` (facing left: standing, walk 1, walk 2) the helmet is about 8% narrower (50px against
+54-55px in the game) than in `out-3.png` (facing left, walk 3-8), while the hero's head is the same width in all nine. Redraw
+that sheet's bottom row only, with the helmet exactly the size and shape it has in `out-3.png`; keep its top row (the front)
+exactly as it is.
+
+Attach, in this order: https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/neon-helm/out-2.png (the sheet
+to fix), https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/neon-helm/out-3.png (the size to match).
+Hand it back as `tools/gear-sheets/neon-helm/out-2.png`, whole, as generated.
