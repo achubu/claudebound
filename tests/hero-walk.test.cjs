@@ -20,6 +20,8 @@ server.listen(0, async () => {
     await page.evaluate(() => { newGame(); if (state.tutorialPending && typeof tutorialFinish === 'function') tutorialFinish(state.pool.slice(0, 6)); closeMenu(); startBattle = function () {}; collides = function () { return false; }; NeonCity.blocked = function () { return false; }; /* (the animation is under test, not walls: a random city can stop him against one) */ state.pos = { x: 400, y: 250 }; renderWorld(); });
     const read = () => page.evaluate(() => { if (!window.keepRoute) state.pos = { x: 400, y: 250 }; /* (kept mid-room: a door or the room's edge would stop the walk) */ return document.querySelector('#player .hero-sprite').style.backgroundPosition; });
     const size = await page.evaluate(() => getComputedStyle(document.querySelector('#player .hero-sprite')).backgroundSize);
+    const steps = await page.evaluate(() => [HERO_STEP_PX, HERO_STEP_PX_VERTICAL]);
+    assert(Math.abs(steps[1] * 1.3 - 17) < 1e-9, 'north and south play 30% faster than Round 633 (a step of 17/1.3 px; Round 789): ' + steps.join(', '));
     assert(size === '756px 336px', 'the sheet has 9 columns and 4 rows (' + size + ')');
     // (Round 602) each direction's poses, driven through animateHero with a fixed step: what plays doesn't depend on the random
     // world (a pop-up or the room's edge could pause the real walk); the real keyboard walk and a tap route are checked below.

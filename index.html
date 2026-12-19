@@ -538,7 +538,7 @@ let heroFacing=0,heroWalkTime=0,heroWalkSteps=0,heroLast=null,heroStill=0;/* Rou
    Round 633 (owner: "up and down seems too fast can that be a little slower"): walking up or down the screen takes longer steps,
    HERO_STEP_PX_VERTICAL (13px, about 30% slower). Poses are counted as he goes (heroWalkSteps), so turning never jumps the stride.
    Round 655 (owner: "can we slow down both the up and down and horizontal walk animation speed"): both about 30% slower, 12px and 17px. */
-const HERO_STEP_PX=12,HERO_STEP_PX_VERTICAL=17,HERO_SPEED=175;
+const HERO_STEP_PX=12,HERO_STEP_PX_VERTICAL=17/1.3,HERO_SPEED=175;// Round 789 (owner): the north and south walk plays 30% faster (a step 17/1.3 px)
 function heroStepPx(facing=heroFacing){return facing===0||facing===3?HERO_STEP_PX_VERTICAL:HERO_STEP_PX}
 function animateHero(dt,moved){
  const p=$('player');if(!p)return;
