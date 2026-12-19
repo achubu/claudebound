@@ -33,7 +33,7 @@ for (const [sd, o] of Object.entries(r.seeds)) {
   assert.strictEqual(o.planned, o.rooms, 'seed ' + sd + ': every Solaris room is planned');
   assert(o.broadW.length && o.broadW.every(w => w >= 200), 'seed ' + sd + ': broad monuments stand at least 200px wide (Round 485): ' + o.broadW.map(Math.round));
   assert(o.landmarks.length >= 6, 'seed ' + sd + ': monuments (' + o.landmarks.join(', ') + ')');
-  for (const n of ['pyramid', 'obelisk', 'sphinx']) assert(o.landmarks.includes(n), 'seed ' + sd + ': a ' + n);
+  for (const n of ['sun-clock', 'solar-spire', 'sun-fountain']) assert(o.landmarks.includes(n), 'seed ' + sd + ': a ' + n);
   assert(o.oases >= 3, 'seed ' + sd + ': oases with pools (' + o.oases + ')');
   assert(o.maxFloors <= 2 && o.minFloors >= 1, 'seed ' + sd + ': low houses, 1-2 floors');
 }

@@ -11953,6 +11953,17 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 793: Solaris's monuments are futuristic
+
+Continuing the owner's "keep working on improving Solaris": the pyramid, obelisk, sphinx and fountain landmarks are replaced by
+four Canva monuments (`tools/art-refresh/solaris-future/sheet-7-landmarks.png`, cut with `tools/cut_object_sheet.py` at 512px):
+a sun clock (a curved steel gnomon in a ring of solar panels), a solar spire with gold fins on a stepped plinth, a sun fountain
+plaza with a floating golden sun, and a skyport beacon tower. Their widths and aspects are in the theme's `landmarkPx` and
+`landmarkAspect` (never drawn wider than half the picture); the broad ones (sun clock, fountain) take the big squares as the
+pyramid and sphinx did. `tests/solaris-gen.test.cjs` now looks for the sun clock, solar spire and sun fountain. Checked:
+solaris-gen, scale, sprites-page, gen-theme-contract, key-green and an atlas render. Still old-style: ruins, yards and their
+props, gardens, bridges and enemies.
+
 ## Round 792: Solaris's ground and roads swap textures
 
 Owner: "In solaris swap the ground and road textures please." The open ground (the top-down painter's `pavement-old`) is now the

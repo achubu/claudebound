@@ -6,7 +6,7 @@ Buildings: square image, references = the city buildings sheet (Canva media MAHe
 `GRID=2 tools/cut_building_sheet.py`, sizes in `CITY_BUILDING_PX` at half the cut size (a 2x2 sheet draws each building twice as large).
 Each prompt below is complete on its own.
 
-Done and in the game (Round 790): sheets 1-5 (`sheet-1-buildings.png` to `sheet-5-water-gardens.png`) and sheet 6 (`sheet-6-slim-towers.png`: four slim three-floor towers, one per quarter, for narrow lots; the same prompt as sheet 4 with the subject "four NARROW buildings ... about half as wide as it is tall"). Every Solaris building is now from these sheets.
+Done and in the game (Round 790): sheets 1-5 (`sheet-1-buildings.png` to `sheet-5-water-gardens.png`) and sheet 6 (`sheet-6-slim-towers.png`: four slim three-floor towers, one per quarter, for narrow lots; the same prompt as sheet 4 with the subject "four NARROW buildings ... about half as wide as it is tall"). Every Solaris building is now from these sheets. Sheet 7 (`sheet-7-landmarks.png`, Round 793): sun clock, solar spire, sun fountain, skyport (the subject replaced by four grand monuments; "no pyramids, no obelisks, no sphinx").
 (`sheet-2-homes.png`) and sheet 3 (`sheet-3-solar-works.png`, Canva media MAHeHG6jB8s), both exported at full size in Round 787.
 
 ## Sheet 3: solar works
