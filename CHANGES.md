@@ -11953,6 +11953,22 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 794: Solaris's ground, roads and edges in the buildings' colours
+
+Owner: "Think our texture tiles for ground and road and edges don't go well with the buildings, we need the color scheme to go
+well and really pop", then "give me a texture prompt for Gemini to make it all at once" (the prompt is
+`tools/art-refresh/solaris-future/texture-prompts.md`, section 3). The owner's Gemini sheet
+(`tools/art-refresh/solaris-future/sheet-9-textures-gemini.jpg`: nine tiles over five strips) was split at the green band and cut
+with `tools/cut_texture_sheet.py` and `tools/cut_edge_strips.py`. Solaris now has: ivory slab paving for the open ground and
+sidewalks, a caramel-bronze resin road, a teal and gold mosaic for squares, sandstone with steel plates for cargo yards, saffron and
+ivory checks for market yards, golden sand on the river banks, new turquoise river water and an ivory pebble garden path; an ivory
+kerb with cyan lights, teal glass rails round yards and down the bridges, and a sandstone rim with turquoise caps round gardens.
+The rails' glass came mint green and was recoloured teal (green over red and blue moved into blue), which also cleared the green
+fringe. The theme's brown tints over road and ground are lighter (`roadDim` .16 to .05, ground and paving .06 to .02). The old
+earth, threshing floor, mud-brick wall, stone rim and parapet pictures are deleted. The river's-edge strip is not used yet (Solaris's
+banks are soft sand). Checked: solaris-gen, gen-theme-contract, city-surfaces, sprites-page, scale, city-buildings, the seam check
+(6 stretches, 27 before), `SEED=9 playtest-walk elaris` (51 rooms, no problems) and an atlas render.
+
 ## Round 793: Solaris's monuments are futuristic
 
 Continuing the owner's "keep working on improving Solaris": the pyramid, obelisk, sphinx and fountain landmarks are replaced by
