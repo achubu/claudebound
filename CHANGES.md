@@ -11953,6 +11953,23 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 795: Solaris's ruins, gardens and clutter from Gemini; the less sharp pictures removed
+
+Owner: "Give me another prompt for things you need from Gemini" (prompt in `tools/art-refresh/solaris-future/texture-prompts.md`,
+section 4), then three sheets back, then "Remove any images that aren't as sharp as the Gemini ones in solaris".
+
+- Sheet 3 (`sheet-10-ruins-gardens-gemini.jpg`, front-on like the buildings) cut with `COLS=4 ROWS=5 tools/cut_object_sheet.py`:
+  eight ruins, two per quarter (`ruinpic-*`: broken-flats, half-tower, gutted-solar-lab, fallen-relay, burnt-bazaar, caved-food-hall,
+  cracked-greenhouse, broken-waterworks), eight walkable gardens (`parkpic-*`) and four street pieces (`clutter`: palm-planter,
+  solar-bench, water-kiosk, recycle-pod; sizes in `clutterH`, proportions in `CITY_FURNITURE_ASPECT`). Sizes in
+  `CITY_BUILDING_PX_SOL_RP`, half the cut size as before.
+- Sheet 4 (`sheet-11-ruins-gardens-gemini-b.jpg`): only its four flat gardens (knot-garden, sundial-plaza, star-mosaic, lily-pond).
+  Its ruins and street pieces, and the first sheet's ruins, are drawn at an angle and would not match the front-on buildings.
+- Removed as less sharp than the Gemini art (Round 516's pixel props): the banner, every caravan and market yard piece (tent,
+  cart, crates, camel, straw, stall, rug rack, well; yards are open floor until sharp pieces exist), rocks, dry shrub, cactus,
+  and the old ruins, gardens, jars, pottery, bones and potted palm. Also the generated-building walls, roofs, shop fronts and
+  rooftop kit, which nothing drew since every Solaris building is a picture (`spriteWorld`), and three unused textures.
+
 ## Round 794: Solaris's ground, roads and edges in the buildings' colours
 
 Owner: "Think our texture tiles for ground and road and edges don't go well with the buildings, we need the color scheme to go
