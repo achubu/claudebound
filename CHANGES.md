@@ -11953,6 +11953,13 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 792: Solaris's ground and roads swap textures
+
+Owner: "In solaris swap the ground and road textures please." The open ground (the top-down painter's `pavement-old`) is now the
+sandstone paving that was the roads' (`surfaces/sidewalk/sidewalk`), and the roads (`road-wet`) are the packed earth that was the
+ground (`surfaces/sidewalk/packed-earth`); each picture keeps the size it was drawn at (0.35 and 0.4). Only Solaris changes.
+Checked: gen-theme-contract, solaris-gen, city-surfaces, the seam check (27 stretches, 29 before) and an atlas render.
+
 ## Round 791: helmets keep one size while the hero walks north
 
 Owner: "The helmet seems to pulse or change size when walking north." `tools/helm_back_fit.py` (Round 676) scaled each back frame
