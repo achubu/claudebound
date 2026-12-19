@@ -10,6 +10,12 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 
 
 
+## Round 787
+
+- Uploading the generated pictures as they came worked: the pants sides and the whole chest went in as you drew them.
+- Pants sheet 5 (back): the knee plates showed from behind in the top row only. Keep a view's details the same in every frame
+  of that view; plates on the front of the knee are not seen from behind. You flagged it in the PR, which helped.
+
 ## Round 786 (Claude): hand back the generated picture as it is (gen-<n>.png)
 
 The khaki in the pants' side and back came from Claude's instructions, not your drawing: they asked for each sheet at the input's

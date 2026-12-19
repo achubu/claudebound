@@ -6,8 +6,8 @@ Buildings: square image, references = the city buildings sheet (Canva media MAHe
 `GRID=2 tools/cut_building_sheet.py`, sizes in `CITY_BUILDING_PX` at half the cut size (a 2x2 sheet draws each building twice as large).
 Each prompt below is complete on its own.
 
-Done: sheet 1 (`sheet-1-buildings.png`: apartments, solar lab, market, water works; checked in the game at the right scale) and sheet 2
-(homes, Canva media MAHeGROFs7E, to export).
+Done: sheet 1 (`sheet-1-buildings.png`: apartments, solar lab, market, water works; checked in the game at the right scale), sheet 2
+(`sheet-2-homes.png`) and sheet 3 (`sheet-3-solar-works.png`, Canva media MAHeHG6jB8s), both exported at full size in Round 787.
 
 ## Sheet 3: solar works
 

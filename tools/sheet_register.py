@@ -36,14 +36,20 @@ def split(gen, n_frames, cols=3):
     return [gen[int(r * h):int((r + 1) * h), int(c * w):int((c + 1) * w)] for r in range(rows) for c in range(cols)][:n_frames]
 
 
-def register(gen, ref, top_frac=0.45):
+def register(gen, ref, top_frac=0.45, band=None):
     """gen: one generated frame (any size), ref: the game's 384x512 frame. Returns (frame, error, scale, dy, dx): gen scaled by
-    one factor and shifted onto ref's cell, its background turned to flat magenta"""
+    one factor and shifted onto ref's cell, its background turned to flat magenta. Fitted on the rows outside the piece's band
+    when one is given (Round 787: a chest piece covers the shirt, so the head and legs line it up), else on the top_frac above"""
     gm, rm = figure(gen), figure(ref)
     gy, gx = np.nonzero(gm); ry, rx = np.nonzero(rm)
     if not len(gy) or not len(ry):
         raise ValueError('no figure in a frame')
-    top = int(ry.min() + (ry.max() - ry.min()) * top_frac)  # the head and shirt: what the piece leaves alone
+    rows = np.zeros(ref.shape[0], bool)
+    if band is None:
+        rows[:int(ry.min() + (ry.max() - ry.min()) * top_frac)] = True  # the head and shirt: what the piece leaves alone
+    else:
+        k = ref.shape[0] / 512
+        rows[:int(band[0] * k)] = True; rows[int(band[1] * k):] = True
     s0 = (ry.max() - ry.min()) / (gy.max() - gy.min())
     flat = np.where(gm[..., None], gen, MAG).astype(np.uint8)
     best = None
@@ -60,7 +66,7 @@ def register(gen, ref, top_frac=0.45):
                 if y1 <= y0 or x1 <= x0:
                     continue
                 out[y0:y1, x0:x1] = g[y0 - dy:y1 - dy, x0 - dx:x1 - dx]
-                err = np.abs(out[:top] - ref[:top].astype(int)).mean()
+                err = np.abs(out[rows] - ref[rows].astype(int)).mean()
                 if best is None or err < best[1]:
                     best = (out, err, s, dy, dx)
     out = best[0]

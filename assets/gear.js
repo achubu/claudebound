@@ -428,7 +428,6 @@ const GEAR_LOOT_PICS = [
 // Round 779: a loot picture belongs to its items, not to a worn look: the looks cut for an earlier hero were removed from the game
 // (the hero is drawn without them until ChatGPT redraws them), but their loot pictures still show the pieces.
 const GEAR_LOOT_ITEMS = {
-  'cyber-chest': ['sunwovenShirt', 'timewornShirt'],
   'cyber-gloves': ['ember', 'thornhideGloves', 'tempestGloves'], 'cyber-belt': ['scarabBelt', 'hourglassBelt'], 'stormglass-belt': ['stormglassBelt']
 };
 function gearFrontArt(id) {
