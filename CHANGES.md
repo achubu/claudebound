@@ -11953,6 +11953,19 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 799: Solaris's futuristic road
+
+The owner asked for "a more futuristic desert road" and liked Gemini's answer to Round 797's road prompt ("this is very nice";
+`tools/art-refresh/solaris-future/sheet-14-road-gemini.jpg`): caramel-bronze composite panels, brushed-steel seams, teal light strips
+and cyan dots.
+
+- The sheet repeats exactly every 1000px (two by two in its 2000px), so one repeat, cut from the middle of a panel so no steel seam
+  lies on the tile's edge (seam score 2.0 / 1.8), is `assets/environment/solaris-gen/surfaces/road/sun-panels.webp` (512px), Solaris's
+  `road-wet`. The Round 794 `bronze-resin` road is deleted.
+- Drawn at 0.25 instead of 0.4: Solaris's roads are about 60px wide, and at 0.4 the big octagonal panel was wider than the road.
+- `chrono-gen.js` version tag bumped; sprites manifest rebuilt. solaris-gen, gen-theme-contract, city-surfaces, sprites-page, scale,
+  gen-world-contract (77, 9) and the Solaris walk (seed 9) pass.
+
 ## Round 798: Solaris's interactable objects redrawn by Gemini
 
 The owner asked for the Solaris sundial (the lore point) to be replaced, and Round 797's prompt asked Gemini for all of Solaris's objects in
