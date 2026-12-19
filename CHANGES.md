@@ -11953,6 +11953,15 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 796: Solaris's yard pieces from Gemini
+
+Owner uploaded Gemini's yard-pieces sheet (prompt: `tools/art-refresh/solaris-future/texture-prompts.md`, section 5), drawn
+front-on like the buildings. Cut with `COLS=3 ROWS=3 tools/cut_object_sheet.py` into `props/cargo/`
+(`sheet-12-yard-pieces-gemini.jpg`): caravan yards take the cargo pod, hover cart, crate stack, hover bikes, water tank and
+drone pad; market yards the solar stall, fabric rack and water pump (`yardSets`, sizes in `cargoSize`). `GEN_SCALE_RULES` gives
+the pod, bikes and tank the load class and the pump the stand class. Yards had been bare since Round 795 removed the pixel pieces.
+The Canva yard props were dropped (softer than Gemini's art).
+
 ## Round 795: Solaris's ruins, gardens and clutter from Gemini; the less sharp pictures removed
 
 Owner: "Give me another prompt for things you need from Gemini" (prompt in `tools/art-refresh/solaris-future/texture-prompts.md`,

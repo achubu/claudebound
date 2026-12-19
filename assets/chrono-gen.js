@@ -463,7 +463,7 @@ GEN_THEMES.solaris = Object.assign({}, GEN_THEMES.city, { id: 'solaris', squareC
     curb: ['kerb-ivory'], 'park-edge': ['rim-sandstone'], 'yard-edge': ['rail-teal'], 'bridge-edge': ['rail-bridge'] /* Round 794: Gemini's edges in the buildings' colours (the glass recoloured from mint to teal); Round 516: the owner's edge sheet */, bridge: ['west', 'mid', 'east', 'north', 'vmid', 'south'] /* Round 519: the owner's grand bridge; Round 528: its north-south pieces */, sidewalk: ['ivory-paving'] /* Round 794: the ivory slabs, the open ground's own paving (Round 516: packed earth) */, park: ['oasis-grass'], 'waterfront-edge': [],
     'mall-wall': [], 'mall-roof': [], 'mall-shop': [], 'roof-hole': [], 'ruin-wall': [], rubble: [], 'traffic-light': [], 'prop-ac': [], 'prop-skylight': [], 'prop-heater': [], 'sign-h': [], 'sign-v': [],
     'prop-vent': [], 'prop-tank': [], 'prop-stairs': [], 'prop-solar': [],
-    car: ['rover', 'skiff'], tree: ['tree-palm'], lamp: [] /* Round 484 (owner: "no lamps in desert") */, 'sign-traffic': [], cargo: [], clutter: ['palm-planter', 'solar-bench', 'water-kiosk', 'recycle-pod'] /* Round 795: Gemini's planter, bench, kiosk and pod; the owner's pixel props of Round 516 (banner, caravan and market yard pieces, rocks, shrub, cactus) were removed as less sharp (owner) */,
+    car: ['rover', 'skiff'], tree: ['tree-palm'], lamp: [] /* Round 484 (owner: "no lamps in desert") */, 'sign-traffic': [], cargo: ['cargo-pod', 'hover-cart', 'crate-stack', 'hover-bikes', 'water-tank', 'drone-pad', 'solar-stall', 'fabric-rack', 'water-pump'] /* Round 796: Gemini's yard pieces */, clutter: ['palm-planter', 'solar-bench', 'water-kiosk', 'recycle-pod'] /* Round 795: Gemini's planter, bench, kiosk and pod; the owner's pixel props of Round 516 (banner, caravan and market yard pieces, rocks, shrub, cactus) were removed as less sharp (owner) */,
     'ruinpic-homes': ['broken-flats', 'half-tower'], 'ruinpic-tech': ['gutted-solar-lab', 'fallen-relay'], 'ruinpic-market': ['burnt-bazaar', 'caved-food-hall'], 'ruinpic-garden': ['cracked-greenhouse', 'broken-waterworks'],
     'parkpic-homes': ['palm-court', 'herb-beds', 'knot-garden'], 'parkpic-tech': ['solar-shade', 'water-rill', 'sundial-plaza'], 'parkpic-market': ['sail-terrace', 'mosaic-fountain', 'star-mosaic'], 'parkpic-garden': ['date-grove', 'reed-garden', 'lily-pond'] /* Round 795: Gemini's futuristic ruins and walkable gardens (were Round 516's) */,
     landmark: ['sun-clock', 'solar-spire', 'sun-fountain', 'skyport'] /* Round 793: the futuristic Solaris's monuments (tools/art-refresh/solaris-future/sheet-7-landmarks.png) */,
@@ -472,8 +472,8 @@ GEN_THEMES.solaris = Object.assign({}, GEN_THEMES.city, { id: 'solaris', squareC
   roofKit: {},
   landmarkAspect: { 'sun-clock': 1.3598, 'solar-spire': 0.5299, 'sun-fountain': 1.3163, skyport: 0.5553 },
   landmarkPx: { 'sun-clock': 446, 'solar-spire': 257, 'sun-fountain': 437, skyport: 246 } /* Round 541: the pictures' widths (re-cut at full size); a landmark is never drawn wider than half of it (the room canvas is 2x), so never enlarged */,
-  cargoSize: {} /* Round 795: no yard pieces until sharp ones are drawn */,
-  yardSets: { cargo: [], market: [] }, yardKind: l => { const wl = genWorld(chronoSeed()); if (!wl.rimLead) cityRimKeep(l); const i0 = wl.lotsPx.indexOf(l), i = i0 >= 0 ? i0 : wl.lotsPx.findIndex(q => q.seed === l.seed), lead = i >= 0 ? wl.lotsPx[wl.rimLead[i]] : l; return lead.seed % 3 === 0 ? 'market' : 'cargo'; } /* Round 516: caravan yards and market yards, never car parks; touching yards are one area (Round 475) and take its lead lot's kind, so two floors never meet without a border */,
+  cargoSize: { 'cargo-pod': [80, 1.3], 'hover-cart': [84, 1.55], 'crate-stack': [70, 1.06], 'hover-bikes': [84, 0.98], 'water-tank': [76, 0.85], 'drone-pad': [80, 1.1], 'solar-stall': [84, 1.14], 'fabric-rack': [80, 1.21], 'water-pump': [64, 0.96] } /* Round 796: Gemini's yard pieces, [longer side px, width / height] against the ~60px hero */,
+  yardSets: { cargo: ['cargo-pod', 'hover-cart', 'crate-stack', 'hover-bikes', 'water-tank', 'drone-pad'], market: ['solar-stall', 'fabric-rack', 'water-pump'] }, yardKind: l => { const wl = genWorld(chronoSeed()); if (!wl.rimLead) cityRimKeep(l); const i0 = wl.lotsPx.indexOf(l), i = i0 >= 0 ? i0 : wl.lotsPx.findIndex(q => q.seed === l.seed), lead = i >= 0 ? wl.lotsPx[wl.rimLead[i]] : l; return lead.seed % 3 === 0 ? 'market' : 'cargo'; } /* Round 516: caravan yards and market yards, never car parks; touching yards are one area (Round 475) and take its lead lot's kind, so two floors never meet without a border */,
   clutterH: { 'palm-planter': 50, 'solar-bench': 26, 'water-kiosk': 56, 'recycle-pod': 32 }, doorWalls: [] });
 
 // Round 552: the straight links that stand in for a tile world's diagonal walkways (the generated worlds have none): where
@@ -1859,8 +1859,8 @@ const GEN_SCALE_RULES = [
   [/shell|kelp|mushroom|bones|driftwood-log|mossy-log|short-stump|scrap|broken-clock|cog-pile|bent-pipe/, 'ground'],
   [/palm|cactus|fern|blossom|shrub|planter|crystal-cluster/, 'plant'],
   [/spiritlantern/, 'stand'], [/lantern|glow-lamp/, 'lantern'],
-  [/kiosk|stall|vending|holo-stand|well|rack|terminal|board|breaker|lore|shrine|arcade|billboard|medic|toll|mirror|vane|rod$|watch|clock-stall|engine|pad$/, 'stand'],
-  [/cart|tent|camel|log-stack|pods|trestle|loader|crane|pallet|drum|straw/, 'load'],
+  [/kiosk|stall|vending|holo-stand|well|rack|terminal|board|breaker|lore|shrine|arcade|billboard|medic|toll|mirror|vane|rod$|watch|clock-stall|engine|pad$|pump/, 'stand'],
+  [/cart|tent|camel|log-stack|pods|cargo-pod|hover-bikes|water-tank|trestle|loader|crane|pallet|drum|straw/, 'load'],
   [/crate|stump|hay|sawhorse|dumpster|pots|barrels|anchor|chest|campfire|cache|sealed|courier|racer/, 'waist'],
   [/barrel|bollard|rock|bin|bench|bag|tyre|barrier|barricade|recycl|buoy|dish|flower|hourglass|relic|jar|pottery/, 'small'],
   [/portal|nexus|vault|strongbox|strongroom|hearthollow/, 'big'],

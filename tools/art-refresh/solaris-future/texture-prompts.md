@@ -99,3 +99,21 @@ STYLE: crisp clean shapes and thin dark line work, flat colours with light, simp
 
 NOT IN THE PICTURE: no ground or street outside each picture, no cast shadows, no glow spilling onto the green, no people, no vehicles, no text.
 ```
+
+## 5. Yard pieces, for Gemini (Round 795: the pixel caravan and market pieces were removed as less sharp; yards are open floor until these come)
+
+A 3 x 3 grid, cut with `COLS=3 ROWS=3 tools/cut_object_sheet.py` into `props/cargo/`; rows 1-2 caravan yards (`yardSets.cargo`), row 3 market yards (`yardSets.market`).
+
+```
+One sprite sheet, in a square picture, of 9 separate pictures for a top-down 2D video game set in Solaris, a bright futuristic high-tech desert city of the far future in midday sun (ivory white and warm sandstone with teal glass, brushed steel, saffron cloth, sun-gold trim and small cyan light details), drawn in clean, crisp game art with a bold dark outline round each picture and flat clean shading, as sharp and detailed as a modern hand-drawn game.
+
+BACKGROUND AND LAYOUT: a flat solid pure green (#00FF00) background with no gradient, pattern or texture. An invisible grid of 3 columns by 3 rows of equal cells, exactly one object centred in each cell and filling about two thirds of it, clear green space between every object and on every side; nothing crosses from one cell into another. No labels, numbers, letters or text anywhere. No title, no frame, no poster layout.
+
+CAMERA: seen from HIGH ABOVE, exactly like a top-down city game, the same view for every object: its front side a flat shape facing the viewer, parallel to the bottom edge of the picture, and its top seen from above above it. NOT isometric: no corner pointing at the viewer, no diagonal edges, no side faces.
+
+OBJECTS (cargo yard pieces, waist to head height of a person): Row 1: (1) a white cargo pod with teal stripes and a small cyan light; (2) a hovering flat cargo cart of brushed steel loaded with sealed boxes; (3) a neat stack of ivory and steel crates with saffron straps. Row 2: (4) two parked sleek hover bikes side by side; (5) a tall cylindrical steel water tank with a teal glass gauge; (6) a small square drone landing pad with a parked white delivery drone. Row 3 (market yard pieces): (7) a solar-roofed market stall with fruit crates under a saffron awning; (8) a steel rack hanging bright woven cloths in saffron, teal and ivory; (9) a modern water pump station of ivory stone with a steel spout and a cyan light.
+
+STYLE: crisp clean shapes and thin dark line work, flat colours with light, simple shading, no photo texture, no blur, no noise, no pixel art. Bright, clean, saturated sun-lit colours that pop: warm ivory, sandstone, caramel bronze, saffron, sun-gold, turquoise and teal, brushed steel; no pure bright green that matches the background, no green glow, no green outline.
+
+NOT IN THE PICTURE: no ground under the objects, no cast shadows, no glow spilling onto the green, no people, no animals, no text.
+```
