@@ -4,13 +4,15 @@
   "galeweavePants",
   "mossweavePants"
  ],
- "v": 4,
+ "v": 6,
  "drawn": true,
- "rows": [
-  0
- ],
  "hero": "306298ae6e7659eb",
  "clash": [
   "cyber-boots"
+ ],
+ "rows": [
+  0,
+  1,
+  2
  ]
 }

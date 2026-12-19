@@ -11953,6 +11953,27 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 787: ChatGPT's Cyber Chest in all 36 frames; Cyber Pants front and sides; chest pieces lined up on the head and legs
+
+- ChatGPT uploaded his generated pictures as they came (PRs #632, #633; both closed, their files are in): the Cyber Pants side
+  and back (gen-3..6) and the Cyber Chest (gen-1..6).
+- `tools/sheet_register.py`: `register(..., band=)` fits a frame on the rows outside the piece's band. The chest covers the shirt,
+  so fitting on the head and shirt (Round 786) refused every chest frame; the head and legs line it up.
+- `tools/build_sheet_look.py`: sheets.json `"_near": 3` (the chest): a warm pixel (skin, khaki, the brown belt) whose colour the
+  game's frame has within 3 px is his redrawn hero, not the piece, and a loose part mostly of such colours is dropped; the erase
+  takes nothing below the band and no outline slivers. Without it the chest carried the belt, the trousers' top and arm edges a
+  pixel off, which showed as khaki over the Cyber Pants. The piece's own greys and navy are never judged this way (a first try
+  that judged every colour turned the armour bluish).
+- A partly drawn row is left out with a note instead of stopping the build.
+- Cyber Pants: front and both sides in (rows 0-2); the back row waits: in his sheet 5 the knee plates show from behind in three
+  frames (he flagged it; the owner: "that needs to be fixed"). Sent back in CHATGPT-TASK.md with a prompt
+  (`tools/gear-sheets/cyber-pants/sent-back/gen-5.png`).
+- Cyber Chest: new look `assets/characters/looks/cyber-chest/` (shirt slot, `sunwovenShirt`, `timewornShirt`), all 36 frames;
+  off the loot-only list `GEAR_LOOT_ITEMS`. Checked worn with the pants in every frame. `tests/chest-look.test.cjs`.
+- Owner: the back of his head is a flatter oval than the front (44-48px to the collar against 52-56px); it is the same in every
+  back frame, so it stays ("if it's consistent that's fine").
+- Solaris: homes (sheet 2) and solar works (sheet 3) exported from Canva at full size into `tools/art-refresh/solaris-future/`.
+
 ## Round 786: ChatGPT's gear pictures are taken as he generates them
 
 Owner, with a screenshot of ChatGPT's side sheet (clean): "No his are perfect", "It's on your end", "Fix that for other gear as well
