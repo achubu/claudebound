@@ -376,7 +376,7 @@ body.hint-learned #game .hint,body.hint-learned .hint{display:none!important}
 /* Round 459 (owner: "waypoint pulse doesn't start from the center dot of the waypoint"): each world's pad has its centre in a
    different place in its picture (drawn contained, standing on the bottom of its square box); the rings start there */
 #world .poi-node.poi-nexus[style*="city-nexus"]{--wp-cx:47.7%;--wp-cy:68%}
-#world .poi-node.poi-nexus[style*="elaris-nexus"]{--wp-cx:48.8%;--wp-cy:59.8%}
+#world .poi-node.poi-nexus[style*="solf-nexus"]{--wp-cx:49.2%;--wp-cy:51.8%}
 #world .poi-node.poi-nexus[style*="sky-nexus"]{--wp-cx:51%;--wp-cy:58.6%}
 #world .poi-node.poi-nexus[style*="wilds-nexus"]{--wp-cx:46.5%;--wp-cy:55.5%}
 #world .poi-node.poi-nexus[style*="vespera-nexus"]{--wp-cx:49.8%;--wp-cy:54.7%}
