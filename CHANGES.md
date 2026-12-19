@@ -11953,6 +11953,17 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 791: helmets keep one size while the hero walks north
+
+Owner: "The helmet seems to pulse or change size when walking north." `tools/helm_back_fit.py` (Round 676) scaled each back frame
+by its own factor, the smallest that still covered that frame's head, so five helmets changed width by up to 9px between the
+nine frames of the walk north (the Chronoguard 57-66px). It now takes one factor for the whole back row, the largest any frame
+needs, so the helmet keeps its size (and still covers the head in every frame); all five refitted and stamped, the hair erase
+re-run. The side and front rows were already one size per row (`helm_side_fit.py`). New `tests/helm-steady.test.cjs`: every
+helmet's size changes by at most 2px within a facing. It also found the Neon Helm's side frames 0-2 drawn 4px narrower than 3-8
+(two of ChatGPT's sheets at two sizes over the same head); his drawing goes in unedited, so it is sent back to him
+(`CHATGPT-TASK.md`) and listed in the test as the one known exception until his redraw comes in.
+
 ## Round 790: Solaris's buildings are futuristic
 
 The owner asked to keep improving Solaris (it looked less realistic and less futuristic than Neon Aftermath). Every Solaris
