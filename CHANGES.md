@@ -11953,6 +11953,13 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 789: the north and south walk plays 30% faster
+
+- Owner: "Speed up the animation of moving north and south by 30 percent".
+- `index.html`: `HERO_STEP_PX_VERTICAL` is 17/1.3 px (about 13.1, from 17): the walk's frames follow the ground covered, so
+  walking up or down the screen now turns frames 30% faster at the same walking speed. Left and right are unchanged (12 px).
+- `tests/hero-walk.test.cjs` checks the step.
+
 ## Round 788: God Mode opens every locked door and gives every gear piece
 
 - Owner: "Allow God mode to bypass all locked doors and give the player access to all gear".
