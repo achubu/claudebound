@@ -74,3 +74,28 @@ STYLE: crisp clean shapes and thin dark line work, flat colours with light, simp
 
 NOT IN THE PICTURE: no objects standing on the ground, no buildings, no people, no shadows, no glow spilling onto the green, no lines or markings on the streets.
 ```
+
+## 4. Ruins, walkable gardens and street clutter, for Gemini (owner, Dec 19: "another prompt for things you need from Gemini")
+
+Replaces the last old-style Solaris pictures: the mud-brick and pyramid ruins (`ruinpic-*`, two per quarter), the walkable
+garden lots (`parkpic-*`) and the clay jars, pottery and bones of the street clutter. A 4 x 5 grid, cut with
+`COLS=4 ROWS=5 tools/cut_object_sheet.py`. Rows 1-2 ruins (homes, homes, tech, tech, market, market, garden, garden), rows 3-4
+gardens in the same order, row 5 clutter.
+
+```
+One sprite sheet, in a portrait picture (4:5), of 20 separate pictures for a top-down 2D video game set in Solaris, a bright futuristic high-tech desert city of the far future in midday sun (ivory white and warm sandstone buildings with teal glass, brushed steel, saffron sun-sails, sun-gold trim and small cyan light details), drawn in clean, crisp game art with a bold dark outline round each picture and flat clean shading.
+
+BACKGROUND AND LAYOUT: a flat solid pure green (#00FF00) background with no gradient, pattern or texture. An invisible grid of 4 columns by 5 rows of equal cells, exactly one picture centred in each cell, clear green space between every picture and on every side; nothing crosses from one cell into another. No labels, numbers, letters or text anywhere. No title, no frame, no poster layout.
+
+CAMERA: seen from HIGH ABOVE, exactly like a top-down city game. A building or ruin is a straight front elevation: its front wall a flat rectangle facing the viewer, parallel to the bottom edge of the picture, and above it the roof seen from above as a rectangle the same width, filling the top half. NOT isometric: no corner pointing at the viewer, no side walls, no diagonal edges. Gardens are flat ground seen straight down.
+
+ROWS 1 AND 2: EIGHT RUINS, each a damaged three-floor building of this same futuristic city, filling most of its cell, with a broken roof and some floors missing, scorched panels, cracked teal glass, bent steel beams and a little rubble at its foot, still clearly modern and high-tech (never ancient, no pyramids, no columns, no mud brick, no arches). Row 1: (1) a broken ivory apartment block with collapsed balconies; (2) a half-fallen slim sandstone tower of flats; (3) a gutted solar research lab with shattered solar panels on its roof; (4) a toppled steel relay tower lying beside its cracked base. Row 2: (5) a burnt-out glass-fronted bazaar hall with torn saffron sun-sails; (6) a collapsed food hall with a caved-in roof; (7) a cracked greenhouse tower with its glass broken and dry plants; (8) a broken water works with split steel tanks.
+
+ROWS 3 AND 4: EIGHT WALKABLE GARDENS, each a small flat rectangular courtyard seen straight down, filling most of its cell, with paths of ivory stone people can walk on and low planting between them; no walls round them, no buildings. Row 3: (9) a palm court with four palms in round teal planters and white benches; (10) a herb garden of neat raised beds with steel edges; (11) a solar shade garden under a small solar-panel canopy, with sand and succulents; (12) a water garden with a long narrow turquoise rill and stepping stones. Row 4: (13) a date grove of small palms in rows on golden sand; (14) a rooftop-style terrace of ivory tiles with saffron sun-sails and potted plants; (15) a mosaic fountain square with a small round turquoise fountain; (16) a reed channel garden with a curving turquoise stream and reeds.
+
+ROW 5: FOUR SMALL STREET OBJECTS, each drawn small in the middle of its cell, about one third of the cell's size: (17) a white composite planter with a small palm; (18) a solar bench of ivory stone with a small solar panel back; (19) a steel water kiosk with a glass dome and a cyan light; (20) a round recycling pod of white and teal.
+
+STYLE: crisp clean shapes and thin dark line work, flat colours with light, simple shading, no photo texture, no blur, no noise. Bright, clean, saturated sun-lit colours that pop: warm ivory, sandstone, caramel bronze, saffron, sun-gold, turquoise and teal, brushed steel; plants in clear leafy colours, but no pure bright green that matches the background. No green glow, no green outline.
+
+NOT IN THE PICTURE: no ground or street outside each picture, no cast shadows, no glow spilling onto the green, no people, no vehicles, no text.
+```
