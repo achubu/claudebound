@@ -11953,6 +11953,27 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 800: Solaris's modern bridge
+
+The owner asked for "a more modern bridge"; Gemini drew Round 797's bridge prompt (section 7 of
+`tools/art-refresh/solaris-future/texture-prompts.md`; `tools/art-refresh/solaris-future/sheet-15-bridges-gemini.jpg`): caramel
+panel decks, teal glass balustrades, white pylons and saffron sun-sail lamps, both directions, every pylon upright at both ends
+(checked by eye before cutting, owner rule Round 585).
+
+- `tools/cut_solaris_bridges.py` cuts the six pieces the Chronospire's way (Round 673): from the two whole bridges, where the deck
+  repeats. Ends are short (landing plate, pylons, a little deck) so a short crossing keeps the bridge full size; the middle is one
+  lamp spacing; the east end starts at the column that best matches the middle's last one. The north-south deck tapers a little
+  and is no exact repeat (best match 15 against 2 east-west), so its middle piece's last 12 rows ease into the rows before it on the
+  sheet, and stubs that begin at a cut edge are cleared. Holes the green punched through the glass railing are filled with the
+  glass's cyan.
+- The measures replace the old bridge's in `CITY_BRIDGE_DECK_BASE`, `CITY_BRIDGE_PIECES` and `CITY_BRIDGE_V` (only Solaris uses
+  them); Solaris's `bridgeTrim` is the short ends' plain deck (30px). Solaris's art version goes from 541 to 800, so browsers fetch
+  the pictures re-cut since then under old names.
+- A very short crossing (seed 9, room 5,4: about 80px of water) is drawn as its two ends with almost no middle, a short gateway
+  bridge; the landing plates are not cut (owner, Round 608).
+- solaris-gen, gen-theme-contract, city-surfaces, sprites-page, scale, key-green, sprite-overlap (1, 9), gen-world-contract (77, 9)
+  and the Solaris walk (seed 9) pass; rooms 6,3, 7,3, 4,3 and 5,4 on seed 9 checked by eye.
+
 ## Round 799: Solaris's futuristic road
 
 The owner asked for "a more futuristic desert road" and liked Gemini's answer to Round 797's road prompt ("this is very nice";
