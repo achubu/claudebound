@@ -11953,6 +11953,18 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 790: Solaris's buildings are futuristic
+
+The owner asked to keep improving Solaris (it looked less realistic and less futuristic than Neon Aftermath). Every Solaris
+building picture is replaced by the 24 Canva buildings of `tools/art-refresh/solaris-future/` sheets 1-6 (three floors,
+sandstone, ivory, steel and teal glass, solar roofs, sun-sails, rooftop pools): five or six a quarter, homes, tech, market and
+garden. The old mud-brick, thatch, pyramid and obelisk buildings are deleted (19 pictures). Sizes in `CITY_BUILDING_PX` are half
+the cut size; the four slim towers of sheet 6 are drawn 200px tall like the rest. Sheet 6 was made because sheets 1-5 had one
+slim building per quarter, and on seed 1 32 narrow lots took another quarter's picture (`tests/city-buildings.test.cjs` allows
+10%); with it, 6. Checked: city-buildings, solaris-gen, scale, sprites-page, key-green, gen-theme-contract, gen-world-contract,
+`SEED=9 playtest-walk elaris` (51 rooms, no problems) and an atlas render. Still old-style, next: ground, yards, ruins,
+landmarks, bridges and enemies.
+
 ## Round 789: the north and south walk plays 30% faster
 
 - Owner: "Speed up the animation of moving north and south by 30 percent".
