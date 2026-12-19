@@ -383,7 +383,7 @@ const GEN_THEMES = {
 // water sellers, copper domes). Oases are the parks: oasis grass, palms, the oasis rim. A preview only for now: Solaris
 // is still played on its tile world until the owner has seen it.
 // =====================================================================
-GEN_THEMES.solaris = Object.assign({}, GEN_THEMES.city, { id: 'solaris', squareCells: undefined, squareFit: false /* (Round 697's squares are the city's trial only; every other world inherits from here) */, furnitureAspect: { 'sign-traffic': 0.52 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/solaris-gen/', version: () => '541' /* Round 541: landmarks re-cut at full size */,
+GEN_THEMES.solaris = Object.assign({}, GEN_THEMES.city, { id: 'solaris', squareCells: undefined, squareFit: false /* (Round 697's squares are the city's trial only; every other world inherits from here) */, furnitureAspect: { 'sign-traffic': 0.52 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/solaris-gen/', version: () => '800' /* Round 800: the modern bridge (Round 541: landmarks re-cut at full size) */,
   exits: key => { const r = typeof SOLARIS_LAYOUT !== 'undefined' && SOLARIS_LAYOUT[key]; return r ? Object.assign({}, r.exits) : null; },
   world: key => key.split(',').map(Number),
   bossRooms: () => ['5,2', '8,0', '8,5'].filter(k => typeof SOLARIS_LAYOUT !== 'undefined' && SOLARIS_LAYOUT[k]),
@@ -447,7 +447,7 @@ GEN_THEMES.solaris = Object.assign({}, GEN_THEMES.city, { id: 'solaris', squareC
     // (a few courses from the seed, the first with every crossing clean, or the one with fewest bad)
     let set = null, bn = 1e9; for (let tr = 0; tr < 4 && bn; tr++) { const s2 = lay(tr), n = bad(s2); if (n < bn) { set = s2; bn = n; } }
     T.riverCache = { ck, set, bad: bad(set) /* (crossings no bridge can carry: tests/solaris-gen.test.cjs) */ }; return set; },
-  mall: false, coastWall: false, coastLip: false, softBanks: true /* Round 514: the rivers' banks are plain sand; Round 797 (owner: "need edging for the beach touching the ground"): Gemini's river edge along the beach (waterfront-edge, cityEdgeAlong) */, noParks: false /* (Solaris keeps its oases) */, mainsCache: null, alleyVerge: true, oasis: true, lampGlow: .1, parkDim: 'rgba(0,10,8,.08)', floorRange: [1, 2], landmarkLot: 380, landmarkW: 360, landmarkSpan: 420, noLanes: true, roadDim: 'rgba(120,70,20,.05)', groundDim: 'rgba(90,50,10,.02)', pavingDim: 'rgba(90,50,10,.02)' /* Round 794 (owner: "really pop"): a lighter tint over the new ground and road */,
+  bridgeTrim: { out: 0, inner: 30, v: { north: 0, south: 0 } } /* Round 800: the short ends' plain deck inside their pylons */, mall: false, coastWall: false, coastLip: false, softBanks: true /* Round 514: the rivers' banks are plain sand; Round 797 (owner: "need edging for the beach touching the ground"): Gemini's river edge along the beach (waterfront-edge, cityEdgeAlong) */, noParks: false /* (Solaris keeps its oases) */, mainsCache: null, alleyVerge: true, oasis: true, lampGlow: .1, parkDim: 'rgba(0,10,8,.08)', floorRange: [1, 2], landmarkLot: 380, landmarkW: 360, landmarkSpan: 420, noLanes: true, roadDim: 'rgba(120,70,20,.05)', groundDim: 'rgba(90,50,10,.02)', pavingDim: 'rgba(90,50,10,.02)' /* Round 794 (owner: "really pop"): a lighter tint over the new ground and road */,
   // Round 516: the owner's desert ground sheet (src/ground-sheet.jpeg): dune sand for the open ground, packed earth beside the
   // roads, sandstone slabs for the roads (Round 514), market tiles for squares and market yards, a threshing floor for caravan
   // yards, river-bank sand round the water and the new river water; garden gravel for paths
@@ -1431,14 +1431,14 @@ function cityBridgeSpans(road, river, x0, y0) { const M = 8, seen = new Set(), o
 // across the water, the last copy cut short. A bridge shorter than its two ends is lengthened along the road, centred. North
 // to south it is the same picture turned 90 degrees (it is drawn straight down). World positions, so both rooms at a seam
 // draw the same bridge.
-const CITY_BRIDGE_DECK_BASE = [100, 452], CITY_BRIDGE_COVER = 1.3; /* Round 526 (owner: "make the bridge bigger so it covers the road underneath better"): the deck between the balustrades is 1.3 x the road's width, centred on it */
-const CITY_BRIDGE_PIECES = [322, 494, 322]; // (the west, middle and east pieces' widths in their own px)
+const CITY_BRIDGE_DECK_BASE = [137, 287] /* Round 800: Gemini's modern Solaris bridge, measured by tools/cut_solaris_bridges.py */, CITY_BRIDGE_COVER = 1.3; /* Round 526 (owner: "make the bridge bigger so it covers the road underneath better"): the deck between the balustrades is 1.3 x the road's width, centred on it */
+const CITY_BRIDGE_PIECES = [166, 362, 171]; // (the west, middle and east pieces' widths in their own px)
 // Round 528 (the owner's north-south sheet, src/bridge-vertical-sheet.jpeg): the same bridge running top to bottom, drawn tilted
 // like the buildings (towers upright). Measured in each piece's own px: the deck between the balustrades' outer edges starts
 // at x deckL and is 450 wide (the south piece 445: it has its own scale); the north piece's deck starts at y 194 and its cut is
 // its bottom (489); the middle's deck runs from cut 31 to cut 435 (it repeats every 404); the south piece's top cut is at 35 and
 // its deck ends at 689 (its towers hang below, the front of them showing).
-const CITY_BRIDGE_V = { north: { deckL: 49, w: 450, start: 194, cut: 489 }, mid: { deckL: 42, w: 450, top: 31, bottom: 435 }, south: { deckL: 46, w: 445, top: 35, end: 689 } };
+const CITY_BRIDGE_V = { north: { deckL: 38, w: 255, start: 65, cut: 174 }, mid: { deckL: 38, w: 255, top: 0, bottom: 225 }, south: { deckL: 38, w: 255, top: 0, end: 281 } }; // (Round 800)
 // Round 553 (owner: "i want some variation in clouds"): the owner's loose clouds (props/cloud/) scattered over the open sky
 // from the seed, in world positions (a cloud over a room's edge is drawn by both rooms), one chance in two on each 260px of
 // sky, only where the cloud's middle is over the sky, clipped to the sky so it passes under the islands; never drawn wider
