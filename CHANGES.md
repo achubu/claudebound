@@ -11953,6 +11953,22 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 817: no road showing through buildings
+
+Owner: "Noticed some of the buildings didn't get the background cut properly." The generators often painted their
+green or magenta background *inside* a building too (window panes, the shade under awnings and sails, gaps between tanks
+and pipes, the hedge tops of two Sky Isles gardens), and the cut keyed those out with the background, so the road showed
+through the building. About 150 building, ruin and park pictures in the city, Solaris, the Sky Isles, Elaris and Vespera had
+such holes (Solaris's algae tower, twist tower, refinery, sail souk, burnt bazaar and cracked greenhouse were the worst).
+
+- `tools/fill_key_holes.py` fills every see-through hole shut inside a building, ruin or park picture with the colour of
+  what's round it, shaded for buildings and ruins (an inside seen through a gap) and unshaded for parks. Landmarks keep
+  theirs (a gear's spokes, an hourglass, a billboard's frame are meant to be open). It also fills the Sky Isles' kept
+  originals, so `tools/recolor_sky.py` brings no holes back.
+- Elaris's pictures (cut from magenta sheets) had a purple cast on their dark outlines; it is taken out, and see-through
+  pixels now carry their nearest solid colour so the WebP's colour blur can't bring the magenta back.
+- Art versions bumped for the five worlds. `tests/key-holes.test.cjs` runs the tool's `--check`.
+
 ## Round 816: sixteen more Neon City buildings
 
 The owner sent two Gemini sheets from Round 815's Sheet 3 prompt. The grey neon one is in the city
