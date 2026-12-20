@@ -11953,6 +11953,19 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 812: no grass gardens in Solaris
+
+Owner: "Can you make sure the grassy garden areas are never side by side with the other tiled enclosed areas", then
+"Let's get rid of that grassy tile entirely and just use the yard one".
+
+- Solaris has no grass parks (`noParks: true`): the lots that were gardens are yards with the tiled floor and the teal rail,
+  so no grass area can sit beside a tiled one or be left without an edge. The oases and their palms went with them.
+- The grass texture (`oasis-grass`), the palm (`tree-palm`) and the sandstone park rim (`rim-sandstone`) are deleted; the
+  terrain textures that pointed at the grass (`pipes`, `overgrowth`) use the yards' mosaic.
+- The walkable garden pictures (`parkpic-*`) stay; they bring their own edge.
+- Tests: `tests/solaris-gen.test.cjs` (no parks, no oases, no grass art). Passed: solaris-gen, gen-theme-contract, coast-wall,
+  sprites-page, scale, gen-world-contract (seeds 77, 9), sprite-overlap (seeds 1, 9), `SEED=9 playtest-walk elaris`.
+
 ## Round 811: no paving square cut into the beach at a room's corner; clean inner corners at the bridges
 
 - Owner (with a screenshot): a square of paving cut into a river's beach. On seed 9 it was room 4,4's top-right corner: the

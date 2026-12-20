@@ -34,7 +34,7 @@ for (const [sd, o] of Object.entries(r.seeds)) {
   assert(o.broadW.length && o.broadW.every(w => w >= 200), 'seed ' + sd + ': broad monuments stand at least 200px wide (Round 485): ' + o.broadW.map(Math.round));
   assert(o.landmarks.length >= 6, 'seed ' + sd + ': monuments (' + o.landmarks.join(', ') + ')');
   for (const n of ['sun-clock', 'solar-spire', 'sun-fountain']) assert(o.landmarks.includes(n), 'seed ' + sd + ': a ' + n);
-  assert(o.oases >= 3, 'seed ' + sd + ': oases with pools (' + o.oases + ')');
+  assert.strictEqual(o.oases, 0, 'seed ' + sd + ': no oases (owner, Round 812: no grass parks)');
   assert(o.maxFloors <= 2 && o.minFloors >= 1, 'seed ' + sd + ': low houses, 1-2 floors');
 }
 console.log('PASS: Solaris on the generator: ' + Object.entries(r.seeds).map(([s, o]) => 'seed ' + s + ' ' + o.planned + ' rooms, ' + o.landmarks.length + ' monuments, ' + o.oases + ' oases').join('; '));
@@ -62,7 +62,7 @@ console.log('PASS: Solaris on the generator: ' + Object.entries(r.seeds).map(([s
         let foreign = 0; for (const k of Object.keys(rooms)) foreign += cityFurnitureNear(chronoSeed(), cityGenPlan(k)).filter(f => f.foreign).length;
         return { trees, bad: bad.length, wet: wet.length, foreign }; }); }
     return JSON.stringify(out); })()`));
-  for (const [t, o] of Object.entries(q)) { assert(t === 'city' ? o.trees === 0 : o.trees > 20, t + ': ' + (t === 'city' ? 'no parks in the city (Round 498)' : 'oases have palms') + ' (' + o.trees + ')'); assert.strictEqual(o.bad, 0, t + ': every tree stands wholly inside its park'); assert.strictEqual(o.wet, 0, t + ': no palm stands in its pool (Round 490)'); }
+  for (const [t, o] of Object.entries(q)) { assert(o.trees === 0, t + ': no grass parks (city Round 498, Solaris Round 812) (' + o.trees + ')'); assert.strictEqual(o.bad, 0, t + ': every tree stands wholly inside its park'); assert.strictEqual(o.wet, 0, t + ': no palm stands in its pool (Round 490)'); }
   assert(q.city.foreign > 0, 'city rooms draw their neighbours\' lamps and posts that reach into them');
   console.log('PASS: trees inside their parks (city ' + q.city.trees + ', Solaris ' + q.solaris.trees + '); neighbours\' furniture drawn (' + q.city.foreign + ' in the city).'); }
 // Round 514 (owner: "can we add rivers"): Solaris has a river from its north edge to its south and a branch joining it, and
@@ -114,3 +114,7 @@ for (const seed of [9, 1]) {
   for (const n of r.pieces) assert(fs.existsSync(path.join(D, n + '.webp')), 'Round 809: rail piece ' + n);
   for (const k of ['n', 's']) assert(size(k + '-a')[1] === size(k + '-mid')[1] && size(k + '-b')[1] === size(k + '-mid')[1], 'Round 809: the ' + k + ' rail is one height');
   console.log('PASS: Round 809: ' + r.out.length + ' Solaris bridges, rails along the road from dry ground to dry ground.'); }
+// Round 812 (owner: "get rid of that grassy tile entirely and just use the yard one"): no grass parks in Solaris, and no grass art
+{ const r = JSON.parse(run(`genWith('solaris', () => { const wl = genWorld('77'); return JSON.stringify({ parks: wl.lotsPx.filter(l => l.use === 'park').length, yards: wl.lotsPx.filter(l => l.use === 'yard').length, art: [CITY_TD_ART.park, CITY_TD_ART.tree, CITY_TD_ART['park-edge']].flat().length, tex: [GEN.tex.pipes, GEN.tex.overgrowth].join() }); })`));
+  assert(r.parks === 0 && r.yards > 0 && r.art === 0 && !/grass/.test(r.tex), 'Round 812: Solaris has no grass parks: ' + JSON.stringify(r));
+  console.log('PASS: Round 812: Solaris has no grass parks (' + r.yards + ' yards).'); }
