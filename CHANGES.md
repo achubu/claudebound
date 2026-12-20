@@ -11953,6 +11953,30 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 804: Solaris's brown road with teal lanes, centred yard pieces, 32 desert-tech buildings, a seamless beach edge
+
+Owner: "Can you just make it a brown road similar in color to the current tile and add lane markers to the center, make them a
+light teal color", "Can we make sure objects inside the small enclosed edged areas are not off center", and a Gemini sheet of 16
+desert-tech buildings (prompt given in chat: neon-city density in Solaris's colours).
+
+- Road: a plain brown surface (`surfaces/road/brown-road.webp`, made here: one colour with faint grain, tiles seamlessly) at 0.4,
+  in the panels' colour. Solaris draws the dashed centre line on its main roads (`noLanes: false`) in light teal (`laneColor`, a
+  new theme setting read by the lane painter), then white (owner: "Let's make the lanes white"); the Sky Isles and the worlds built from them keep `noLanes`. The Round 799 sun
+  panels, the old dirt road tried in between and Gemini's 4x4 tile road (`sheet-21-road-simple-gemini.jpg`, tried at 0.17 and
+  0.26) are not used and deleted.
+- Yards: `cityYardPieces` places cargo and market pieces as before, then moves the group so its box is centred in the yard (a
+  lone piece stands in the middle). The city's cargo yards too.
+- Buildings: `sheet-22-desert-tech-gemini.jpg` (4x4, 0.62 of the cut size like sheets 18-19): slim apartments, glass spire, crown
+  hotel, data tower, noodle house, capsule pods, sun clinic, battery tower, courtyard flats, neon arcade, tech workshop, condenser
+  block, night market, drone delivery depot, glass arcade, security post. Six are slim, for the narrow lots.
+- And `sheet-23-desert-tech-gemini-b.jpg` (16 more: twisting tower, algae tower, holo spire, stacked villas, rooftop cafe,
+  robot repair, clinic flats, clock tower, ice plant, holo theatre, server vault, sorting works, palm dome, car port, sail souk,
+  reactor hall). Solaris now has 69 building pictures.
+- Beach edge (owner: "The beach edges are no good, not seamless"): Round 797's river-lip strip, laid along the curving bank,
+  broke into slices at every bend. Solaris now draws the city's Round 461 lip (`GEN.coastLip`: one shape grown round the sand
+  that shows, so there is nothing to join), in its own colours (`lipColors`, a new theme setting: gold, ivory, a teal line);
+  the strip is deleted. The Sky Isles and the worlds built from them keep `coastLip: false`.
+
 ## Round 803: Solaris is built only from the owner's Gemini buildings; more ruins
 
 Owner: "Use all those broken buildings and build me a prompt for similar buildings unbroken, 8 at a time", then three Gemini
