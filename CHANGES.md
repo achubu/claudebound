@@ -11953,6 +11953,20 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 806: Solaris's simpler bridge, reaching just past the beach
+
+- The owner's Gemini sheet for section 9's prompt (`tools/art-refresh/solaris-future/sheet-24-bridge-simple-gemini.jpg`) replaces
+  the glass bridge: a plain caramel road deck with a white centre line, ivory parapets with a gold cap, gold-capped corner posts
+  and ivory landing plates. `tools/cut_solaris_bridges.py` now reads it and cuts it from the whole bridges, as before. The middle
+  pieces are four dash spacings, cut where their ends match. The south end is found the way the east end is. The deck is now
+  measured as the brown road between the parapets (`brown()`, the longest run, so the gold caps and the dashed line don't
+  confuse it). The new measurements are `CITY_BRIDGE_DECK_BASE`, `CITY_BRIDGE_PIECES`, `CITY_BRIDGE_V` and `bridgeTrim.v`. The
+  old sheet-15 is deleted.
+- Owner: "a little longer so they go just past the beach". Solaris's bridges reach 80px onto each bank (`bridgeLand`; at most
+  130px, `bridgeReach`), so each landing plate lies on the paving just past the sand. The Sky Isles' line sets both back.
+- Passed: solaris-gen, gen-theme-contract, sprites-page, scale, gen-world-contract (seeds 77, 9), sprite-overlap (seeds 1, 9),
+  sky-bridges (seeds 9, 77) and the walk test (Solaris, seed 9: no problems).
+
 ## Round 805: a denser Solaris, thinner yard rails, a wider bridge and a simpler bridge prompt
 
 - Owner: "make solaris a bit more dense". With the new `GEN.packLots` (Solaris only), a building stands at one side of its lot
