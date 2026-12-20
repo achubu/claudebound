@@ -11953,6 +11953,20 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 801: Solaris's futuristic ground; Elaris's and Vespera's road size restored
+
+The owner asked for the ground to be "more futuristic like the road". Gemini's answer (`tools/art-refresh/solaris-future/sheet-16-ground-gemini.jpg`):
+ivory composite slabs in mixed sizes, pale steel seams, sandstone inserts and small cyan lights at some seam crossings.
+
+- The sheet repeats only on the diagonal (1000px right and down), so the whole 2000px picture is the tile; shifted 80px so no seam
+  line lies on its edge (seam score 0.36 / 0.26), saved at 1024px as `surfaces/sidewalk/sun-slabs.webp`, Solaris's sidewalk and open
+  ground (`pavement-old`). The Round 794 `ivory-paving` is deleted. Drawn at 0.5 (0.35 made the slabs small and busy beside the road).
+- Fix: Round 799's edit of the road's scale (0.4 to 0.25) matched the same text in Elaris's and Vespera's themes too, so their roads
+  were drawn at 0.25; both are back at 0.4.
+- The owner then asked to try the road and ground swapped; a render of it was sent for the owner to choose, not merged.
+- solaris-gen, gen-theme-contract, city-surfaces, sprites-page, scale, wilds-gen, gen-world-contract (77, 9) and the Solaris walk
+  (seed 9) pass.
+
 ## Round 800: Solaris's modern bridge
 
 The owner asked for "a more modern bridge"; Gemini drew Round 797's bridge prompt (section 7 of
