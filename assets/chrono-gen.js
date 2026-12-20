@@ -1430,8 +1430,11 @@ function cityBridgeSpans(road, river, x0, y0) { const M = 8, seen = new Set(), o
     // sides is sand: a cell whose 50px square or any square round it is water), up to 4 cells each way, so the bridge spans the whole beach
     if (GEN.bridgeRails) { const W50 = (x, y) => river(x * 2, y * 2), sandy = (X, Y) => { const x = Math.floor(X / 2), y = Math.floor(Y / 2); for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (W50(x + i, y + j)) return true; return false; };
       const across = horiz ? [by0, by1] : [bx0, bx1], onRoad = t => { for (let u = across[0]; u < across[1]; u++) if (!(horiz ? road(t, u) : road(u, t))) return false; return true; }, sandAt = t => horiz ? sandy(t, across[0] - 1) && sandy(t, across[1]) : sandy(across[0] - 1, t) && sandy(across[1], t); // (the ground beside the road on both sides)
-      for (let n = 0; n < 4 && onRoad((horiz ? bx0 : by0) - 1) && sandAt(horiz ? bx0 : by0); n++) { if (horiz) bx0--; else by0--; }
-      for (let n = 0; n < 4 && onRoad(horiz ? bx1 : by1) && sandAt((horiz ? bx1 : by1) - 1); n++) { if (horiz) bx1++; else by1++; } }
+      // (Round 811, owner: "Your inner corner of the bridges is also not a smooth edge corner": never into a junction's corner: the
+      // span stops a cell short of any road joining from the side, so the rail's end post stands clear of the kerb's arc)
+      const sideRoad = t => horiz ? road(t, across[0] - 1) || road(t, across[1]) : road(across[0] - 1, t) || road(across[1], t);
+      for (let n = 0; n < 4 && onRoad((horiz ? bx0 : by0) - 1) && sandAt(horiz ? bx0 : by0) && !sideRoad((horiz ? bx0 : by0) - 1) && !sideRoad((horiz ? bx0 : by0) - 2); n++) { if (horiz) bx0--; else by0--; }
+      for (let n = 0; n < 4 && onRoad(horiz ? bx1 : by1) && sandAt((horiz ? bx1 : by1) - 1) && !sideRoad(horiz ? bx1 : by1) && !sideRoad((horiz ? bx1 : by1) + 1); n++) { if (horiz) bx1++; else by1++; } }
     let runA = 0, runB = 0; if (horiz) { for (let X = bx0; straight(X) && runA < 8; X--) runA++; for (let X = bx1 - 1; straight(X) && runB < 8; X++) runB++; }
     else { for (let Y = by0; straight(Y) && runA < 8; Y--) runA++; for (let Y = by1 - 1; straight(Y) && runB < 8; Y++) runB++; }
     // Round 807 (owner: "it's larger than the land on the right side and overlaps the water", "the landing plates should never
@@ -2851,7 +2854,8 @@ function paintChronoRoom(canvas, key) {
         const sd2 = new Uint8Array(N), sn = new Uint8Array(N), qq = new Int32Array(N);
         for (let i = 0; i < N; i++) { const x = i % 801, y = (i - x) / 801; sd2[i] = SF[i] >= 0.5 && VF[i] < 0.5 && !st(Math.min(x, 799), Math.min(y, 499)) ? 1 : 0; }
         for (let s0 = 0; s0 < N; s0++) { if (!sd2[s0] || sn[s0]) continue; let qh = 0, qt = 0, wet = false; qq[qt++] = s0; sn[s0] = 1;
-          while (qh < qt) { const i = qq[qh++], x = i % 801; for (const j of [i - 1, i + 1, i - 801, i + 801]) { if (j < 0 || j >= N || Math.abs((j % 801) - x) > 1) continue; const jx = j % 801, jy = (j - jx) / 801;
+          while (qh < qt) { const i = qq[qh++], x = i % 801, y = (i - x) / 801; if (x === 0 || y === 0 || x === 800 || y === 500) wet = true; /* Round 811 (owner: a square of paving cut into the beach at a room's corner): sand running off the room's edge may reach water in the next room; the windowed rule above (66px round the room) has already judged it, so it stays */
+            for (const j of [i - 1, i + 1, i - 801, i + 801]) { if (j < 0 || j >= N || Math.abs((j % 801) - x) > 1) continue; const jx = j % 801, jy = (j - jx) / 801;
             if (VF[j] >= 0.5 && !st(Math.min(jx, 799), Math.min(jy, 499))) wet = true; if (sd2[j] && !sn[j]) { sn[j] = 1; qq[qt++] = j; } } }
           if (!wet) for (let n = 0; n < qt; n++) SF[qq[n]] = Math.min(SF[qq[n]], 0.3); } }
       // Round 509: the minimum beach holds against the water as drawn (the smooth shoreline can lie past the sea's cells): the
@@ -3054,7 +3058,7 @@ function paintChronoRoom(canvas, key) {
       const inv = document.createElement('canvas'); inv.width = W; inv.height = H; const ig = inv.getContext('2d'); ig.fillStyle = '#fff'; ig.fillRect(0, 0, W, H); ig.globalCompositeOperation = 'destination-out'; ig.drawImage(f.shape, 0, 0);
       const [cwx, cwy] = GEN.world(key);
       if (gridRoad && GEN.topdown) { cityKerbLayer = document.createElement('canvas'); cityKerbLayer.width = W; cityKerbLayer.height = H; }
-      if (gridRoad) for (const cx2 of [ctx, cityEdgeMask && cityEdgeMask.getContext('2d'), cityKerbLayer && cityKerbLayer.getContext('2d')]) if (cx2) cityGridKerb(cx2, gridRoad.fn, gridRoad.x0, gridRoad.y0, FG_COLS, FG_ROWS, FG_CELL, GEN.gridR || 12, K, curbArt, 7, gridRoad.ox, gridRoad.oy, coastSandCell || (bridgeArt && bridgeSpans.length) ? (X, Y, NX, NY) => !(coastSandCell && coastSandCell(NX, NY)) && !(bridgeArt && bridgeSpans.some(b => X >= b.x0 && X < b.x1 && Y >= b.y0 && Y < b.y1)) : undefined); /* Round 507: a seam onto the sand is the sea wall's */ // Round 463 trial: the bitmasked kerb, centred on the road's edge, on sand too
+      if (gridRoad) for (const cx2 of [ctx, cityEdgeMask && cityEdgeMask.getContext('2d'), cityKerbLayer && cityKerbLayer.getContext('2d')]) if (cx2) cityGridKerb(cx2, gridRoad.fn, gridRoad.x0, gridRoad.y0, FG_COLS, FG_ROWS, FG_CELL, GEN.gridR || 12, K, curbArt, 7, gridRoad.ox, gridRoad.oy, coastSandCell || (bridgeArt && bridgeSpans.length && !GEN.bridgeRails /* (Round 811: a rail bridge's road keeps the street's kerb, drawn once, so a corner's arc is whole) */) ? (X, Y, NX, NY) => !(coastSandCell && coastSandCell(NX, NY)) && !(bridgeArt && !GEN.bridgeRails && bridgeSpans.some(b => X >= b.x0 && X < b.x1 && Y >= b.y0 && Y < b.y1)) : undefined); /* Round 507: a seam onto the sand is the sea wall's */ // Round 463 trial: the bitmasked kerb, centred on the road's edge, on sand too
       else if (coastBeachMask) { // Round 461 (owner: "need to fix these edges too"): no kerb strip on the sand where a street meets the beach; the beach's concrete lip runs along the street there instead
         const cl = document.createElement('canvas'); cl.width = W; cl.height = H; const cg = cl.getContext('2d'); cityEdgeAlong(cg, inv, 0, 0, K, curbArt, 7, cwx, cwy);
         const near = coastLipDraw(f.shape); cg.globalCompositeOperation = 'destination-out'; cg.drawImage(near, 0, 0); ctx.drawImage(cl, 0, 0); } // Round 462 (owner: "you put an edge over an edge"): the kerb stops where the lip begins, never on it or across it
