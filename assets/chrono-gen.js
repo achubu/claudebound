@@ -447,7 +447,7 @@ GEN_THEMES.solaris = Object.assign({}, GEN_THEMES.city, { id: 'solaris', squareC
     // (a few courses from the seed, the first with every crossing clean, or the one with fewest bad)
     let set = null, bn = 1e9; for (let tr = 0; tr < 4 && bn; tr++) { const s2 = lay(tr), n = bad(s2); if (n < bn) { set = s2; bn = n; } }
     T.riverCache = { ck, set, bad: bad(set) /* (crossings no bridge can carry: tests/solaris-gen.test.cjs) */ }; return set; },
-  bridgeTrim: { out: 0, inner: 30, v: { north: 55, south: 35 } } /* Round 800: the short ends' plain deck inside their pylons (Round 805: the simpler bridge's) */, bridgeKerbPad: 12 /* see below */, packLots: true, alleys: 0.1 /* Round 805 (owner: "make solaris a bit more dense"): buildings packed to one side of their lots and fewer alleys */, yardRimT: 7 /* Round 805 (owner: "make those blue edges thinner"): the teal yard rails */, bridgeLand: 80, bridgeReach: 130 /* Round 805 (owner: "bridges need to be bigger"; "keep the bridges starting on the sand"; then "a little longer so they go just past the beach"): a wider deck, each end reaching just past the sandy bank */, blastShare: 0.3, ruinOut: 0.08 /* Round 803 (owner: "use more destroyed ones"): about a quarter of Solaris's buildings ruined */, mall: false, coastWall: false, coastLip: true, lipColors: [[7, '#8a6236'], [5.5, '#e8d2a4'], [2.2, '#f6ead0'], [1.2, '#7fe0d8']] /* Round 804 (owner: "the beach edges are no good, not seamless"): the river's beach edge is the drawn lip (one shape grown round the sand, no strip to join), in the kerb's ivory and gold with a teal line */, softBanks: true /* Round 514: the rivers' banks are plain sand; Round 797 (owner: "need edging for the beach touching the ground"): Gemini's river edge along the beach (waterfront-edge, cityEdgeAlong) */, noParks: false /* (Solaris keeps its oases) */, mainsCache: null, alleyVerge: true, oasis: true, lampGlow: .1, parkDim: 'rgba(0,10,8,.08)', floorRange: [1, 2], landmarkLot: 380, landmarkW: 360, landmarkSpan: 420, noLanes: false, laneColor: 'rgba(248,246,236,.92)' /* Round 804 (owner: "make the lanes white") */, roadDim: 'rgba(120,70,20,.05)', groundDim: 'rgba(90,50,10,.02)', pavingDim: 'rgba(90,50,10,.02)' /* Round 794 (owner: "really pop"): a lighter tint over the new ground and road */,
+  bridgeTrim: { out: 0, inner: 30, v: { north: 55, south: 35 } } /* Round 800: the short ends' plain deck inside their pylons (Round 805: the simpler bridge's) */, bridgeKerbPad: 12 /* see below */, bridgeFitBank: true /* Round 807 (owner): a bridge shrinks to fit a narrow bank; its landing plates never touch water */, bridgeRoadOver: true, packLots: true, alleys: 0.1 /* Round 805 (owner: "make solaris a bit more dense"): buildings packed to one side of their lots and fewer alleys */, yardRimT: 7 /* Round 805 (owner: "make those blue edges thinner"): the teal yard rails */, bridgeLand: 80, bridgeReach: 130 /* Round 805 (owner: "bridges need to be bigger"; "keep the bridges starting on the sand"; then "a little longer so they go just past the beach"): a wider deck, each end reaching just past the sandy bank */, blastShare: 0.3, ruinOut: 0.08 /* Round 803 (owner: "use more destroyed ones"): about a quarter of Solaris's buildings ruined */, mall: false, coastWall: false, coastLip: true, lipColors: [[7, '#8a6236'], [5.5, '#e8d2a4'], [2.2, '#f6ead0'], [1.2, '#7fe0d8']] /* Round 804 (owner: "the beach edges are no good, not seamless"): the river's beach edge is the drawn lip (one shape grown round the sand, no strip to join), in the kerb's ivory and gold with a teal line */, softBanks: true /* Round 514: the rivers' banks are plain sand; Round 797 (owner: "need edging for the beach touching the ground"): Gemini's river edge along the beach (waterfront-edge, cityEdgeAlong) */, noParks: false /* (Solaris keeps its oases) */, mainsCache: null, alleyVerge: true, oasis: true, lampGlow: .1, parkDim: 'rgba(0,10,8,.08)', floorRange: [1, 2], landmarkLot: 380, landmarkW: 360, landmarkSpan: 420, noLanes: false, laneColor: 'rgba(248,246,236,.92)' /* Round 804 (owner: "make the lanes white") */, roadDim: 'rgba(120,70,20,.05)', groundDim: 'rgba(90,50,10,.02)', pavingDim: 'rgba(90,50,10,.02)' /* Round 794 (owner: "really pop"): a lighter tint over the new ground and road */,
   // Round 516: the owner's desert ground sheet (src/ground-sheet.jpeg): dune sand for the open ground, packed earth beside the
   // roads, sandstone slabs for the roads (Round 514), market tiles for squares and market yards, a threshing floor for caravan
   // yards, river-bank sand round the water and the new river water; garden gravel for paths
@@ -520,7 +520,7 @@ function genTileExtraLinks(id, themeId = id) { const T = GEN_THEMES[themeId], L0
 // (assets/environment/sky-gen/, Rounds 545-547). Open sky takes the place of Solaris's rivers (the same machinery: nothing is
 // built beside it, a walkway crossing it is a glass bridge); no grass parks (roof gardens are pictures); glass walkways.
 // =====================================================================
-GEN_THEMES.sky = Object.assign({}, GEN_THEMES.solaris, genTileRooms('sky'), { id: 'sky', noLanes: true, laneColor: undefined, coastLip: false, lipColors: undefined, bridgeKerbPad: undefined, bridgeLand: undefined, bridgeReach: undefined, yardRimT: undefined, packLots: undefined, alleys: 0.35 /* Round 804-805: Solaris's lanes, beach lip and bridge landing stay Solaris's */, furnitureAspect: { lamp: 0.22, 'traffic-light': 0.3, 'sign-traffic': 0.41 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/sky-gen/', version: () => '583', shoreGap: 1, buildD: 6, plainSea: true, isleShare: 0.06, isletChance: 0.75, buildFit: { min: 0.6 }, yardsBuild: true /* Round 581 */, samePics: [['surfaces/ground/deck', 'surfaces/sidewalk/deck']] /* Round 583: one deck picture in two files */, skyEdge: true /* Round 583: islands end at their rail, no beach */, noDocks: true /* (every lot on an island is near the sky: no cargo docks) */, isleEdge: ['waterfront-edge', 'deck-rim'] /* Round 584 (owner: the glass rail looked ridiculous): the flat steel lip made for deck meeting open sky */, isleEdgeT: 16 /* Round 553: floating islands (rivers) */,
+GEN_THEMES.sky = Object.assign({}, GEN_THEMES.solaris, genTileRooms('sky'), { id: 'sky', noLanes: true, laneColor: undefined, coastLip: false, lipColors: undefined, bridgeKerbPad: undefined, bridgeFitBank: undefined, bridgeRoadOver: undefined, bridgeLand: undefined, bridgeReach: undefined, yardRimT: undefined, packLots: undefined, alleys: 0.35 /* Round 804-805: Solaris's lanes, beach lip and bridge landing stay Solaris's */, furnitureAspect: { lamp: 0.22, 'traffic-light': 0.3, 'sign-traffic': 0.41 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/sky-gen/', version: () => '583', shoreGap: 1, buildD: 6, plainSea: true, isleShare: 0.06, isletChance: 0.75, buildFit: { min: 0.6 }, yardsBuild: true /* Round 581 */, samePics: [['surfaces/ground/deck', 'surfaces/sidewalk/deck']] /* Round 583: one deck picture in two files */, skyEdge: true /* Round 583: islands end at their rail, no beach */, noDocks: true /* (every lot on an island is near the sky: no cargo docks) */, isleEdge: ['waterfront-edge', 'deck-rim'] /* Round 584 (owner: the glass rail looked ridiculous): the flat steel lip made for deck meeting open sky */, isleEdgeT: 16 /* Round 553: floating islands (rivers) */,
   // Round 553 (owner: "sky isles needs to be more sky than land ... buildings need to be floating in the clouds with land
   // bridges and some open areas and space for interactable objects"): open sky everywhere but floating islands. The roads are
   // planned first (they never read the terrain). The ground they enclose, room by room, is cut into blocks; about one block in
@@ -1428,7 +1428,21 @@ function cityBridgeSpans(road, river, x0, y0) { const M = 8, seen = new Set(), o
       : Y => { for (let x = bx0; x < bx1; x++) if (!road(x, Y) || river(x, Y)) return false; return !road(bx0 - 1, Y) && !road(bx1, Y); };
     let runA = 0, runB = 0; if (horiz) { for (let X = bx0; straight(X) && runA < 8; X--) runA++; for (let X = bx1 - 1; straight(X) && runB < 8; X++) runB++; }
     else { for (let Y = by0; straight(Y) && runA < 8; Y--) runA++; for (let Y = by1 - 1; straight(Y) && runB < 8; Y++) runB++; }
-    if (!out.some(o => o.x0 === bx0 && o.y0 === by0)) out.push({ x0: bx0, y0: by0, x1: bx1, y1: by1, horiz, runA, runB }); }
+    // Round 807 (owner: "it's larger than the land on the right side and overlaps the water", "the landing plates should never
+    // touch water"): with GEN.bridgeFitBank each end lands at the first distance past the water (from GEN.bridgeLand on, within its
+    // road's straight run) where its whole landing plate lies on dry ground (landA / landB, px); clear is the fewest dry cells
+    // beside the road under the plates as placed, which genBridgeWide shrinks the bridge to where no landing fits
+    let clear = 8, landA = 0, landB = 0;
+    if (GEN.bridgeFitBank) { const roadW = (horiz ? by1 - by0 : bx1 - bx0) * FG_CELL, wide = genBridgeWide(roadW), band = horiz ? (GEN.bridgeDeck || CITY_BRIDGE_DECK_BASE)[1] - (GEN.bridgeDeck || CITY_BRIDGE_DECK_BASE)[0] : (GEN.bridgeV || CITY_BRIDGE_V).north.w;
+      const need = Math.ceil(Math.max(0, genBridgePlate(horiz) * wide - roadW) / 2 / FG_CELL) + 1, depth = Math.max(1, Math.ceil((GEN.bridgePlateDepth || 95) * wide / band / FG_CELL));
+      const dry = (X, Y, dx, dy) => { let n = 0; while (n < 8 && !river(X + dx * n, Y + dy * n)) n++; return n; };
+      const side = (c) => horiz ? (river(c, by0) ? 0 : Math.min(dry(c, by0 - 1, 0, -1), dry(c, by1, 0, 1))) : (river(bx0, c) ? 0 : Math.min(dry(bx0 - 1, c, -1, 0), dry(bx1, c, 1, 0)));
+      const first = horiz ? [bx0 + 1, bx1 - 1] : [by0 + 1, by1 - 1], t0 = Math.ceil((GEN.bridgeLand != null ? GEN.bridgeLand : 20) / FG_CELL);
+      const windowMin = (edge, d, t) => { let m = 8; for (let i = 0; i < depth; i++) m = Math.min(m, side(edge + d * (t - i))); return m; };
+      [[first[0], -1, runA], [first[1], 1, runB]].forEach(([edge, d, run], e) => { let got = 0, m = windowMin(edge, d, Math.min(run, t0));
+        for (let t = t0; t <= run; t++) { const w = windowMin(edge, d, t); if (w >= need) { got = t; m = w; break; } }
+        if (e === 0) landA = got * FG_CELL; else landB = got * FG_CELL; clear = Math.min(clear, m); }); }
+    if (!out.some(o => o.x0 === bx0 && o.y0 === by0)) out.push({ x0: bx0, y0: by0, x1: bx1, y1: by1, horiz, runA, runB, clear, landA, landB }); }
   return out; }
 // Round 519 (owner: "lets just generate an over the top bridge graphic"): the owner's grand bridge in three pieces (src/bridge-sheet.jpeg):
 // gate towers at each end and a middle section that repeats. Every piece is scaled by one factor so the deck between its
@@ -1436,14 +1450,14 @@ function cityBridgeSpans(road, river, x0, y0) { const M = 8, seen = new Set(), o
 // across the water, the last copy cut short. A bridge shorter than its two ends is lengthened along the road, centred. North
 // to south it is the same picture turned 90 degrees (it is drawn straight down). World positions, so both rooms at a seam
 // draw the same bridge.
-const CITY_BRIDGE_DECK_BASE = [127, 295] /* Round 805: Gemini's simpler Solaris bridge (no glass), measured by tools/cut_solaris_bridges.py; the brown road between its parapets (was Round 800's glass bridge) */, CITY_BRIDGE_COVER = 1.3; /* Round 526 (owner: "make the bridge bigger so it covers the road underneath better"): the deck between the balustrades is 1.3 x the road's width, centred on it */
+const CITY_BRIDGE_DECK_BASE = [76, 308] /* Round 806: Gemini's simpler Solaris bridge (no glass), cut by tools/cut_solaris_bridges.py (was Round 800's glass bridge); Round 807: the band between its parapets (brown road and walkways) is what matches the road, so the bridge is about 1.6 x its road, not 2.4 x */, CITY_BRIDGE_COVER = 1.3; /* Round 526 (owner: "make the bridge bigger so it covers the road underneath better"): the deck between the balustrades is 1.3 x the road's width, centred on it */
 const CITY_BRIDGE_PIECES = [198, 350, 207]; // (the west, middle and east pieces' widths in their own px)
 // Round 528 (the owner's north-south sheet, src/bridge-vertical-sheet.jpeg): the same bridge running top to bottom, drawn tilted
 // like the buildings (towers upright). Measured in each piece's own px: the deck between the balustrades' outer edges starts
 // at x deckL and is 450 wide (the south piece 445: it has its own scale); the north piece's deck starts at y 194 and its cut is
 // its bottom (489); the middle's deck runs from cut 31 to cut 435 (it repeats every 404); the south piece's top cut is at 35 and
 // its deck ends at 689 (its towers hang below, the front of them showing).
-const CITY_BRIDGE_V = { north: { deckL: 89, w: 200, start: 6, cut: 178 }, mid: { deckL: 89, w: 200, top: 0, bottom: 240 }, south: { deckL: 89, w: 200, top: 0, end: 198 } }; // (Round 805)
+const CITY_BRIDGE_V = { north: { deckL: 60, w: 232, start: 6, cut: 178 }, mid: { deckL: 60, w: 232, top: 0, bottom: 240 }, south: { deckL: 60, w: 232, top: 0, end: 198 } }; // (Round 806; Round 807: between the parapets, as above)
 // Round 553 (owner: "i want some variation in clouds"): the owner's loose clouds (props/cloud/) scattered over the open sky
 // from the seed, in world positions (a cloud over a room's edge is drawn by both rooms), one chance in two on each 260px of
 // sky, only where the cloud's middle is over the sky, clipped to the sky so it passes under the islands; never drawn wider
@@ -1471,7 +1485,7 @@ function genBridgeFit(water, ends, half, b) { const RR = GEN.bridgeReach != null
   // Round 660 (owner: "fix the edge not touching the bridge there ... find a fix that permanently fixes this procedurally"): the
   // street's kerb leaves off one whole cell past the water at each end (the span's box, cityBridgeSpans), as that seam is the
   // bridge's; so the bridge lands at least that cell (FG_CELL) onto each bank, or a few px of road edge showed with neither
-  const LAND = Math.max(C, GEN.bridgeLand != null ? GEN.bridgeLand : 20), mA = Math.min(rA, LAND), mB = Math.min(rB, LAND);
+  const LAND = Math.max(C, GEN.bridgeLand != null ? GEN.bridgeLand : 20), mA = Math.min(rA, Math.max(LAND, (b && b.landA) || 0)), mB = Math.min(rB, Math.max(LAND, (b && b.landB) || 0)); // (Round 807: or further, where its landing plate fits on dry ground)
   const len = Math.max(Math.max(0, water) + mA + mB, ends + half <= max ? ends + half : ends <= max ? Math.max(ends, Math.min(max, ends + half)) : max);
   // where it lies: over the water, then on past each bank as evenly as the two reaches allow, never less than its landing
   const extra = Math.max(0, len - Math.max(0, water)); let eA = Math.max(mA, Math.min(rA, extra / 2)), eB = Math.max(mB, Math.min(rB, extra - eA)); eA = Math.max(mA, Math.min(rA, extra - eB));
@@ -1484,11 +1498,20 @@ function genBridgeEnds(fit, endsFull, k, availSrc) { const T = GEN.bridgeTrim; i
   const need = endsFull - fit.len, avail = (availSrc != null ? availSrc : 2 * (T.out + T.inner)) * k; return need <= avail ? { f: 1, trim: need } : { f: fit.f, trim: 0 }; }
 // Round 587: a bridge is as wide as its road and the road's kerbs (GEN.bridgeKerbPad px each side, default 5), so its sides lie on
 // the kerbs instead of across them (it was 1.3 x the road, Round 526, which on land covered the kerbs and what lay beside them)
-function genBridgeWide(road) { return road + 2 * (GEN.bridgeKerbPad != null ? GEN.bridgeKerbPad : 5); }
+function genBridgePlate(horiz) { // (a landing plate's width over the band matched to the road)
+  if (horiz) { const DK = GEN.bridgeDeck || CITY_BRIDGE_DECK_BASE; return (2 * DK[0] + DK[1] - DK[0]) / (DK[1] - DK[0]); }
+  const V = GEN.bridgeV || CITY_BRIDGE_V; return (2 * V.north.deckL + V.north.w) / V.north.w; }
+function genBridgeWide(road, b) { const wide = road + 2 * (GEN.bridgeKerbPad != null ? GEN.bridgeKerbPad : 5);
+  // Round 807 (owner): with GEN.bridgeFitBank, a bridge whose landing plates (wider than its deck) would hang past the dry land
+  // beside its road (b.clear cells each side) is drawn smaller, by one factor, never below its road's width (the road is drawn over
+  // the bridge, GEN.bridgeRoadOver, so a narrower one's parapets would be hidden); cityBridgeSpans first looks for a landing that fits
+  if (!GEN.bridgeFitBank || !b || b.clear == null) return wide;
+  const plate = genBridgePlate(b.horiz);
+  return Math.max(road, Math.min(wide, (road + 2 * Math.max(0, b.clear - 1) * FG_CELL) / plate)); } // (a cell less: the water is drawn a little past its 50px river cells)
 // Round 608: when GEN_BRIDGE_LOG is an array, each bridge drawn adds its deck's box in world px (tests/sky-bridges.cjs reads it)
 var GEN_BRIDGE_LOG = null;
 function cityBridgeGrandV(ctx, b, ox, oy, K, [N, M, S]) { const C = FG_CELL, V = GEN.bridgeV || CITY_BRIDGE_V; /* Round 548: a theme's own pieces */
-  const road = (b.x1 - b.x0) * C; let wide = genBridgeWide(road), k = wide / V.north.w, kS = wide / V.south.w;
+  const road = (b.x1 - b.x0) * C; let wide = genBridgeWide(road, b), k = wide / V.north.w, kS = wide / V.south.w;
   let a0 = b.y0 * C, a1 = b.y1 * C;
   const endsV = (V.north.cut - V.north.start) * k + (V.south.end - V.south.top) * kS, TV = (GEN.bridgeTrim && GEN.bridgeTrim.v) || { north: 0, south: 0 };
   const reach = genBridgeFit(a1 - a0 - 2 * C, endsV, (V.mid.bottom - V.mid.top) * k * 0.5, b), endsFitV = genBridgeEnds(reach, endsV, k, TV.north + TV.south); reach.f = endsFitV.f; k *= reach.f; kS *= reach.f; wide *= reach.f; // (Round 584: at most CITY_BRIDGE_REACH past the water)
@@ -1517,7 +1540,7 @@ function genBridgeInset(img, rows, fromRight) { const ck = (img.src || '') + '|'
     for (const [r0, r1] of rows) for (let y = Math.max(0, Math.round(r0)); y <= Math.min(h - 1, Math.round(r1)); y++) { let x = 0; while (x < w && d[(y * w + (fromRight ? w - 1 - x : x)) * 4 + 3] < 128) x++; if (x < w) out = Math.max(out, x); } } catch (e) { out = 0; }
   out = Math.min(out, (img.naturalWidth || img.width) * 0.25); genBridgeInsetMemo.set(ck, out); return out; }
 function cityBridgeGrand(ctx, b, ox, oy, K, [W, M, E]) { const C = FG_CELL, horiz = b.horiz, CITY_BRIDGE_DECK = GEN.bridgeDeck || CITY_BRIDGE_DECK_BASE; /* Round 548: a theme's own pieces */
-  const road = horiz ? (b.y1 - b.y0) * C : (b.x1 - b.x0) * C; let wide = genBridgeWide(road), k = wide / (CITY_BRIDGE_DECK[1] - CITY_BRIDGE_DECK[0]);
+  const road = horiz ? (b.y1 - b.y0) * C : (b.x1 - b.x0) * C; let wide = genBridgeWide(road, b), k = wide / (CITY_BRIDGE_DECK[1] - CITY_BRIDGE_DECK[0]);
   let a0 = (horiz ? b.x0 : b.y0) * C, a1 = (horiz ? b.x1 : b.y1) * C;
   // Round 584 (owner: "the bridge also extends too far onto the road, we need a rule where it maybe extends only 100px over the
   // edge"): a bridge reaches at most CITY_BRIDGE_REACH px past the open water or sky on each side (the span is the water plus a
@@ -1790,7 +1813,7 @@ function genBridgeBoxes(seed, key) { const mk = GEN.id + ':' + seed + '#' + key;
   const wl = genWorld(seed), [wx, wy] = GEN.world(key), ox = wx * 800, oy = wy * 500, out = [];
   if (!(GEN.hole && CITY_HAS('bridge'))) return out;
   { const x0 = wx * FG_COLS, y0 = wy * FG_ROWS, road = (X, Y) => X >= 0 && Y >= 0 && X < wl.CW && Y < wl.CH && wl.cell[Y * wl.CW + X] === 2, river = (X, Y) => !!GEN.hole(seed, Math.floor(X / 2), Math.floor(Y / 2));
-    for (const b of cityBridgeSpans(road, river, x0, y0)) { const C = FG_CELL, rw = (b.horiz ? b.y1 - b.y0 : b.x1 - b.x0) * C, wide = genBridgeWide(rw); // Round 587: the box the painter's own rules give (genBridgeFit, the theme's piece sizes), not the old city bridge's
+    for (const b of cityBridgeSpans(road, river, x0, y0)) { const C = FG_CELL, rw = (b.horiz ? b.y1 - b.y0 : b.x1 - b.x0) * C, wide = genBridgeWide(rw, b); // Round 587: the box the painter's own rules give (genBridgeFit, the theme's piece sizes), not the old city bridge's
       let k, ends, half, side, ahead; if (b.horiz) { const DK = GEN.bridgeDeck || CITY_BRIDGE_DECK_BASE, P = GEN.bridgePieces || CITY_BRIDGE_PIECES; k = wide / (DK[1] - DK[0]); ends = (P[0] + P[2]) * k; half = P[1] * k * 0.5; side = DK[0] * k + (wide - rw) / 2; ahead = 0; }
       else { const V = GEN.bridgeV || CITY_BRIDGE_V; k = wide / V.north.w; ends = (V.north.cut - V.north.start + V.south.end - V.south.top) * k; half = (V.mid.bottom - V.mid.top) * k * 0.5; side = V.north.deckL * k + (wide - rw) / 2; ahead = V.north.start * k; }
       const fit = genBridgeFit((b.horiz ? b.x1 - b.x0 : b.y1 - b.y0) * C - 2 * C, ends, half, b), f = b.horiz ? genBridgeEnds(fit, ends, k).f : genBridgeEnds(fit, ends, k, ((GEN.bridgeTrim && GEN.bridgeTrim.v) || { north: 0, south: 0 }).north + ((GEN.bridgeTrim && GEN.bridgeTrim.v) || { south: 0 }).south).f, A0 = (b.horiz ? b.x0 : b.y0) * C, A1 = (b.horiz ? b.x1 : b.y1) * C;
@@ -3015,6 +3038,7 @@ function paintChronoRoom(canvas, key) {
     // straight deck from bank to bank plus one cell onto land at each end, with the parapet down both of its sides the whole
     // way, and a pier block at each corner. Spans come from world cells, so a bridge across a room's edge is drawn the same in
     // both rooms; the kerb leaves the deck's sides to the parapet (one edge per seam).
+    const drawLanes = () => {
     if (GEN.topdown) { // Round 420 (owner: "add lanes to the road paths"): a dashed centre line down each main road (two lanes), stopping at the crossings
       ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H);
       for (const sh of plan.shapes) if (sh.t === 'poly' && !sh.pave) { const xs = sh.pts.map(q => q[0]), ys = sh.pts.map(q => q[1]); ctx.rect(Math.max(...xs) * K + 10 * K, (Math.min(...ys) - 10) * K, -(Math.max(...xs) - Math.min(...xs) + 20) * K, (Math.max(...ys) - Math.min(...ys) + 20) * K); }
@@ -3023,10 +3047,20 @@ function paintChronoRoom(canvas, key) {
       // the door stubs carry the line to the room's edge
       for (const sh of plan.shapes) { if (sh.t !== 'rect' || sh.pave || sh.main === false || Math.max(sh.w, sh.h) < 90) continue; ctx.beginPath(); if (sh.x <= 0 || sh.x + sh.w >= 800) { /* an east or west door: the line runs across */ ctx.moveTo(sh.x * K, (sh.y + sh.h / 2) * K); ctx.lineTo((sh.x + sh.w) * K, (sh.y + sh.h / 2) * K); } else { ctx.moveTo((sh.x + sh.w / 2) * K, sh.y * K); ctx.lineTo((sh.x + sh.w / 2) * K, (sh.y + sh.h) * K); } ctx.stroke(); }
       ctx.restore(); }
+    }; drawLanes();
     if (GEN.topdown) paintTopdownCity(ctx, plan, key, W, H, K, imgs, fill);
     // Round 526 (owner: "it needs to be the top texture"): the bridges are drawn last, over the buildings, yards, lamps and clutter
     const grand = ['west', 'mid', 'east'].map(n => CITY_HAS('bridge') && imgs[cityArtPath('bridge', n)]), grandV = ['north', 'vmid', 'south'].map(n => CITY_HAS('bridge') && imgs[cityArtPath('bridge', n)]); // Rounds 519, 528
     if (bridgeArt && bridgeSpans.length) for (const cx2 of [ctx, cityEdgeMask && cityEdgeMask.getContext('2d')]) if (cx2) for (const b of bridgeSpans) { if (!b.horiz && grandV.every(i => i && i.naturalWidth)) cityBridgeGrandV(cx2, b, gridRoad.ox, gridRoad.oy, K, grandV); else if (grand.every(i => i && i.naturalWidth)) cityBridgeGrand(cx2, b, gridRoad.ox, gridRoad.oy, K, grand); else cityBridgeDraw(cx2, b, gridRoad.ox, gridRoad.oy, K, bridgeArt); }
+    // Round 807 (owner: "we need the bridge to have road overlay it if it's connected to a road"): with GEN.bridgeRoadOver the road
+    // (and its lane line) is drawn again over each bridge's ends wherever they lie on dry road, so the street runs on through the
+    // landing plates and across the deck: one street, the bridge's parapets and posts beside it
+    if (GEN.bridgeRoadOver && bridgeArt && bridgeSpans.length) { const C = FG_CELL, R = (GEN.bridgeReach != null ? GEN.bridgeReach : CITY_BRIDGE_REACH) / C + 2;
+      ctx.save(); ctx.beginPath(); let any = false;
+      for (const b of bridgeSpans) { const ax0 = (b.horiz ? b.x0 : b.y0) - R, ax1 = (b.horiz ? b.x1 : b.y1) + R;
+        for (let t = Math.floor(ax0); t < ax1; t++) for (let u = b.horiz ? b.y0 : b.x0; u < (b.horiz ? b.y1 : b.x1); u++) { const X = b.horiz ? t : u, Y = b.horiz ? u : t;
+          if (!gridRoad.fn(X, Y) || (riverAt(X, Y) && !(X >= b.x0 && X < b.x1 && Y >= b.y0 && Y < b.y1))) continue; ctx.rect((X * C - gridRoad.ox) * K, (Y * C - gridRoad.oy) * K, C * K + 0.5, C * K + 0.5); any = true; } }
+      if (any) { ctx.clip(); ctx.drawImage(rm, 0, 0); drawLanes(); } ctx.restore(); }
   } else {
   if (GEN.pavement) { // a strip of pavement down both sides of every road
     // Owner (Round 393): "clean half circle edges ... and a corner cut at 90 degrees": the pavement is the same shapes drawn
