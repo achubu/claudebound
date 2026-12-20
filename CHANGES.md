@@ -11953,6 +11953,13 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 813: a prompt for Solaris's street furniture
+
+Owner: "I think we are missing street lights and signs and stuff like that no?" Solaris has no lamps, traffic lights or traffic
+signs (Round 484, owner: "no lamps in the desert"; its one lamp picture is an old brass lantern that doesn't fit). Its slots are
+empty, so nothing is placed. `tools/art-refresh/solaris-future/texture-prompts.md` section 11 is a Gemini prompt for nine
+pieces (three lamps, three traffic lights, three signs); the city's placement rules take over once they are cut in. Text only.
+
 ## Round 812: no grass gardens in Solaris
 
 Owner: "Can you make sure the grassy garden areas are never side by side with the other tiled enclosed areas", then
