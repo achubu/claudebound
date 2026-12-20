@@ -181,6 +181,34 @@ STYLE: detailed 2D game art, crisp clean shapes and thin dark line work, flat co
 NOT IN THE PICTURE: no water, no river, no riverbank, no ground beyond the landing plates, no road beyond the bridges; no cast shadows; no glow spilling onto the green background; no people or vehicles; nothing floating between the pieces.
 ```
 
+## 10. Bridge edges that go round the road, for Gemini (Round 808, owner: "generate a prompt that builds perfect edges around a road to make it look like a bridge")
+
+No deck and no landing plate: the game draws its own road (lanes and kerbs) across the river and lays these rails along both
+sides of it, so nothing is matched to the road and nothing covers it. Every piece is a thin strip that tiles along the road; posts
+stand on the outer side only. Cut into `props/bridge-rail/`.
+
+```
+A sprite sheet of bridge side rails for a top-down 2D game set in Solaris, a bright futuristic high-tech desert city of the far future in midday sun (ivory white and warm sandstone buildings with teal glass, brushed steel and sun-gold trim, its roads plain caramel-brown with white lane markers), drawn in clean, crisp game art with dark outlines. On a flat solid pure green (#00FF00) background, with no gradient, pattern or texture in the background.
+
+WHAT THEY ARE: the two side edges of a simple modern road bridge over a turquoise desert river, drawn WITHOUT the road between them. The game places one rail along each side of its own road, so the road itself is never drawn here. Each rail is ONE LONG NARROW STRIP: on its inner side (the side the road would be on) a low solid parapet wall of smooth ivory sandstone with a thin sun-gold cap stripe along its top; on its outer side (the side the water would be on) a narrow ledge of the bridge's ivory edge with a thin darker sandstone fascia below it. Square ivory posts with sun-gold caps stand in the parapet at even spacing, sitting INSIDE the strip's width or bulging only to the OUTER side, never into the road side. The inner edge of every strip is one perfectly straight clean line along its whole length, so it sits flush against the road. NO GLASS ANYWHERE: no glass panels, no railings you can see through, no lamp posts, no cables, no canopies. Clean and uncluttered: large plain surfaces, few details.
+
+THE ENDS: each rail ends at both ends in a slightly wider square end post (an abutment pillar) of ivory sandstone with a sun-gold cap, standing on the outer side of the strip; its inner edge stays on the same straight line as the rest of the rail. The two ends of every rail are mirror images of each other, the same size.
+
+THE PIECES, each one separate, with clear green space between every piece and round the edge of the sheet, all at the same scale (each strip the same thickness):
+ROW 1, THE NORTH RAIL of an east-west bridge (road below it): a horizontal strip, its straight inner edge along its BOTTOM; three pieces side by side: the WEST END (end post and the start of the rail, its right edge a straight vertical cut), the MIDDLE SECTION (a length of plain rail with one post, straight vertical cuts at both ends, repeating seamlessly, its right edge continuing exactly into its left), the EAST END (the end of the rail and the end post, its left edge a straight vertical cut).
+ROW 2, THE SOUTH RAIL of the same bridge (road above it): the same three pieces, its straight inner edge along its TOP, and because the view is tilted you also see the parapet's front face, a band of ivory wall below its cap.
+ROW 3, THE WEST RAIL of a north-south bridge (road to its right): a vertical strip, its straight inner edge along its RIGHT side; three pieces side by side: the NORTH END (end post and the start of the rail, its bottom edge a straight horizontal cut), the MIDDLE SECTION (straight horizontal cuts top and bottom, repeating seamlessly, its top edge continuing exactly into its bottom), the SOUTH END (the end of the rail and the end post, its top edge a straight horizontal cut).
+ROW 4, THE EAST RAIL of the same bridge (road to its left): the same three pieces, its straight inner edge along its LEFT side; it is the west rail mirrored left to right.
+
+EVERYTHING STANDS UPRIGHT: every post and end post in every piece stands the right way up, its cap at the top of the image, at both ends of every rail. The posts at the south end of the north-south rails stand upright exactly like the ones at the north end: never upside down, never hanging below, never mirrored top to bottom.
+
+VIEW: seen from above, tilted 30 degrees from straight down, orthographic (no perspective, no vanishing point), like the buildings: you see the tops of the parapets and posts, and a little of their south-facing fronts. The strips are straight: their long edges are straight lines.
+
+STYLE: detailed 2D game art, crisp clean shapes and thin dark line work, flat colours with light, simple shading, a 1-pixel dark outline round each piece. Bright, clean, sun-lit colours: ivory white, sandstone, sun-gold. No pure bright green anywhere in the rails, no green glow, no green outline. No labels, numbers, letters or text anywhere.
+
+NOT IN THE PICTURE: no road, no deck, no landing plates, no water, no river, no riverbank, no ground; no cast shadows; no glow spilling onto the green background; no people or vehicles; nothing floating between the pieces.
+```
+
 ## 8. Solaris's interactable objects, for Gemini (Round 797, owner: "The sun dial needs to be deleted and replaced it looks bad", "the interact sun dial")
 
 Replaces the pixel-art lore sundial (`sol-sundial`), merchant, Cardsmith and map chest, and the older painted shrine, waypoint,

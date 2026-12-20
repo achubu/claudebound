@@ -7,7 +7,7 @@ gallery; `arena.html` is a standalone prototype and is left untouched.
 **`CODEX-NOTES.md`** records Codex's generation review and recommendations for Claude; check its pinned baseline before acting.
 
 **`NOTES.md`** holds the owner's ideas for later (not to build until asked); remind the owner of them when
-relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 807) is
+relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 808) is
 logged there with its reasoning. Add a new `## Round N:` entry for each
 change set.
 
@@ -366,6 +366,7 @@ A playtest flagged these and the owner confirmed they are intended:
 - **Canva at full size (Round 665):** the connector shows only a 133x200 preview of a generated image. For the full picture: `create-design` with the image's media id as its one reference and a format of the image's own shape (1024x1536 portrait: `Pinterest Pin`), then `export-design` as PNG with `width` 1024, then `python3 tools/canva_fetch.py out.png <urls...> --expect=1024x1536` (keeps the page with the picture; exports often add a blank page). Then key it as usual. Round 744: after keying any cut-out art run `python3 tools/clear_key_green.py --check <files>` (green pockets trapped inside a picture; `tests/key-green.test.cjs`). `.claude/settings.json` allows the Canva tools. Round 667: use the format `Instagram Post (Square)` for a square image (plain `Instagram Post` came out 4:5, once stretched) and say in the brief to add no title, text or background (one design turned a sheet into a poster); check every export's shape (`--expect`). The Canva connector's own tool permissions (claude.ai/customize/connectors) are what stop the approval prompts. Buildings: four to a square sheet (2x2, `GRID=2 tools/cut_building_sheet.py`) and the words "seen from HIGH ABOVE ... the roof fills the top half", or Canva draws them head-on; `tools/degreen_props.py` turns leftover keying green into cyan.
 - Art comes from the owner's image generator (Gemini). When integrating, skip
   `.DS_Store` files and duplicate top-level folders.
+- **Bridges (owner, Round 808): the technique for every bridge, past and future: the road continues over the water (lanes and kerbs drawn by the game), and bridge rail pieces are laid along both sides of it to make it look like a bridge.** Bridge art is side rails only (no deck, no landing plate over the road), straight inner edge flush with the road, posts on the outer side; prompt in `tools/art-refresh/solaris-future/texture-prompts.md` section 10. The deck-picture bridges below (Rounds 517-807) are to be replaced world by world.
 - **Bridge prompts (owner, Round 585):** one prompt makes both bridges (east-west and north-south) in one picture; the two ends are mirror images ending in a flat landing with nothing past it; every pylon, post and lamp stands upright in every piece (generators mirror the north end into an upside-down south end): say so, and check before cutting. See `tools/art-refresh/sky-gen-prompts.md`, Round 585.
 - **Image prompts (owner, Round 494): every prompt is complete on its own.** Never split prompts into a shared part and
   per-sheet parts: repeat the shared text inside each prompt, so the owner can copy one whole block per image.

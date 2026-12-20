@@ -11953,6 +11953,21 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 808: bridges keep their posts clear of the road; the road's kerb runs over them; bridges become rails round the road
+
+- Owner: "expand the bridge so the road fits without cutting off pillars, and add the edging used for the other roads", "The inner
+  corner isn't perfect", "Road is still cutting off the posts in horizontal bridges, in the bottom pillars".
+- `CITY_BRIDGE_DECK_BASE` is now the band between the posts' inner edges (`[124, 266]`; the bottom posts' caps reach up to row 270
+  in the tilted view), and `CITY_BRIDGE_V` the same for the north-south pieces, so the road laid over a bridge ends inside its posts.
+  The narrowest a bank-fitted bridge gets is its road plus `bridgeKerbClear` (8px) a side.
+- The road's kerb is drawn again over each bridge: the whole street kerb, clipped to the area round the road cells laid over the
+  bridge, so corner arcs stay whole and the kerb is continuous where the road turns off the bridge.
+- Owner: "Our new technique for all future and past bridges will use this. Roads continue over water and then bridge pieces are
+  added around the road to make it resemble a bridge." Written into CLAUDE.md. Section 10 of
+  `tools/art-refresh/solaris-future/texture-prompts.md` is the Gemini prompt for the pieces: rails only (north, south, west and east
+  rails, each a west/north end, a repeating middle and an east/south end), a straight inner edge flush with the road, posts on the
+  outer side, nothing over the road. Once the sheet is in, Solaris's deck pictures are replaced, then every other world's.
+
 ## Round 807: Solaris's bridges carry the road, and their landing plates keep off the water
 
 - Owner: "we need the bridge to have road overlay it if it's connected to a road". With `GEN.bridgeRoadOver` (Solaris only), the road
