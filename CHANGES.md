@@ -11953,6 +11953,17 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 811: no paving square cut into the beach at a room's corner; clean inner corners at the bridges
+
+- Owner (with a screenshot): a square of paving cut into a river's beach. On seed 9 it was room 4,4's top-right corner: the
+  Round 479 check run on the final fields (sand that can't reach water without crossing a street is dropped) looked only inside
+  the room, so sand whose water lay just across the room's edge was wiped there while the rooms beside it kept theirs. Sand
+  running off the room's edge is now left to the windowed check before it (66px round the room), which has already judged it.
+- Owner: "Your inner corner of the bridges is also not a smooth edge corner". The street's kerb left a rail bridge's seams out
+  and Round 808's redraw put the whole kerb back over them, so a junction's arc was drawn twice, a little apart; with rails the
+  kerb is now drawn once, in the street's own pass. A span running on over a bank (Round 809) stops a cell short of any road
+  joining from the side, so the rail's end post stands clear of the corner's arc.
+
 ## Round 810: the road keeps its kerb over the water; the rails stand beside it
 
 - Owner: "random ground tile sticking out over sand with no edging and looks terrible, also add edge to every road going over
