@@ -158,6 +158,29 @@ STYLE: detailed 2D game art, crisp clean shapes and thin dark line work, flat co
 NOT IN THE PICTURE: no water, no river, no riverbank, no ground beyond the landing plates, no road beyond the bridges; no cast shadows; no glow spilling onto the green background; no people or vehicles; nothing floating between the pieces.
 ```
 
+## 9. A simpler bridge, for Gemini (Round 805, owner: "they need a new simpler design with no glass edges")
+
+Replaces section 7's glass bridge (`props/bridge/`); cut with `tools/cut_solaris_bridges.py` (point `SRC` at the new sheet). The ends
+still start on the river's sand (owner: "keep the bridges starting on the sand").
+
+```
+A sprite sheet of one simple modern river bridge drawn twice, once running east to west and once running north to south, for a top-down 2D game set in Solaris, a bright futuristic high-tech desert city of the far future in midday sun (ivory white and warm sandstone buildings with teal glass, brushed steel and sun-gold trim, its roads plain caramel-brown with white lane markers), drawn in clean, crisp game art with dark outlines. On a flat solid pure green (#00FF00) background, with no gradient, pattern or texture in the background.
+
+THE BRIDGE: a plain, simple, solid modern bridge carrying a road over a turquoise desert river: a wide flat deck of smooth caramel-brown road surface, the same colour as the city's roads, with a dashed white line down its centre; along both long edges a low solid parapet wall of smooth ivory sandstone with a thin sun-gold cap stripe along its top. NO GLASS ANYWHERE: no glass panels, no see-through railings, no balustrades, no lamp posts, no canopies, no cables. AT EACH END one short square ivory post with a sun-gold cap on each corner of the deck, standing ON the deck inside its width, and a short flat landing plate of ivory paving, as wide as the bridge, that ends the deck with a straight edge. Nothing is drawn past either landing plate. THE TWO ENDS OF EACH BRIDGE ARE MIRROR IMAGES, THE SAME LENGTH AND THE SAME WIDTH AS THE DECK. Clean and uncluttered: large plain surfaces, few details. Nothing old-fashioned: no stone arches, no wooden planks, no ropes, no columns.
+
+EVERYTHING STANDS UPRIGHT: every post in every piece stands the right way up, its cap at the top of the image, at both ends of both bridges. The posts at the south end of the north-south bridge stand upright on the deck exactly like the ones at its north end: never upside down, never hanging below the deck, never mirrored top to bottom.
+
+LAYOUT: two bands, one above the other, with clear green space between every piece and round the edge of the sheet. No labels, numbers, letters or text anywhere.
+TOP BAND, THE EAST-WEST BRIDGE: its deck runs from left to right, its two long sides (with the parapets) are its top and bottom edges. ROW 1: the whole bridge, about 4 times as wide as it is tall, centred. ROW 2: the same bridge cut into three separate pieces side by side, at exactly the same scale and height as in row 1: the WEST END (the left landing plate, the left pair of posts and the first part of the deck; its right edge a straight vertical cut through the deck), the MIDDLE SECTION (a square length of plain deck with its parapets; its left and right edges straight vertical cuts; it repeats seamlessly, its right edge continuing exactly into its left), and the EAST END (the last part of the deck, the right pair of posts and the right landing plate; its left edge a straight vertical cut matching the middle section).
+BOTTOM BAND, THE NORTH-SOUTH BRIDGE: its deck runs from top to bottom, its two long sides (with the parapets) are its left and right edges, straight vertical lines. COLUMN 1: the whole bridge, about 4 times as tall as it is wide. COLUMNS 2 AND 3: the same bridge cut into three separate pieces at exactly the same scale and width as in column 1: the NORTH END (top of column 2: the top landing plate, the top pair of posts and the first part of the deck; its bottom edge a straight horizontal cut), the MIDDLE SECTION (bottom of column 2: a square length of plain deck; straight horizontal cuts top and bottom; it repeats seamlessly, its top edge continuing exactly into its bottom), and the SOUTH END (column 3: the last part of the deck, the bottom pair of posts, standing upright, and the bottom landing plate; its top edge a straight horizontal cut matching the middle section; the same length as the north end).
+
+VIEW: seen from above, tilted 30 degrees from straight down, orthographic (no perspective, no vanishing point), like the buildings: you see each deck from above, and the parapets and posts standing up with a little of their south-facing front showing, on both bridges. The decks themselves are flat, so their long edges are straight lines.
+
+STYLE: detailed 2D game art, crisp clean shapes and thin dark line work, flat colours with light, simple shading, a 1-pixel dark outline round each piece. Bright, clean, sun-lit colours: ivory white, sandstone, caramel brown, sun-gold. No pure bright green anywhere in the bridge, no green glow, no green outline.
+
+NOT IN THE PICTURE: no water, no river, no riverbank, no ground beyond the landing plates, no road beyond the bridges; no cast shadows; no glow spilling onto the green background; no people or vehicles; nothing floating between the pieces.
+```
+
 ## 8. Solaris's interactable objects, for Gemini (Round 797, owner: "The sun dial needs to be deleted and replaced it looks bad", "the interact sun dial")
 
 Replaces the pixel-art lore sundial (`sol-sundial`), merchant, Cardsmith and map chest, and the older painted shrine, waypoint,
