@@ -11953,6 +11953,22 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 815: no building picture twice in one room
+
+Owner: "I'm seeing buildings repeat in a single room, that should never happen", then "Send prompt to generate more buildings or
+objects as needed".
+
+- `genWorld`: a building, ruin or park picture already standing in a room is never chosen for a lot whose picture would reach
+  into that room (`clash`, judged by where the picture's own lot will stand, `boxFor`); with nothing else that fits, another
+  quarter's picture, then a yard. Round 540's spread rule still picks among what is left. Every world on the generator.
+- `tests/building-repeat.test.cjs`: every live world, seeds 77 and 9 (`SEEDS=`), no picture twice in a room (it failed on the
+  city before the change).
+- The city has 8 pictures a quarter, so more of its lots borrow another quarter's: `tests/city-buildings.test.cjs` allows 15%
+  (was 10%; seed 1 has 27 of ~220) and `tests/city-fill.test.cjs` 24.5% open paving (was 24%; 24.2% on seed 2026).
+- `tools/art-refresh/city-building-prompts.md` Sheet 3: 16 more city buildings, four a quarter, same layout and scale.
+- Passed: building-repeat, city-buildings, city-fill, city-layout, solaris-gen, wilds-gen, gen-theme-contract, gen-world-contract
+  (seeds 77, 9), sprite-overlap (seeds 1, 9), `SEED=9 playtest-walk` city and elaris (no problems).
+
 ## Round 814: street lights, traffic lights and signs in Solaris
 
 Owner: "I think we are missing street lights and signs" (with Gemini's sheet from Round 813's prompt), then "Use the same system as

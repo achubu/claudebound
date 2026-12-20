@@ -107,3 +107,60 @@ wooden clapboard. No modern-day cars.
 NOT IN THE PICTURE: no ground, no street, no pavement, no grass under the buildings; no cast shadows; no glow or light
 spilling onto the background; no people; nothing floating between the buildings.
 ```
+
+## Sheet 3 (Round 815: 16 more; owner: "Send prompt to generate more buildings or objects as needed")
+
+Since Round 815 no building picture may stand twice in one room, and the city has only 8 pictures a quarter, so about 12% of
+its lots borrow another quarter's picture. Sixteen new ones (four a quarter, the same layout and scale as sheets 1 and 2) bring
+that back down. Cut it with `tools/cut_building_sheet.py` like the others.
+
+```
+A sprite sheet of 16 separate buildings for a top-down 2D game, on a flat solid pure green background (#00FF00), with no
+gradient, pattern or texture in the background.
+
+LAYOUT: an invisible grid of 4 columns by 4 rows of equal cells; each cell is a tall rectangle, 3 units wide by 4 units tall.
+Exactly one building in each cell, centred, with clear green space between every building and on every side. Nothing crosses
+from one cell into another. No labels, numbers, letters or text anywhere.
+
+In every row, columns 1 and 2 are WIDE buildings and columns 3 and 4 are NARROW buildings:
+- A WIDE building is as wide as its cell. Its flat roof fills the top third of the building and its front wall the bottom two
+  thirds, with exactly 3 floors.
+- A NARROW building is two thirds as wide as its cell. Its flat roof fills the top quarter of the building and its front wall
+  the rest, with exactly 3 floors.
+All 16 buildings share one scale: every floor is the same height in every building.
+
+ROW 1, the market quarter (a crowded neon street market): a two-storey dumpling house over a busy ground-floor counter, a
+holo-ad electronics bazaar, a narrow bar with a hanging sign, a narrow vending-machine kiosk tower. Ground floors are
+shopfronts with lit counters, roll-up shutters and fabric awnings; small glowing signs (shapes and colours only, no readable
+letters); lanterns and cables across the fronts.
+ROW 2, the homes quarter (poor, crowded housing): a long block of stacked flats with outdoor stair landings, a block of
+patched prefab panels with satellite dishes, a narrow tower of balconies with plants and laundry, a narrow block of welded
+metal cabins. Plain entrance doors on the ground floor (no shops); many small balconies, air units, pipes, patched panels; a
+few windows lit.
+ROW 3, the tech quarter (sleek corporate and industrial): a fabrication plant with big vents and a loading door, a
+corporate security headquarters with tinted glass, a narrow cooling tower with fans down its front, a narrow transmitter
+building with a dish on its roof. Glass curtain walls, steel panels, thin LED light strips, rooftop cooling fans and solar
+panels; ground floors are lobbies with glass doors or loading doors.
+ROW 4, the garden quarter (futuristic buildings with plants): a vertical farm with terraces of crops on each floor, a
+plant-filled glass conservatory hall, a narrow herbal clinic with planters, a narrow water-purifier tower with pipes and
+moss. Plants on balconies and roofs, glass panels, soft green and warm lantern light; the roofs stay flat (planters and glass
+panels on them).
+
+VIEW: seen from above, tilted 30 degrees from straight down, orthographic (no perspective, no vanishing point). You see the
+whole flat roof from above, and below it only the front wall, which faces the viewer and the bottom of the image. No side
+walls are visible. The roof and the front wall are straight rectangles with crisp, straight edges. Each building has a
+1-pixel dark outline round its whole shape.
+
+THE ROOF: flat, with a low parapet round its edge, and rooftop equipment standing on it (air units, vents, water tanks,
+antennas, small stair huts), all kept inside the parapet.
+
+THE FRONT WALL: exactly 3 floors. Every window is whole: none is cut off at the left or right edge of the wall. The ground
+floor faces the street with its entrance door or shopfront.
+
+STYLE: detailed 2D game art, crisp clean shapes, a gritty futuristic cyberpunk city at night: dark concrete, steel, glass and
+metal panels, lit windows, teal, magenta and amber neon. No old-world materials: no brick, cobblestone, terracotta tile or
+wooden clapboard. No modern-day cars.
+
+NOT IN THE PICTURE: no ground, no street, no pavement, no grass under the buildings; no cast shadows; no glow or light
+spilling onto the background; no people; nothing floating between the buildings.
+```
