@@ -11953,6 +11953,22 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 814: street lights, traffic lights and signs in Solaris
+
+Owner: "I think we are missing street lights and signs" (with Gemini's sheet from Round 813's prompt), then "Use the same system as
+neon city".
+
+- `tools/cut_solaris_street.py` cuts the sheet (`tools/art-refresh/solaris-future/sheet-26-street-furniture-gemini.jpg`) into
+  three street lights (`props/lamp/`), three traffic lights (`props/traffic-light/`) and three signs (`props/sign-traffic/`), keyed
+  off green, each centred on its base plate and 256px tall. The old brass lantern (`props/lamp/lamp.webp`) is deleted.
+- Solaris places them exactly as Neon City does (`cityStreetFurniture`, the city's heights in `CITY_FURNITURE_H`): lamps evenly
+  along both kerbs of every main road, one traffic light per crossing, signs where side roads meet main roads. Round 484's
+  "no lamps in the desert" is lifted. Its boxes for the overlap rules are its own pictures' widest proportions
+  (`furnitureAspect`). No glow pool round the lamps in the midday sun (`lampGlow: 0`).
+- `tests/solaris-gen.test.cjs` counted lamps by a field that doesn't exist (`f.kind`), so it always read 0; it now counts each
+  kind by `f.slot` and asks for lamps, lights and signs. Passed: solaris-gen, gen-theme-contract, scale, sprites-page,
+  gen-world-contract (seeds 77, 9), sprite-overlap (seeds 1, 9), `SEED=9 playtest-walk elaris` (51 rooms, no problems).
+
 ## Round 813: a prompt for Solaris's street furniture
 
 Owner: "I think we are missing street lights and signs and stuff like that no?" Solaris has no lamps, traffic lights or traffic
