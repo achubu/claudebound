@@ -11953,6 +11953,25 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 809: Solaris's bridges are its road run on over the river, with Gemini's rails along both sides
+
+- Owner: "Our new technique for all future and past bridges will use this. Roads continue over water and then bridge pieces are
+  added around the road to make it resemble a bridge", then Gemini's rail sheet (section 10's prompt), now
+  `tools/art-refresh/solaris-future/sheet-25-bridge-rails-gemini.jpg`.
+- `tools/cut_solaris_rails.py` cuts it into `props/bridge/`: for the north and south rails of an east-west bridge an end post at
+  each end (`n-a`, `n-b`, `s-a`, `s-b`) and a middle cut to whole baluster periods (77px) so it tiles; for a north-south bridge
+  the north end's post, a plain stretch of the middle and the south end's post (`v-a`, `v-mid`, `v-b`; the sheet's west and east
+  rails are one picture). The deck pictures (`west`, `mid`, `east`, `north`, `vmid`, `south`), sheet 24 and its cutter are deleted.
+- `GEN.bridgeRails` (Solaris: 0.2, the pieces' scale; off for the Sky Isles and the worlds made from them): no deck is drawn; the
+  road (and its lane line) is drawn over the river from bank to bank, and `cityBridgeRails` lays a rail along each side, its middle
+  tiled along the road on whole pixels and a post over each end, the rails' inner edges on the road's edges (the north rail's
+  bottom, the south rail's strip below its posts' caps, the side rails' inner sides). The street's kerb stops where the rails start.
+- The span runs on over the sandy banks (`cityBridgeSpans`): up to four cells each way while the ground beside the road on both
+  sides is sand (a cell whose 50px square or one round it is water), so each rail ends on the paving just past the beach.
+- Cars and furniture keep clear of the rails' box (`cityBridgeRailBox`, in `genBridgeBoxes`).
+- `tests/solaris-gen.test.cjs`: Round 807's landing check is replaced by Round 809's (rails on Solaris only, every bridge on the
+  road from dry ground to dry ground, some across a bank, every piece present, a rail's ends and middle one height).
+
 ## Round 808: bridges keep their posts clear of the road; the road's kerb runs over them; bridges become rails round the road
 
 - Owner: "expand the bridge so the road fits without cutting off pillars, and add the edging used for the other roads", "The inner

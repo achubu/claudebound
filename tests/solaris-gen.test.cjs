@@ -93,16 +93,24 @@ for (const seed of [9, 1]) {
   console.log('PASS: Solaris seed ' + seed + ': ' + r2.n + ' objects, each with 5px clear round it.');
 }
 
-// Round 807 (owner: "the landing plates should never touch water", "road overlay it if it's connected to a road"): each Solaris
-// bridge lands where its plates fit on dry ground when the road allows, is never narrower than its road, and has the road drawn
-// over it; the Sky Isles keep their own bridges
-{ const r = JSON.parse(run(`genWith('solaris', () => { const wl = genWorld('77'); const seen = new Set(), out = [];
+// Round 809 (owner: "Roads continue over water and then bridge pieces are added around the road to make it resemble a bridge"):
+// Solaris's bridges are its road run on over the river with rails along both sides, from paving to paving across the sandy
+// banks; the road is drawn over them; the Sky Isles keep their own deck bridges; the rail pieces are all there and a rail's
+// ends and middle are one height
+{ const fs = require('fs'), path = require('path'), D = path.join(__dirname, '..', 'assets/environment/solaris-gen/props/bridge');
+  const r = JSON.parse(run(`genWith('solaris', () => { const wl = genWorld('77'); const seen = new Set(), out = [];
     const road = (X, Y) => X >= 0 && Y >= 0 && X < wl.CW && Y < wl.CH && wl.cell[Y * wl.CW + X] === 2, river = (X, Y) => !!GEN.hole('77', Math.floor(X / 2), Math.floor(Y / 2));
     for (const k of Object.keys(wl.pos)) { const [wx, wy] = wl.pos[k]; for (const b of cityBridgeSpans(road, river, wx * FG_COLS, wy * FG_ROWS)) { const id = b.x0 + ',' + b.y0; if (seen.has(id)) continue; seen.add(id);
-      const rw = (b.horiz ? b.y1 - b.y0 : b.x1 - b.x0) * FG_CELL; out.push({ rw, wide: genBridgeWide(rw, b), full: genBridgeWide(rw), landed: b.landA > 0 && b.landB > 0 }); } }
-    return JSON.stringify({ out, over: !!GEN.bridgeRoadOver, sky: genWith('sky', () => [!!GEN.bridgeRoadOver, !!GEN.bridgeFitBank]) }); })`));
-  assert(r.over && !r.sky[0] && !r.sky[1], 'Round 807: the road is drawn over Solaris bridges only');
-  assert(r.out.length >= 3, 'Round 807: Solaris seed 77 has bridges');
-  assert(r.out.every(o => o.wide >= o.rw), 'Round 807: no bridge narrower than its road: ' + JSON.stringify(r.out));
-  assert(r.out.filter(o => o.landed && o.wide === o.full).length >= r.out.length / 2, 'Round 807: most bridges find a landing on dry ground at full size: ' + JSON.stringify(r.out));
-  console.log('PASS: Round 807: ' + r.out.length + ' Solaris bridges, ' + r.out.filter(o => o.landed).length + ' landing on dry ground, none narrower than its road.'); }
+      let ends = true, water = 0; const len = b.horiz ? b.x1 - b.x0 : b.y1 - b.y0; for (let t = 0; t < len; t++) { let wet = false;
+        for (let u = b.horiz ? b.y0 : b.x0; u < (b.horiz ? b.y1 : b.x1); u++) { const X = b.horiz ? b.x0 + t : u, Y = b.horiz ? u : b.y0 + t; if (!road(X, Y)) ends = false; if (river(X, Y)) wet = true; }
+        if (wet) water++; if ((t === 0 || t === len - 1) && wet) ends = false; }
+      out.push({ len, water, ends }); } }
+    return JSON.stringify({ out, rails: GEN.bridgeRails, over: !!GEN.bridgeRoadOver, pieces: CITY_TD_ART.bridge, sky: genWith('sky', () => [!!GEN.bridgeRoadOver, !!GEN.bridgeRails]) }); })`));
+  assert(r.rails > 0 && r.over && !r.sky[0] && !r.sky[1], 'Round 809: Solaris bridges are rails round the road, drawn over; not the Sky Isles');
+  assert(r.out.length >= 3, 'Round 809: Solaris seed 77 has bridges');
+  assert(r.out.every(o => o.ends && o.len >= o.water + 2), 'Round 809: every bridge runs on the road from dry ground to dry ground: ' + JSON.stringify(r.out));
+  assert(r.out.filter(o => o.len > o.water + 2).length >= 1, 'Round 809: some bridges reach across a sandy bank: ' + JSON.stringify(r.out));
+  const { execSync } = require('child_process'), size = n => execSync(`python3 -c "from PIL import Image; print(*Image.open('${D}/${n}.webp').size)"`).toString().trim().split(' ').map(Number);
+  for (const n of r.pieces) assert(fs.existsSync(path.join(D, n + '.webp')), 'Round 809: rail piece ' + n);
+  for (const k of ['n', 's']) assert(size(k + '-a')[1] === size(k + '-mid')[1] && size(k + '-b')[1] === size(k + '-mid')[1], 'Round 809: the ' + k + ' rail is one height');
+  console.log('PASS: Round 809: ' + r.out.length + ' Solaris bridges, rails along the road from dry ground to dry ground.'); }
