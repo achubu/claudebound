@@ -11953,6 +11953,23 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 803: Solaris is built only from the owner's Gemini buildings; more ruins
+
+Owner: "Use all those broken buildings and build me a prompt for similar buildings unbroken, 8 at a time", then three Gemini
+sheets back, "Don't use the top frame, third building", "No mono rail again", "Top right corner frame is no good", "Use only
+the Gemini buildings I provided for buildings in solaris" and "And use more destroyed ones as well".
+
+- Buildings: `sheet-17-buildings-gemini.jpg` (4x2, cut at three quarters), `sheet-18` and `sheet-19` (4x4, cut at 0.62) in
+  `tools/art-refresh/solaris-future/`, cut with `tools/cut_object_sheet.py`: 37 buildings in `props/building-<quarter>/`, sized in
+  `CITY_BUILDING_PX` (a building about 190-210px tall, like the Canva ones). Left out: both monorail hubs and the container rail
+  yard (owner). The 24 Canva buildings (Round 790) are deleted; the quarters were rebalanced so each has narrow pictures and
+  `tests/city-buildings.test.cjs` (at most 10% from another quarter) passes.
+- Ruins: the angled ruins of `sheet-11` and the new `sheet-20-ruins-gardens-gemini-c.jpg` now match the buildings: 14 more
+  `ruinpic-*` (half the cut size, like Round 795's); the two monorail ruins left out. Theme settings `blastShare` (Solaris 0.3,
+  default 0.18) and `ruinOut` (0.08, default 0.02): seed 9 has 36 ruins (25 before), seed 77 31 (17).
+- The Gemini pictures are wider than the Canva ones, so fewer lots hold a building (126 and 98 on seeds 9 and 77, about 230
+  before); the narrow lots are yards.
+
 ## Round 802: Solaris's road panels smaller
 
 The owner kept the ivory ground with the caramel road (the swap was "no good") and asked for the road tile "to be smaller so you can see
