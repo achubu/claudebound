@@ -11953,6 +11953,22 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 805: a denser Solaris, thinner yard rails, a wider bridge and a simpler bridge prompt
+
+- Owner: "make solaris a bit more dense". With the new `GEN.packLots` (Solaris only), a building stands at one side of its lot
+  instead of the middle. The ground left over is then one strip, not two thin ones, and it first tries a building picture of its
+  own, with the same fit rules; it is a yard only where nothing fits. Alleys between lots are rarer in Solaris (`alleys: 0.1`, was
+  0.35). Blocks now read as rows of buildings side by side.
+- Owner: "make those blue edges thinner". The teal yard rails are 7px (`GEN.yardRimT`, default 12 elsewhere).
+- Owner: "bridges need to be bigger". The deck is wider (`bridgeKerbPad: 12`, was 5). Moving the ends past the sand onto the road
+  was tried, then dropped (owner: "keep the bridges starting on the sand").
+- Owner: "they need a new simpler design with no glass edges". The Gemini prompt is section 9 of
+  `tools/art-refresh/solaris-future/texture-prompts.md`: a plain caramel deck with a white centre line, low ivory parapets and
+  corner posts. The bridge art is to be replaced when the sheet comes.
+- The Sky Isles (and the worlds built from them) set `packLots`, `yardRimT` and `bridgeKerbPad` back and keep `alleys: 0.35`.
+- Passed: solaris-gen, city-buildings, gen-theme-contract, scale, city-surfaces, wilds-gen, city-layout, gen-world-contract
+  (seeds 77, 9), sprite-overlap (seeds 1, 9), sky-bridges (seed 9) and the walk test (Solaris, seed 9: no problems).
+
 ## Round 804: Solaris's brown road with teal lanes, centred yard pieces, 32 desert-tech buildings, a seamless beach edge
 
 Owner: "Can you just make it a brown road similar in color to the current tile and add lane markers to the center, make them a
