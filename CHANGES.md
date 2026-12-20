@@ -11953,6 +11953,13 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 802: Solaris's road panels smaller
+
+The owner kept the ivory ground with the caramel road (the swap was "no good") and asked for the road tile "to be smaller so you can see
+multiple squares rather than a partial square". Solaris's `road-wet` is drawn at 0.12 instead of 0.25: the big octagonal panel is about
+35px, so two or three fit across a road; 0.09 was tried and lost the teal light strips. solaris-gen, gen-theme-contract and
+city-surfaces pass.
+
 ## Round 801: Solaris's futuristic ground; Elaris's and Vespera's road size restored
 
 The owner asked for the ground to be "more futuristic like the road". Gemini's answer (`tools/art-refresh/solaris-future/sheet-16-ground-gemini.jpg`):
