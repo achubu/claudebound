@@ -92,3 +92,17 @@ for (const seed of [9, 1]) {
   assert(r2.n >= 15 && r2.bad.length === 0, 'Solaris seed ' + seed + ': every object has 5px clear round it: ' + r2.bad.join(', '));
   console.log('PASS: Solaris seed ' + seed + ': ' + r2.n + ' objects, each with 5px clear round it.');
 }
+
+// Round 807 (owner: "the landing plates should never touch water", "road overlay it if it's connected to a road"): each Solaris
+// bridge lands where its plates fit on dry ground when the road allows, is never narrower than its road, and has the road drawn
+// over it; the Sky Isles keep their own bridges
+{ const r = JSON.parse(run(`genWith('solaris', () => { const wl = genWorld('77'); const seen = new Set(), out = [];
+    const road = (X, Y) => X >= 0 && Y >= 0 && X < wl.CW && Y < wl.CH && wl.cell[Y * wl.CW + X] === 2, river = (X, Y) => !!GEN.hole('77', Math.floor(X / 2), Math.floor(Y / 2));
+    for (const k of Object.keys(wl.pos)) { const [wx, wy] = wl.pos[k]; for (const b of cityBridgeSpans(road, river, wx * FG_COLS, wy * FG_ROWS)) { const id = b.x0 + ',' + b.y0; if (seen.has(id)) continue; seen.add(id);
+      const rw = (b.horiz ? b.y1 - b.y0 : b.x1 - b.x0) * FG_CELL; out.push({ rw, wide: genBridgeWide(rw, b), full: genBridgeWide(rw), landed: b.landA > 0 && b.landB > 0 }); } }
+    return JSON.stringify({ out, over: !!GEN.bridgeRoadOver, sky: genWith('sky', () => [!!GEN.bridgeRoadOver, !!GEN.bridgeFitBank]) }); })`));
+  assert(r.over && !r.sky[0] && !r.sky[1], 'Round 807: the road is drawn over Solaris bridges only');
+  assert(r.out.length >= 3, 'Round 807: Solaris seed 77 has bridges');
+  assert(r.out.every(o => o.wide >= o.rw), 'Round 807: no bridge narrower than its road: ' + JSON.stringify(r.out));
+  assert(r.out.filter(o => o.landed && o.wide === o.full).length >= r.out.length / 2, 'Round 807: most bridges find a landing on dry ground at full size: ' + JSON.stringify(r.out));
+  console.log('PASS: Round 807: ' + r.out.length + ' Solaris bridges, ' + r.out.filter(o => o.landed).length + ' landing on dry ground, none narrower than its road.'); }

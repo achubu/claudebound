@@ -11953,6 +11953,26 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 807: Solaris's bridges carry the road, and their landing plates keep off the water
+
+- Owner: "we need the bridge to have road overlay it if it's connected to a road". With `GEN.bridgeRoadOver` (Solaris only), the road
+  layer and its lane line are drawn again over each bridge, on its road cells, from landing to landing. The street then runs on as
+  one surface, with the bridge's parapets, posts and landing plates beside it. (`drawLanes` is the old lane drawing, now callable.)
+- The road is matched to the band between the parapets (`CITY_BRIDGE_DECK_BASE` [76, 308], `CITY_BRIDGE_V` deckL 60, w 232), not
+  to the brown strip alone. A bridge is now about 1.6 × its road, not 2.4 ×.
+- Owner: "larger than the land on the right side and overlaps the water ... shrink its size to match the right bank", and "the
+  landing plates should never touch water". With `GEN.bridgeFitBank`, `cityBridgeSpans` looks outward from each bank, from
+  `bridgeLand` (80px) to the end of the road's straight run, for the first spot where the whole landing plate lies on dry ground
+  (`landA` / `landB`, read by `genBridgeFit`). Where there is none, `genBridgeWide(road, b)` shrinks that bridge by one factor to
+  the dry ground beside it (`b.clear`, `genBridgePlate`), but never below its road's width. A narrower bridge's parapets would be
+  hidden under the road.
+- On seed 77, 5 of 7 bridges land on dry ground at full size. On the few crossings with no room at all, such as a road turning
+  right at a river bend on seed 9, a plate can still meet the water at a corner.
+- The Sky Isles' line sets `bridgeFitBank` and `bridgeRoadOver` back. `tests/solaris-gen.test.cjs` checks the new rules.
+- Passed: solaris-gen, gen-theme-contract, sprites-page, scale, city-layout, wilds-gen, gen-world-contract (seeds 77, 9),
+  sprite-overlap (seeds 1, 9), sky-bridges (seed 9) and the walk test (Solaris, seed 9: no problems). sky-isles still fails as it
+  does on main (39 buildings to 43 yards).
+
 ## Round 806: Solaris's simpler bridge, reaching just past the beach
 
 - The owner's Gemini sheet for section 9's prompt (`tools/art-refresh/solaris-future/sheet-24-bridge-simple-gemini.jpg`) replaces
