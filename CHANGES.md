@@ -11953,6 +11953,21 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 816: sixteen more Neon City buildings
+
+The owner sent two Gemini sheets from Round 815's Sheet 3 prompt. The grey neon one is in the city
+(`assets/environment/city-gen/src-buildings-3.jpeg`, cut with `tools/cut_building_sheet.py`, sized at 0.48 of the sheet so
+floors match sheets 1 and 2 in `CITY_BUILDING_PX`): market dumpling-house, holo-bazaar, sign-bar, kiosk-tower; homes
+stair-flats, prefab-block, balcony-tower, cabin-block; tech fab-plant, security-hq, cooling-tower, transmitter; garden
+vertical-farm, conservatory, herbal-clinic, purifier-tower. 12 pictures a quarter (was 8). `tools/clear_key_green.py` cleared the
+green trapped behind side pipes; the holo bazaar's stray lantern and sign board (its neighbour's) were cut away.
+
+The tan, dusty sheet is kept as `tools/art-refresh/city-buildings-3-tan-gemini.jpg` until the owner says where it belongs.
+
+With more pictures the city is back inside Round 815's old limits: open paving at most 24% again (`tests/city-fill.test.cjs`); the
+other-quarter limit stays 15% for Solaris (about 13% there). Passed: city-buildings, city-fill, building-repeat, city-layout,
+city-surfaces, scale, gen-theme-contract, sprites-page, key-green, gen-world-contract (seeds 77, 9), `SEED=9 playtest-walk city`.
+
 ## Round 815: no building picture twice in one room
 
 Owner: "I'm seeing buildings repeat in a single room, that should never happen", then "Send prompt to generate more buildings or

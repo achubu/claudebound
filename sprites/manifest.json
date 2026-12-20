@@ -656,6 +656,11 @@
          "bytes": 30840
         },
         {
+         "name": "conservatory",
+         "src": "assets/environment/city-gen/props/building-garden/conservatory.webp",
+         "bytes": 32880
+        },
+        {
          "name": "flower-shop",
          "src": "assets/environment/city-gen/props/building-garden/flower-shop.webp",
          "bytes": 39282
@@ -666,6 +671,11 @@
          "bytes": 61964
         },
         {
+         "name": "herbal-clinic",
+         "src": "assets/environment/city-gen/props/building-garden/herbal-clinic.webp",
+         "bytes": 22478
+        },
+        {
          "name": "hydro-farm",
          "src": "assets/environment/city-gen/props/building-garden/hydro-farm.webp",
          "bytes": 101858
@@ -674,6 +684,11 @@
          "name": "lantern-court",
          "src": "assets/environment/city-gen/props/building-garden/lantern-court.webp",
          "bytes": 153238
+        },
+        {
+         "name": "purifier-tower",
+         "src": "assets/environment/city-gen/props/building-garden/purifier-tower.webp",
+         "bytes": 23716
         },
         {
          "name": "shrine-hall",
@@ -689,6 +704,11 @@
          "name": "temple-hall",
          "src": "assets/environment/city-gen/props/building-garden/temple-hall.webp",
          "bytes": 54304
+        },
+        {
+         "name": "vertical-farm",
+         "src": "assets/environment/city-gen/props/building-garden/vertical-farm.webp",
+         "bytes": 39612
         }
        ]
       },
@@ -701,9 +721,19 @@
        "scale": null,
        "files": [
         {
+         "name": "balcony-tower",
+         "src": "assets/environment/city-gen/props/building-homes/balcony-tower.webp",
+         "bytes": 22054
+        },
+        {
          "name": "boarding-house",
          "src": "assets/environment/city-gen/props/building-homes/boarding-house.webp",
          "bytes": 113868
+        },
+        {
+         "name": "cabin-block",
+         "src": "assets/environment/city-gen/props/building-homes/cabin-block.webp",
+         "bytes": 70586
         },
         {
          "name": "container-block",
@@ -721,6 +751,11 @@
          "bytes": 102676
         },
         {
+         "name": "prefab-block",
+         "src": "assets/environment/city-gen/props/building-homes/prefab-block.webp",
+         "bytes": 97986
+        },
+        {
          "name": "roof-garden-block",
          "src": "assets/environment/city-gen/props/building-homes/roof-garden-block.webp",
          "bytes": 147486
@@ -729,6 +764,11 @@
          "name": "shanty-block",
          "src": "assets/environment/city-gen/props/building-homes/shanty-block.webp",
          "bytes": 79372
+        },
+        {
+         "name": "stair-flats",
+         "src": "assets/environment/city-gen/props/building-homes/stair-flats.webp",
+         "bytes": 112324
         },
         {
          "name": "tenement",
@@ -766,14 +806,29 @@
          "bytes": 91562
         },
         {
+         "name": "dumpling-house",
+         "src": "assets/environment/city-gen/props/building-market/dumpling-house.webp",
+         "bytes": 125978
+        },
+        {
          "name": "food-court",
          "src": "assets/environment/city-gen/props/building-market/food-court.webp",
          "bytes": 115048
         },
         {
+         "name": "holo-bazaar",
+         "src": "assets/environment/city-gen/props/building-market/holo-bazaar.webp",
+         "bytes": 34530
+        },
+        {
          "name": "karaoke-bar",
          "src": "assets/environment/city-gen/props/building-market/karaoke-bar.webp",
          "bytes": 123438
+        },
+        {
+         "name": "kiosk-tower",
+         "src": "assets/environment/city-gen/props/building-market/kiosk-tower.webp",
+         "bytes": 81190
         },
         {
          "name": "noodle-bar",
@@ -784,6 +839,11 @@
          "name": "pawn-shop",
          "src": "assets/environment/city-gen/props/building-market/pawn-shop.webp",
          "bytes": 23290
+        },
+        {
+         "name": "sign-bar",
+         "src": "assets/environment/city-gen/props/building-market/sign-bar.webp",
+         "bytes": 73230
         },
         {
          "name": "tattoo-parlour",
@@ -806,6 +866,11 @@
          "bytes": 94112
         },
         {
+         "name": "cooling-tower",
+         "src": "assets/environment/city-gen/props/building-tech/cooling-tower.webp",
+         "bytes": 58620
+        },
+        {
          "name": "data-relay",
          "src": "assets/environment/city-gen/props/building-tech/data-relay.webp",
          "bytes": 61370
@@ -814,6 +879,11 @@
          "name": "drone-hangar",
          "src": "assets/environment/city-gen/props/building-tech/drone-hangar.webp",
          "bytes": 18692
+        },
+        {
+         "name": "fab-plant",
+         "src": "assets/environment/city-gen/props/building-tech/fab-plant.webp",
+         "bytes": 20710
         },
         {
          "name": "glass-office",
@@ -831,6 +901,11 @@
          "bytes": 97294
         },
         {
+         "name": "security-hq",
+         "src": "assets/environment/city-gen/props/building-tech/security-hq.webp",
+         "bytes": 74176
+        },
+        {
          "name": "server-block",
          "src": "assets/environment/city-gen/props/building-tech/server-block.webp",
          "bytes": 29880
@@ -839,6 +914,11 @@
          "name": "substation",
          "src": "assets/environment/city-gen/props/building-tech/substation.webp",
          "bytes": 20084
+        },
+        {
+         "name": "transmitter",
+         "src": "assets/environment/city-gen/props/building-tech/transmitter.webp",
+         "bytes": 16272
         }
        ]
       },
