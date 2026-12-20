@@ -22,7 +22,7 @@ for (const [sd, o] of Object.entries(r.seeds)) {
   assert.deepStrictEqual(o.twins, [], THEME + ' seed ' + sd + ': no two neighbouring lots show the same picture');
   // Round 501: a world built from the pictures: every building lot has one; a picture of another quarter only where none of its own fits
   assert.strictEqual(o.placed, o.lots, THEME + ' seed ' + sd + ': every building lot has a picture (' + o.placed + '/' + o.lots + ')');
-  assert(o.other <= o.lots * 0.15, THEME + ' seed ' + sd + ': at most 15% of pictures from another quarter (' + o.other + '; Round 815: was 10%, until no picture could repeat in a room and the city has 8 a quarter)');
+  assert(o.other <= o.lots * 0.15, THEME + ' seed ' + sd + ': at most 15% of pictures from another quarter (' + o.other + '; Round 815: was 10%, until no picture could repeat in a room; Solaris borrows about 13%)');
 }
 console.log('PASS (' + THEME + '): ' + r.art.length + ' building pictures; ' + Object.entries(r.seeds).map(([s, o]) => 'seed ' + s + ' ' + o.placed + '/' + o.lots).join(', ') + ' lots built from them, never distorted, no twins side by side.');
 }
