@@ -1117,10 +1117,18 @@ function genWorld(seed) {
     // Round 540 (Codex's review: the same facade twice ~150px apart passed the 40px rule): among the best-fitting few, a
     // picture not already standing within CITY_BUILDING_SPREAD px comes first; the 40px rule and the fallbacks are as before
     const usedNear = (l, d) => new Set(picked.filter(o => o.r[0] < l.r[2] + d && o.r[2] > l.r[0] - d && o.r[1] < l.r[3] + d && o.r[3] > l.r[1] - d).map(o => o.sprite.n));
+    // Round 815 (owner: "I'm seeing buildings repeat in a single room, that should never happen"): a picture (building, ruin or
+    // park) already standing in any room a lot reaches into is never used again there; with nothing else that fits, the lot is a yard
+    const roomsOf = r => [Math.floor(r[0] / 800), Math.floor((r[2] - 1) / 800), Math.floor(r[1] / 500), Math.floor((r[3] - 1) / 500)];
+    // (judged by where the picture's own lot would stand in its lot, as placed below, so a big lot crossing into a room its
+    // building won't reach doesn't ban a picture there)
+    const boxFor = (l, c) => { const needW = Math.min(l.r[2] - l.r[0], Math.ceil((c.w + 16) / C) * C), needD = Math.min(l.r[3] - l.r[1], Math.ceil((c.h + 16) / C) * C);
+      const x0 = l.r[0] + (GEN.packLots ? ((l.seed >> 3) & 1) * ((l.r[2] - l.r[0]) - needW) : Math.floor(((l.r[2] - l.r[0]) - needW) / 2 / C) * C); return [x0, l.r[3] - needD, x0 + needW, l.r[3]]; };
+    const clash = (l, c) => { const [a, b, cc, d] = roomsOf(boxFor(l, c)); return picked.some(o => o.sprite.n === c.n && (([e, f, g, h]) => e <= b && f >= a && g <= d && h >= cc)(roomsOf(o.r))); };
     // Round 502: the same placing for the owner's ruins (a blast-zone lot: its quarter's ruins and the blast zone's) and walkable
     // parks (a yard lot: its quarter's parks, which must fill 60% of its width and depth; what is left is paving)
     const place = (l, ownSlots, anySlots, minFill, leftYards) => {
-      const bw = l.r[2] - l.r[0] - 16, bh = l.r[3] - l.r[1] - 16, ok = c => !minFill || (c.w >= bw * minFill && c.h >= bh * minFill);
+      const bw = l.r[2] - l.r[0] - 16, bh = l.r[3] - l.r[1] - 16, ok = c => !clash(l, c) && (!minFill || (c.w >= bw * minFill && c.h >= bh * minFill));
       const own = fits(ownSlots.filter(has), bw, bh).filter(ok), all = own.length ? own : fits(anySlots.filter(has), bw, bh).filter(ok);
       if (!all.length) return false;
       const near = usedNear(l, 40), wide = usedNear(l, CITY_BUILDING_SPREAD);
@@ -1143,13 +1151,13 @@ function genWorld(seed) {
       if (GEN.yardsBuild && l.use === 'yard' && !l.mall && !l.zone && !l.dock && place(l, ['building-' + l.district].filter(k => slotsAll.includes(k)), slotsAll, 0, true)) { l.use = 'roof'; continue; }
       if (l.use !== 'roof' || l.mall) continue;
       if (chronoHash('parklot:' + l.seed) % 100 < 8 && !l.dock && !l.zone && place(l, ['parkpic-' + l.district], Object.keys(CITY_TD_ART).filter(k => k.startsWith('parkpic-')), 0.6, true)) { l.use = 'parkpic'; continue; } // Round 502: about one building lot in twelve is a walkable park (where the old grass parks were ~6%)
-      const bw = l.r[2] - l.r[0] - 16, bh = l.r[3] - l.r[1] - 16, own = fits(['building-' + l.district].filter(k => slotsAll.includes(k)), bw, bh), all = own.length ? own : fits(slotsAll, bw, bh);
+      const free = c => !clash(l, c), bw = l.r[2] - l.r[0] - 16, bh = l.r[3] - l.r[1] - 16, own = fits(['building-' + l.district].filter(k => slotsAll.includes(k)), bw, bh).filter(free), all = own.length ? own : fits(slotsAll, bw, bh).filter(free);
       if (!all.length) { l.use = 'yard'; l.small = true; continue; }
       const near = usedNear(l, 40), wide = usedNear(l, CITY_BUILDING_SPREAD);
       const top = all.slice(0, 3), st = chronoHash('bsprite:' + l.seed); let sp = null;
       for (let k = 0; k < top.length && !sp; k++) { const c = top[(st + k) % top.length]; if (!wide.has(c.n)) sp = c; } // Round 540: one not used nearby on screen
       for (let k = 0; k < top.length && !sp; k++) { const c = top[(st + k) % top.length]; if (!near.has(c.n)) sp = c; }
-      if (!sp) sp = all.find(c => !near.has(c.n)) || (own.length ? fits(slotsAll, bw, bh).find(c => !near.has(c.n)) : null) || all[0]; // (another quarter's picture before a twin)
+      if (!sp) sp = all.find(c => !near.has(c.n)) || (own.length ? fits(slotsAll, bw, bh).filter(free).find(c => !near.has(c.n)) : null) || all[0]; // (another quarter's picture before a twin)
       const needW = Math.min(l.r[2] - l.r[0], Math.ceil((sp.w + 16) / C) * C), needD = Math.min(l.r[3] - l.r[1], Math.ceil((sp.h + 16) / C) * C);
       const x0 = l.r[0] + (GEN.packLots ? ((l.seed >> 3) & 1) * ((l.r[2] - l.r[0]) - needW) : Math.floor(((l.r[2] - l.r[0]) - needW) / 2 / C) * C) /* Round 805: packed to one side (GEN.packLots), so what is left is one strip, not two thin ones */, top0 = l.r[3] - needD, old = l.r.slice();
       l.r = [x0, top0, x0 + needW, old[3]]; l.sprite = { slot: sp.slot, n: sp.n, s: sp.s, w: sp.w, h: sp.h }; l.front = front(l.r.map(v => v / C)); picked.push(l);
