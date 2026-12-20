@@ -228,3 +228,26 @@ STYLE: crisp clean shapes and thin dark line work, flat colours with light, simp
 
 NOT IN THE PICTURE: no ground or street under the objects, no cast shadows, no glow spilling onto the green, no text.
 ```
+
+## 11. Street lights, traffic lights and signs, for Gemini (Round 813, owner: "I think we are missing street lights and signs and stuff like that no?")
+
+Solaris has had no street furniture since Round 484 (owner then: "no lamps in the desert"); its old brass lantern doesn't fit the
+futuristic city. The game places lamps evenly along each kerb, one traffic light per crossing and a few signs, so each piece is one
+upright object, cut into `props/lamp/`, `props/traffic-light/` and `props/sign-traffic/`.
+
+```
+A sprite sheet of street furniture for a top-down 2D game set in Solaris, a bright futuristic high-tech desert city of the far future in midday sun (ivory white and warm sandstone buildings with teal glass, brushed steel and sun-gold trim, its roads plain caramel-brown with white lane markers), drawn in clean, crisp game art with dark outlines. On a flat solid pure green (#00FF00) background, with no gradient, pattern or texture in the background.
+
+THE PIECES: nine separate objects in a 3 by 3 grid, with wide clear green space between every piece and round the edge of the sheet, all at the same scale (as if each stood on the same pavement next to a person 1.8 metres tall), each standing upright on a small round or square base plate:
+ROW 1, THREE STREET LIGHTS, each about 4.5 metres tall and slim: (1) a slender brushed-steel pole with a long curved arm and a flat teal-glass light bar at its end; (2) a tall ivory pole with a small solar panel on top and a ring light below it; (3) a twin-headed pole with two short arms, each holding a slim warm-white light. Each light shows only a small soft glow inside its lamp, never spilling outside the object.
+ROW 2, THREE TRAFFIC LIGHTS, each about 3.5 metres tall: (1) a slim steel post with one tall rounded signal head facing the viewer, three lights stacked (red, amber, teal); (2) an ivory post with a short arm holding a horizontal signal head; (3) a short holographic crossing post with a walking-figure signal (a simple pictogram, no letters).
+ROW 3, THREE STREET SIGNS, each about 2.5 metres tall, on one or two slim posts: (1) a round sign with a white arrow on a teal disc; (2) a triangular warning sign with an ivory face, gold border and a simple sun pictogram; (3) a rectangular holographic direction board with three plain arrows. Pictograms and arrows only: no letters, words or numbers.
+
+EVERYTHING STANDS UPRIGHT: every pole, post and sign stands the right way up, its top at the top of the image.
+
+VIEW: seen from above, tilted 30 degrees from straight down, orthographic (no perspective, no vanishing point), like the buildings: you see the tops of the lamps and the front faces of the signals and signs.
+
+STYLE: detailed 2D game art, crisp clean shapes and thin dark line work, flat colours with light, simple shading, a 1-pixel dark outline round each piece. Bright, clean colours: ivory white, brushed steel, sun-gold, teal glass. No pure bright green anywhere in the objects, no green glow, no green outline. No labels, numbers, letters or text anywhere.
+
+NOT IN THE PICTURE: no ground, no road, no pavement, no cast shadows, no glow spilling onto the green background, no people or vehicles, nothing floating between the pieces.
+```
