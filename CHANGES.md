@@ -11953,6 +11953,17 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 810: the road keeps its kerb over the water; the rails stand beside it
+
+- Owner: "random ground tile sticking out over sand with no edging and looks terrible, also add edge to every road going over
+  water, then add the bridge sections next to the edges, not over them", then "there's a pixel of space in between".
+- Round 809 turned the street's kerb off along the whole span, so where the span ran on past the sand the paving beside the road
+  had no edge. The road's own kerb (Round 808's clipped redraw of the whole street kerb, arcs whole) is now drawn on Solaris's
+  bridges too, along both sides of the road over the water and the banks.
+- The rails stand `CITY_RAIL_GAP` (2px) out from the road's edge, past the inner half of the kerb, so the rail touches the kerb's
+  outer edge: measured at 2x on seed 9, the north rail's ledge, the south rail's outline and the side rails meet the kerb with
+  no gap. `cityBridgeRailBox` grows by the same amount.
+
 ## Round 809: Solaris's bridges are its road run on over the river, with Gemini's rails along both sides
 
 - Owner: "Our new technique for all future and past bridges will use this. Roads continue over water and then bridge pieces are

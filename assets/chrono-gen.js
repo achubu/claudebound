@@ -1485,9 +1485,9 @@ function genSkyClouds(ctx, key, seaMask, K, W, H, imgs) {
 // short at the end) with an end post over each end, every piece scaled by GEN.bridgeRails; the rails' inner edges lie on the
 // road's edges (the north rail's bottom, the south rail's strip top below its posts' caps, the side rails' inner sides).
 // World positions, so both rooms at a seam draw the same rails.
-const CITY_RAIL_CAP = 15; // (the south rail's posts' caps stand this far above its strip, in the piece's own px)
+const CITY_RAIL_CAP = 15, CITY_RAIL_GAP = 2; // (Round 810, owner: "add edge to every road going over water, then add the bridge sections next to the edges, not over them": the rails stand this far out from the road's edge, past the outer half of its kerb) // (the south rail's posts' caps stand this far above its strip, in the piece's own px)
 function cityBridgeRailBox(b) { const s = GEN.bridgeRails, C = FG_CELL; // the box the rails cover, world px
-  return b.horiz ? [b.x0 * C, b.y0 * C - 134 * s, b.x1 * C, b.y1 * C + (155 - CITY_RAIL_CAP) * s] : [b.x0 * C - 58 * s, b.y0 * C, b.x1 * C + 58 * s, b.y1 * C]; }
+  const G = CITY_RAIL_GAP; return b.horiz ? [b.x0 * C, b.y0 * C - 134 * s - G, b.x1 * C, b.y1 * C + (155 - CITY_RAIL_CAP) * s + G] : [b.x0 * C - 58 * s - G, b.y0 * C, b.x1 * C + 58 * s + G, b.y1 * C]; }
 function cityBridgeRails(ctx, b, ox, oy, K, P) { const s = GEN.bridgeRails, C = FG_CELL, px = v => Math.round(v * K);
   const run = (img, x, y, w, h, horiz, len) => { // tile img from (x, y) along the road for len px, each copy w x h, on whole pixels
     ctx.save(); ctx.beginPath(); if (horiz) ctx.rect(px(x), px(y) - 1, px(x + len) - px(x), px(y + h) - px(y) + 2); else ctx.rect(px(x) - 1, px(y), px(x + w) - px(x) + 2, px(y + len) - px(y)); ctx.clip();
@@ -1495,10 +1495,10 @@ function cityBridgeRails(ctx, b, ox, oy, K, P) { const s = GEN.bridgeRails, C = 
     ctx.restore(); };
   const put = (img, x, y) => ctx.drawImage(img, px(x), px(y), px(x + img.naturalWidth * s) - px(x), px(y + img.naturalHeight * s) - px(y));
   if (b.horiz) { const a = b.x0 * C - ox, len = (b.x1 - b.x0) * C, yN = b.y0 * C - oy, yS = b.y1 * C - oy;
-    for (const [n, y] of [['n', yN - P['n-mid'].naturalHeight * s], ['s', yS - CITY_RAIL_CAP * s]]) { const M = P[n + '-mid'];
+    for (const [n, y] of [['n', yN - CITY_RAIL_GAP - P['n-mid'].naturalHeight * s], ['s', yS + CITY_RAIL_GAP - CITY_RAIL_CAP * s]]) { const M = P[n + '-mid'];
       run(M, a, y, M.naturalWidth * s, M.naturalHeight * s, true, len); put(P[n + '-a'], a, y); put(P[n + '-b'], a + len - P[n + '-b'].naturalWidth * s, y); } }
   else { const a = b.y0 * C - oy, len = (b.y1 - b.y0) * C, M = P['v-mid'], w = M.naturalWidth * s;
-    for (const x of [b.x0 * C - ox - w, b.x1 * C - ox]) { const cx = x + w / 2; run(M, x, a, w, M.naturalHeight * s, false, len);
+    for (const x of [b.x0 * C - ox - w - CITY_RAIL_GAP, b.x1 * C - ox + CITY_RAIL_GAP]) { const cx = x + w / 2; run(M, x, a, w, M.naturalHeight * s, false, len);
       put(P['v-a'], cx - P['v-a'].naturalWidth * s / 2, a); put(P['v-b'], cx - P['v-b'].naturalWidth * s / 2, a + len - P['v-b'].naturalHeight * s); } } }
 // Round 584: how long a bridge is drawn over `water` px of open water or sky, its two ends `ends` px long and half a middle
 // section `half` px: never more than CITY_BRIDGE_REACH (or the theme's GEN.bridgeReach) past the water on each side. Returns the
@@ -3092,7 +3092,7 @@ function paintChronoRoom(canvas, key) {
       // Round 808 (owner: "add the edging used for the other roads"): the road's own kerb along both sides of it over the bridge
       // (the street's whole kerb, its corners' arcs whole, clipped to the bridge's cells and two cells round them: a kerb drawn only
       // on the bridge's own seams broke an inner corner's arc where they ended; the same kerb is already drawn outside the clip)
-      if (any && curbArt && !GEN.bridgeRails /* (Round 809: the rails are the road's edge over the river) */) { const cs = [...overCells].map(k => k.split(',').map(Number)), gx0 = Math.min(...cs.map(c => c[0])) - 2, gy0 = Math.min(...cs.map(c => c[1])) - 2, gx1 = Math.max(...cs.map(c => c[0])) + 3, gy1 = Math.max(...cs.map(c => c[1])) + 3;
+      if (any && curbArt) { const cs = [...overCells].map(k => k.split(',').map(Number)), gx0 = Math.min(...cs.map(c => c[0])) - 2, gy0 = Math.min(...cs.map(c => c[1])) - 2, gx1 = Math.max(...cs.map(c => c[0])) + 3, gy1 = Math.max(...cs.map(c => c[1])) + 3;
         ctx.save(); ctx.beginPath(); ctx.rect((gx0 * C - gridRoad.ox) * K, (gy0 * C - gridRoad.oy) * K, (gx1 - gx0) * C * K, (gy1 - gy0) * C * K); ctx.clip();
         cityGridKerb(ctx, gridRoad.fn, gridRoad.x0, gridRoad.y0, FG_COLS, FG_ROWS, FG_CELL, GEN.gridR || 12, K, curbArt, 7, gridRoad.ox, gridRoad.oy, coastSandCell ? (X, Y, NX, NY) => !coastSandCell(NX, NY) : undefined); ctx.restore(); } }
     // Round 809: the rails along both sides of the road over each river, on top of everything (as the deck pictures were, Round 526)
