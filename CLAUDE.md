@@ -7,7 +7,7 @@ gallery; `arena.html` is a standalone prototype and is left untouched.
 **`CODEX-NOTES.md`** records Codex's generation review and recommendations for Claude; check its pinned baseline before acting.
 
 **`NOTES.md`** holds the owner's ideas for later (not to build until asked); remind the owner of them when
-relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 829) is
+relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 830) is
 logged there with its reasoning. Add a new `## Round N:` entry for each
 change set.
 
@@ -328,7 +328,8 @@ change set.
   35%, 15% and nothing from four levels over, and +20% a level for enemies above you (to +60%, `XP_ABOVE_MULT`); quest, bounty
   and Wanted XP follow the same rule (`xpScaled`, by the fight that pays it); a defeat pays none. `node tests/full-campaign.cjs`
   plays all six worlds and reports levels against each world (Round 829: it spends Shards on card upgrades as a
-  player would, `SPEND=0` not; `START=<world>` clears earlier worlds with health refilled; without upgrades it reads far too hard).
+  player would, `SPEND=0` not; `START=<world>` clears earlier worlds with health refilled; without upgrades it reads far too hard). Round 830: **the Node lab leaves out much of the battle code** (pairs,
+  enemy armor, traits, tempers and more); `tests/browser-lab.cjs` fights the lab's encounters in the real page.
 
 ## Intended design (owner, Round 297): don't propose changing these
 
