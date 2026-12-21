@@ -257,9 +257,9 @@ winBattle = function () {
   const b = state && state.battle; if (!b || b.phase !== 'fight' || !b.wanted) return winBattleBeforeNights.apply(this, arguments);
   const r = winBattleBeforeNights.apply(this, arguments), w = CITY_WANTED.find(x => x.id === b.wanted), n = cityNights();
   if (b.phase === 'reward' && w && !n.caught.includes(w.id)) {
-    n.caught.push(w.id); state.shards += w.shards; gainXP(w.xp); if (w.crystal && typeof setMaterials === 'function') setMaterials(materials() + 1);
+    n.caught.push(w.id); state.shards += w.shards; const wxp = typeof xpScaled === 'function' && b.enemy && b.enemy.level ? xpScaled(w.xp, b.enemy.level) : w.xp; gainXP(wxp); /* Round 827: by level gap */ if (w.crystal && typeof setMaterials === 'function') setMaterials(materials() + 1);
     const cq = wantedContract(w.id); if (cq) { const qs = ensureQuests(); delete qs.taken[cq.id]; if (!qs.done.includes(cq.id)) qs.done.push(cq.id); } // Round 347: the contract is done
-    if (Array.isArray(b.special)) b.special.push('☠ WANTED: ' + w.name + ' brought in! +◇' + w.shards + ', +' + w.xp + ' XP' + (w.crystal ? ', an Upgrade Crystal' : '') + '.');
+    if (Array.isArray(b.special)) b.special.push('☠ WANTED: ' + w.name + ' brought in! +◇' + w.shards + ', +' + wxp + ' XP' + (w.crystal ? ', an Upgrade Crystal' : '') + '.');
     if (n.caught.length === CITY_WANTED.length) toast('All three rogues brought in. The Refuge sleeps easier tonight.');
     save();
   }

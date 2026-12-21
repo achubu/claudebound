@@ -383,13 +383,13 @@ function intent(){const b=state.battle;return Math.max(0,b.enemy.attack+Math.flo
 function playCard(i){const b=state.battle,c=b.hand[i],d=stat(c);if(!c||d.cost>b.energy)return;const boosted=hasTalent('powerCore')&&b.boostUses<boostCharges()&&b.boostedUid===c.uid,bonus=boosted?boostAmount():0;b.energy-=d.cost;b.hand.splice(i,1);if(boosted){b.boostUses++;b.boostedUid=null}(d.exhaust?b.exhaust:b.discard).push(c);const damage=(d.damage||0)+(d.damage?attackBonus()+bonus:0);b.enemy.hp=Math.max(0,b.enemy.hp-damage);b.block+=(d.block||0)+(d.block?bonus:0);state.hp=Math.min(state.maxHp,state.hp+(d.heal||0)+(d.heal?bonus:0));b.energy+=d.energy||0;if(d.draw)drawCards(d.draw);b.logs.push((boosted?'Empowered: ':'')+d.name+(attackBonus()&&d.damage?' · +'+attackBonus()+' calibrated damage':'')+'.');recordCardUse(c);if(!b.enemy.hp)winBattle();save();renderBattle()}
 function endTurn(){const b=state.battle,hit=intent(),damage=Math.max(0,hit-scaledRank('plating')-b.block);state.hp=Math.max(0,state.hp-damage);b.logs.push(b.enemy.name+' attacks for '+hit+'. Lose '+damage+' HP.');b.block=0;const keep=hasTalent('retainCore')&&b.savedUid?b.hand.filter(c=>c.uid===b.savedUid).slice(0,1):[];b.discard.push(...b.hand.filter(c=>!keep.some(k=>k.uid===c.uid)));b.hand=keep;b.savedUid=null;if(!state.hp)loseBattle();else{b.turn++;b.energy=maxEnergy();drawCards(4)}save();renderBattle()}
 function winBattle(){const b=state.battle,isBoss=!!b.enemy.boss,earned=isBoss?50:25,levels=gainXP(earned);state.wins++;if(isBoss)state.bosses.push(b.id);else state.cooldowns[b.id]=3;b.potionDrop=Math.random()<.30;if(b.potionDrop)state.potions++;b.phase='reward';b.offers=shuffle(['cleave','riposte','bastion','mend','spark','shatter']).slice(0,3).map(id=>make(id));b.soulDrop=isBoss&&Math.random()<.10;b.soulOffer=b.soulDrop?make(shuffle(['phoenix','oath','verdict']).pop()):null;b.logs.push('Victory! +'+earned+' XP.'+(b.potionDrop?' Small healing potion found.':'')+(levels.length?' Level '+state.playerLevel+' reached · +'+levels.length+' talent point!':''))}
-function loseBattle(){const candidates=active().filter(c=>!c.soulbound);let lost=null;gainXP(10);if(candidates.length){const c=candidates[Math.floor(Math.random()*candidates.length)];lost=stat(c).name;state.battle.lostCard={id:c.id,name:lost,level:c.level,uses:c.uses};state.pool=state.pool.filter(x=>x.uid!==c.uid);state.deck=state.deck.filter(x=>x!==c.uid)}state.hp=state.maxHp;state.room='0,5';state.pos={x:400,y:300};state.battle.phase='lost';state.battle.lost=lost}
+function loseBattle(){const candidates=active().filter(c=>!c.soulbound);let lost=null;if(candidates.length){const c=candidates[Math.floor(Math.random()*candidates.length)];lost=stat(c).name;state.battle.lostCard={id:c.id,name:lost,level:c.level,uses:c.uses};state.pool=state.pool.filter(x=>x.uid!==c.uid);state.deck=state.deck.filter(x=>x!==c.uid)}state.hp=state.maxHp;state.room='0,5';state.pos={x:400,y:300};state.battle.phase='lost';state.battle.lost=lost}
 function chooseReward(c){if(c)state.pool.push(c);finishBattle()}
 function finishBattle(){state.battle=null;$('battleOverlay').classList.add('hidden');save();renderWorld()}
 function renderDefeat(b,m){
  const lost=b.lostCard,summary=b.defeatSummary||{hp:state.hp,maxHp:state.maxHp,location:room()?.name||'safe zone',deckCount:state.deck.length};
- const cardLoss=lost?'<div class="defeat-card"><img src="'+cardArtPath(lost.id,lost.level)+'" alt=""><div><b>'+lost.name+'</b><p>Level '+lost.level+' · '+lost.uses+'/100 uses</p><p>1 Impermanent card permanently removed from your collection and active deck.</p></div></div>':b.lost?'<p><b>'+b.lost+'</b> — 1 Impermanent card permanently lost.</p>':'<p><b>No cards or items lost.</b> Your active deck had no Impermanent cards to lose.</p>';
- m.innerHTML='<section class="defeat-summary" role="alert" aria-labelledby="defeatTitle"><div class="eyebrow">ENCOUNTER LOST</div><h2 id="defeatTitle">Defeat — loss report</h2><div class="defeat-loss"><h3>Items lost</h3>'+cardLoss+'</div><div class="panel"><h3>Recovery and penalty</h3><p>Returned to <b>'+summary.location+'</b>.</p><p>Health restored to <b>'+summary.hp+'/'+summary.maxHp+' HP</b>.</p><p>Experience gained: <b>+10 XP</b>. No XP or levels lost.</p><p>Active deck: <b>'+summary.deckCount+'/'+maxDeckSize()+' cards</b>.</p>'+(summary.deckCount<MIN_DECK?'<p class="notice">Your deck is below the '+MIN_DECK+'-card minimum. Add a replacement in the Deck Workshop before fighting again.</p>':'')+'</div><p class="muted">Soulbound cards are protected. No potions, Upgrade Crystals, socket crystals, relics, or gold were taken as a defeat penalty.</p><button id="returnWorld" class="primary">Acknowledge and return</button></section>';
+ const cardLoss=b.lostCards&&b.lostCards.length>1?b.lostCards.map(l=>'<div class="defeat-card"><img src="'+cardArtPath(l.id,l.level)+'" alt=""><div><b>'+l.name+'</b><p>Level '+l.level+' · '+l.uses+'/100 uses</p></div></div>').join('')+'<p>'+b.lostCards.length+' Impermanent cards you chose, permanently removed from your collection and active deck.</p>':lost?'<div class="defeat-card"><img src="'+cardArtPath(lost.id,lost.level)+'" alt=""><div><b>'+lost.name+'</b><p>Level '+lost.level+' · '+lost.uses+'/100 uses</p><p>1 Impermanent card permanently removed from your collection and active deck.</p></div></div>':b.lost?'<p><b>'+b.lost+'</b> — 1 Impermanent card permanently lost.</p>':'<p><b>No cards or items lost.</b> Your active deck had no Impermanent cards to lose.</p>';
+ m.innerHTML='<section class="defeat-summary" role="alert" aria-labelledby="defeatTitle"><div class="eyebrow">ENCOUNTER LOST</div><h2 id="defeatTitle">Defeat — loss report</h2><div class="defeat-loss"><h3>Items lost</h3>'+cardLoss+'</div><div class="panel"><h3>Recovery and penalty</h3><p>Returned to <b>'+summary.location+'</b>.</p><p>Health restored to <b>'+summary.hp+'/'+summary.maxHp+' HP</b>.</p><p>No XP gained; no XP or levels lost.</p><p>Active deck: <b>'+summary.deckCount+'/'+maxDeckSize()+' cards</b>.</p>'+(summary.deckCount<MIN_DECK?'<p class="notice">Your deck is below the '+MIN_DECK+'-card minimum. Add a replacement in the Deck Workshop before fighting again.</p>':'')+'</div><p class="muted">Soulbound cards are protected. No potions, Upgrade Crystals, socket crystals, relics, or gold were taken as a defeat penalty.</p><button id="returnWorld" class="primary">Acknowledge and return</button></section>';
  $('returnWorld').onclick=finishBattle;
 }
 function renderBattle(){const b=state.battle,m=$('battleModal');if(b.phase==='reward'){m.innerHTML='<div class="eyebrow">VICTORY</div><h2>Choose one Level 0 card</h2>'+(b.potionDrop?'<p class="notice">⚗ Small healing potion dropped. You now have '+state.potions+'.</p>':'<p class="muted">No healing potion dropped.</p>')+(b.soulDrop?'<div class="panel"><b class="soul-legend">◆ Boss Soulbound drop!</b><div class="cards" id="soulOffer"></div></div>':'')+'<div class="cards" id="offers"></div>';if(b.soulDrop)$('soulOffer').append(cardElement(b.soulOffer,()=>chooseReward(b.soulOffer)));b.offers.forEach(c=>$('offers').append(cardElement(c,()=>chooseReward(c))));return}if(b.phase==='lost'){renderDefeat(b,m);return}
@@ -566,12 +566,12 @@ requestAnimationFrame(loop);
 </script>
 <script src="assets/elaris-wildlife.js?v=round641"></script>
 <script src="assets/solaris-data.js?v=round232"></script>
-<script src="assets/expansion.js?v=round644"></script>
+<script src="assets/expansion.js?v=round827"></script>
 <script src="assets/encounter-depth.js?v=round535"></script>
 <script src="assets/boss-tactics.js?v=round687"></script>
 <script src="assets/talent-matrix.js?v=round260"></script>
 <script src="assets/aether-deck.js?v=round637"></script>
-<script src="assets/card-variety.js?v=round663"></script>
+<script src="assets/card-variety.js?v=round827"></script>
 <script src="assets/battle-hud.js?v=round283"></script>
 <script src="assets/sun-revenant.js?v=round477"></script>
 <script src="assets/combined-rooms.js?v=round185"></script>
@@ -608,9 +608,9 @@ requestAnimationFrame(loop);
 <script src="assets/room-preload.js?v=round486"></script>
 <script src="assets/item-reach.js?v=round666"></script>
 <script src="assets/npc-greetings.js?v=round281"></script>
-<script src="assets/bounty-plan.js?v=round286"></script>
-<script src="assets/quests.js?v=round656"></script>
-<script src="assets/city-nights.js?v=round640"></script>
+<script src="assets/bounty-plan.js?v=round827"></script>
+<script src="assets/quests.js?v=round827"></script>
+<script src="assets/city-nights.js?v=round827"></script>
 <script src="assets/world-relays.js?v=round640"></script><script src="assets/spot-fixes.js?v=round358b"></script><script src="assets/chrono-locks.js?v=round647"></script><script src="assets/city-gen.js?v=round823"></script>
 <script src="assets/touch-controls.js?v=round389"></script>
 <script src="assets/map-terrain.js?v=round640"></script>
@@ -644,8 +644,8 @@ requestAnimationFrame(loop);
 <script src="assets/hack-guide.js?v=round666"></script>
 <script src="assets/quest-tracker.js?v=round656"></script>
 <script src="assets/room-objects.js?v=round665"></script>
-<script src="assets/duel-boss.js?v=round720"></script>
-<script src="assets/boss-loss.js?v=round682"></script>
+<script src="assets/duel-boss.js?v=round827"></script>
+<script src="assets/boss-loss.js?v=round827"></script>
 <script src="assets/aetherlink-abilities.js?v=round684"></script>
 <script src="assets/counter-cards.js?v=round685"></script>
 <script src="assets/god-mode.js?v=round788"></script>

@@ -11953,6 +11953,33 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 827: steeper XP by level gap, no XP for a defeat, a choice of loss after every defeat, the lab spends every point
+
+Owner, after Round 826's findings: "do all 4, no xp for defeat", then "if you lose to a boss or a regular enemy, lose either 3
+cards of your choice or 1 random card".
+
+- **XP by level gap** (`assets/expansion.js`): 100% at your level, then 60%, 35%, 15% and nothing from four levels over (was
+  80%, 60%, 40%, 25%, then 10% for ever). An enemy above you pays +20% a level, up to +60% (`XP_ABOVE_MULT`), so a player who
+  skips fights catches up. Quest XP (`quests.js`: by the fight that finishes the quest), bounties (`bounty-plan.js`) and Wanted
+  rogues (`city-nights.js`) follow the same rule (`xpScaled`). The reward screen says "bonus" above your level and "No XP"
+  far below it (`xpGainLine`).
+- **A defeat pays no XP** (was +10, outside the gap rule; in a losing run it was the main source of XP).
+- **Every defeat offers a choice** (`assets/boss-loss.js`): the random card is lost first (a closed page keeps that), then
+  "Lose this card" or "Choose 3 cards instead" from the active deck; the random card comes back when three are chosen. Offered
+  when the active deck holds at least three non-Soulbound cards (the starter deck holds two). Before, only boss defeats offered
+  a choice, of one card. The loss report shows all three.
+- **The lab spends every talent point** (`assets/sim/lab.js`, `SIM_FILL`): its plans spent 39 of 59. With every point spent,
+  duels at `DUEL=1 COUNTERS=1 TEMPER=1`, 16 plans x 2 styles x 6 fights:
+  - Vespera stays in the duel target (25-30%): Arc Sentinel 26%, Resonant Phantom 30%, Tempest Colossus 33%.
+  - The Chronospire's three were 68%, 76%, 80%; their duel health (`DUEL_HP`) 0.655 / 0.55 / 0.52 → **Clockwarden 0.85,
+    Paradox Twin 0.8, Chronarch 0.82**: 28%, 31%, 25% (1.0 gave 16%, 9%, 12%).
+- Checked with `tests/full-campaign.cjs` (Neon Aftermath, three runs a rule): the player now ends the city at level 7-10
+  (was 14-18); its boss is level 9. The bot is fragile after losses (a lost card makes the next loss likelier), and both this
+  rule and a milder one (full XP to two levels over) sent some runs into a losing spiral at the level 4 Tunnel Borehounds,
+  where the old rule's extra levels had carried it. Worth watching in playtests.
+- Tests: `pacing` (the new multipliers and the "No XP" line), `boss-loss` (both choices for boss and regular defeats, no XP,
+  bad picks refused, the three-card report), `enemy-pairs` (sets the player's level).
+
 ## Round 826: the whole game played, to study level progression
 
 Owner: "Play the entire game and check how our level progression can be improved". No game rules changed this round; the

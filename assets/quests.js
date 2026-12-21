@@ -93,9 +93,11 @@ function questReward(q) { if (q.rewardText) return q.rewardText; return '+' + q.
 function takeQuest(q) { ensureQuests(); if (state.quests.taken[q.id] || state.quests.done.includes(q.id)) return; state.quests.taken[q.id] = q; save(); toast('📜 Quest taken: ' + q.text + '. Reward: ' + questReward(q) + '.'); }
 function finishQuest(q, b) {
   delete state.quests.taken[q.id]; state.quests.done.push(q.id);
-  gainXP(q.xp); let card = null;
+  // Round 827: quest XP follows the level gap of the fight that finished it, like battle XP
+  const xp = b && b.enemy && b.enemy.level && typeof xpScaled === 'function' ? xpScaled(q.xp, b.enemy.level) : q.xp;
+  gainXP(xp); let card = null;
   if (q.card && defs[q.card]) { card = make(q.card, Math.min(3, QUEST_KINDS[q.kind].card || 0)); card.soulbound = false; state.pool.push(card); }
-  const line = '📜 Quest complete: ' + q.text + '. +' + q.xp + ' XP' + (card ? ' and ' + stat(card).name + ' (in your collection)' : '') + '.';
+  const line = '📜 Quest complete: ' + q.text + '. +' + xp + ' XP' + (card ? ' and ' + stat(card).name + ' (in your collection)' : '') + '.';
   if (b && Array.isArray(b.special)) b.special.push(line); else toast(line);
 }
 // Kills count toward quests you have taken.
