@@ -11953,6 +11953,34 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 826: the whole game played, to study level progression
+
+Owner: "Play the entire game and check how our level progression can be improved". No game rules changed this round; the
+findings and the proposals went to the owner.
+
+- `tests/full-campaign.cjs` (new, not in the suite): all six worlds in a real browser, as shipped. The lab's bot takes
+  every quest, walks to every object, fights every patrol, elite and boss once in order of level, retries a loss up to
+  three times, rebuilds its deck from its best cards and wears its best gear, then takes the portal. It reports, per world,
+  the level on arrival and on leaving, XP by source and what the level-gap rule took away.
+- What it found (seed 77):
+  - **The player runs well ahead of every world.** With every fight won once, the player leaves Neon Aftermath at
+    level 14-18 (its boss is level 9) and arrives in each later world 5-9 levels above its first enemies. Fighting only a
+    quarter of the patrols changes this by one level at most, because quests (500 XP a world, five levels) and the
+    gap rule pull everyone to the same place. The player reaches 60 in the Chronospire.
+  - **Being ahead makes the early bosses easy.** At six levels over, the lab's average build beats the Thorn Warden,
+    the Sun Pharaoh and the Zenith Roc 91-100% of the time (at their own level: 66%, 84%, 81%).
+  - **A defeat pays 10 XP and ignores the gap rule.** In a run that keeps losing, defeats become the main source of XP:
+    the bot reached level 60 in Vespera mostly by losing.
+  - **The lab stops spending talent points at level 40.** Its sixteen plans spend 39 of the 59 points. With all of them
+    spent, the Chronarch at its own level goes from 19% to 91%, and the Tempest Colossus at three levels over from 56% to
+    84%. Vespera's and the Chronospire's bosses were tuned for a player missing up to 15 points.
+  - **Each level gives little by itself:** +1 max HP, 5 HP healed and a talent point, against enemies whose health grows
+    3.4 times and attack by 25 over the worlds.
+- Proposals for the owner (a projection from the run's fights): a steeper gap rule (full, 60%,
+  35%, 15%, then nothing), also applied to quest XP and to the defeat XP, keeps the player within about two levels above
+  each world whether they fight every patrol or a quarter of them; then the lab's plans spend every point, and the last
+  two worlds are re-tuned.
+
 ## Round 825: twelve more Solaris yard pieces
 
 The owner's Gemini sheet from Round 824's prompt (section 14; `tools/art-refresh/solaris-yard-pieces-r825.jpg`), cut with
