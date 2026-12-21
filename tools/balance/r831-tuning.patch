@@ -1,0 +1,104 @@
+diff --git a/assets/duel-boss.js b/assets/duel-boss.js
+index 3a7cb8e..bbddff4 100644
+--- a/assets/duel-boss.js
++++ b/assets/duel-boss.js
+@@ -49,7 +49,7 @@ tieredCard('wardenBloom', 'Warden\'s Bloom', 1, 'Healing', '❀', [{ heal: 5, dr
+ // His copies. kind: the enemy move it makes; mult: x his normal hit of that kind; guard: Block = x his attack (from next
+ // turn, like Rootguard); heal: x his max HP; draw: extra cards; rider: an affliction it carries; text: his card's rules.
+ const DUEL_BOSSES = {
+-  thornWarden: { hp: 0.51, ramp: 0.25, gifts: ['briarLash', 'strangleRoots', 'thornCarapace', 'wardenCrush', 'wardenBloom', 'witherThorn'],
++  thornWarden: { hp: 0.285, ramp: 0.25, gifts: ['briarLash', 'strangleRoots', 'thornCarapace', 'wardenCrush', 'wardenBloom', 'witherThorn'],
+     finisher: { id: 'thicketsWrath', kind: 'heavy', mult: 1.5, rider: 'bleed' }, deck: [
+     { id: 'thornJab', n: 2, kind: 'attack', mult: 0.9, basic: true },
+     { id: 'cleave', n: 2, kind: 'heavy', mult: 0.9 },
+@@ -62,7 +62,7 @@ const DUEL_BOSSES = {
+     { id: 'wardenBloom', n: 1, kind: 'charge', heal: 0.06, draw: 1 }
+   ] },
+   // Round 686: Neon Aftermath's two mini-bosses fight the same way.
+-  moonKnight: { hp: 0.8, ramp: 0.2, finisher: { id: 'eclipseTide', kind: 'elemental', mult: 1.4, rider: 'rend' }, deck: [
++  moonKnight: { hp: 0.576, ramp: 0.2, finisher: { id: 'eclipseTide', kind: 'elemental', mult: 1.4, rider: 'rend' }, deck: [
+     { id: 'nightBaton', n: 2, kind: 'attack', mult: 0.9, basic: true },
+     { id: 'tideWard', n: 2, kind: 'guard', guard: 0.45, basic: true },
+     { id: 'tideCleaver', n: 3, kind: 'attack', mult: 0.85, rider: 'rend' },
+@@ -71,7 +71,7 @@ const DUEL_BOSSES = {
+     { id: 'tidalSurge', n: 2, kind: 'elemental', mult: 1 },
+     { id: 'lunarRally', n: 1, kind: 'charge', heal: 0.06, draw: 1 }
+   ] },
+-  crownSentinel: { hp: 0.62, ramp: 0.2, finisher: { id: 'finalJudgement', kind: 'heavy', mult: 1.6 }, deck: [
++  crownSentinel: { hp: 0.32, ramp: 0.2, finisher: { id: 'finalJudgement', kind: 'heavy', mult: 1.6 }, deck: [
+     { id: 'gauntletBlow', n: 2, kind: 'attack', mult: 0.9, basic: true },
+     { id: 'crownWard', n: 2, kind: 'guard', guard: 0.45, basic: true },
+     { id: 'crownEdict', n: 2, kind: 'attack', mult: 0.8, rider: 'empower' },
+@@ -147,7 +147,7 @@ function duelBossWorld(id) { return DUEL_DECKS[id] ? DUEL_DECKS[id][0] : 'city';
+ // Health factors from the lab (Round 699): typical builds about 25-30%, as the first three.
+ // Round 699: tuned in the Difficulty lab toward the owner's duel target (typical about 25-30%). hp scales his health, dmg every
+ // card's damage (a boss's cards needn't match the player's versions, owner).
+-const DUEL_HP = { tidewardenElaris: 0.41, galeSovereign: 0.655, bloomTyrant: 0.595, stormbellWarden: 0.53, featherMatriarch: 0.62, zenithRoc: 0.625, tideboundWarden: 0.59, galeSovereignElaris: 0.655, elarisTyrant: 0.66, arcSentinel: 0.625, resonantPhantom: 0.39, clockwarden: 0.85, paradoxTwin: 0.8, chronarch: 0.82 }, // Round 827: the Chronospire's three re-tuned once the lab spent every talent point (0.655 / 0.55 / 0.52 gave 68% / 76% / 80%)
++const DUEL_HP = { tidewardenElaris: 0.541, galeSovereign: 0.72, bloomTyrant: 0.946, stormbellWarden: 0.453, featherMatriarch: 0.62, zenithRoc: 0.5625, tideboundWarden: 0.484, galeSovereignElaris: 0.531, elarisTyrant: 0.627, arcSentinel: 0.8125, resonantPhantom: 0.534, clockwarden: 0.8075, mainspringColossus: 0.88, paradoxTwin: 1.08, hollowHour: 1.452, chronarch: 1.41 }, // Round 827: the Chronospire's three re-tuned once the lab spent every talent point (0.655 / 0.55 / 0.52 gave 68% / 76% / 80%)
+   DUEL_DMG = { tidewardenElaris: 0.72, galeSovereign: 0.955, bloomTyrant: 0.895, stormbellWarden: 0.83, featherMatriarch: 0.92, zenithRoc: 0.925, tideboundWarden: 0.92, galeSovereignElaris: 0.955, elarisTyrant: 0.96, arcSentinel: 0.925, resonantPhantom: 0.69, clockwarden: 0.955, chronarch: 0.82 };
+ for (const [boss, [world, rows]] of Object.entries(DUEL_DECKS)) {
+   if (!enemies[boss] || DUEL_BOSSES[boss]) continue;
+diff --git a/assets/expansion.js b/assets/expansion.js
+index 9226f08..42785f3 100644
+--- a/assets/expansion.js
++++ b/assets/expansion.js
+@@ -13,7 +13,7 @@ const BALANCE={
+  // Per level above 1. Gentle in the city (few talents, un-upgraded cards);
+  // steeper in Elaris; Vespera grows mostly through health, because cards
+  // are maxed by then and a steep attack climb turns fights into cliffs.
+- hpPerLevel:{city:.04,elaris:.06,vespera:.05,chronospire:.05},
++ hpPerLevel:{city:.2,elaris:.06,vespera:.05,chronospire:.05},
+  attackPerLevel:{city:.4,elaris:1.1,vespera:.25,chronospire:.25},
+  // Extra per-world strength on top of level (Round 38: about 5-10 points harder).
+  // Round 177: Vespera and Chronospire re-tuned as worlds 5 and 6 (tests/balance-sim.cjs).
+@@ -24,7 +24,7 @@ const BALANCE={
+  // Level of a region's start rooms when a room has no hand-set level.
+  // Elaris rooms are hand-set to 10-18 and Vespera's to 19-27.
+  regionLevelBase:{city:1,elaris:1,vespera:37,chronospire:46},
+- eliteHp:{city:1.15,elaris:1.25,vespera:1.25,chronospire:1.25},eliteAttack:2,
++ eliteHp:{city:1.15,elaris:.88,vespera:1.8,chronospire:1.75},eliteAttack:2,
+  bossHp:{city:.92,elaris:.9,sky:.8,wilds:.87,vespera:1,chronospire:1.1},bossAttack:0,         // extra for region bosses only (Round 259: +12% after the Disruption rework made Weaken stronger)
+  miniBossHp:{city:.92,elaris:.9,sky:.8,wilds:.87,vespera:1,chronospire:1.1},miniBossAttack:0, // extra for mini-bosses only
+  // Round 43: regular and elite enemies have 10% more health; bosses and mini-bosses unchanged.
+@@ -49,7 +49,7 @@ const BALANCE={
+  // builds covering every talent path.
+  // Round 288 (owner): win-rate targets 20% lower: regular fights about 58% and bosses about 33% for the average
+  // build (Solaris was 72% / 41%). Extra health per world, set with the Difficulty lab; bosses include mini-bosses.
+- targetHp:{regular:{city:1.15,elaris:1.29,sky:1.34,wilds:1.13,vespera:1.26,chronospire:1.13},boss:{city:1.074,elaris:1.025,sky:1.054,wilds:1.04,vespera:1.06,chronospire:1.074}},
++ targetHp:{regular:{city:1.15,elaris:2,sky:1.206,wilds:1.187,vespera:1.159,chronospire:1.356},boss:{city:1.074,elaris:1.025,sky:1.054,wilds:1.04,vespera:1.06,chronospire:1.074}},
+  perEnemy:{
+   // Round 183: re-tuned with gear worn (assets/sim/lab.js); Neon Aftermath's three bosses at about 40% (owner request). Round 185: Crown Sentinel, Noon Toller and Resonant Phantom re-tuned for their mechanic afflictions.
+   // Round 253: every boss re-tuned to about 40 percent for the average build with full decks.
+@@ -60,7 +60,9 @@ const BALANCE={
+   drownedHeron:{hp:0.85},stormMoth:{hp:0.9},
+   // Round 643 (owner: the later fights should be won with Hack or a proper build): Neon Aftermath's last two regular enemies,
+   // to about 58% for decks combining Hack, talents and other cards; the starter deck loses most of them.
+-  forgeBeast:{hp:1.45},crownEye:{hp:1.1}
++  forgeBeast:{hp:1.45},crownEye:{hp:1.1},
++  // Round 831: re-tuned in the full-game lab with a player's kit (SIM_KIT in assets/sim/lab.js); eliteHp is an elite's own extra.
++  burrower:{eliteHp:.75},cryptWisp:{hp:1.25},skyRam:{hp:.85,eliteHp:.75},vespThorn:{hp:.55},vespHeron:{hp:1.4},vespWisp:{eliteHp:1.3},chronoHound:{eliteHp:.6},chronoWraith:{hp:.85,eliteHp:.65}
+  }
+ };
+ 
+@@ -70,7 +72,7 @@ function balanceFor(key,region=activeRegion){const v=BALANCE[key];return v!==nul
+ // startBattle() and by compendium.html, so the two can never disagree.
+ function enemyStats(id,{region=activeRegion,level=1,elite=false,boss=!!enemies[id]?.boss}={}){
+  const base=enemies[id],mini=boss&&!!base.miniBoss,final=boss&&!base.miniBoss,tune=BALANCE.perEnemy[id]||{},get=k=>balanceFor(k,region);
+- const hp=base.hp*(get('regionHp')??1)*(elite?get('eliteHp'):1)*(1+(level-1)*get('hpPerLevel'))*(tune.hp??1)*(final?get('bossHp'):mini?get('miniBossHp'):get('normalHp')??1);
++ const hp=base.hp*(get('regionHp')??1)*(elite?get('eliteHp')*(tune.eliteHp??1):1)*(1+(level-1)*get('hpPerLevel'))*(tune.hp??1)*(final?get('bossHp'):mini?get('miniBossHp'):get('normalHp')??1);
+  const attack=base.attack+(get('regionAttack')??0)+(elite?get('eliteAttack'):0)+Math.round((level-1)*get('attackPerLevel'))+(final?get('bossAttack'):mini?get('miniBossAttack'):0)+(tune.attack??0);
+  const ramp=!boss&&BALANCE.entryRamp&&BALANCE.entryRamp[region]&&BALANCE.entryRamp[region][level]||{hp:1,attack:0};
+  const t=BALANCE.targetHp&&BALANCE.targetHp[boss?'boss':'regular'],th=t?(t[region]??1):1;
+diff --git a/assets/tile-worlds.js b/assets/tile-worlds.js
+index 0cbcf4c..2745c11 100644
+--- a/assets/tile-worlds.js
++++ b/assets/tile-worlds.js
+@@ -79,7 +79,7 @@ const WILDS_ZONE_ENEMY = ['elarisFox', 'elarisFox', 'elarisAntler', 'elarisAntle
+ 
+ // --- Balance: each new world sits where the old worlds 3 and 4 were ---
+ for (const [table, sky, wilds] of [['hpPerLevel', .05, .05], ['attackPerLevel', .25, .25], ['regionHp', 2.2, 2.22], ['regionAttack', 16, 25],
+-  ['difficulty', 1, 1], ['regionLevelBase', 19, 28], ['eliteHp', 1.25, 1.25], ['normalHp', .8, 1.02]]) Object.assign(BALANCE[table], { sky, wilds });
++  ['difficulty', 1, 1], ['regionLevelBase', 19, 28], ['eliteHp', 1.85, 2.6], ['normalHp', .8, 1.02]]) Object.assign(BALANCE[table], { sky, wilds });
+ 
+ // --- Rooms ------------------------------------------------------------
+ function tileWorldRooms(id, roleEnemy) {

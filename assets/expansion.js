@@ -70,7 +70,7 @@ function balanceFor(key,region=activeRegion){const v=BALANCE[key];return v!==nul
 // startBattle() and by compendium.html, so the two can never disagree.
 function enemyStats(id,{region=activeRegion,level=1,elite=false,boss=!!enemies[id]?.boss}={}){
  const base=enemies[id],mini=boss&&!!base.miniBoss,final=boss&&!base.miniBoss,tune=BALANCE.perEnemy[id]||{},get=k=>balanceFor(k,region);
- const hp=base.hp*(get('regionHp')??1)*(elite?get('eliteHp'):1)*(1+(level-1)*get('hpPerLevel'))*(tune.hp??1)*(final?get('bossHp'):mini?get('miniBossHp'):get('normalHp')??1);
+ const hp=base.hp*(get('regionHp')??1)*(elite?get('eliteHp')*(tune.eliteHp??1):1)*(1+(level-1)*get('hpPerLevel'))*(tune.hp??1)*(final?get('bossHp'):mini?get('miniBossHp'):get('normalHp')??1);
  const attack=base.attack+(get('regionAttack')??0)+(elite?get('eliteAttack'):0)+Math.round((level-1)*get('attackPerLevel'))+(final?get('bossAttack'):mini?get('miniBossAttack'):0)+(tune.attack??0);
  const ramp=!boss&&BALANCE.entryRamp&&BALANCE.entryRamp[region]&&BALANCE.entryRamp[region][level]||{hp:1,attack:0};
  const t=BALANCE.targetHp&&BALANCE.targetHp[boss?'boss':'regular'],th=t?(t[region]??1):1;

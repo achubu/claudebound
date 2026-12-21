@@ -8,10 +8,15 @@ const order = ['city', 'elaris', 'sky', 'wilds', 'vespera', 'chronospire'];
 order.forEach((w, i) => {
   const x = r[w];
   assert(x.n >= 6, w + ' lists its encounters');
+  if (w === 'chronospire') { // Round 831: in the full game its two boss rooms (the Mainspring Colossus, met with the first piece only, and the Hollow Hour) are bosses too
+    assert.deepStrictEqual(x.boss.map(b => b[1]), [i * 3 + 1, i * 3 + 2, i * 3 + 2], w + ' bosses: the Colossus with the first piece, then both');
+    x.boss = [x.boss[2]];
+  }
   assert.strictEqual(x.boss.length, 1, w + ' has one final boss');
-  assert.deepStrictEqual(x.minis, [i * 2, i * 2 + 1], w + ' mini-bosses: earlier worlds\' gear, then the first piece');
-  assert.strictEqual(x.boss[0][1], i * 2 + 2, w + ' final boss: both of this world\'s pieces too');
-  assert.strictEqual(x.zoneGear, i * 2, w + ' regular fights: earlier worlds\' gear');
+  // Round 831: each earlier world also gave its boss's helmet (i of them)
+  assert.deepStrictEqual(x.minis, [i * 3, i * 3 + 1], w + ' mini-bosses: earlier worlds\' gear, then the first piece');
+  assert.strictEqual(x.boss[0][1], i * 3 + 2, w + ' final boss: both of this world\'s pieces too');
+  assert.strictEqual(x.zoneGear, i * 3, w + ' regular fights: earlier worlds\' gear');
 });
 assert.strictEqual(r.steps, 32, '16 builds x 2 play styles');
 assert(r.row.name && r.row.typical >= 0 && r.row.typical <= 100 && r.row.verdict, 'a finished row');
