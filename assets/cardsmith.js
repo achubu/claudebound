@@ -131,6 +131,12 @@ if (typeof poiArt === 'function') {
   const poiArtBeforeEvents = poiArt;
   poiArt = function (p) { return (p && p.type === 'event' && EVENT_ART.indexOf(p.event) >= 0 && 'events/' + p.event) || poiArtBeforeEvents(p); };
 }
+// Round 821: Solaris's own pictures for the forest's events it shares (owner design: same events, its own look)
+const SOLARIS_EVENT_ART = ['spring', 'ranger', 'seedpod', 'vines'];
+if (typeof poiArt === 'function') {
+  const poiArtBeforeSolarisEvents = poiArt;
+  poiArt = function (p) { return (activeRegion === 'elaris' && p && p.type === 'event' && SOLARIS_EVENT_ART.indexOf(p.event) >= 0 && 'solf-event-' + p.event) || poiArtBeforeSolarisEvents(p); };
+}
 // Round 341: per-world hidden loot chests (the owner's paintings); worlds not listed keep loot-chest.png.
 const WORLD_CHEST_ART = { city: 'city-chest', sky: 'sky-chest', wilds: 'wilds-chest', vespera: 'vespera-chest', chronospire: 'chronospire-chest' };
 if (typeof document !== 'undefined' && document.createElement) {

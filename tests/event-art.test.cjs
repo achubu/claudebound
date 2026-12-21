@@ -15,7 +15,7 @@ assert.strictEqual(r.medic, 'events/medic', 'Round 315: the Street Medic uses it
 assert.strictEqual(r.vending, 'events/vending', 'Round 316: the Busted Vending Machine uses its painting');
 assert.strictEqual(r.courier, 'events/courier', 'Round 317: the Lost Courier uses its painting');
 assert.strictEqual(r.spring, 'events/spring', 'Round 318: the Moonlit Spring uses its painting');
-assert.strictEqual(r.solSpring, 'events/spring', 'Solaris borrows the forest events, paintings included');
+assert.strictEqual(r.solSpring, 'solf-event-spring', 'Solaris borrows the forest events, with its own paintings (Round 821)');
 assert.strictEqual(r.ranger, 'events/ranger', 'Round 319: the Wounded Ranger uses her painting');
 assert.strictEqual(r.seedpod, 'events/seedpod', 'Round 320: the Glowing Seedpod uses its painting');
 assert.strictEqual(r.vines, 'events/vines', 'Round 321: the Strangling Vines use their painting');
@@ -44,3 +44,10 @@ for (const id of ids) {
 }
 assert.strictEqual(r.noArt, 'event', 'an event without a painting keeps the shared one');
 console.log('event-art ok');
+// Round 821: Solaris draws its own pictures for the four forest events it shares; Elaris keeps the forest's.
+{ process.env.HARNESS_ONLY = '1'; const { run } = require('./expansion.test.cjs'); const fs = require('fs'), path = require('path');
+  const got = run("const o = {}; for (const w of ['elaris', 'wilds']) { activeRegion = w; o[w] = ['spring','ranger','seedpod','vines'].map(e => poiArt({ type: 'event', event: e })); } activeRegion = 'city'; o");
+  if (got.elaris.join() !== 'solf-event-spring,solf-event-ranger,solf-event-seedpod,solf-event-vines') throw new Error('Solaris event art ' + got.elaris);
+  if (got.wilds.join() !== 'events/spring,events/ranger,events/seedpod,events/vines') throw new Error('Elaris event art ' + got.wilds);
+  for (const n of got.elaris) if (!fs.existsSync(path.join(__dirname, '../assets/items/poi/' + n + '.webp'))) throw new Error('missing ' + n);
+  console.log('PASS: Solaris has its own event pictures; Elaris keeps the forest ones.'); }
