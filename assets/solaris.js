@@ -90,8 +90,8 @@ renderWorld = function () {
 const solarisPortalStyles = document.createElement('style');
 // Round 151: every portal is drawn at half its old size and pulses with a glow.
 solarisPortalStyles.textContent = '.portal-art{width:48px!important;height:72px!important;animation:portalPulse 2.4s ease-in-out infinite!important}'
-  + '.portal-art.solaris-portal{width:59px!important;height:79px!important;image-rendering:auto;animation-name:solarPortalPulse!important}'
-  + '.portal-art.city-solaris-portal{animation-name:portalPulse!important}'
+  + '.portal-art.solaris-portal{width:65px!important;height:79px!important;image-rendering:auto;animation-name:solarPortalPulse!important}'
+  + '.portal-art.city-solaris-portal{width:62px!important;animation-name:portalPulse!important}'
   + '@keyframes portalPulse{0%,100%{filter:drop-shadow(0 0 4px #42bdd8) drop-shadow(0 0 10px #42bdd866)}50%{filter:drop-shadow(0 0 8px #86fff0) drop-shadow(0 0 20px #86fff0aa)}}'
   + '@keyframes solarPortalPulse{0%,100%{filter:drop-shadow(0 0 4px #ffcf6a) drop-shadow(0 0 10px #5fe9ff66)}50%{filter:drop-shadow(0 0 8px #ffe39a) drop-shadow(0 0 20px #5fe9ffaa)}}'
   + '@media(prefers-reduced-motion:reduce){.portal-art{animation:none!important;filter:drop-shadow(0 0 6px #86fff0)}}';

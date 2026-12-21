@@ -11953,6 +11953,21 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 821: Solaris's new gate, events, shard and portal
+
+The owner's two Gemini sheets from Round 820's prompts (sections 12 and 13), kept in `tools/art-refresh/gates/solaris-gate-r821.jpg`
+and `tools/art-refresh/solaris-objects-r821.jpg`.
+- **Boss gate:** ivory pillars, sun-gold, teal glass doors. `tools/cut_gate_sheet.py --row <world>` cuts one world's gate from a
+  one-row sheet of five pieces (closed front, open front as two halves, side closed drawn whole, side open); the side pieces are used
+  as drawn, their pillar height and span measured from the open one. `GATE_*` entries for `elaris` updated, `GATE_ART_VERSION` 821.
+  The gold glow's magenta blend round the side lock is faded out.
+- **Events:** Solaris keeps the forest's four events (owner design) but draws its own pictures, `solf-event-<spring|ranger|seedpod|vines>`
+  (`SOLARIS_EVENT_ART` in `assets/cardsmith.js`); Elaris keeps `events/*`.
+- **Sun-Seal Shard** (`pieces/sun-seal-shard.webp`) and the **portal back to the city** (`environment/solaris-portal.webp`, now 65x79 on
+  the map to keep its shape; the city's portal into Solaris keeps its own 62x79) replaced.
+- Tests: `event-art` (Solaris and Elaris pictures), poi-art, door-gates, boss-doors, sprites-page, key-green, key-holes, scale;
+  `SEED=9 playtest-walk elaris`: problems {}, no page errors.
+
 ## Round 820: prompts for Solaris's remaining objects
 
 Owner: "Review solaris for interactable objects that don't match the theme and color scheme and generate a new prompt to

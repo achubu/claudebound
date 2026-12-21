@@ -12,7 +12,11 @@ seen edge-on (a thin bar); two plain side-view pillars. The pieces are found by 
   Nothing is scaled.
 - side-open: the same two pillars (the plain ones) with nothing between them.
 Prints GATE_PICS / GATE_OPEN / GATE_SIDE for assets/boss-doors.js.
-Usage: python3 tools/cut_gate_sheet.py sheet.jpg [out_dir]"""
+Usage: python3 tools/cut_gate_sheet.py sheet.jpg [out_dir]
+Round 821: python3 tools/cut_gate_sheet.py sheet.jpg out_dir --row <world> cuts one world's gate from a one-row sheet of five
+pieces (tools/art-refresh/solaris-future/texture-prompts.md, section 13): the closed front gate; the open front gate as two
+halves; the side view closed, drawn whole (two pillars joined by the edge-on doors), used as drawn; the side view open (the same
+two pillars alone), used as drawn. Prints that world's entries for the GATE_* tables."""
 import sys, os, json
 import numpy as np
 from PIL import Image
@@ -57,7 +61,50 @@ def trim(rgba):
 def paste(canvas, piece, x, y):
     im = Image.fromarray(canvas, 'RGBA'); im.alpha_composite(Image.fromarray(piece, 'RGBA'), (int(x), int(y))); return np.asarray(im).copy()
 
+def pillars(rgba):
+    """The (top, bottom) rows of each upright pillar in a side piece, from its solid rows."""
+    return segs((rgba[..., 3] > 200).sum(1) > rgba.shape[1] * .5, 4)
+
+def one_row(src, out_dir, w):
+    im = np.asarray(Image.open(src).convert('RGB')); a = im.astype(int)
+    solid = (np.minimum(a[..., 0], a[..., 2]) - a[..., 1]) < 120
+    cols = segs(solid.sum(0) > 2, 10)
+    assert len(cols) == 5, cols
+    p = []
+    for x0, x1 in cols:
+        ys = segs(solid[:, x0:x1 + 1].sum(1) > 2, 10); y0, y1 = ys[0][0], ys[-1][1]
+        p.append(trim(key(im[max(0, y0 - 6):y1 + 7, max(0, x0 - 6):x1 + 7])))
+    closed, left, right, sealed, plain = p
+    W, H = closed.shape[1], max(closed.shape[0], left.shape[0], right.shape[0])
+    out = {'front-sealed': paste(np.zeros((H, W, 4), np.uint8), closed, 0, H - closed.shape[0])}
+    c = np.zeros((H, W, 4), np.uint8)
+    c = paste(c, left, 0, H - left.shape[0]); c = paste(c, right, W - right.shape[1], H - right.shape[0])
+    out['front-open'] = c
+    # the side pieces as drawn, on one canvas: the open piece's pillars give the pillar height and the span between their feet
+    pl = pillars(plain); assert len(pl) == 2, pl
+    P = pl[0][1] - pl[0][0] + 1; span = pl[1][1] - pl[0][1]
+    SW = max(sealed.shape[1], plain.shape[1]); SH = max(sealed.shape[0], plain.shape[0])
+    cx = lambda q: (SW - q.shape[1]) // 2
+    out['side-sealed'] = paste(np.zeros((SH, SW, 4), np.uint8), sealed, cx(sealed), SH - sealed.shape[0])
+    out['side-open'] = paste(np.zeros((SH, SW, 4), np.uint8), plain, cx(plain), SH - plain.shape[0])  # feet on the canvas's foot
+    res = {'pics': {}}
+    for name, rgba in out.items():
+        Image.fromarray(rgba, 'RGBA').save(os.path.join(out_dir, '%s-gate-%s.webp' % (w, name)), quality=92, method=6)
+        res['pics'][name] = [rgba.shape[1], rgba.shape[0]]
+    lp = np.nonzero((left[..., 3] > 200).sum(0) > left.shape[0] * .6)[0]
+    pw = (lp[np.argmax(np.diff(np.r_[lp, 10**6]) > 1)] + 1) if len(lp) else 60
+    res['open'] = round(1 - 2 * pw / W, 3)
+    al = out['front-sealed'][..., 3] >= 128
+    firsts = [int(np.argmax(al[:, x])) for x in range(int(pw), W - int(pw)) if al[:, x].sum() >= .4 * H]
+    res['top'] = round(max(firsts) / H, 3) if firsts else 0
+    res['side'] = [int(P), int(span)]
+    print('sealed pillars', pillars(out['side-sealed']), 'open pillars', pillars(out['side-open']))
+    print(w, json.dumps(res))
+
 def main():
+    if '--row' in sys.argv:
+        i = sys.argv.index('--row'); w = sys.argv[i + 1]; rest = sys.argv[1:i] + sys.argv[i + 2:]
+        return one_row(rest[0], rest[1] if len(rest) > 1 else 'assets/items/poi', w)
     src, out_dir = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else 'assets/items/poi')
     im = np.asarray(Image.open(src).convert('RGB')); a = im.astype(int)
     solid = (np.minimum(a[..., 0], a[..., 2]) - a[..., 1]) < 120
