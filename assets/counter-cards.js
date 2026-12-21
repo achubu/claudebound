@@ -66,16 +66,19 @@ function counterText(d) {
   const tw = typeof BOSS_TWISTS === 'object' && BOSS_TWISTS[d.counterTo];
   // Round 699: every boss fights as a card duel, which has no twist: there ward breaks its finisher instead
   const duelFin = typeof DUEL_BOSSES === 'object' && DUEL_BOSSES[d.counterTo] && !globalThis.NO_DUEL && DUEL_BOSSES[d.counterTo].finisher;
-  if (cx.ward) t.push('breaks its ' + (duelFin && defs[duelFin.id] ? 'finisher, ' + defs[duelFin.id].name : tw ? tw.name : 'twist'));
+  // Round 832 (owner: "this card is strange, doesn't make sense for a player to use"): one plain sentence that says when
+  // the bonus works (against that boss, the card's first play each fight) and what it does, double damage first
+  if (cx.double) t.push('deals double damage');
+  if (cx.ward) t.push('breaks its ' + (duelFin && defs[duelFin.id] ? 'finisher (' + defs[duelFin.id].name + ')' : tw ? tw.name : 'twist'));
   if (cx.strip) t.push('strips its Block and Armor');
-  if (cx.double) t.push('double damage');
-  if (cx.stun) t.push('it skips a move');
-  if (cx.halve) t.push('its next move is halved');
-  if (cx.sap) t.push('it deals ' + cx.sap + '% less all fight');
-  if (cx.snatch) t.push('it discards its strongest card');
-  if (cx.draw) t.push('draw ' + cx.draw);
-  if (cx.energy) t.push('+' + cx.energy + ' energy');
-  return '⚑ ' + n + ', once a fight: ' + t.join('; ') + '.';
+  if (cx.stun) t.push('makes it skip its next move');
+  if (cx.halve) t.push('halves its next attack');
+  if (cx.sap) t.push('weakens its attacks by ' + cx.sap + '% for the fight');
+  if (cx.snatch) t.push('makes it discard its best card');
+  if (cx.draw) t.push('draws ' + cx.draw + ' more');
+  if (cx.energy) t.push('gives +' + cx.energy + ' energy');
+  const list = t.length > 1 ? t.slice(0, -1).join(', ') + ' and ' + t[t.length - 1] : t[0];
+  return '⚑ Against the ' + n.replace(/^The /, '') + ', the first time each fight: also ' + list + '.';
 }
 const rulesBeforeCounters = rules;
 rules = function (c) { const out = rulesBeforeCounters.apply(this, arguments), d = stat(c); return d && d.cx && d.counterTo ? out + ' ' + counterText(d) : out; };

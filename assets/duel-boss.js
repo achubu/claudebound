@@ -147,7 +147,7 @@ function duelBossWorld(id) { return DUEL_DECKS[id] ? DUEL_DECKS[id][0] : 'city';
 // Health factors from the lab (Round 699): typical builds about 25-30%, as the first three.
 // Round 699: tuned in the Difficulty lab toward the owner's duel target (typical about 25-30%). hp scales his health, dmg every
 // card's damage (a boss's cards needn't match the player's versions, owner).
-const DUEL_HP = { tidewardenElaris: 0.41, galeSovereign: 0.655, bloomTyrant: 0.595, stormbellWarden: 0.53, featherMatriarch: 0.62, zenithRoc: 0.625, tideboundWarden: 0.59, galeSovereignElaris: 0.655, elarisTyrant: 0.66, arcSentinel: 0.625, resonantPhantom: 0.39, clockwarden: 0.85, paradoxTwin: 0.8, chronarch: 0.82 }, // Round 827: the Chronospire's three re-tuned once the lab spent every talent point (0.655 / 0.55 / 0.52 gave 68% / 76% / 80%)
+const DUEL_HP = { tidewardenElaris: 0.41, galeSovereign: 0.655, bloomTyrant: 0.595, stormbellWarden: 0.453, featherMatriarch: 0.62, zenithRoc: 0.5625, tideboundWarden: 0.59, galeSovereignElaris: 0.655, elarisTyrant: 0.66, arcSentinel: 0.625, resonantPhantom: 0.39, clockwarden: 0.85, paradoxTwin: 0.8, chronarch: 0.82 }, // Round 827: the Chronospire's three re-tuned once the lab spent every talent point (0.655 / 0.55 / 0.52 gave 68% / 76% / 80%)
   DUEL_DMG = { tidewardenElaris: 0.72, galeSovereign: 0.955, bloomTyrant: 0.895, stormbellWarden: 0.83, featherMatriarch: 0.92, zenithRoc: 0.925, tideboundWarden: 0.92, galeSovereignElaris: 0.955, elarisTyrant: 0.96, arcSentinel: 0.925, resonantPhantom: 0.69, clockwarden: 0.955, chronarch: 0.82 };
 for (const [boss, [world, rows]] of Object.entries(DUEL_DECKS)) {
   if (!enemies[boss] || DUEL_BOSSES[boss]) continue;
