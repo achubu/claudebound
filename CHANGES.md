@@ -11953,6 +11953,21 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 819: one building scale in Solaris
+
+Owner: "Review the solaris building pool and make them all the same scale, removing any that don't scale to fit properly
+from the world generator." Every Solaris building was laid out at its size in the game beside the hero; the yardstick is the
+city's and the dune buildings' scale (a storey about 45px, a doorway a little over half the hero).
+
+- Out (23, pictures deleted): towers of six or more floors (ring-tower, palm-hotel, slim-apartments, crown-hotel, twist-tower,
+  glass-spire, data-tower, holo-spire, algae-tower, tank-tower, server-vault, helipad-office), miniature landmarks and plants
+  (domed-capitol, glass-pyramid, sail-stadium, mirror-tower, shuttle-pad, deep-dish, power-grid, wind-turbine-yard,
+  cooling-works, water-treatment, turbine-plant). At the common scale each would be over 270 x 300, past the biggest lot.
+- Scaled up by one factor for both sides: holo-theatre 1.3, terrace-house 1.15, control-tower 1.2, guarded-hq 1.08,
+  courtyard-flats 1.1, capsule-pods 1.2, stacked-villas 1.15, smelter-works 1.1, refinery 1.2.
+- `SOLARIS_OFF_SCALE` in `assets/chrono-gen.js` (after Solaris's sizes) holds the list. Solaris keeps 62 buildings
+  (market 18, homes 13, tech 16, garden 15); seeds 77 and 9 still build 211 and 244 of them, and the walk test finds no problems.
+
 ## Round 818: sixteen desert buildings for Solaris
 
 Owner: "Yes put them in" (the tan sheet Gemini made beside the city's sheet 3, kept as
