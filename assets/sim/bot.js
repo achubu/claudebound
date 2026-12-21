@@ -2,6 +2,10 @@
 // compendium's Difficulty lab (browser). It plays real battles through the game's own
 // functions (startBattle, playCard, endTurn, enemyPlan) and uses the active talents.
 function botIntent(){try{return enemyPlan()}catch(e){return{kind:'attack',damage:intent()}}}
+// Round 831: in a pair fight a player sees both enemies' moves; the other one's plan, or null.
+function botMatePlan(){const b=state.battle;if(typeof pairOn!=='function'||!pairOn(b))return null;try{return withPairMate(b,()=>enemyPlan(b))}catch(e){return null}}
+// Round 831: in a pair fight, hit the one that falls sooner, so one attacker is gone early (as a player would).
+function botPairTarget(){const b=state.battle;if(typeof pairOn!=='function'||!pairOn(b))return;const o=b.pair.other.enemy,e=b.enemy,cost=x=>(x.hp||0)+(x.guard||0)+4*(x.armor||0);if(cost(o)<cost(e)*.85)pairSwitch()}
 function useTalentsAtStart(){
  const b=state.battle;
  if(hasTalent('weakenCore')&&!b.debuffUsed&&!b.enemyDebuff){b.weakenUses=(b.weakenUses||0)+1;b.debuffUsed=b.weakenUses>=weakenCharges();b.enemyDebuff=weakenAmount()}
@@ -74,13 +78,32 @@ function botTurnNaive(){
  }
  if(state.battle===b&&b.phase==='fight')endTurn();
 }
+// Round 831: the Aetherlink's ability crystals, used as a player would: Disrupt (then Foresight) on the enemy's big hit;
+// against a card-playing boss, Disrupt and Veto take his hardest-hitting card. Glimpse shows only what he may play next.
+function botAbilities(){
+ const b=state.battle;if(typeof slottedAbilities!=='function'||!b||b.phase!=='fight')return;
+ const ready=slottedAbilities().filter(c=>abilityReady(b,c));if(!ready.length)return;
+ const D=typeof duelOf==='function'?duelOf(b):null;
+ if(D){
+  const hit=c=>{try{const p=duelPlanFor(b,c,b.turn);return (p.damage||0)*(p.hits||1)}catch(e){return 0}};
+  for(const t of ['veto','disrupt']){const cr=ready.find(c=>c.type===t);if(!cr||!D.hand.length)continue;
+   const top=D.hand.slice().sort((x,y)=>hit(y)-hit(x))[0];if(hit(top)<state.maxHp*.25)continue;
+   if(useAbility(cr.uid)&&b.linkPicking)disruptDiscard(top.uid);return}
+  return;
+ }
+ const p=botIntent(),m=botMatePlan(),dmg=(p.damage||0)*(p.hits||1)+(m?(m.damage||0)*(m.hits||1):0);
+ if(dmg<Math.max(b.enemy.attack*1.4,state.maxHp*.3))return;
+ const cr=ready.find(c=>c.type==='disrupt')||ready.find(c=>c.type==='foresight');if(cr)useAbility(cr.uid);
+}
 function botTurn(){
  const b=state.battle;if(!b||b.phase!=='fight')return;
  if(globalThis.POLICY==='naive')return botTurnNaive();
  // Round 77: suspend expensive Suspend cards (free now, charged later).
  if(typeof suspendCard==='function'&&!globalThis.NO_SUSPEND)for(const c of b.hand.slice()){if((b.suspended||[]).length>=3)break;const info=suspendInfo(c);if(info&&stat(c).cost>=2)suspendCard(c.uid)}
+ botPairTarget();
  chooseBoosts();
  useWeakenNow();
+ botAbilities();
  botSide();if(!state.battle||state.battle.phase!=='fight')return;
  let guard=0;
  while(guard++<20&&state.battle&&state.battle.phase==='fight'){
@@ -95,7 +118,9 @@ function botTurn(){
   if(lethal){playCard(lethal.i);continue}
   const counterCard=affordable.find(x=>x.d.counterTo&&x.d.counterTo===b.id);if(counterCard){playCard(counterCard.i);continue} // Round 685: a player holding this boss's counter plays it
   if((plan.kind==='charge'||plan.kind==='elemental')&&!b.counter){const cc=affordable.find(x=>x.d.counter);if(cc){playCard(cc.i);continue}}
-  const threat=(plan.kind==='elemental'&&b.counter)?0:Math.max(0,(plan.damage||0)-(plan.shear?0:talentRank('plating'))); // Round 237: a Sky Isles Shear ignores Plating
+  const mate=botMatePlan();
+  if(mate&&(mate.kind==='charge'||mate.kind==='elemental')&&!b.counter){const cc=affordable.find(x=>x.d.counter);if(cc){playCard(cc.i);continue}}
+  const threat=((plan.kind==='elemental'&&b.counter)?0:Math.max(0,(plan.damage||0)-(plan.shear?0:talentRank('plating'))))+(mate&&!(mate.kind==='elemental'&&b.counter&&COUNTERS[mate.element]===b.counter)?Math.max(0,(mate.damage||0)-(mate.shear?0:talentRank('plating')))*(mate.hits||1):0); // Round 237: a Sky Isles Shear ignores Plating; Round 831: plus the other enemy's move in a pair
   const mustBlock=globalThis.POLICY==='race'?(threat-b.block>=state.hp||threat>=state.maxHp*.4):threat-b.block>0;
   if(mustBlock&&threat-b.block>0){const bc=affordable.filter(x=>x.d.block>0).sort((a,c)=>c.d.block-a.d.block)[0];if(bc){playCard(bc.i);continue}}
   if(state.hp<state.maxHp*.5){const hc=affordable.find(x=>x.d.heal>0);if(hc){playCard(hc.i);continue}}

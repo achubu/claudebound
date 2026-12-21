@@ -35,6 +35,37 @@ let SIM_BUILDS = {
 const SIM_FILL = Object.values(TALENT_BRANCHES).flatMap(b => b.nodes).map(n => [n.id, n.max]);
 for (const k of Object.keys(SIM_BUILDS)) SIM_BUILDS[k] = SIM_BUILDS[k].concat(SIM_FILL);
 const simCardLevelFor = L => Math.min(3, Math.floor((L - 1) / 6));
+// Round 831 (owner: test with everything a player has: level, talents, Aetherlink crystals, gear, card upgrades, Shards spent on
+// upgrades): what a player who clears each world has on arriving and on leaving it, measured by tests/full-campaign.cjs
+// (START=all: every fight won once, every object visited, Shards spent on card upgrades, crystals slotted). cardLevel is the
+// active deck's average card level; crystals are the Aetherlink crystals owned (type:rarity). Between arriving and leaving the
+// lab takes the arrival kit plus the share of the way through the world's levels.
+const SIM_KIT = { // tests/full-campaign.cjs START=all, seeds 77, 1 and 9 (Round 831)
+  city: {"levels":[1,9],"in":{"cardLevel":0,"crystals":[]},"out":{"cardLevel":1.96,"crystals":["capacity:uncommon","foresight:uncommon"]}},
+  elaris: {"levels":[10,18],"in":{"cardLevel":1.96,"crystals":["capacity:uncommon","foresight:uncommon"]},"out":{"cardLevel":2.06,"crystals":["capacity:uncommon","foresight:uncommon","aegis:epic","assault:uncommon","disrupt:uncommon"]}},
+  sky: {"levels":[19,27],"in":{"cardLevel":2.06,"crystals":["capacity:uncommon","foresight:uncommon","aegis:epic","assault:uncommon","disrupt:uncommon"]},"out":{"cardLevel":1.91,"crystals":["assault:uncommon","foresight:uncommon","aegis:uncommon","glimpse:uncommon","disrupt:uncommon","foresight:uncommon"]}},
+  wilds: {"levels":[28,36],"in":{"cardLevel":1.91,"crystals":["assault:uncommon","foresight:uncommon","aegis:uncommon","glimpse:uncommon","disrupt:uncommon","foresight:uncommon"]},"out":{"cardLevel":1.36,"crystals":["assault:uncommon","foresight:uncommon","aegis:uncommon","glimpse:uncommon","disrupt:uncommon","foresight:uncommon","glimpse:uncommon"]}},
+  vespera: {"levels":[37,45],"in":{"cardLevel":1.36,"crystals":["assault:uncommon","foresight:uncommon","aegis:uncommon","glimpse:uncommon","disrupt:uncommon","foresight:uncommon","glimpse:uncommon"]},"out":{"cardLevel":1.36,"crystals":["assault:uncommon","foresight:uncommon","aegis:uncommon","glimpse:uncommon","disrupt:uncommon","foresight:uncommon","glimpse:uncommon","assault:uncommon","veto:uncommon"]}},
+  chronospire: {"levels":[46,54],"in":{"cardLevel":1.36,"crystals":["assault:uncommon","foresight:uncommon","aegis:uncommon","glimpse:uncommon","disrupt:uncommon","foresight:uncommon","glimpse:uncommon","assault:uncommon","veto:uncommon"]},"out":{"cardLevel":1.78,"crystals":["assault:uncommon","foresight:uncommon","aegis:uncommon","glimpse:uncommon","disrupt:uncommon","foresight:uncommon","glimpse:uncommon","assault:uncommon","veto:uncommon","aegis:uncommon","glimpse:uncommon","veto:uncommon","foresight:uncommon"]}}
+};
+function simKitFor(region, L) {
+  const k = SIM_KIT[region]; if (!k) return null;
+  const [lo, hi] = k.levels || [L, L], f = hi > lo ? Math.max(0, Math.min(1, (L - lo) / (hi - lo))) : 0;
+  const n = Math.round(k.in.crystals.length + f * (k.out.crystals.length - k.in.crystals.length));
+  return { cardLevel: k.in.cardLevel + f * (k.out.cardLevel - k.in.cardLevel), crystals: k.out.crystals.slice(0, Math.max(k.in.crystals.length, n)) };
+}
+// A deck's card levels for an average level: that many cards a level higher, best cards first.
+function simDeckLevels(cards, avg) { const base = Math.floor(avg), up = Math.round((avg - base) * cards.length); cards.forEach((c, i) => { c.level = Math.min(3, base + (i < up ? 1 : 0)); }); }
+// The Aetherlink's sockets filled as tests/full-campaign.cjs fills them: one ability (Veto first against a boss), then the best stat crystals.
+function simSlotCrystals(list, boss) {
+  if (!state.device || typeof deviceSlots !== 'function') return;
+  state.device.crystals = []; state.device.next = 1;
+  for (const s of list) { const [type, rarity] = s.split(':'); if (!CRYSTALS[type]) continue; const c = rollUpgradeCrystal(type, 0); c.rarity = rarity; state.device.crystals.push(c); }
+  const all = state.device.crystals, R = { epic: 3, rare: 2, uncommon: 1 }, T = { assault: 3, aegis: 2, capacity: 1 }, pick = [];
+  for (const t of boss ? ['veto', 'disrupt', 'foresight'] : ['disrupt', 'foresight']) { const c = all.find(x => x.type === t); if (c) { pick.push(c); break; } }
+  for (const c of all.filter(c => !CRYSTALS[c.type].ability).sort((a, b) => R[b.rarity] - R[a.rarity] || T[b.type] - T[a.type])) pick.push(c);
+  const n = deviceSlots(); state.device.slots = [0, 1, 2, 3, 4].map(i => i < n && pick[i] ? pick[i].uid : null);
+}
 // Round 49: decks include the new cards a player would pick from card rewards
 // (basic = the pre-Round-49 decks, for comparison).
 // Round 185: the two mechanic cards a player gets on arriving in a world (Neon Aftermath: after
@@ -85,6 +116,7 @@ function simEncounters(region) {
   const minis = list.filter(x => x.kind === 'mini').sort((a, b) => a.level - b.level);
   const order = WORLD_ORDER.slice(0, WORLD_ORDER.indexOf(region)), here = typeof gearOf === 'function' ? gearOf(region) : [];
   const prior = typeof gearOf === 'function' ? order.flatMap(w => gearOf(w)) : [];
+  if (typeof GEAR === 'object') for (const w of order) for (const id of Object.keys(GEAR)) if (GEAR[id].world === w && GEAR[id].bossDrop && !GEAR[id].radiant) prior.push(id); // Round 831: earlier worlds' boss helmets
   for (const x of list) x.gear = [...prior, ...(x.type === 'mainspringColossus' ? here.slice(0, 1) : x.kind === 'boss' ? here : x.kind === 'mini' && minis.indexOf(x) === 1 ? here.slice(0, 1) : [])]; // Round 379: the Colossus is met with the first piece only
   return list;
 }
@@ -95,7 +127,10 @@ function simFight(region, enc, plan, policy, i, opts = {}) {
   let seed = (i + 1 + (opts.seed || 0) * 1000) * 48271 + lv; Math.random = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
   newGame(); if (region === 'chronospire' && enc.seed != null) state.seed = enc.seed; configureRegion(region); state.region = region; state.playerLevel = level; allocate(plan); syncTalentVitals(false); state.hp = state.maxHp;
   state.bosses = [...(SIM_PRIOR_BOSSES[region] || [])]; // before the deck: bosses beaten open deck slots (Round 163/233)
+  const kit = opts.noKit ? null : simKitFor(region, enc.level);
+  if (kit) simSlotCrystals(kit.crystals, enc.kind !== 'zone'); // before the deck: a Capacity crystal is a deck slot
   state.pool = simDeckFor(region, enc.level, opts.basicDecks).slice(0, maxDeckSize()).map(id => { const c = make(id); c.level = simCardLevelFor(level); return c; });
+  if (kit) simDeckLevels(state.pool, kit.cardLevel);
   state.deck = state.pool.map(c => c.uid); state.cooldowns = {};
   ensureSide(); for (const id of SIM_PRIOR_SIDE[region] || []) state.side.pool.push({ uid: 's' + (state.side.next++), id }); for (const c of state.side.pool) { if (state.side.deck.length >= sideDeckMax()) break; if (!state.side.deck.includes(c.uid)) state.side.deck.push(c.uid); } // the sim player equips what it has
   if (opts.withGear && typeof ensureGear === 'function') {

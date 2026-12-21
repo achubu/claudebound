@@ -11953,6 +11953,64 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 831: a lab that plays the whole game, with a player's kit
+
+Owner: "go ahead and try that" (retune the worlds to the targets at equal level), then: "make sure you are factoring all
+aspects of the game in testing, level, talents being used, aether crystals, gear, card upgrades, shard use for upgrades".
+
+**The lab**
+- `tests/talent-sim.cjs` `makeContext` (used by `tests/balance-sim.cjs`, `tests/difficulty-report.cjs` and the lab scripts)
+  loads every page script through the test harness: pairs, enemy armor, traits, tempers, boss tactics and twists, attack
+  boosts, gear rules, duels and counter cards. `LAB_PARTIAL=1` keeps the old partial list.
+- `SIM_KIT` in `assets/sim/lab.js`: what a player who clears each world has on arriving and leaving. It was measured with
+  `START=all node tests/full-campaign.cjs` (seeds 77, 1 and 9): every fight won once, every object visited, Shards spent on
+  card upgrades, crystals slotted. The lab fills the Aetherlink's sockets from it (one ability crystal, then the best stat
+  crystals), sets the deck's card levels to its average and adds earlier worlds' boss helmets to the gear.
+  Level (player = enemy) and talents (every point, `SIM_FILL`) were already in.
+- The kit's average card level: city 0 → 1.96, Solaris 2.06, Sky Isles 1.91, Elaris 1.36, Vespera 1.36, Chronospire 1.78. New
+  cards come in at level 0 and Shards buy only 5-9 upgrades a world.
+- The bot (`assets/sim/bot.js`) uses ability crystals: Disrupt, else Foresight, on a big hit; against a duel boss, Veto or
+  Disrupt on his hardest card. In a pair fight it reads both enemies' moves (Block, Prismatic Counter) and targets the one
+  that falls sooner. Before this it ignored the second enemy, and pair worlds read 20-50 points harder than they are.
+- `tests/full-campaign.cjs` slots Aetherlink crystals and reports the kit (`kitIn` / `kitOut`); `START=all` clears every
+  world.
+- `enemyStats` reads a per-enemy `eliteHp` in `BALANCE.perEnemy` (no enemy uses it yet).
+- `tests/difficulty-lab.test.cjs`: the extra helmets in the gear counts, and the Chronospire's three bosses.
+
+**What it found.** Equal level with the kit, before any change (typical win rate, regular / elite):
+
+| World | Regular | Elite |
+|---|---|---|
+| City | 98% | 79% |
+| Solaris | 87% | 54% |
+| Sky Isles | 44% | 66% |
+| Elaris | 31% | 90% |
+| Vespera | 49% | 74% |
+| Chronospire | 63% | 82% |
+
+Measured with the old bot. The new bot raises the pair worlds a lot (Elaris 31% → about 87%).
+
+**Card levels decide most fights.** Solaris regulars with level-0 cards: 14%; with the kit's (about 2): 60%. Sky Isles: 22%
+against 65%.
+
+**A candidate re-tune, not applied.** Four passes brought every world to its targets with the kit:
+
+| World | Regular | Elite | Bosses |
+|---|---|---|---|
+| City | 80% | 42% | 21-40% |
+| Solaris | 60% | 46% | 21-40% |
+| Sky Isles | 65% | 42% | 21-40% |
+| Elaris | 58% | 43% | 21-40% |
+| Vespera | 60% | 41% | 21-40% |
+| Chronospire | 66% | 48% | 21-40% |
+
+It is kept in `tools/balance/r831-tuning.patch`.
+
+Replaying worlds 1-3 for real with it (three seeds), two journeys spiralled in the city (68 and 33 defeats). Every defeat
+destroys a card, usually an upgraded one; the deck is rebuilt from level-0 cards and the next fights are much harder. The
+third journey cleared the city and Solaris, then lost almost every Sky Isles fight with all its cards at level 0. Since
+real play falls far below the lab once defeats begin, the balance is left for the owner to decide.
+
 ## Round 830: progression tests, worlds 1-3
 
 Owner: "now continue progression testing from world 1 to 3". `tests/full-campaign.cjs`, seeds 77, 1 and 9, real play from a

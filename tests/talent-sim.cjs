@@ -9,6 +9,15 @@ const N = Number(process.argv[2]) || 100;
 
 function node() { const classes = new Set(['hidden']); return { style: { setProperty() {} }, dataset: {}, classList: { add: x => classes.add(x), remove: x => classes.delete(x), contains: x => classes.has(x), toggle(x, v) { v ? classes.add(x) : classes.delete(x) } }, append() {}, prepend() {}, setAttribute() {}, remove() {}, click() {}, focus() {}, querySelector: () => node(), querySelectorAll: () => [], getContext: () => new Proxy({}, { get: () => () => {} }) } }
 function makeContext() {
+  // Round 831: the lab plays the game as shipped: every page script, through the test harness, with tempers, traits, boss
+  // tactics and twists and the card duels on (each can still be turned off with its harness flag set to 0). Before this it
+  // loaded only part of the battle code (no pairs, enemy armor, traits, tempers, attack boosts, gear rules...).
+  // LAB_PARTIAL=1 keeps the old partial list, for comparing with old numbers.
+  if (!process.env.LAB_PARTIAL) {
+    for (const k of ['TEMPER', 'TRAITS', 'TACTICS', 'BOSS_TWISTS', 'DUEL']) { if (process.env[k] === '0') delete process.env[k]; else process.env[k] = '1'; }
+    process.env.HARNESS_ONLY = '1'; const h = require('./expansion.test.cjs');
+    return h;
+  }
   const nodes = new Map(), storage = new Map();
   const context = vm.createContext({ console, assert: require('node:assert/strict'), Image: class { constructor() { this.complete = false } }, document: { getElementById(id) { if (!nodes.has(id)) nodes.set(id, node()); return nodes.get(id) }, querySelector: () => node(), querySelectorAll: () => [], createElement: () => node(), head: node(), body: node() }, localStorage: { getItem: k => storage.get(k) || null, setItem: (k, v) => storage.set(k, v) }, setTimeout: () => 0, clearTimeout() {}, requestAnimationFrame() {}, addEventListener() {}, innerWidth: 1280, innerHeight: 800, confirm: () => true, Blob, URL, Math });
   const run = s => vm.runInContext(s, context);

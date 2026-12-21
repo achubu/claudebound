@@ -10,7 +10,7 @@
 // fight, XP by source (battles, bounties, quests) and how much XP the level-gap rule took away.
 // On arrival in a world (and after each boss) the bot walks up to every object (chests, pickups, Patch, quest NPCs; not
 // campfires, the merchant, the Cardsmith or portals); NO_EXPLORE=1 skips that. WORLDS=<n> stops after n worlds;
-// VERBOSE=1 prints every fight; START=<world> plays every world before it with health refilled each turn (a clean clear, cards still used) and plays from it; PLAN=<lab plan>; OUT=<json>. A whole run takes about 20 minutes.
+// VERBOSE=1 prints every fight; START=<world> plays every world before it with health refilled each turn (a clean clear, cards still used) and plays from it (START=all: every world; Round 831: the kit such a player has on arriving in and leaving each world, kitIn/kitOut, is what the Difficulty lab plays with, SIM_KIT); PLAN=<lab plan>; OUT=<json>. A whole run takes about 20 minutes.
 // Since Round 829 it spends its Shards on card upgrades before each fight (SPEND=0: not). The bot is weaker than a person (no merchant, first card offered), so read its losses with care; its XP
 // and level numbers are what this is for.
 const { chromium } = require('playwright');
@@ -45,6 +45,15 @@ const SEED = +(process.env.SEED || 77), RETRIES = +(process.env.RETRIES || 3), P
       if (C.noSpend || typeof cardsmithUpgrade !== 'function') return;
       for (let n = 0; n < 40; n++) { const c = active().filter(c => !c.soulbound && !(defs[c.id] && defs[c.id].soulbound) && c.level < 3 && upgradePrice(c) <= state.shards).sort((a, b) => a.level - b.level || C.cardValue(b) - C.cardValue(a))[0];
         if (!c || !cardsmithUpgrade(c)) break; C.W.upgrades = (C.W.upgrades || 0) + 1; } };
+    C.slotCrystals = () => { // Round 831: the Aetherlink's sockets filled as a player would: one ability (Disrupt, else Foresight; Veto before a boss duel), then the best stat crystals
+      if (!state.device || typeof deviceSlots !== 'function') return; const n = deviceSlots(), all = state.device.crystals || [], R = { epic: 3, rare: 2, uncommon: 1 }, T = { assault: 3, aegis: 2, capacity: 1 };
+      const ab = t => all.find(c => c.type === t), pick = [], f = C.list && C.list[C.cur]; const want = f && f.boss ? ['veto', 'disrupt', 'foresight'] : ['disrupt', 'foresight'];
+      for (const t of want) { const c = ab(t); if (c) { pick.push(c); break; } }
+      for (const c of all.filter(c => CRYSTALS[c.type] && !CRYSTALS[c.type].ability).sort((a, b) => (R[b.rarity] || 1) - (R[a.rarity] || 1) || (T[b.type] || 0) - (T[a.type] || 0))) pick.push(c);
+      state.device.slots = [0, 1, 2, 3, 4].map(i => i < n && pick[i] ? pick[i].uid : null); };
+    C.kit = () => ({ level: state.playerLevel, cardLevel: +(active().reduce((a, c) => a + (c.level || 0), 0) / Math.max(1, active().length)).toFixed(2),
+      crystals: (state.device && state.device.crystals || []).map(c => c.type + ':' + (c.rarity || 'uncommon')), slotted: typeof slottedCrystals === 'function' ? slottedCrystals().map(c => c.type) : [],
+      gear: Object.values(state.gear || {}).filter(Boolean), shards: state.shards, upgrades: (C.W && C.W.upgrades) || 0 });
     C.explore = (only) => { // walk up to every object (not campfires, merchants, the Cardsmith or portals), as an explorer would; menus are closed unanswered
       const skip = ['campfire', 'merchant', 'cardsmith', 'portal']; let n = 0;
       for (const k of only ? [only] : Object.keys(rooms)) for (const o of roomObjects(k)) { if (skip.includes(o.type)) continue;
@@ -54,6 +63,7 @@ const SEED = +(process.env.SEED || 77), RETRIES = +(process.env.RETRIES || 3), P
     C.setup = () => {
       const world = activeRegion, odd = C.odd;
       const W = C.W = { world, name: WORLD_NAMES[world] || world, arriveLv: state.playerLevel, arriveXp: state.xp, fights: 0, won: 0, lost: 0, retries: 0, battleXP: 0, bountyXP: 0, fullXP: 0, quests0: C.questXP, abandoned: [] };
+      W.kitIn = C.kit();
       try { for (const n of (typeof questGiverObjects === 'function' ? questGiverObjects() : [])) { const q = questOffer(n); if (q) takeQuest(q); } } catch (e) { odd.push(world + ' quests: ' + e.message); }
       if (!C.noExplore) W.explored = C.explore();
       W.questsTaken = Object.keys(state.quests && state.quests.taken || {}).length;
@@ -70,7 +80,7 @@ const SEED = +(process.env.SEED || 77), RETRIES = +(process.env.RETRIES || 3), P
       const f = C.list[i], world = activeRegion, W = C.W, odd = C.odd;
       if (f.final) C.finalRoom = f.room;
       for (let attempt = 0; attempt <= RETRIES; attempt++) {
-        C.rebuildDeck(); C.wearBest(); C.spend();
+        C.cur = i; C.rebuildDeck(); C.wearBest(); C.spend(); C.slotCrystals();
         if (state.deck.length < MIN_DECK) odd.push(world + ': deck of ' + state.deck.length + ' before ' + f.type);
         if (state.hp < state.maxHp * .5 && state.potions > 0) usePotion();
         if (state.hp < state.maxHp * .5) { const fire = Object.values(worldPOIs()).find(p => p.type === 'campfire' && !poiUsed(p)); if (fire) { state.hp = Math.min(state.maxHp, state.hp + Math.ceil(state.maxHp * .35)); state.poi.used.push(fire.id); } }
@@ -80,7 +90,7 @@ const SEED = +(process.env.SEED || 77), RETRIES = +(process.env.RETRIES || 3), P
         try { startBattle(f.uid); } catch (e) { odd.push(world + ' startBattle ' + f.type + ': ' + e.message); return null; }
         const b = state.battle; if (!b) { odd.push(world + ': no battle for ' + f.type + ' in ' + f.room); return null; }
         let t = 0;
-        const early = C.start && WORLD_ORDER.indexOf(world) < WORLD_ORDER.indexOf(C.start); // START: earlier worlds played with health refilled every turn, so every fight is won and cards still gain their uses
+        const early = C.start === 'all' || (C.start && WORLD_ORDER.indexOf(world) < WORLD_ORDER.indexOf(C.start)); // START: earlier worlds played with health refilled every turn, so every fight is won and cards still gain their uses
         while (state.battle === b && b.phase === 'fight' && t++ < 150) { if (early) state.hp = state.maxHp; botTurn(); if (!isFinite(state.hp) || !isFinite(b.enemy.hp)) { odd.push('NaN in ' + b.enemy.name); break; } }
         if (early && state.battle === b && b.phase === 'fight') { b.enemy.hp = 0; winBattle(); }
         const res = b.phase === 'reward' ? 'won' : b.phase === 'lost' ? 'lost' : 'stuck';
@@ -101,7 +111,7 @@ const SEED = +(process.env.SEED || 77), RETRIES = +(process.env.RETRIES || 3), P
     C.leave = () => {
       const W = C.W, world = activeRegion, odd = C.odd;
       W.leaveLv = state.playerLevel; W.leaveXp = state.xp; W.questXP = C.questXP - W.quests0;
-      W.hp = state.hp + '/' + state.maxHp; W.deck = state.deck.length + '/' + maxDeckSize(); W.pool = state.pool.length; W.gear = Object.values(state.gear || {}).filter(Boolean).length; W.cardLevels = [0, 1, 2, 3].map(l => active().filter(c => c.level === l).length); W.crystals = typeof materials === 'function' ? materials() : 0; W.shards = state.shards; W.upgrades = W.upgrades || 0;
+      W.hp = state.hp + '/' + state.maxHp; W.deck = state.deck.length + '/' + maxDeckSize(); W.pool = state.pool.length; W.gear = Object.values(state.gear || {}).filter(Boolean).length; W.cardLevels = [0, 1, 2, 3].map(l => active().filter(c => c.level === l).length); W.crystals = typeof materials === 'function' ? materials() : 0; W.shards = state.shards; W.upgrades = W.upgrades || 0; W.kitOut = C.kit();
       C.worlds.push(W);
       const next = WORLD_ORDER[WORLD_ORDER.indexOf(world) + 1]; if (!next) return null;
       if (C.finalRoom) { state.room = C.finalRoom; state.pos = { x: 400, y: 300 }; }
@@ -121,6 +131,7 @@ const SEED = +(process.env.SEED || 77), RETRIES = +(process.env.RETRIES || 3), P
     const next = await page.evaluate(() => __C.leave());
     const w = await page.evaluate(() => __C.worlds[__C.worlds.length - 1]);
     console.log(w.name.padEnd(15), 'enemy Lv', w.enemyLv.join('-'), '| you', w.arriveLv, '->', w.leaveLv, '| fights', w.fights, 'lost', w.lost, 'gave up', w.abandoned.length, '| XP battle', w.battleXP, 'bounty', w.bountyXP, 'quest', w.questXP, '| gap-penalty took', w.fullXP - w.battleXP, '| stalemates', (w.stalemates || []).length, '| deck', w.deck, 'pool', w.pool, 'gear', w.gear, 'card levels 0-3', (w.cardLevels || []).join('/'), 'crystals', w.crystals, 'upgrades', w.upgrades, 'shards left', w.shards, '|', ((Date.now() - t0) / 1000 | 0) + 's');
+    console.log('  kit in ', JSON.stringify(w.kitIn)); console.log('  kit out', JSON.stringify(w.kitOut));
     if (!next || (process.env.WORLDS && +process.env.WORLDS <= await page.evaluate(() => __C.worlds.length))) break;
   }
   const out = await page.evaluate(() => __C); out.errors = errors; out.seed = SEED; out.plan = PLAN;
