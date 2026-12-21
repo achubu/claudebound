@@ -11953,6 +11953,16 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 825: twelve more Solaris yard pieces
+
+The owner's Gemini sheet from Round 824's prompt (section 14; `tools/art-refresh/solaris-yard-pieces-r825.jpg`), cut with
+`COLS=4 ROWS=3 MAX=256 tools/cut_object_sheet.py` into `assets/environment/solaris-gen/props/cargo/`: caravan pieces case-stack,
+cloth-sled, battery-cabinet, steel-cistern, cargo-drone, sack-pallet, fuel-pump, tool-chest; market stalls spice-stall, fruit-stall,
+rug-rack, pottery-shelf. Sizes in `cargoSize` beside the old nine (64-84px on their longer side), classes in `GEN_SCALE_RULES`,
+both `yardSets` lists. With 21 pieces instead of 9, Solaris seed 77 leaves 2 yards as paving instead of 31 (Round 824's no-repeat
+rule). Solaris art version 825. Tests: scale, sprites-page, gen-theme-contract, solaris-gen, room-repeats, sprite-overlap, key-green,
+gen-world-contract (77, 9); `SEED=9 playtest-walk elaris` clean.
+
 ## Round 824: full yards, and nothing repeats in a room
 
 Owner: Solaris had building-sized areas with one object in them (one held "a pool", the round water tank); "don't have objects such
