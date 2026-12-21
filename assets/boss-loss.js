@@ -42,9 +42,9 @@ renderDefeat = function (b, m) {
   if (!L || L.done) return renderDefeatBeforeBossLoss.apply(this, arguments);
   const head = '<section class="defeat-summary" role="alert" aria-labelledby="defeatTitle"><div class="eyebrow">' + (b.enemy && b.enemy.boss ? 'BOSS ' : '') + 'ENCOUNTER LOST</div>';
   if (!L.choosing) {
-    m.innerHTML = head + '<h2 id="defeatTitle">Choose your loss</h2><p class="muted">Lose this random card, or choose ' + LOSS_PICK + ' cards from your active deck to lose instead. Soulbound cards are protected.</p>'
-      + '<div class="cards" id="lossRandom"></div><div class="poi-actions"><button id="lossKeep" class="primary">Lose this card</button><button id="lossPick">Choose ' + LOSS_PICK + ' cards instead</button></div></section>';
-    document.getElementById('lossRandom').append(cardElement(L.removed, () => {}));
+    // Round 828 (owner: "don't show them the random card they will lose, it's a gamble"): the random card stays hidden until chosen
+    m.innerHTML = head + '<h2 id="defeatTitle">Choose your loss</h2><p class="muted">Gamble on 1 random card from your active deck, or choose ' + LOSS_PICK + ' cards to lose instead. Soulbound cards are protected.</p>'
+      + '<div class="poi-actions"><button id="lossKeep" class="primary">Lose 1 random card</button><button id="lossPick">Choose ' + LOSS_PICK + ' cards</button></div></section>';
     document.getElementById('lossKeep').onclick = () => { if (lossKeepRandom()) renderBattle(); };
     document.getElementById('lossPick').onclick = () => { L.choosing = true; L.picks = []; renderBattle(); };
     return;

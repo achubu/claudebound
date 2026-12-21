@@ -11953,6 +11953,13 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 828: the random loss is a gamble
+
+Owner: "Don't show them the random card they will lose, it's a gamble". The defeat screen (`assets/boss-loss.js`) no longer
+shows the card the random loss took; it offers "Lose 1 random card" or "Choose 3 cards". The choose-3 list shows every
+non-Soulbound card in the active deck alike, the random one back among them, so nothing gives it away. The loss report
+afterwards names what was lost. `tests/boss-loss.test.cjs` checks the first screen shows no card.
+
 ## Round 827: steeper XP by level gap, no XP for a defeat, a choice of loss after every defeat, the lab spends every point
 
 Owner, after Round 826's findings: "do all 4, no xp for defeat", then "if you lose to a boss or a regular enemy, lose either 3
