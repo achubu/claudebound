@@ -11953,6 +11953,17 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 818: sixteen desert buildings for Solaris
+
+Owner: "Yes put them in" (the tan sheet Gemini made beside the city's sheet 3, kept as
+`tools/art-refresh/city-buildings-3-tan-gemini.jpg`). Cut with `tools/cut_building_sheet.py` at 0.48 of the sheet like sheet 3,
+cleared of key green (`clear_key_green.py`) and of key holes (`fill_key_holes.py`), and added to Solaris's four quarters:
+market dune-dumpling-house, dune-repair-shop, dune-cantina, dune-vend-tower; homes dune-stair-flats, dune-patch-block,
+dune-balcony-tower, dune-tin-shanty; tech dune-vent-works, dune-glass-office, dune-fan-tower, dune-relay-block; garden
+dune-vertical-farm, dune-conservatory, dune-planter-house, dune-tank-tower. Names start `dune-` because `CITY_BUILDING_PX` is
+shared by every world and the city has buildings of the same kind. About 60 of Solaris's 230-260 buildings are now these on
+seeds 77 and 9. Solaris's art version is 818.
+
 ## Round 817: no road showing through buildings
 
 Owner: "Noticed some of the buildings didn't get the background cut properly." The generators often painted their
