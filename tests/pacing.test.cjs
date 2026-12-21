@@ -1,12 +1,13 @@
 // Round 70: XP by level gap, quiet rooms with events, waystone shortcuts, compact side deck.
 const { run } = require('./expansion.test.cjs');
 run(`{
-// XP: full at or above your level, then -20% per level above the enemy, 10% floor.
-assert.equal(xpMultiplier(5, 5), 1); assert.equal(xpMultiplier(8, 5), 1, 'higher-level enemies give full XP');
-assert.equal(xpMultiplier(4, 5), .8); assert.equal(xpMultiplier(3, 5), .6); assert.equal(xpMultiplier(2, 5), .4); assert.equal(xpMultiplier(1, 5), .25); assert.equal(xpMultiplier(1, 20), .1);
+// XP (Round 827): full at your level, then 60%, 35%, 15% and nothing from four levels over; +20% a level above you, to +60%.
+assert.equal(xpMultiplier(5, 5), 1); assert.equal(xpMultiplier(6, 5), 1.2); assert.equal(xpMultiplier(8, 5), 1.6); assert.equal(xpMultiplier(20, 5), 1.6, 'higher-level enemies pay a capped bonus');
+assert.equal(xpMultiplier(4, 5), .6); assert.equal(xpMultiplier(3, 5), .35); assert.equal(xpMultiplier(2, 5), .15); assert.equal(xpMultiplier(1, 5), 0); assert.equal(xpMultiplier(1, 20), 0);
 newGame(); state.playerLevel = 10; state.xp = 0; state.room = '1,5'; startBattle(roomSpawns(state.room).find(s => !s.boss).uid);
 let b = state.battle; b.enemy.level = 3; b.enemy.elite = false; b.enemy.boss = false; b.enemy.hp = 0; b.bounty = null; b.wanted = null; winBattle();
-assert.equal(b.xpGain, Math.round(25 * .1)); assert.equal(state.xp, b.xpGain, 'a level-3 enemy gives a level-10 player 10% XP');
+assert.equal(b.xpGain, 0); assert.equal(state.xp, 0, 'a level-3 enemy gives a level-10 player no XP'); b.lootType = 'empty'; b.chestOpened = true; renderBattle(); assert(/No XP: this enemy is far below your level/.test(document.getElementById('battleModal').innerHTML), 'the reward screen says why');
+newGame(); state.room = '1,5'; startBattle(roomSpawns(state.room).find(s => !s.boss).uid); b = state.battle; b.enemy.level = 3; b.enemy.hp = 0; state.playerLevel = 2; winBattle(); assert.equal(b.xpGain, Math.round((b.enemy.elite ? 40 : 25) * 1.2), 'one level above you: +20%');
 newGame(); state.room = '1,5'; startBattle(roomSpawns(state.room).find(s => !s.boss).uid); b = state.battle; b.enemy.level = 1; b.enemy.hp = 0; winBattle(); assert.equal(b.xpGain, b.enemy.elite ? 40 : 25, 'same level: full XP');
 // Round 75 regression: the reward screen shows the XP and no phantom level-up line.
 for (const loot of ['potion', 'empty']) { newGame(); state.room = '1,5'; startBattle(roomSpawns(state.room).find(s => !s.boss).uid); const bb = state.battle; bb.enemy.hp = 0; winBattle(); bb.lootType = loot; bb.chestOpened = true; renderBattle();

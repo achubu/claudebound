@@ -29,6 +29,8 @@ const SEED = +(process.env.SEED || 77), RETRIES = +(process.env.RETRIES || 3), P
     newGame(); state.seed = seed; if (typeof cityGenEnsure === 'function') cityGenEnsure(); configureRegion('city'); state.region = 'city';
     tutorialFinish(state.pool.slice(0, TUTORIAL_PICK)); closeMenu();
   }, { seed: SEED, plan: PLAN, NOEX: !!process.env.NO_EXPLORE });
+  if (process.env.XP_GAP) await page.evaluate(m => { XP_GAP_MULT.length = 0; XP_GAP_MULT.push(...m); }, JSON.parse(process.env.XP_GAP)); // try another gap rule
+
   page.setDefaultTimeout(0);
   await page.evaluate(() => {
     const C = __C;

@@ -10,7 +10,7 @@ Object.assign(BOUNTIES, {
   combo:       { name: 'Combo', text: () => 'Play 4+ cards in one turn', check: b => (b.bountyCombo || 0) >= 4 },
   exploit:     { name: 'Exploit', text: () => 'Hit its elemental weakness twice', check: b => (b.bountyWeak || 0) >= 2 }
 });
-function bountyXP(b) { const base = b.enemy.boss ? 25 : b.enemy.elite ? 15 : 8; return b.enemy.level && typeof xpMultiplier === 'function' ? Math.max(1, Math.round(base * xpMultiplier(b.enemy.level))) : base; } // scaled by level gap like battle XP
+function bountyXP(b) { const base = b.enemy.boss ? 25 : b.enemy.elite ? 15 : 8; return b.enemy.level && typeof xpScaled === 'function' ? xpScaled(base, b.enemy.level) : base; } // scaled by level gap like battle XP
 function spawnBounty(s) {
   if (!s || !state) return null;
   const ids = Object.keys(BOUNTIES).filter(id => id !== 'exploit' || s.element), gen = (state.bountyGen || {})[s.uid] || 0;

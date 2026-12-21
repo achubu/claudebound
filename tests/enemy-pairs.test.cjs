@@ -29,7 +29,7 @@ b.hand = [make('cleave')]; b.energy = 3; const ta = b.enemy.hp, oa = b.pair.othe
 // One falls, the other fights on; both down wins, with more XP.
 b.enemy.hp = 1; b.hand = [make('strike')]; b.energy = 3; playCard(0); o.oneDown = { phase: b.phase, alive: b.enemy.hp > 0, pairOn: pairOn(b) };
 b.enemy.hp = 1; b.hand = [make('strike')]; b.energy = 3; playCard(0); o.win = { phase: b.phase };
-o.xp = (() => { const x = { enemy: { level: 5, boss: false, elite: false } }; const plain = xpReward(x); x.pair = {}; return [plain, xpReward(x)]; })();
+o.xp = (() => { state.playerLevel = 5; const x = { enemy: { level: 5, boss: false, elite: false } }; const plain = xpReward(x); x.pair = {}; return [plain, xpReward(x)]; })();
 o.guide = pairGuideHTML();
 // Round 246: the two never land charged strikes on the same turn.
 let clash = 0; for (const w of ['sky', 'wilds', 'vespera', 'chronospire']) { newGame(); state.region = w; configureRegion(w); state.hp = state.maxHp = 999; state.tips = { pairs: true };

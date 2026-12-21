@@ -184,7 +184,7 @@ function chooseCardReward(i) {
   b.offers = null; save(); renderBattle();
 }
 function rewardExtrasHTML(b) {
-  return (b.special || []).map(s => '<p class="notice">' + s + '</p>').join('') + (b.xpGain ? '<p class="xp-gain">+' + b.xpGain + ' XP' + (typeof xpMultiplier === 'function' && xpMultiplier(b.enemy.level, state.playerLevel - (b.levels || []).length) < 1 ? ' <span class="muted">(reduced: this enemy is below your level)</span>' : '') + '</p>' : '') + (b.levels && b.levels.length ? '<p>Level ' + state.playerLevel + '! +' + b.levels.length + ' maximum HP, +' + b.levels.length * 5 + ' healing, and +' + b.levels.length + ' talent point(s).</p>' : '');
+  return (b.special || []).map(s => '<p class="notice">' + s + '</p>').join('') + (typeof xpGainLine === 'function' ? xpGainLine(b) : '') + (b.levels && b.levels.length ? '<p>Level ' + state.playerLevel + '! +' + b.levels.length + ' maximum HP, +' + b.levels.length * 5 + ' healing, and +' + b.levels.length + ' talent point(s).</p>' : '');
 }
 const renderBattleBeforeVariety = renderBattle;
 renderBattle = function () {

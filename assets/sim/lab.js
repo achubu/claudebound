@@ -30,6 +30,10 @@ let SIM_BUILDS = {
   'R·Retain': [["retainCore",1],["preparation",1],["recall",3],["plating",3],["steadyMind",1],["plating",5],["vitality",5],["bulwark",3],["leech",2],["plating",5],["jammer",5],["amplifier",5],["vitality",5],["edge",5],["quickdraw",2],["capacitor",1],["overcharge",1],["recovery",3],["deckMatrix",4],["weakenCore",1],["powerCore",1],["retainCore",1]],
   'R·Fortress': [["retainCore",1],["bulwark",3],["thorns",1],["plating",3],["fortress",1],["plating",5],["unbreakable",1],["vitality",5],["recovery",3],["plating",5],["jammer",5],["amplifier",5],["vitality",5],["edge",5],["quickdraw",2],["capacitor",1],["overcharge",1],["recovery",3],["deckMatrix",4],["weakenCore",1],["powerCore",1],["retainCore",1]]
 };
+// Round 827 (Round 826 found the plans spent only 39 of 59 points, so the last two worlds were tuned for a player missing up
+// to 15 talents): every plan ends with every talent at its maximum, in tree order, so no point is ever left unspent.
+const SIM_FILL = Object.values(TALENT_BRANCHES).flatMap(b => b.nodes).map(n => [n.id, n.max]);
+for (const k of Object.keys(SIM_BUILDS)) SIM_BUILDS[k] = SIM_BUILDS[k].concat(SIM_FILL);
 const simCardLevelFor = L => Math.min(3, Math.floor((L - 1) / 6));
 // Round 49: decks include the new cards a player would pick from card rewards
 // (basic = the pre-Round-49 decks, for comparison).
