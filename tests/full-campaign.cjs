@@ -1,0 +1,121 @@
+// Round 826: the whole game played in a real browser, as shipped, all six worlds in order, to study level progression.
+// Not part of the shipped suite.
+//   python3 -m http.server 8123 &   then   SEED=<n> node tests/full-campaign.cjs
+// Builds on tests/world1-campaign.cjs: a new journey, the tutorial's first six cards, then in each world every quest is
+// taken on arrival and every patrol, elite, mini-boss and the final boss is fought once, in order of level (final boss
+// last), with the Difficulty lab's bot. HP carries over; a potion below half HP; an unused campfire when still hurt;
+// talent points follow one of the lab's plans; the deck is rebuilt from the newest cards; the best gear is worn.
+// A lost fight is retried (up to RETRIES times), as a player would. Then the final boss's portal to the next world.
+// Reports, per world: the player's level on arrival and leaving against the world's enemy levels, the level gap at each
+// fight, XP by source (battles, bounties, quests) and how much XP the level-gap rule took away.
+// On arrival in a world (and after each boss) the bot walks up to every object (chests, pickups, Patch, quest NPCs; not
+// campfires, the merchant, the Cardsmith or portals); NO_EXPLORE=1 skips that. WORLDS=<n> stops after n worlds;
+// VERBOSE=1 prints every fight; PLAN=<lab plan>; OUT=<json>. A whole run takes about 20 minutes.
+// The bot is weaker than a person (no merchant, no Cardsmith, first card offered), so read its losses with care; its XP
+// and level numbers are what this is for.
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path');
+const SEED = +(process.env.SEED || 77), RETRIES = +(process.env.RETRIES || 3), PLAN = process.env.PLAN || 'Old·Hybrid';
+(async () => {
+  const browser = await chromium.launch();
+  const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+  const errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+  await page.goto('http://localhost:8123/index.html'); await page.waitForFunction(() => typeof startBattle === 'function');
+  await page.addScriptTag({ content: fs.readFileSync(path.join(__dirname, '../assets/sim/bot.js'), 'utf8') });
+  await page.addScriptTag({ content: fs.readFileSync(path.join(__dirname, '../assets/sim/lab.js'), 'utf8') });
+  await page.evaluate(({ seed, plan, NOEX }) => {
+    globalThis.__C = { plan: SIM_BUILDS[plan], noExplore: NOEX, worlds: [], fights: [], odd: [], questXP: 0 };
+    const fq = finishQuest; finishQuest = function (q) { __C.questXP += q.xp || 0; __C.questDone = (__C.questDone || 0) + 1; return fq.apply(this, arguments); };
+    newGame(); state.seed = seed; if (typeof cityGenEnsure === 'function') cityGenEnsure(); configureRegion('city'); state.region = 'city';
+    tutorialFinish(state.pool.slice(0, TUTORIAL_PICK)); closeMenu();
+  }, { seed: SEED, plan: PLAN, NOEX: !!process.env.NO_EXPLORE });
+  page.setDefaultTimeout(0);
+  await page.evaluate(() => {
+    const C = __C;
+    C.cardValue = c => { // a reasonable player's pick: this world's mechanic cards and the lab's deck for the world, then raw value per energy, then card level
+      const d = stat(c), w = activeRegion, m = typeof WORLD_MECHANICS === 'object' && WORLD_MECHANICS[w];
+      const raw = ((d.damage || 0) * (d.hits || 1) + (d.block || 0) + (d.heal || 0) * .6 + ((d.burn || 0) + (d.poison || 0)) * 2) / Math.max(1, d.cost || 0);
+      return raw + (m && m.cards.includes(c.id) ? 6 : 0) + ((SIM_DECKS[w] || []).includes(c.id) ? 4 : 0) + (d.counter ? 3 : 0) + c.level * 1.5;
+    };
+    C.rebuildDeck = () => {
+      state.deck = []; for (const c of [...state.pool].sort((a, b) => C.cardValue(b) - C.cardValue(a))) { if (state.deck.length >= maxDeckSize()) break; if (copiesInDeck(c.id) < maxCopies()) state.deck.push(c.uid); } };
+    C.explore = (only) => { // walk up to every object (not campfires, merchants, the Cardsmith or portals), as an explorer would; menus are closed unanswered
+      const skip = ['campfire', 'merchant', 'cardsmith', 'portal']; let n = 0;
+      for (const k of only ? [only] : Object.keys(rooms)) for (const o of roomObjects(k)) { if (skip.includes(o.type)) continue;
+        state.room = k; state.pos = { x: o.x, y: o.y + 30 }; try { checkWorldInteractions(); n++; } catch (e) { } try { closeMenu(); } catch (e) { } state.battle = null; }
+      return n; };
+    C.wearBest = () => { if (typeof ensureGear !== 'function') return; ensureGear(); for (const slot of GEAR_SLOTS) { const best = (state.relics || []).filter(g => GEAR[g] && GEAR[g].slot === slot).sort((a, b) => (GEAR[b].value || 0) - (GEAR[a].value || 0))[0]; if (best) state.gear[slot] = best; } syncTalentVitals(false); };
+    C.setup = () => {
+      const world = activeRegion, odd = C.odd;
+      const W = C.W = { world, name: WORLD_NAMES[world] || world, arriveLv: state.playerLevel, arriveXp: state.xp, fights: 0, won: 0, lost: 0, retries: 0, battleXP: 0, bountyXP: 0, fullXP: 0, quests0: C.questXP, abandoned: [] };
+      try { for (const n of (typeof questGiverObjects === 'function' ? questGiverObjects() : [])) { const q = questOffer(n); if (q) takeQuest(q); } } catch (e) { odd.push(world + ' quests: ' + e.message); }
+      if (!C.noExplore) W.explored = C.explore();
+      W.questsTaken = Object.keys(state.quests && state.quests.taken || {}).length;
+      const fights = [];
+      for (const k of Object.keys(rooms)) for (const s of roomSpawns(k)) fights.push({ room: k, uid: s.uid, type: s.type, boss: !!s.boss, elite: !!s.elite, mini: !!(enemies[s.type] && enemies[s.type].miniBoss), level: enemyLevel(k) });
+      const finalLv = Math.max(...fights.filter(f => f.boss && !f.mini).map(f => f.level));
+      for (const f of fights) f.final = f.boss && !f.mini && f.level === finalLv;
+      fights.sort((a, b) => (a.final - b.final) || (a.level - b.level) || (a.boss - b.boss));
+      W.enemyLv = [Math.min(...fights.map(f => f.level)), Math.max(...fights.map(f => f.level))];
+      W.nFights = fights.length; W.nElite = fights.filter(f => f.elite).length; W.nMini = fights.filter(f => f.mini).length;
+      C.list = fights; return fights.length;
+    };
+    C.fight = (i, RETRIES) => {
+      const f = C.list[i], world = activeRegion, W = C.W, odd = C.odd;
+      if (f.final) C.finalRoom = f.room;
+      for (let attempt = 0; attempt <= RETRIES; attempt++) {
+        C.rebuildDeck(); C.wearBest();
+        if (state.deck.length < MIN_DECK) odd.push(world + ': deck of ' + state.deck.length + ' before ' + f.type);
+        if (state.hp < state.maxHp * .5 && state.potions > 0) usePotion();
+        if (state.hp < state.maxHp * .5) { const fire = Object.values(worldPOIs()).find(p => p.type === 'campfire' && !poiUsed(p)); if (fire) { state.hp = Math.min(state.maxHp, state.hp + Math.ceil(state.maxHp * .35)); state.poi.used.push(fire.id); } }
+        try { allocate(C.plan); } catch (e) { }
+        state.room = f.room; state.cooldowns = {}; if (state.bossBackAt) state.bossBackAt = {};
+        const hpBefore = state.hp, lvBefore = state.playerLevel;
+        try { startBattle(f.uid); } catch (e) { odd.push(world + ' startBattle ' + f.type + ': ' + e.message); return null; }
+        const b = state.battle; if (!b) { odd.push(world + ': no battle for ' + f.type + ' in ' + f.room); return null; }
+        let t = 0; while (state.battle === b && b.phase === 'fight' && t++ < 150) { botTurn(); if (!isFinite(state.hp) || !isFinite(b.enemy.hp)) { odd.push('NaN in ' + b.enemy.name); break; } }
+        const res = b.phase === 'reward' ? 'won' : b.phase === 'lost' ? 'lost' : 'stuck';
+        const elv = b.enemy.level || f.level, base = b.enemy.boss ? XP_BASE.boss : b.enemy.elite ? XP_BASE.elite : XP_BASE.regular;
+        const rec = { world, name: b.enemy.name, type: f.type, elite: f.elite, mini: f.mini, boss: f.boss, final: f.final, elv, plv: lvBefore, gap: lvBefore - elv, res, attempt, turns: t, hpBefore, hpAfter: state.hp, maxHp: state.maxHp, xp: b.xpGain || 0, bounty: b.bountyXP || 0, pair: !!b.pair };
+        C.fights.push(rec); W.fights++;
+        if (res === 'won') { W.won++; W.battleXP += b.xpGain || 0; W.bountyXP += b.bountyXP || 0; W.fullXP += Math.round(base * (b.pair && typeof PAIR !== 'undefined' ? PAIR.xp : 1)); for (const c of (b.offers || []).slice(0, 1)) state.pool.push(c); }
+        else if (res === 'lost') W.lost++;
+        try { finishBattle(); } catch (e) { odd.push(world + ' finishBattle: ' + e.message); state.battle = null; }
+        if (state.battle) state.battle = null;
+        try { closeMenu(); } catch (e) { }
+        if (res === 'won') { if (f.boss && !C.noExplore) C.explore(f.room); return rec; }
+        if (res === 'stuck') { (W.stalemates = W.stalemates || []).push(b.enemy.name + ' Lv' + elv + ' (you Lv' + lvBefore + ')'); return rec; }
+        if (attempt === RETRIES) { W.abandoned.push(b.enemy.name + ' Lv' + elv); return rec; }
+        W.retries++;
+      }
+    };
+    C.leave = () => {
+      const W = C.W, world = activeRegion, odd = C.odd;
+      W.leaveLv = state.playerLevel; W.leaveXp = state.xp; W.questXP = C.questXP - W.quests0;
+      W.hp = state.hp + '/' + state.maxHp; W.deck = state.deck.length + '/' + maxDeckSize(); W.pool = state.pool.length; W.gear = Object.values(state.gear || {}).filter(Boolean).length;
+      C.worlds.push(W);
+      const next = WORLD_ORDER[WORLD_ORDER.indexOf(world) + 1]; if (!next) return null;
+      if (C.finalRoom) { state.room = C.finalRoom; state.pos = { x: 400, y: 300 }; }
+      const tgt = portalTarget();
+      if (tgt && tgt.region === next) travelPortal(); else { odd.push(world + ': no portal to ' + next); state.region = next; configureRegion(next); state.room = regionStartRoom(next); state.visited = state.regionVisits[next] = state.regionVisits[next] || [state.room]; }
+      try { closeMenu(); } catch (e) { }
+      C.finalRoom = null; return activeRegion;
+    };
+  });
+  for (;;) {
+    const n = await page.evaluate(() => __C.setup());
+    const t0 = Date.now();
+    for (let i = 0; i < n; i++) {
+      const rec = await page.evaluate(([i, R]) => __C.fight(i, R), [i, RETRIES]);
+      if (process.env.VERBOSE && rec) console.log(' ', rec.world, rec.name.padEnd(24), 'Lv', rec.elv, 'you', rec.plv, rec.res, 'try', rec.attempt, 'turns', rec.turns, 'hp', rec.hpBefore + '->' + rec.hpAfter + '/' + rec.maxHp, '+' + rec.xp);
+    }
+    const next = await page.evaluate(() => __C.leave());
+    const w = await page.evaluate(() => __C.worlds[__C.worlds.length - 1]);
+    console.log(w.name.padEnd(15), 'enemy Lv', w.enemyLv.join('-'), '| you', w.arriveLv, '->', w.leaveLv, '| fights', w.fights, 'lost', w.lost, 'gave up', w.abandoned.length, '| XP battle', w.battleXP, 'bounty', w.bountyXP, 'quest', w.questXP, '| gap-penalty took', w.fullXP - w.battleXP, '| stalemates', (w.stalemates || []).length, '| deck', w.deck, 'pool', w.pool, 'gear', w.gear, '|', ((Date.now() - t0) / 1000 | 0) + 's');
+    if (!next || (process.env.WORLDS && +process.env.WORLDS <= await page.evaluate(() => __C.worlds.length))) break;
+  }
+  const out = await page.evaluate(() => __C); out.errors = errors; out.seed = SEED; out.plan = PLAN;
+  fs.writeFileSync(process.env.OUT || '/tmp/full-campaign.json', JSON.stringify(out, null, 1));
+  for (const o of out.odd) console.log('ODD', o); for (const e of [...new Set(errors)].slice(0, 20)) console.log('ERROR', e);
+  await browser.close();
+})();
