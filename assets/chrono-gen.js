@@ -1924,7 +1924,11 @@ const CITY_ITEM_PX = { portal: 80 /* Round 540: the world portal (59x79 art) */,
   /* Round 821 (owner: "make sure those are to scale, that satchel is too big"): the forest events and a boss door's seal piece,
      which had no entry and were all drawn at 48px: a spring basin wider than the hero, a sitting scout, a planter, a satchel and a shard */
   'event:spring': 66, 'event:ranger': 72, 'event:seedpod': 54, 'event:vines': 34, doorPiece: 32 };
-function cityItemPx(p, kind) { const k = kind || (p && p.type) || 'chest'; return CITY_ITEM_PX[k === 'event' && p && p.event ? 'event:' + p.event : k] || 48; }
+// Round 823: a world's own picture for an object, sized by that picture (Solaris's vine-choked crate is waist-high; Elaris's satchel stays small)
+const CITY_ITEM_PX_PIC = { 'solf-event-vines': 54 };
+function cityItemPx(p, kind) { const k = kind || (p && p.type) || 'chest';
+  if (k === 'event' && p && p.event && typeof poiArt === 'function') { const a = poiArt(p); if (a && CITY_ITEM_PX_PIC[a]) return CITY_ITEM_PX_PIC[a]; }
+  return CITY_ITEM_PX[k === 'event' && p && p.event ? 'event:' + p.event : k] || 48; }
 // an object's picture box at its spot (measured in the browser): standing on its spot, a little below it (the foot point);
 // a chest or a relic is centred on its spot
 // Round 670 (owner: "check the scale on all the objects, we don't want things out of whack in comparison to each other and the
@@ -1972,6 +1976,7 @@ function genScaleList() { const out = [], add = (slot, name, w, h) => out.push({
   for (const n of (CITY_TD_ART.car || [])) add('car', n, CITY_CAR_BOX[2] - CITY_CAR_BOX[0], CITY_CAR_BOX[3] - CITY_CAR_BOX[1]);
   for (const n of (CITY_TD_ART.tree || [])) { add('tree', n + ' (smallest)', 2.6 * CITY_TREE_R[0], 2.6 * CITY_TREE_R[0]); add('tree', n + ' (largest)', 2.6 * CITY_TREE_R[1], 2.6 * CITY_TREE_R[1]); }
   for (const [k, px] of Object.entries(CITY_ITEM_PX)) add('object', k.replace(/^event:/, ''), px, px);
+  for (const [k, px] of Object.entries(CITY_ITEM_PX_PIC)) add('object', k === 'solf-event-vines' ? 'vine-crate' : k, px, px);
   return out; }
 function cityItemBox(p, kind) { const k = kind || (p && p.type) || 'chest', mid = k === 'chest' || k === 'relic', w = cityItemPx(p, k); return mid ? { x0: p.x - w / 2, y0: p.y - w / 2, x1: p.x + w / 2, y1: p.y + w / 2 } : { x0: p.x - w / 2, y0: p.y - w * 0.8, x1: p.x + w / 2, y1: p.y + w * 0.22 }; }
 function cityBlockers(seed, key, plan) {

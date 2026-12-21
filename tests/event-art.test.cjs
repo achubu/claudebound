@@ -51,3 +51,9 @@ console.log('event-art ok');
   if (got.wilds.join() !== 'events/spring,events/ranger,events/seedpod,events/vines') throw new Error('Elaris event art ' + got.wilds);
   for (const n of got.elaris) if (!fs.existsSync(path.join(__dirname, '../assets/items/poi/' + n + '.webp'))) throw new Error('missing ' + n);
   console.log('PASS: Solaris has its own event pictures; Elaris keeps the forest ones.'); }
+// Round 823: Solaris's vine event is a waist-high crate (54px, its own text); Elaris keeps its small satchel (34px).
+{ process.env.HARNESS_ONLY = '1'; const { run } = require('./expansion.test.cjs');
+  const got = run("const o2 = {}; for (const w of ['elaris', 'wilds']) { activeRegion = w; const p = { type: 'event', event: 'vines' }; o2[w] = [cityItemPx(p), EVENTS.vines.text(), EVENTS.vines.choices()[1].label]; } activeRegion = 'city'; o2");
+  if (got.elaris[0] !== 54 || got.wilds[0] !== 34) throw new Error('vine event sizes ' + JSON.stringify(got));
+  if (!/crate/.test(got.elaris[1]) || !/satchel/.test(got.wilds[1]) || /satchel/.test(got.elaris[2])) throw new Error('vine event text ' + JSON.stringify(got));
+  console.log('PASS: Solaris vine crate 54px with its own text; Elaris satchel 34px.'); }
