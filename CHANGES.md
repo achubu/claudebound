@@ -11953,6 +11953,17 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 820: prompts for Solaris's remaining objects
+
+Owner: "Review solaris for interactable objects that don't match the theme and color scheme and generate a new prompt to
+replace them all." Every object Solaris draws was laid out beside the Round 798 Gemini set (cardsmith, merchant, lore globe,
+waypoint, vault, sun mirror, shrine, campfire, caches, chest), which matches. Out of place: the four event pictures (the
+forest's spring, ranger, seedpod and vines, shared with Elaris), the Sun-Seal Shard (painterly molten gold), the portal (the
+forest's mossy arch; the one to the city a purple neon scene) and the boss gate (Round 651's sandstone pillars and wooden
+doors). `tools/art-refresh/solaris-future/texture-prompts.md` sections 12 (six objects, a 3 x 2 sheet on green) and 13 (the gate,
+one row of the Round 650 gate sheet on magenta). The events keep their names and effects; only Solaris's pictures change.
+No game change yet.
+
 ## Round 819: one building scale in Solaris
 
 Owner: "Review the solaris building pool and make them all the same scale, removing any that don't scale to fit properly

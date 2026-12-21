@@ -251,3 +251,47 @@ STYLE: detailed 2D game art, crisp clean shapes and thin dark line work, flat co
 
 NOT IN THE PICTURE: no ground, no road, no pavement, no cast shadows, no glow spilling onto the green background, no people or vehicles, nothing floating between the pieces.
 ```
+
+## 12. Solaris's remaining objects, for Gemini (Round 820, owner: "Review solaris for interactable objects that don't match the theme and color scheme and generate a new prompt to replace them all")
+
+The review (every object Solaris draws, beside the Round 798 set from section 8, which matches): the four event pictures are the
+forest's (`assets/items/poi/events/spring|ranger|seedpod|vines.webp`, mossy and dark, shared with Elaris), the boss door's
+Sun-Seal Shard (`pieces/sun-seal-shard.webp`) is painterly molten gold, and Solaris's portal is the forest's mossy arch
+(`assets/environment/elaris-portal.png`; the one to the city, `solaris-portal.webp`, is a purple neon city scene). This sheet
+replaces all six with Solaris's own: a 3 x 2 grid, cut with `COLS=3 ROWS=2 MAX=256 tools/cut_object_sheet.py` into
+`assets/items/poi/` as `solf-event-spring`, `solf-event-ranger`, `solf-event-seedpod`, `solf-event-vines`, `solf-shard` and
+`solf-portal` (the events keep their names and effects: only Solaris's pictures change; Elaris keeps the forest ones).
+
+```
+One sprite sheet, in a landscape picture (3:2), of 6 separate interactable objects for a top-down 2D video game set in Solaris, a bright futuristic high-tech desert city of the far future in midday sun (ivory white and warm sandstone buildings with teal glass, brushed steel, saffron sun-sails, sun-gold trim and small cyan light details), drawn in clean, crisp game art with a bold dark outline round each picture and flat clean shading, as sharp and detailed as a modern hand-drawn game.
+
+BACKGROUND AND LAYOUT: a flat solid pure green (#00FF00) background with no gradient, pattern or texture. An invisible grid of 3 columns by 2 rows of equal cells, exactly one object centred in each cell and filling about three quarters of it, clear green space between every object and on every side; nothing crosses from one cell into another. No labels, numbers, letters or text anywhere. No title, no frame, no poster layout.
+
+CAMERA: seen from HIGH ABOVE, like a top-down city game, the same view for every object: its front side facing the viewer, parallel to the bottom edge of the picture, its top seen from above, standing up with a little of its front showing. NOT isometric: no corner pointing at the viewer, no diagonal edges, no side faces.
+
+OBJECTS: Row 1: (1) a desert spring: a round ivory stone basin brimming with cool, clear turquoise water, fed by a small brushed-steel spout with a sun-gold rim, a few smooth sandstone steps round it and two small potted desert plants; (2) a wounded scout: a young woman in practical muted desert clothes (a light sand-coloured jacket and trousers, short natural brown hair, no uniform, no insignia) sitting against a low ivory wall with a bandage on her arm, a small ivory and teal med-kit case open beside her; (3) a glowing seedpod: a seedpod the size of a lantern, turquoise and sun-gold, pulsing with soft cyan light, set in a round ivory planter with a brushed-steel band. Row 2: (4) a tangled satchel: an old caramel leather satchel half buried under dry, thorny saffron and bronze desert vines, a small glint of sun-gold showing inside it; (5) a sun-seal shard: one jagged shard broken from a round sun disc of polished sun-gold, a few engraved sun rays and a thin teal glass inlay along its broken edge, glowing faintly; (6) a portal: a tall upright arch of ivory stone and sun-gold trim with a sun disc at its top and small cyan lights down its sides, the space inside the arch filled with a swirling bright turquoise and white light (no scene or city inside it).
+
+STYLE: crisp clean shapes and thin dark line work, flat colours with light, simple shading, no photo texture, no blur, no noise, no pixel art. Bright, clean, saturated sun-lit colours that pop: ivory, sandstone, caramel bronze, saffron, sun-gold, turquoise and teal, brushed steel, small cyan lights; no pure bright green anywhere in the objects (the plants are dusty sage and olive), no green glow, no green outline. No moss, no tree roots, no dark forest colours, no purple.
+
+NOT IN THE PICTURE: no ground or street under the objects, no cast shadows, no glow spilling onto the green, no text.
+```
+
+## 13. Solaris's boss gate, for Gemini (Round 820, same review)
+
+Solaris's sealed boss door (`assets/items/poi/elaris-gate-*.webp`, Round 651's sheet) is golden sandstone pillars with dark
+wooden doors: the old desert look, not the ivory, sun-gold and teal city. One row of the Round 650 gate sheet
+(`tools/art-refresh/door-prompts.md`), so `tools/cut_gate_sheet.py` can cut it as the `elaris` row once it takes a one-row sheet.
+
+```
+A sprite sheet for a 2D top-down adventure game: 4 gate pictures on a flat solid magenta (#FF00FF) background, in one row of 4 columns with clear space between them. No text, no labels, no ground and no shadows: only the gates on the magenta.
+
+The gate belongs to Solaris, a bright futuristic high-tech desert city of the far future in midday sun: ivory white stone pillars with sun-gold trim and a sun disc on top of each, small cyan lights down their fronts; the doors are tall panels of teal glass framed in brushed steel and sun-gold; the lock is a glowing sun-gold sun seal in the middle of the closed doors.
+
+The four pictures are the same gate:
+Column 1: the gate seen from the front, CLOSED. Two pillars, one at the left and one at the right, with the closed doors filling the space between them. Wide and short.
+Column 2: the same gate seen from the front, OPEN. The same two pillars in the same place, the doors swung wide open against the pillars, and the space between the pillars empty.
+Column 3: the same gate seen from the side, CLOSED. A tall, thin picture: one pillar at the top, one pillar at the bottom, and the closed doors seen edge-on as a thin straight bar of steel and teal glass joining them.
+Column 4: the same gate seen from the side, OPEN. The same tall, thin picture: the same two pillars at the top and bottom, with nothing between them, just empty magenta.
+
+Every picture upright, never upside down. The pillars are exactly the same in the closed and open pictures. The lock glows only on the closed pictures. Clean, crisp game art with a bold dark outline and flat, simple shading, bright sun-lit colours: ivory, sandstone, sun-gold, turquoise and teal, brushed steel, small cyan lights. No wood, no dark brown, no pink, purple or magenta in the gate itself.
+```
