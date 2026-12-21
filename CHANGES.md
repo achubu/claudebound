@@ -11953,6 +11953,26 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 824: full yards, and nothing repeats in a room
+
+Owner: Solaris had building-sized areas with one object in them (one held "a pool", the round water tank); "don't have objects such
+as cars repeat in rooms either"; "there are other objects in yards that shouldn't repeat either in a single room".
+- **Why the yards were near-empty:** `cityYardPieces` dropped pieces at random spots and threw away any that overlapped. With 70-85px
+  pieces, once the first stood in the middle nearly every other spot overlapped it, so a yard meant for five held one (Solaris seed
+  77: the biggest yard, 192x217, held 1). Now the pieces stand on a grid that fits the yard (`cityYardGrid`: the most pieces up to
+  one per 9,000 px², cells at least 48px, then the fewest empty cells), centred as a group as before.
+- **No repeats in a room** (every generated world): yard pieces are handed out once per world, lot by lot (`cityYardNamesBuild`, run
+  when `genWorld` finishes): never a piece already in a yard sharing a room, its own kind's first, then the other kind's. A yard
+  left with none is plain paving (`l.bare`: no yard ground, no railing; `cityIsYard` is false for it). Parked cars each take a
+  different picture and a room holds at most as many cars as there are pictures (`cityParkedCars`); clutter pictures likewise
+  (`cityStreetFurniture`). `cityRimWorld` lets the yard-kind lookup read the world being finished when it isn't the journey's seed.
+- Solaris has only 9 yard pieces and 2 cars, so 31 of its 141 yards on seed 77 are now paving and rooms hold at most 2 cars;
+  `tools/art-refresh/solaris-future/texture-prompts.md` section 14 asks for 12 more yard pieces.
+- `tests/room-repeats.test.cjs` (all six worlds: no repeats, no empty or one-piece yard where more fit). Passing: room-repeats,
+  sprite-overlap, city-layout, city-fill, solaris-gen, wilds-gen, coast-wall, gen-theme-contract, city-buildings, scale,
+  gen-world-contract (77, 9); `SEED=9 playtest-walk` elaris and city clean. sky-isles fails as before this round (39 buildings to 43
+  empty yards on seed 77).
+
 ## Round 823: Solaris's vine-choked crate
 
 Owner's Gemini picture (`tools/art-refresh/solaris-vine-crate-r823.jpg`, prompt in Round 822's reply): an ivory courier crate with
