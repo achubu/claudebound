@@ -172,7 +172,7 @@ function cityRoomWalk(key, x, y) {
   let cityEdgesSoft = false; // Round 525: set only while a room has no spot clear of its edges as well
   const cityItemBoxesCache = {};
   { // Round 473: the objects' sizes on screen in the city, from CITY_ITEM_PX
-    const css = Object.entries(CITY_ITEM_PX).map(([k, w]) => { const sel = k === 'chest' ? '.map-chest' : k === 'relic' ? '.relic:not(.hidden-crystal):not(.gear-relic)' : k.startsWith('event:') ? '.poi-node.poi-event[style*="events/' + k.slice(6) + '"]' : '.poi-node.poi-' + k;
+    const css = Object.entries(CITY_ITEM_PX).map(([k, w]) => { const sel = k === 'chest' ? '.map-chest' : k === 'relic' ? '.relic:not(.hidden-crystal):not(.gear-relic)' : k.startsWith('event:') ? '.poi-node.poi-event[style*="events/' + k.slice(6) + '"],#world#world#world.td-city .poi-node.poi-event[style*="event-' + k.slice(6) + '."]' : '.poi-node.poi-' + k; // Round 821: and a world's own picture (solf-event-<id>)
       return '#world#world#world.td-city ' + sel + '{width:' + w + 'px!important;height:' + w + 'px!important}'; }).join('');
     if (typeof document !== 'undefined' && document.createElement && document.head) { const st = document.createElement('style'); st.id = 'city-item-sizes'; st.textContent = css; document.head.append(st); } }
   // an object stands on open ground, never on a street: its foot point (22px under its spot, as everywhere) and the ground
