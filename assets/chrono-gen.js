@@ -1920,7 +1920,10 @@ const CITY_BRIDGE_CLEAR = 12; // (Round 608) px of clear space round a bridge's 
 const CITY_ITEM_PX = { portal: 80 /* Round 540: the world portal (59x79 art) */, nexus: 84, chest: 44, relic: 40, merchant: 96, cardsmith: 88, wantedBoard: 64, breaker: 60, vault: 92, lore: 58, shrine: 60, campfire: 46, cache: 46, sealed: 46,
   'event:terminal': 58, 'event:medic': 76, 'event:vending': 60, 'event:courier': 44, 'event:arcade': 60, 'event:racer': 56, 'event:billboard': 62, 'event:toll': 80, npc: 68 /* Round 631: a quest NPC (62px, its gold mark above its head) */,
   /* Round 667: each world's relay switches and vault (world-relays.js) at the city's breaker and vault sizes; they had no entry and were drawn at the 42px fallback */
-  sunMirror: 60, windVane: 60, spiritLantern: 60, stormRod: 60, sunVault: 92, galeStrongbox: 92, heartHollow: 92, stormStrongroom: 92 };
+  sunMirror: 60, windVane: 60, spiritLantern: 60, stormRod: 60, sunVault: 92, galeStrongbox: 92, heartHollow: 92, stormStrongroom: 92,
+  /* Round 821 (owner: "make sure those are to scale, that satchel is too big"): the forest events and a boss door's seal piece,
+     which had no entry and were all drawn at 48px: a spring basin wider than the hero, a sitting scout, a planter, a satchel and a shard */
+  'event:spring': 66, 'event:ranger': 72, 'event:seedpod': 54, 'event:vines': 34, doorPiece: 32 };
 function cityItemPx(p, kind) { const k = kind || (p && p.type) || 'chest'; return CITY_ITEM_PX[k === 'event' && p && p.event ? 'event:' + p.event : k] || 48; }
 // an object's picture box at its spot (measured in the browser): standing on its spot, a little below it (the foot point);
 // a chest or a relic is centred on its spot
@@ -1948,6 +1951,7 @@ const GEN_SCALE = {
 // a picture's class: its slot's, or for yard pieces, clutter and objects the first rule its name matches (an unmatched name is
 // a test failure, so new art is always given a class)
 const GEN_SCALE_RULES = [
+  [/^spring$|^ranger$/, 'stand'], [/^seedpod$/, 'waist'], [/^vines$|^doorpiece$/, 'small'], // Round 821: the forest events and a door's seal piece
   [/container/, 'container'], [/hover-crates/, 'load'], [/flower-pots/, 'small'], [/spare-gears|barrel-taps/, 'waist'],
   [/shell|kelp|mushroom|bones|driftwood-log|mossy-log|short-stump|scrap|broken-clock|cog-pile|bent-pipe/, 'ground'],
   [/palm|cactus|fern|blossom|shrub|planter|crystal-cluster/, 'plant'],

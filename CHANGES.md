@@ -11953,6 +11953,15 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 822: events and seal pieces to scale
+
+Owner: "Make sure those are to scale, that satchel is too big". The forest's four events and a boss door's seal piece had no entry
+in `CITY_ITEM_PX` and were all drawn at the 48px fallback, so the tangled satchel was as big as the spring. Now (the hero is ~60px):
+spring 66 (`stand`), wounded scout/ranger 72 (`stand`), seedpod 54 (`waist`), satchel/vines 34 (`small`), seal piece 32 (`small`);
+`GEN_SCALE_RULES` classes them. The size CSS for events also matches a world's own event picture (`solf-event-<id>`), not only
+`events/<id>`. Checked in the browser on Solaris seed 9 (seedpod 54, spring 66, scout 72); scale, event-art, solaris-gen,
+sprite-overlap and gen-world-contract (77, 9) pass; `SEED=9 playtest-walk` elaris and wilds: problems {}.
+
 ## Round 821: Solaris's new gate, events, shard and portal
 
 The owner's two Gemini sheets from Round 820's prompts (sections 12 and 13), kept in `tools/art-refresh/gates/solaris-gate-r821.jpg`
