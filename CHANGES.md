@@ -11953,6 +11953,29 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 829: Solaris progression tests
+
+Owner: "Now run the progression tests for Solaris", then: "you should be able to defeat an enemy that is the same level as
+you, however that should not necessarily be guaranteed, it may be difficult".
+
+- `tests/full-campaign.cjs` (not part of the suite):
+  - `START=<world>` plays the worlds before it with health refilled every turn, so the player arrives with a clean clear and
+    cards that have really been used.
+  - It reports card levels and Upgrade Crystals per world.
+  - **It spends Shards on card upgrades** before each fight (36/60/90 a level, best deck card at the lowest level first;
+    `SPEND=0` turns it off). Without this the bot played Solaris with level-0 cards and collapsed.
+- Findings, `START=elaris`, seeds 77, 1 and 9 (Round 827 XP rule):
+  - The player arrives at level 11 (enemies 10-18) and leaves at 21; the final boss is level 18.
+  - **Without upgrades** (earlier runs): 57-224 of 86-227 fights lost; elites won 12-22% of the time even two levels up, and
+    most losses came at full health. The deck shrank through the defeat rule.
+  - **With upgrades**: 3, 4 and 28 fights lost out of 62-84. First tries: regulars 37/37, 43/44 and 38/41; elites 16/19,
+    10/12 and 6/15; bosses 7 of 9. The player is usually 2 levels above the enemy (fights go in level order).
+  - The lab with elites added (a scratch script, every talent point spent, equal level): with level-2 cards late elites win 50-94%;
+    with level-1 cards 34-63%; with level-0 cards 9-53%. Same-level fights are winnable, not guaranteed, as the owner wants.
+  - Seed 77's hard stretch is the level-16-17 elites (Dune Scorpion, Sunwrapped Revenant, Mirage Ibis: 190-216 health,
+    34-35 attack against the player's 57-61 health).
+- No balance change.
+
 ## Round 828: the random loss is a gamble
 
 Owner: "Don't show them the random card they will lose, it's a gamble". The defeat screen (`assets/boss-loss.js`) no longer
