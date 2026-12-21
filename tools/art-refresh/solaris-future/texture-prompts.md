@@ -295,3 +295,23 @@ Column 4: the same gate seen from the side, OPEN. The same tall, thin picture: t
 
 Every picture upright, never upside down. The pillars are exactly the same in the closed and open pictures. The lock glows only on the closed pictures. Clean, crisp game art with a bold dark outline and flat, simple shading, bright sun-lit colours: ivory, sandstone, sun-gold, turquoise and teal, brushed steel, small cyan lights. No wood, no dark brown, no pink, purple or magenta in the gate itself.
 ```
+
+## 14. More yard pieces, for Gemini (Round 824, owner: no yard piece repeats in a room)
+
+Solaris has 9 yard pieces (6 caravan, 3 market); with one of each a room, busy rooms run out and their last yards are left as
+plain paving. Twelve more let every yard be filled. Cut with `COLS=4 ROWS=3 MAX=256 tools/cut_object_sheet.py` into
+`assets/environment/solaris-gen/props/cargo/`, give each a size in `CITY_CARGO_SIZE` and add it to `GEN_THEMES.solaris.yardSets`.
+
+```
+One sprite sheet, in a landscape picture (4:3), of 12 separate yard objects for a top-down 2D video game set in Solaris, a bright futuristic high-tech desert city of the far future in midday sun (ivory white and warm sandstone buildings with teal glass, brushed steel, saffron sun-sails, sun-gold trim and small cyan light details), drawn in clean, crisp game art with a bold dark outline round each picture and flat clean shading, as sharp and detailed as a modern hand-drawn game.
+
+BACKGROUND AND LAYOUT: a flat solid pure green (#00FF00) background with no gradient, pattern or texture. An invisible grid of 4 columns by 3 rows of equal cells, exactly one object centred in each cell and filling about three quarters of it, clear green space between every object and on every side; nothing crosses from one cell into another. No labels, numbers, letters or text anywhere. No title, no frame, no poster layout.
+
+CAMERA: seen from HIGH ABOVE, like a top-down city game, the same view for every object: its front side facing the viewer, parallel to the bottom edge of the picture, its top seen from above, standing up with a little of its front showing. NOT isometric: no corner pointing at the viewer, no diagonal edges, no side faces.
+
+OBJECTS (each one different, each about waist-high to a person, things you would find in a caravan depot or a desert market yard): Row 1: (1) a stack of three ivory shipping cases with steel corners; (2) a low hover-sled loaded with rolled saffron cloth; (3) a teal glass solar battery cabinet with small cyan lights; (4) a round brushed-steel water cistern with a sun-gold band. Row 2: (5) a spice stall: a small counter under a saffron sun-sail with clay jars of red, gold and brown spices; (6) a fruit stall: a counter with baskets of dates, oranges and pomegranates under an ivory awning; (7) a rug stall: a frame hung with three woven rugs in saffron, teal and caramel; (8) a lantern and pottery stall: shelves of ivory and terracotta pots and small brass lanterns. Row 3: (9) a parked cargo drone, four rotors, ivory and teal; (10) a pallet of sealed sandstone-coloured sacks under a teal net; (11) a fuel pump post in ivory and steel with a cyan screen; (12) a wheeled tool chest in caramel and steel with its drawers half open.
+
+STYLE: crisp clean shapes and thin dark line work, flat colours with light, simple shading, no photo texture, no blur, no noise, no pixel art. Bright, clean, saturated sun-lit colours that pop: ivory, sandstone, caramel bronze, saffron, sun-gold, turquoise and teal, brushed steel, small cyan lights; no pure bright green anywhere in the objects (any plants are dusty sage and olive), no green glow, no green outline. No people, no animals, no purple.
+
+NOT IN THE PICTURE: no ground or street under the objects, no cast shadows, no glow spilling onto the green, no text.
+```

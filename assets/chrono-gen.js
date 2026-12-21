@@ -473,7 +473,7 @@ GEN_THEMES.solaris = Object.assign({}, GEN_THEMES.city, { id: 'solaris', squareC
   landmarkAspect: { 'sun-clock': 1.3598, 'solar-spire': 0.5299, 'sun-fountain': 1.3163, skyport: 0.5553 },
   landmarkPx: { 'sun-clock': 446, 'solar-spire': 257, 'sun-fountain': 437, skyport: 246 } /* Round 541: the pictures' widths (re-cut at full size); a landmark is never drawn wider than half of it (the room canvas is 2x), so never enlarged */,
   cargoSize: { 'cargo-pod': [80, 1.3], 'hover-cart': [84, 1.55], 'crate-stack': [70, 1.06], 'hover-bikes': [84, 0.98], 'water-tank': [76, 0.85], 'drone-pad': [80, 1.1], 'solar-stall': [84, 1.14], 'fabric-rack': [80, 1.21], 'water-pump': [64, 0.96] } /* Round 796: Gemini's yard pieces, [longer side px, width / height] against the ~60px hero */,
-  yardSets: { cargo: ['cargo-pod', 'hover-cart', 'crate-stack', 'hover-bikes', 'water-tank', 'drone-pad'], market: ['solar-stall', 'fabric-rack', 'water-pump'] }, yardKind: l => { const wl = genWorld(chronoSeed()); if (!wl.rimLead) cityRimKeep(l); const i0 = wl.lotsPx.indexOf(l), i = i0 >= 0 ? i0 : wl.lotsPx.findIndex(q => q.seed === l.seed), lead = i >= 0 ? wl.lotsPx[wl.rimLead[i]] : l; return lead.seed % 3 === 0 ? 'market' : 'cargo'; } /* Round 516: caravan yards and market yards, never car parks; touching yards are one area (Round 475) and take its lead lot's kind, so two floors never meet without a border */,
+  yardSets: { cargo: ['cargo-pod', 'hover-cart', 'crate-stack', 'hover-bikes', 'water-tank', 'drone-pad'], market: ['solar-stall', 'fabric-rack', 'water-pump'] }, yardKind: l => { const wl = cityRimWorld || genWorld(chronoSeed()); if (!wl.rimLead) cityRimKeep(l); const i0 = wl.lotsPx.indexOf(l), i = i0 >= 0 ? i0 : wl.lotsPx.findIndex(q => q.seed === l.seed), lead = i >= 0 ? wl.lotsPx[wl.rimLead[i]] : l; return lead.seed % 3 === 0 ? 'market' : 'cargo'; } /* Round 516: caravan yards and market yards, never car parks; touching yards are one area (Round 475) and take its lead lot's kind, so two floors never meet without a border */,
   clutterH: { 'palm-planter': 50, 'solar-bench': 26, 'water-kiosk': 56, 'recycle-pod': 32, 'solar-post': 72, 'locker-pod': 56, 'drink-fountain': 52, 'comm-mast': 84 }, doorWalls: [] });
 
 // Round 552: the straight links that stand in for a tile world's diagonal walkways (the generated worlds have none): where
@@ -1375,7 +1375,8 @@ function cityGridRoad(road, x0, y0, nx, ny, C, r, K, W, H) { // road(cx, cy) ove
 // Round 465 (owner: "overlapping edges, any way to create a rule to keep this from happening?"): one edge per seam. A lot's
 // rim is drawn only where the cell beside it is open paving: a seam with a street is the kerb's, a seam with a building is
 // the building's own wall, and of two yards or parks side by side only the lower-numbered one draws the shared seam.
-function cityRimKeep(l) { const wl = genWorld(chronoSeed()), C = FG_CELL;
+var cityRimWorld = null; // Round 824: the world being finished (cityYardNamesBuild), when it is not the journey's own seed
+function cityRimKeep(l) { const wl = cityRimWorld || genWorld(chronoSeed()), C = FG_CELL;
   if (!wl.lotIndex) { wl.lotIndex = new Int32Array(wl.CW * wl.CH).fill(-1); wl.lotsPx.forEach((q, i) => { for (let y = q.r[1] / C; y < q.r[3] / C; y++) for (let x = q.r[0] / C; x < q.r[2] / C; x++) wl.lotIndex[y * wl.CW + x] = i; }); }
   // Round 475 (owner: "found an issue with edges, can we fix this with rules?"): yards beside yards and parks beside parks are
   // one area (`wl.rimLead`, the lowest lot of each group): one rim round the whole of it, none down the middle
@@ -1385,7 +1386,7 @@ function cityRimKeep(l) { const wl = genWorld(chronoSeed()), C = FG_CELL;
     wl.rimLead = wl.lotsPx.map((q, i) => find(i)); }
   const idx = wl.lotsPx.indexOf(l) >= 0 ? wl.lotsPx.indexOf(l) : wl.lotsPx.findIndex(q => q.seed === l.seed), me = wl.rimLead[idx];
   const fn = (X, Y, NX, NY) => { if (NX < 0 || NY < 0 || NX >= wl.CW || NY >= wl.CH) return true; const c = wl.cell[NY * wl.CW + NX]; if (c === 2) return false;
-    const o = wl.lotIndex[NY * wl.CW + NX]; if (o < 0) return true; const lo = wl.rimLead[o]; if (lo === me) return false; const ol = wl.lotsPx[o]; if (ol.use === 'roof' || ol.use === 'landmark' || ol.use === 'plaza' || ol.use === 'parkpic' /* Round 502: a park picture has its own kerb */) return true; return me < lo; };
+    const o = wl.lotIndex[NY * wl.CW + NX]; if (o < 0) return true; const lo = wl.rimLead[o]; if (lo === me) return false; const ol = wl.lotsPx[o]; if (ol.use === 'roof' || ol.use === 'landmark' || ol.use === 'plaza' || ol.use === 'parkpic' /* Round 502: a park picture has its own kerb */ || ol.bare /* Round 824: an empty yard is plain paving */) return true; return me < lo; };
   fn.lead = idx === me; fn.me = me; fn.inArea = (X, Y) => { if (X < 0 || Y < 0 || X >= wl.CW || Y >= wl.CH) return false; const o = wl.lotIndex[Y * wl.CW + X]; return o >= 0 && wl.rimLead[o] === me; };
   { const q = wl.lotsPx[idx].r, x0 = q[0] / C, y0 = q[1] / C, x1 = q[2] / C - 1, y1 = q[3] / C - 1; // which of the lot's corners the rim turns round (else the ground runs square to the corner)
     fn.corners = [fn(x0, y0, x0, y0 - 1) && fn(x0, y0, x0 - 1, y0), fn(x1, y0, x1, y0 - 1) && fn(x1, y0, x1 + 1, y0), fn(x1, y1, x1, y1 + 1) && fn(x1, y1, x1 + 1, y1), fn(x0, y1, x0, y1 + 1) && fn(x0, y1, x0 - 1, y1)]; } fn.street = (X, Y) => X >= 0 && Y >= 0 && X < wl.CW && Y < wl.CH && wl.cell[Y * wl.CW + X] === 2; return fn; } // Round 469: a building no longer borders its lot's edge (it stands 8px in, Round 466), so a rim is drawn against it; only a street (its kerb) or a neighbouring yard/park that draws the shared rim takes it over
@@ -1688,6 +1689,10 @@ function cityParkedCars(seed, plan) { const out = [];
         // Round 415: a car blocks the way, so none at a room's crossing (where the game sets you down), at its doors, or by an object
         const nearBridge = genBridgeBoxes(seed, plan.key).some(q => cityBoxesTouch(cityCarBox({ px, py }), q, CITY_BRIDGE_CLEAR)); // (Round 608: never under or against a bridge; Round 663: by the car's picture, CITY_CAR_BOX, not ±31 x ±20)
         const rec = { px, py, hz, col: ['#c9a227', '#8a1c2b', '#2d4f7c', '#d8d8d8', '#1d1d1d', '#3f6b4a'][Math.floor(rr() * 6)], artR: rr(), flip: rr() < 0.5 }; if (!skip && !nearBridge) out.push(rec); } } }
+  // Round 824 (owner: "don't have objects such as cars repeat in rooms"): each car in a room is a different picture (the painter
+  // reads cars[floor(artR * cars.length)]); a room holds at most as many cars as there are pictures, the rest of the street left open
+  const nPics = (CITY_TD_ART.car || []).length; if (nPics) { const rq = chronoRng(seed + ':carpics:' + plan.key), order = seededShuffle([...Array(nPics).keys()], rq);
+    return out.slice(0, nPics).map((c, i) => Object.assign(c, { artR: (order[i] + 0.5) / nPics })); }
   return out; }
 // Round 424 (owner: "more grass variety to make those grass areas more like park areas with rubble"; "street lights and
 // stop lights and traffic signs"; "destroyed buildings"). Where each of these stands is worked out here, from the seed
@@ -1712,13 +1717,39 @@ function cityLandmarkBox(l, r) { const asp = CITY_LANDMARK_ASPECT[l.landmark] ||
 // Round 445: a yard is its own kind of lot (genWorld: lots too small for a building at full scale, and half the building
 // lots on the docks). What stands in it: cargo on the docks; rubble in a blast zone; parked vehicles elsewhere (they are
 // painted side-on, so a parking lot is where they belong). Each piece is { slot, n | artR, x, y, w, h, flip, block }.
-function cityIsYard(l) { return l.use === 'yard'; }
+function cityIsYard(l) { return l.use === 'yard' && !l.bare; } // Round 824: a yard left with no piece (l.bare) is plain paving
 function cityYardKind(l) { if (GEN.yardKind) return GEN.yardKind(l); /* Round 516 */ return l.mall ? (CITY_HAS('car') ? 'cars' : null) : l.dock && CITY_HAS('cargo') && (!l.small || l.seed % 2 === 0) ? 'cargo' : (l.zone || !CITY_HAS('car')) && CITY_HAS('rubble') ? 'rubble' : CITY_HAS('car') ? 'cars' : CITY_HAS('cargo') ? 'cargo' : null; }
+// Round 824 (owner: "there are other objects in yards that shouldn't repeat either in a single room"): which pieces each cargo or market
+// yard holds, chosen for the whole world at once, lot by lot: never a piece already standing in a yard that shares a room with
+// this one (its own kind's pieces first, then the other kind's); a yard takes as many as its grid holds and fresh pieces allow.
+function cityYardNames(seed, l, kind, n) { const wl = genWorld(seed), q = wl.lotsPx.includes(l) ? l : wl.lotsPx.find(o => o.seed === l.seed && o.r.join() === l.r.join()) || l;
+  return (q.yardNames || []).slice(0, n); }
+// handed out once per world (genWorld below), lot by lot in order; a cargo or market yard that gets none is left as plain paving (l.bare)
+function cityYardNamesBuild(seed, wl) { const used = new Map(), rooms = r => { const out = []; for (let ry = Math.floor(r[1] / 500); ry <= Math.floor((r[3] - 1) / 500); ry++) for (let rx = Math.floor(r[0] / 800); rx <= Math.floor((r[2] - 1) / 800); rx++) out.push(rx + ',' + ry); return out; };
+  if (!GEN.topdown && !GEN.yardSets && !(CITY_TD_ART.cargo || []).length) return;
+  for (const q of wl.lotsPx) { if (!cityIsYard(q)) continue; const kd = cityYardKind(q); if (kd !== 'cargo' && kd !== 'market') continue;
+    const sets = GEN.yardSets || { cargo: CITY_TD_ART.cargo || [] }, own = sets[kd] || CITY_TD_ART.cargo || [], other = Object.values(sets).flat().filter(x => !own.includes(x));
+    const rk = rooms(q.r), taken = new Set(rk.flatMap(k => [...(used.get(k) || [])])), rr = chronoRng(seed + ':yardnames:' + q.seed);
+    const lay = cityYardGrid(q.r[2] - q.r[0] - 8, q.r[3] - q.r[1] - 8), free = [...seededShuffle(own.filter(x => !taken.has(x)), rr), ...seededShuffle(other.filter(x => !taken.has(x)), rr)];
+    // only pieces that fit the yard's cells at 0.6 of their size or more
+    const fits = x => { const [L, asp] = CITY_CARGO_SIZE[x] || [70, 1], w0 = asp >= 1 ? L : L * asp, h0 = asp >= 1 ? L / asp : L; return lay && Math.min(1, lay.cw / w0, lay.ch / h0) >= 0.6; };
+    q.yardNames = free.filter(fits).slice(0, lay ? lay.n : 0); if (!q.yardNames.length && (own.length || other.length)) q.bare = true;
+    for (const k of rk) { if (!used.has(k)) used.set(k, new Set()); for (const x of q.yardNames) used.get(k).add(x); } }
+  delete wl.rimLead; } // the yards' rim groups are drawn again without the bare ones
+if (typeof genWorld === 'function') { const genWorldBeforeYards = genWorld; genWorld = function (seed) { const wl = genWorldBeforeYards.apply(this, arguments);
+  if (wl && !wl.yardNamesDone) { wl.yardNamesDone = true; const was = cityRimWorld; cityRimWorld = wl; try { cityYardNamesBuild(seed, wl); } finally { cityRimWorld = was; } } return wl; }; }
+function cityYardGrid(bw, bh, cap) { const want = Math.min(cap || 1e9, Math.max(1, Math.round(bw * bh / 9000))), G = 10, iw = bw - 16, ih = bh - 16; let lay = null;
+  for (let cols = 1; cols <= 5; cols++) for (let rows = 1; rows <= 5; rows++) { const cw = (iw - (cols - 1) * G) / cols, ch = (ih - (rows - 1) * G) / rows; if (cw < 48 || ch < 48) continue;
+    const n = Math.min(want, cols * rows), sc = [n, -(cols * rows - n), Math.min(cw, ch)]; if (!lay || sc[0] > lay.sc[0] || (sc[0] === lay.sc[0] && (sc[1] > lay.sc[1] || (sc[1] === lay.sc[1] && sc[2] > lay.sc[2])))) lay = { cols, rows, cw, ch, n, sc }; }
+  return lay; }
 function cityYardPieces(seed, l, bx) { const kind = cityYardKind(l), rr = chronoRng(seed + ':yard:' + l.seed), out = [], bw = bx[2] - bx[0], bh = bx[3] - bx[1];
   if (kind === 'cargo' || kind === 'market') { const names = (GEN.yardSets && GEN.yardSets[kind]) || CITY_TD_ART.cargo, want = Math.max(1, Math.round(bw * bh / 9000));
-    for (let t = 0; t < want * 8 && out.length < want; t++) { const left = names.filter(m => !out.some(o => o.n === m)), n = (left.length ? left : names)[Math.floor(rr() * (left.length || names.length))], /* no piece twice in a yard while others are left */ [L, asp] = CITY_CARGO_SIZE[n] || [70, 1], w0 = asp >= 1 ? L : L * asp, h0 = asp >= 1 ? L / asp : L, k = Math.min(1, (bw - 16) / w0, (bh - 16) / h0), w = w0 * k, h = h0 * k;
-      if (k < 0.6) continue; const x = bx[0] + 8 + rr() * (bw - 16 - w), y = bx[1] + 8 + rr() * (bh - 16 - h), flip = rr() < 0.5;
-      if (out.some(o => x < o.x + o.w + 10 && x + w > o.x - 10 && y < o.y + o.h + 10 && y + h > o.y - 10)) continue;
+    // Round 824 (owner: building-sized yards holding one object): the pieces stand on a grid that fits the yard, one to a cell, 10px
+    // apart; dropped at random they overlapped the first piece nearly everywhere, so a yard meant for five held one. The grid is
+    // the one that holds the most pieces (up to want) with cells at least 48px, then the fewest empty cells, then the biggest cells.
+    const G = 10, lay0 = cityYardGrid(bw, bh), pick = cityYardNames(seed, l, kind, lay0 ? lay0.n : 0), /* Round 824 (owner): no yard piece twice in a room */ lay = pick.length ? cityYardGrid(bw, bh, pick.length) : null; // the grid for the pieces it got
+    for (let c = 0; c < pick.length; c++) { const n = pick[c], [L, asp] = CITY_CARGO_SIZE[n] || [70, 1], w0 = asp >= 1 ? L : L * asp, h0 = asp >= 1 ? L / asp : L, k = Math.min(1, lay.cw / w0, lay.ch / h0), w = w0 * k, h = h0 * k, flip = rr() < 0.5;
+      if (k < 0.6) continue; const cx = c % lay.cols, cy = Math.floor(c / lay.cols), x = bx[0] + 8 + cx * (lay.cw + G) + (lay.cw - w) / 2, y = bx[1] + 8 + cy * (lay.ch + G) + (lay.ch - h) / 2;
       out.push({ slot: 'cargo', n, x, y, w, h, flip, block: [x + w * 0.08, y + h * 0.3, x + w * 0.92, y + h * 0.95] }); }
     if (out.length) { // Round 803 (owner: "objects inside the small enclosed edged areas are not off center"): the pieces, as a group, stand in the middle of their yard
       const gx0 = Math.min(...out.map(o => o.x)), gx1 = Math.max(...out.map(o => o.x + o.w)), gy0 = Math.min(...out.map(o => o.y)), gy1 = Math.max(...out.map(o => o.y + o.h));
@@ -1847,13 +1878,14 @@ function cityStreetFurniture(seed, plan) {
     for (const rd of mains) for (let i = 1; i < rd.pts.length; i++) { const a = rd.pts[i - 1], b = rd.pts[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 100) continue; const dx = (b[0] - a[0]) / L, dy = (b[1] - a[1]) / L;
       const n = Math.max(1, Math.round((L - 60) / 150)), sp = (L - 60) / n;
       for (const sd of [1, -1]) for (let j = 0; j < n; j++) { const take = rr() < 0.45, d = 30 + sp * (j + (sd > 0 ? 0.75 : 0.25)); if (!take) continue;
-        const at = back(a[0] + dx * d, a[1] + dy * d, -dy * sd, dx * sd); if (at && add('clutter', at[0], at[1])) { const f = out[out.length - 1]; f.n = names[Math.floor(f.artR * names.length)]; f.h = CITY_CLUTTER_H[f.n] || 30;
+        const at = back(a[0] + dx * d, a[1] + dy * d, -dy * sd, dx * sd); if (at && add('clutter', at[0], at[1])) { const f = out[out.length - 1], fresh = names.filter(m => !out.some(o => o !== f && o.n === m)); f.n = (fresh.length ? fresh : names)[Math.floor(f.artR * (fresh.length || names.length))]; /* Round 824 (owner): no clutter picture twice in a room */ f.h = CITY_CLUTTER_H[f.n] || 30;
           // Round 473 (owner: "need a rule to keep objects from being placed on buildings ... although the lights are fine"): a piece of clutter's whole picture (up to 0.7 of its height to each side, its full height up) keeps 4px clear of every building and landmark; posts (lamps, lights, signs) may rise in front of them
           const hits = h => { const hw = h * 0.7; return wl.lotsPx.some(l => { const I2 = l.use === 'roof' ? 8 : l.use === 'landmark' ? 4 : -1; return I2 >= 0 && f.x - hw < l.r[2] - ox - I2 + 2 && f.x + hw > l.r[0] - ox + I2 - 2 && f.y - h < l.r[3] - oy - I2 + 2 && f.y > l.r[1] - oy + I2 - 2; }); };
-          if (hits(f.h)) { const alt = names.filter(n2 => !hits(CITY_CLUTTER_H[n2] || 30)).sort((a2, b2) => (CITY_CLUTTER_H[b2] || 30) - (CITY_CLUTTER_H[a2] || 30))[0]; if (alt) { f.n = alt; f.h = CITY_CLUTTER_H[alt] || 30; } else { out.pop(); continue; } }
+          if (hits(f.h)) { const alt = names.filter(n2 => !out.some(o => o !== f && o.n === n2) && !hits(CITY_CLUTTER_H[n2] || 30)).sort((a2, b2) => (CITY_CLUTTER_H[b2] || 30) - (CITY_CLUTTER_H[a2] || 30))[0]; if (alt) { f.n = alt; f.h = CITY_CLUTTER_H[alt] || 30; } else { out.pop(); continue; } }
           // Round 631: and clear of every parked car's picture: else the biggest piece that clears both, else none
           if (onCar(f)) { const fits = n2 => { const g = Object.assign({}, f, { n: n2, h: CITY_CLUTTER_H[n2] || 30 }); return !hits(g.h) && !onCar(g); };
-            const alt = names.filter(fits).sort((a2, b2) => (CITY_CLUTTER_H[b2] || 30) - (CITY_CLUTTER_H[a2] || 30))[0]; if (alt) { f.n = alt; f.h = CITY_CLUTTER_H[alt] || 30; } else out.pop(); } } } } }
+            const alt = names.filter(n2 => fits(n2) && !out.some(o => o !== f && o.n === n2)).sort((a2, b2) => (CITY_CLUTTER_H[b2] || 30) - (CITY_CLUTTER_H[a2] || 30))[0]; if (alt) { f.n = alt; f.h = CITY_CLUTTER_H[alt] || 30; } else out.pop(); } } } } }
+  { const seen = new Set(); for (let i = 0; i < out.length; i++) { const f = out[i]; if (f.slot !== 'clutter') continue; if (seen.has(f.n)) { out.splice(i, 1); i--; } else seen.add(f.n); } } // Round 824: one of each clutter picture a room
   return out.sort((p, q) => p.y - q.y);
 }
 // Round 415 (owner: "make it a rule that if the tile is just a texture tile, it can be walked on, unless it has another
@@ -2050,7 +2082,7 @@ function paintTopdownCity(ctx, plan, key, W, H, K, imgs, fill) {
     if (GEN.gridKerb && ctx.roundRect) { const RK = cityRimKeep(l), R0 = (l.use === 'park' ? 19 : 18); ctx.roundRect(S(l.r[0]), S(l.r[1]), S(l.r[2] - l.r[0]), S(l.r[3] - l.r[1]), RK.corners.map(c => c ? S(R0) : 0)); }
     else if (ctx.roundRect) ctx.roundRect(S(bx[0]), S(bx[1]), S(bw), S(bh), S(fallbackR)); else ctx.rect(S(bx[0]), S(bx[1]), S(bw), S(bh)); };
   for (const l of lots) { const ra = chronoRng(seed + ':art:' + l.seed), rr = chronoRng(seed + ':roof:' + l.seed), [x0, y0, x1, y1] = l.r, I = l.use === 'roof' ? 8 : 4 /* Round 466 (owner: "a few pixels of padding between buildings and edges"): a building stands 8px in from its lot (was 4), so 4px or more of paving shows between it and a kerb, a rim or the next building */, bx = [x0 + I, y0 + I, x1 - I, y1 - I], bw = bx[2] - bx[0], bh = bx[3] - bx[1];
-    if (l.use === 'plaza') continue;
+    if (l.use === 'plaza' || l.bare) continue;
     if (l.use === 'parkpic') { const sp = l.sprite, art = sp && imgs[cityArtPath(sp.slot, sp.n)]; if (art && art.naturalWidth) ctx.drawImage(art, S((bx[0] + bx[2]) / 2 - sp.w / 2), S(bx[3] - sp.h), S(sp.w), S(sp.h)); continue; } // Round 502: a walkable park, its picture
     if (l.use === 'landmark') { // Round 447: an open square on the city's own paving, a pool of light, the landmark in the middle
       const b = cityLandmarkBox(l, bx), art = imgs[cityArtPath('landmark', l.landmark)], mx = b.x + b.w / 2, my = b.y + b.h * 0.6, R2 = Math.max(bw, bh) * 0.6;
