@@ -11953,6 +11953,38 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 830: progression tests, worlds 1-3
+
+Owner: "now continue progression testing from world 1 to 3". `tests/full-campaign.cjs`, seeds 77, 1 and 9, real play from a
+new journey (Shard upgrades on), three worlds.
+
+| Seed | Neon Aftermath (first tries: regular / elite / boss) | Solaris | Sky Isles |
+|---|---|---|---|
+| 77 | 68/69, 15/16, 3/3; level 1 → 10 | 14/41, 1/15, 0/3; first loss at fight 2 | 0/37, 0/15, 0/3 |
+| 1 | 60/68, 14/17, 0/3 (final boss never beaten) | 4/37, 3/19, 0/3 | 6/44, 0/8, 0/3 |
+| 9 | 64/67, 15/18, 0/3 | 37/44, 6/12, 3/3; level 11 → 20 | 2/39, 0/13, 0/3 |
+
+- The city is fine for regular fights. Its duel bosses beat the bot more often than not even with four tries (two of three
+  runs moved on without the final boss).
+- Real play reaches Solaris with lower card levels than the `START` runs of Round 829: city defeats destroy upgraded cards.
+  Two of three runs lost from the first fights in Solaris and spiralled.
+- **The Sky Isles were lost almost every time**, at full health and level 19-20 against level-19 patrols, often in 3-5 turns.
+- New `tests/browser-lab.cjs`: the lab's encounters fought in the real page. Player at the enemy's level, typical win rate:
+
+| World | Card level | First / middle / last regular | Mini-boss |
+|---|---|---|---|
+| Neon Aftermath | 1 | 100% / 88% / 42% | 46% |
+| Solaris | 1 | 75% / 17% / 42% | 17% |
+| Sky Isles | 0 | 25% / 25% / 0% | 0% |
+| Sky Isles | 1 | 25% / 25% / 0% | 0% |
+| Sky Isles | 2 | 63% / 25% / 8% | 13% |
+| Sky Isles, no pairs | 1 | 46% / 58% / 0% | 0% |
+
+- **Why the worlds were tuned too hard:** the Node lab (`tests/balance-sim.cjs`, `tests/difficulty-report.cjs`) loads only
+  part of the battle code. It has no pairs, enemy armor or armor scaling, traits, tempers, attack boosts, charge swipes, gear
+  rules, Sky storm, Chain and more, so the worlds were tuned against an easier game than the one shipped.
+- No balance change yet.
+
 ## Round 829: Solaris progression tests
 
 Owner: "Now run the progression tests for Solaris", then: "you should be able to defeat an enemy that is the same level as
