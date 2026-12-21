@@ -11953,6 +11953,16 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 823: Solaris's vine-choked crate
+
+Owner's Gemini picture (`tools/art-refresh/solaris-vine-crate-r823.jpg`, prompt in Round 822's reply): an ivory courier crate with
+teal glass and steel corners, wrapped in thorny desert vines, replaces Solaris's satchel for the Strangling Vines event
+(`solf-event-vines`). A crate is waist-high, so it is drawn at 54px (`CITY_ITEM_PX_PIC`: an object's size by the picture a world
+draws for it, read by `cityItemPx` and the size CSS, whose rule outranks the event's); Elaris's satchel stays 34px. Owner: Solaris's
+text says crate ("Thorny vines have swallowed an old courier crate", "Pry the lid open"); Elaris keeps the satchel's.
+Tests: event-art (sizes and text per world), scale (the crate as `waist`), sprite-overlap, solaris-gen, sprites-page,
+gen-world-contract 77; browser: 54px in Solaris; `SEED=9 playtest-walk elaris` clean.
+
 ## Round 822: events and seal pieces to scale
 
 Owner: "Make sure those are to scale, that satchel is too big". The forest's four events and a boss door's seal piece had no entry

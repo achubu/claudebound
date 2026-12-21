@@ -443,9 +443,9 @@ const EVENTS = {
   seedpod: { icon: '✿', name: 'Glowing Seedpod', text: () => 'A seedpod the size of a lantern pulses with Aether.',
     choices: () => [{ label: 'Absorb it · Aether Well blessing', run: () => { state.blessing = 'aether'; return 'Aether Well: start your next fight with 3 extra Aether.'; } },
                     { label: 'Crack it open · 60%: heal ' + pct(.4) + ' HP, 40%: −' + pct(.1) + ' HP', run: () => { if (Math.random() < .6) { state.hp = Math.min(state.maxHp, state.hp + pct(.4)); return 'Sweet sap: +' + pct(.4) + ' HP.'; } state.hp = Math.max(1, state.hp - pct(.1)); return 'Bitter spores: −' + pct(.1) + ' HP.'; } }] },
-  vines: { icon: '❧', name: 'Strangling Vines', text: () => 'Vines have overgrown an old satchel. Something inside glints.',
+  vines: { icon: '❧', name: 'Strangling Vines', text: () => activeRegion === 'elaris' ? 'Thorny vines have swallowed an old courier crate. Something inside glints.' : 'Vines have overgrown an old satchel. Something inside glints.',
     choices: () => [{ label: 'Cut through · −' + pct(.15) + ' HP, upgrade a random Impermanent card', disabled: !upgradeTargets().length, run: () => { state.hp = Math.max(1, state.hp - pct(.15)); const c = randomImpermanent(); applyUpgradePack(c); return stat(c).name + ' rose to level ' + c.level + '.'; } },
-                    { label: 'Pry the satchel loose · +5 Shards', run: () => { state.shards += 5; return '+5 Shards.'; } }] },
+                    { label: (activeRegion === 'elaris' ? 'Pry the lid open' : 'Pry the satchel loose') + ' · +5 Shards', run: () => { state.shards += 5; return '+5 Shards.'; } }] },
   // Vespera
   shelter: { icon: '⛺', name: 'Storm Shelter', text: () => 'A glass dome keeps the storm out. The silence is almost loud.',
     choices: () => [{ label: 'Sleep · heal ' + pct(.5) + ' HP', run: () => { state.hp = Math.min(state.maxHp, state.hp + pct(.5)); return 'You sleep through the storm: +' + pct(.5) + ' HP.'; } },
