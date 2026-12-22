@@ -88,3 +88,31 @@ COLOURS: vibrant and saturated: polished graphite, gunmetal and chrome; brillian
 
 NOT IN THE PICTURE: no ground, paving, forest floor or trees under or behind the buildings or monuments (except each monument's own base); no fog over them; no cast shadows; no glow spilling onto the magenta; no people or animals; nothing floating between the cells.
 ```
+
+## Prompt 3: 12 ground textures and 6 edge strips
+
+Magenta gaps, not green: the forest tiles are green. Cut the tiles with `KEY=magenta GRID=4 tools/cut_texture_sheet.py`
+(the `KEY` option is new in Round 843) and the strips with `tools/cut_edge_strips.py` (it keys on the sheet's own background
+colour), the sheet split at the wide magenta band between them. Check the tiles for seams.
+
+```
+One sprite sheet, in a tall portrait picture (2:3), of 12 seamless ground textures and 6 seamless edge strips for a top-down 2D game set in Elaris: a breathtaking techno-future city grown into an ancient enchanted forest, its sleek graphite and chrome towers stacked with glossy saucer-shaped pods ringed with glowing amber and gold lights, vivid glowing teal and cyan light panels, lush emerald moss, ferns and glowing blue flowers everywhere, and blazing orange and red autumn trees. Drawn in rich, vibrant, highly detailed game art with crisp dark line work.
+
+BACKGROUND AND LAYOUT: a flat solid pure magenta (#FF00FF) background with no gradient, pattern or texture. The top two thirds of the picture: a grid of 4 columns by 3 rows of equal SQUARE tiles, each tile filling its whole square, with a thin magenta gap between tiles. Then a wide magenta gap. The bottom third: 6 long horizontal strips stacked one above the other, each filling the width of the picture, with a thin magenta gap between strips. A thin magenta gap round the edge of the whole sheet. No labels, numbers, letters or text anywhere.
+
+EVERY TILE IS SEAMLESS: its pattern runs off all four edges and continues exactly on the opposite edge, so the tile repeats without any visible seam or border. No frame, vignette, edge shading or darker rim on any tile; no single big feature in the middle; even detail spread across the whole square. NO TILE HAS A DIRECTION: no stripes, rows, planks or grain running one way.
+
+EVERY STRIP IS SEAMLESS ALONG ITS LENGTH: its left end continues exactly into its right end, the same height and look along its whole length. No end caps, no corners, no frame.
+
+VIEW: straight down from above, everything flat, no perspective, no horizon.
+
+TILES, ROW 1: (1) the city ground: large dark graphite stone paving slabs in a mixed square pattern, thin glowing teal lines in some of the seams, small tufts of bright emerald moss in the joints; (2) a sidewalk: smaller square slabs of the same graphite stone with fine moss in the joints and a few tiny glowing teal light studs scattered; (3) the street: a smooth dark gunmetal road surface, clearly darker than the paving, with faint fine speckles and tiny teal glints; (4) LAKE WATER seen from above: deep dark teal water with soft glowing cyan ripples and small golden light reflections, even all over.
+TILES, ROW 2: (5) the forest floor: rich emerald moss with small ferns, fallen orange and red autumn leaves and a few tiny glowing blue flowers, spread evenly; (6) a plaza: polished graphite stone with a fine inlay of glowing teal circuit lines and small gold circles spread evenly; (7) a works floor: dark steel plates with small bolts and thin glowing amber seam lights; (8) a second lake water: clear shallow teal water over smooth dark pebbles, with glowing cyan ripples.
+TILES, ROW 3: (9) a boardwalk deck seen from above: dark polished timber and steel in a square basket-weave pattern (no long planks one way), with small teal light studs; (10) a garden path: fine dark gravel with tiny glowing blue pebbles and moss; (11) a courtyard: graphite hexagonal pavers with emerald moss in the joints; (12) a ruin floor: cracked old tech plating half covered in moss, ferns and fallen autumn leaves, with faint teal circuits showing through.
+
+STRIPS, top to bottom: (1) a kerb: a straight graphite stone kerb with a chrome top edge and a row of small glowing teal light dots; (2) a yard rail: a low railing of slim gunmetal posts with a solid dark panel and a glowing amber line along its top, seen from above; (3) a garden rim: a border of graphite planter blocks overflowing with emerald ferns, glowing blue flowers and a few orange leaves; (4) a terrace step: a low straight graphite step with a glowing teal line along its edge; (5) the lake shore: a straight lip of dark stone and chrome with a glowing teal light strip along its outer side, its outer side stepping down to dark teal water; (6) a moss bank: a straight soft edge of thick emerald moss and ferns with small glowing blue flowers, ending at dark teal water.
+
+STYLE: rich, vibrant, saturated colour and crisp clean shapes with fine dark line work, detailed but calm enough that buildings, people and creatures stand out on top. Polished graphite, gunmetal and chrome; glowing teal and cyan; warm amber and gold; rich emerald moss; blazing autumn orange and red leaves; glowing sapphire-blue flowers. No photo texture, no blur, no noise. No pink, purple, violet or magenta anywhere in the art.
+
+NOT IN THE PICTURE: no objects standing on the ground, no buildings, no trees, no people, no shadows, no glow spilling onto the magenta, no lines or markings on the streets.
+```

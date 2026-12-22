@@ -16,6 +16,8 @@ src, out, names = sys.argv[1], sys.argv[2], sys.argv[3].split(',')
 INSET, FADE, SIZE = int(os.environ.get('INSET', 6)), float(os.environ.get('FADE', .12)), int(os.environ.get('SIZE', 512))
 im = Image.open(src).convert('RGB'); a = np.asarray(im).astype(np.float32)
 green = (a[..., 1] - np.maximum(a[..., 0], a[..., 2])) > 40
+if os.environ.get('KEY') == 'magenta':  # (Round 843) magenta gaps, for sheets whose tiles are green (Elaris's forest floor)
+    green = (np.minimum(a[..., 0], a[..., 2]) - a[..., 1]) > 60
 
 def runs(flags):
     out, s = [], None
