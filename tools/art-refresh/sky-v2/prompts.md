@@ -39,7 +39,7 @@ it is in (Round 834: prompt 2 written on the owner's "next"):
 3. 12 ground textures and 6 edge strips.
 4. 10 ruins and 15 walkable roof gardens (5x5).
 5. 36 objects (6x6): yard pieces, vehicles, trees, street objects, rooftop kit and clutter.
-6. The islands' rock undersides and distant islets.
+6. 18 island undersides and 18 distant islets and rocks (6x6).
 7. Skyway rails.
 
 ## Prompt 1: 16 buildings
@@ -183,4 +183,34 @@ VIEW: seen from above, tilted 30 degrees from straight down, orthographic (no pe
 STYLE: detailed 2D game art, crisp clean shapes and thin dark line work, flat colours with light, simple shading. White, pale silver, cool steel, sapphire and azure glass and glow, fresh green leaves, a little amber only on the traffic beacon. Never pink, purple, violet or magenta.
 
 NOT IN THE PICTURE: no ground, no paving or lawn patch under the objects (except a piece's own pad, stand or planter); no clouds; no cast shadows; no people or animals; no glow spilling onto the background; nothing floating between the objects.
+```
+
+## Prompt 6: 18 island undersides and 18 islets and rocks
+
+A 6x6 sheet on magenta. It needs its own cutter and new drawing code:
+- Rows 1-3 hang below the south edge of every island. The middle sections are laid side by side, with an end piece at each
+  corner. A small island takes one whole piece.
+- Rows 4-6 drift in the open sky as scenery, under everything else and never walkable.
+
+```
+A sprite sheet of 36 separate pieces for a top-down 2D game set in the Sky Isles: a gleaming city of white stone and pale silver steel floating high above a sea of white clouds in bright clear daylight, each island a platform of grey rock hanging in the sky with glowing sapphire-blue crystal veins, crystals and a few cables hanging beneath it. On a flat solid pure magenta background (#FF00FF), with no gradient, pattern or texture in the background.
+
+LAYOUT: an invisible grid of 6 columns by 6 rows of equal SQUARE cells. Exactly one piece in each cell, with clear magenta space between every piece and on every side. Nothing crosses from one cell into another. No labels, numbers, letters or text anywhere. No title, no frame, no poster layout. Drawn at high resolution with crisp line work. All 36 at one scale.
+
+ROWS 1 TO 3, ISLAND UNDERSIDES: the rock that hangs BELOW an island's edge, as you look down past the edge from above. The game draws the island's flat top itself; these pieces show only the underside. Each is grey and blue-grey rock in rough vertical facets, narrowing downward into jagged hanging points, with thin glowing sapphire-blue crystal veins, a few small blue crystals, and here and there a short dangling cable with a small blue light. Every underside piece has a TOP edge that is one perfectly straight horizontal line, touching the top of its cell, where it meets the island's rim; the rock hangs down from it and ends in an uneven, pointed bottom edge about two thirds of the way down the cell.
+ROW 1, SIX MIDDLE SECTIONS: each exactly as wide as its cell, SEAMLESS SIDEWAYS: its left edge continues exactly into its right edge. All six have the same rock band at their left and right edges (the same depth and the same facets where they meet), so any one can follow any other and many placed side by side make one unbroken underside. Their hanging points differ in the middle.
+ROW 2, SIX END PIECES: columns 1 to 3 are LEFT ENDS, where an underside turns an island's west corner: straight vertical cut on the right side matching the middle sections, the rock narrowing in and rounding off to the left. Columns 4 to 6 are RIGHT ENDS, the left ends' mirror images.
+ROW 3, SIX WHOLE UNDERSIDES for small islands: each a complete hanging rock with both ends rounded off, its straight top edge as wide as 2 thirds of its cell in columns 1 and 2, half its cell in columns 3 and 4, and one third of its cell in columns 5 and 6.
+
+ROWS 4 AND 5, DISTANT ISLETS: small floating islands drifting in the open sky as scenery, seen from above at a slight tilt: each a flat top with its rocky underside hanging below it, narrowing to jagged points, with thin glowing blue crystal veins. Drawn a little paler and softer, as if through a thin haze, so they read as far away. Each fills about two thirds of its cell.
+ROW 4: (1) bare rock with a little green grass; (2) rock with a small white domed hut; (3) rock with a slim white spire; (4) rock with two round green trees; (5) rock with a tiny round white temple; (6) rock with a small blue pool and a lawn.
+ROW 5: (1) a long thin islet with a white wall ruin; (2) rock with a small white watchtower with a blue light; (3) two small islets joined by a short rock bridge; (4) rock with a tiny garden of white flowers; (5) rock with a small moored white airship above it; (6) bare rock with one large glowing blue crystal on top.
+
+ROW 6, LOOSE ROCKS: six small floating rocks of different shapes, each about one third of its cell, each with one or two glowing blue crystals, for scattering in the sky.
+
+VIEW: seen from above, tilted 30 degrees from straight down, orthographic (no perspective, no vanishing point). Everything hangs or floats the right way up: rock points hang downward, toward the bottom of the image, in every piece. Each piece has a 1-pixel dark outline round its whole shape.
+
+STYLE: detailed 2D game art, crisp clean shapes and thin dark line work, flat colours with light, simple shading. Cool grey and blue-grey rock, glowing sapphire and azure crystals, white stone, fresh green grass and trees, bright daylight. Never pink, purple, violet or magenta.
+
+NOT IN THE PICTURE: no clouds, no sky, no paving or buildings on the undersides, no bridges between pieces (except the one rock bridge in row 5), no cast shadows, no glow spilling onto the background, no people.
 ```
