@@ -9,12 +9,13 @@ straight line: a rail's pieces all have the same cross size, the bar at the same
 and prints the bar offsets for GEN_THEMES.sky.railDims (piece px):
   n: the bar's bottom row from the top (laid on the road's north edge), s: the bar's top row (laid on its south edge),
   w: the bar's right edge (on the road's west edge), e: the bar's left edge (on its east edge), plus each rail's cross size.
+Round 843: also Elaris's lake rails (python3 tools/cut_sky_rails.py assets/environment/wilds-gen/props/bridge assets/environment/wilds-gen/src/v2/rails.jpg).
 Check by eye that every pillar and lamp stands upright before cutting (owner, Round 585)."""
 import os, json, sys
 import numpy as np
 from PIL import Image
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-SRC = os.path.join(ROOT, 'assets', 'environment', 'sky-gen', 'src', 'v2', 'rails.jpg')
+SRC = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'assets', 'environment', 'sky-gen', 'src', 'v2', 'rails.jpg')  # (Round 843: Elaris's lake rails too: tools/cut_sky_rails.py <out> <sheet>)
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'assets', 'environment', 'sky-gen', 'props', 'bridge')
 TRIM = 10  # px of each middle piece's end outline trimmed off where pieces join
 
@@ -44,6 +45,16 @@ for ri, (y0, y1) in enumerate(rows):
         m = solid[y0:y1, x0:x1]; ys, xs = np.nonzero(m); py0, py1, px0, px1 = y0 + ys.min(), y0 + ys.max() + 1, x0 + xs.min(), x0 + xs.max() + 1
         P = rgba[py0:py1, px0:px1].copy(); S = solid[py0:py1, px0:px1]
         if not horiz: P = P.transpose(1, 0, 2); S = S.T  # work on the side rails turned on their side (along = x)
+        if os.environ.get('TRIM_FEET'):  # Round 843 (Elaris): side rails drawn with a wider foot at their cut ends: walk in from each cut end
+            # while the rail's cross size there differs from its usual one (the median along it)
+            w = S.sum(0); ref = int(np.median(w))
+            a0, a1 = 0, len(w)
+            if si != 0:
+                while a0 < len(w) // 3 and abs(int(w[a0]) - ref) > 3: a0 += 1
+            if si != 4:
+                while a1 > 2 * len(w) // 3 and abs(int(w[a1 - 1]) - ref) > 3: a1 -= 1
+            P = P[:, a0 + 1:a1 - 1]; S = S[:, a0 + 1:a1 - 1]
+            ys2 = np.nonzero(S.any(1))[0]; P = P[ys2.min():ys2.max() + 1]; S = S[ys2.min():ys2.max() + 1]
         # the bar: the rows solid in the piece's plain end columns (the far side from a pillar; both ends of a middle piece)
         cols = [S.shape[1] - 3] if si == 0 else [2] if si == 4 else [2, S.shape[1] - 3]
         bar = np.nonzero(np.all([S[:, c] for c in cols], axis=0))[0]

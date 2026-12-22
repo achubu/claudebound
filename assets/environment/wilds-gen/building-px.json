@@ -1,190 +1,214 @@
 {
-"herbalist": [
-217,
-228
+"el-market-hall": [
+204,
+209
 ],
-"timber-market": [
-219,
-165
-],
-"potion-stall": [
-139,
-198
-],
-"bakery": [
-166,
-198
-],
-"timber-cottage": [
-208,
-224
-],
-"turf-cottage": [
-184,
-210
-],
-"stump-hut": [
-199,
-173
-],
-"ivy-tower": [
-106,
-228
-],
-"moonstone-workshop": [
-200,
-190
-],
-"mage-tower": [
-100,
-233
-],
-"crystal-well": [
-132,
-144
-],
-"rune-house": [
-139,
-205
-],
-"moss-shrine": [
-164,
-195
-],
-"druid-longhouse": [
-228,
-180
-],
-"stone-belltower": [
-71,
-219
-],
-"wood-greenhouse": [
-149,
-202
-],
-"forest-teahouse": [
-219,
-188
-],
-"mushroom-stall": [
-134,
-207
-],
-"candle-shop": [
-138,
-211
-],
-"porch-longhouse": [
-220,
+"el-food-hall": [
+179,
 191
 ],
-"herb-roof-cottage": [
-208,
-166
-],
-"hill-home": [
-221,
-156
-],
-"treehouse": [
-185,
-221
-],
-"alchemist-lab": [
-205,
-174
-],
-"timber-observatory": [
-155,
-196
-],
-"crystal-spire": [
-91,
-201
-],
-"lantern-maker": [
-145,
-199
-],
-"moss-temple": [
-200,
+"el-trader-tower": [
+116,
 206
 ],
-"great-tree-pavilion": [
-218,
-216
+"el-repair-shop": [
+126,
+192
 ],
-"forest-gatehouse": [
-171,
+"el-pod-flats": [
+185,
 205
 ],
-"waterwheel-mill": [
-179,
-213
+"el-pod-row": [
+204,
+160
 ],
-"ruined-temple": [
-242,
+"el-pod-house": [
+105,
 212
 ],
-"collapsed-hall": [
-250,
-202
-],
-"broken-cottage": [
-152,
-183
-],
-"tower-stump": [
-143,
+"el-forest-cottage": [
+121,
 191
 ],
-"overgrown-market": [
-257,
-207
+"el-power-hall": [
+180,
+208
 ],
-"root-split-shrine": [
-155,
-214
+"el-relay-station": [
+179,
+224
 ],
-"ruined-mill": [
-176,
-198
+"el-cooling-tower": [
+113,
+189
 ],
-"broken-forest-gate": [
-201,
-144
+"el-data-spire": [
+97,
+221
 ],
-"fairy-glade": [
-315,
-200
+"el-greenhouse": [
+205,
+220
 ],
-"herb-garden-plot": [
-316,
-200
+"el-seed-vault": [
+178,
+196
 ],
-"lantern-grove": [
-221,
-210
+"el-water-tower": [
+83,
+206
 ],
-"flower-path": [
-273,
-198
+"el-hydro-tower": [
+97,
+209
 ],
-"fountain-glade": [
-315,
-199
+"el-canopy-arcade": [
+213,
+204
 ],
-"flower-meadow": [
-317,
-199
+"el-apartment-court": [
+211,
+222
 ],
-"picnic-lawn": [
-216,
-229
+"el-tea-house": [
+131,
+208
 ],
-"stepping-stones": [
-273,
-203
+"el-pod-spire": [
+69,
+224
+],
+"el-bio-lab": [
+206,
+209
+],
+"el-archive": [
+210,
+228
+],
+"el-lift-station": [
+120,
+224
+],
+"el-vine-spire": [
+67,
+220
+],
+"el-rail-station": [
+207,
+204
+],
+"el-bathhouse": [
+209,
+211
+],
+"el-lantern-workshop": [
+135,
+206
+],
+"el-beacon-spire": [
+94,
+225
+],
+"el-toppled-pod": [
+168,
+169
+],
+"el-dead-core": [
+170,
+160
+],
+"el-broken-dome": [
+110,
+148
+],
+"el-broken-flats": [
+106,
+147
+],
+"el-snapped-spire": [
+80,
+170
+],
+"el-crashed-ship": [
+169,
+162
+],
+"el-fallen-relay": [
+169,
+174
+],
+"el-cracked-vault": [
+118,
+127
+],
+"el-burst-tower": [
+112,
+139
+],
+"el-broken-gate": [
+108,
+115
+],
+"el-moss-court": [
+170,
+151
+],
+"el-ring-garden": [
+166,
+151
+],
+"el-lantern-garden": [
+101,
+154
+],
+"el-fern-path": [
+103,
+162
+],
+"el-maple-strip": [
+78,
+167
+],
+"el-fountain-court": [
+170,
+150
+],
+"el-flower-beds": [
+162,
+146
+],
+"el-rest-terrace": [
+101,
+160
+],
+"el-stepping-stones": [
+96,
+145
+],
+"el-potted-walk": [
+73,
+152
+],
+"el-star-terrace": [
+172,
+158
+],
+"el-reflecting-pool": [
+162,
+146
+],
+"el-herb-garden": [
+96,
+145
+],
+"el-bench-lawn": [
+97,
+145
+],
+"el-shrub-garden": [
+66,
+145
 ]
 }

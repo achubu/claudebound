@@ -20,7 +20,8 @@ two pillars alone), used as drawn. Prints that world's entries for the GATE_* ta
 Round 841: --row4 <world> takes a one-row sheet of four pieces (the Sky Isles' white and gold gate, tools/art-refresh/sky-v2/prompts.md,
 prompt 8, its last four cells cut out first): the closed front gate; the open front gate drawn whole; a third piece (not used: it came
 back seen from the front); the two pillars standing apart, each with a door leaf seen edge-on beside it. The side gates are built from
-the last: the pillars stacked one above the other SPAN apart (side-open), and with the two leaves between them (side-sealed)."""
+the last: the pillars stacked one above the other SPAN apart (side-open), and with the two leaves between them (side-sealed).
+Round 843: OPEN_HALVES=1 for Elaris's sheet, whose open front gate is two pieces standing apart (the halves the side gates are built from)."""
 import sys, os, json
 import numpy as np
 from PIL import Image
@@ -115,6 +116,10 @@ def row4(src, out_dir, w):
         ys = segs(solid[:, x0:x1 + 1].sum(1) > 2, 10); y0, y1 = ys[0][0], ys[-1][1]
         p.append(trim(key(im[max(0, y0 - 6):y1 + 7, max(0, x0 - 6):x1 + 7])))
     closed, opened, _, halfL, halfR = p
+    if os.environ.get('OPEN_HALVES'):  # Round 843 (Elaris): the open front gate's two pillars stand apart (two runs), each with its door
+        # leaf swung open beside it: those are the halves the side gates are built from; the side cells after them are not used
+        closed, halfL, halfR = p[0], p[1], p[2]; (x0, _), (_, x1) = cols[1], cols[2]
+        ys = segs(solid[:, x0:x1 + 1].sum(1) > 2, 10); opened = trim(key(im[max(0, ys[0][0] - 6):ys[-1][1] + 7, max(0, x0 - 6):x1 + 7]))
     W, H = max(closed.shape[1], opened.shape[1]), max(closed.shape[0], opened.shape[0])
     cx = lambda q, w_: (w_ - q.shape[1]) // 2
     out = {'front-sealed': paste(np.zeros((H, W, 4), np.uint8), closed, cx(closed, W), H - closed.shape[0]),

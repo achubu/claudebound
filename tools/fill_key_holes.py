@@ -45,7 +45,8 @@ def fill(path):
         m = np.minimum(rgb[..., 0], rgb[..., 2]) - rgb[..., 1]
         dark = rgb.mean(-1) < 110
         sp = near & dark & (m > 8)
-        rgb[sp, 0] -= m[sp]; rgb[sp, 2] -= m[sp]; spill = int(sp.sum())
+        d = m[sp] + 6  # (Round 843: a margin, so the WebP's rounding can't lift a pixel back over --check's line)
+        rgb[sp, 0] = np.maximum(0, rgb[sp, 0] - d); rgb[sp, 2] = np.maximum(0, rgb[sp, 2] - d); spill = int(sp.sum())
     h = holes(a)
     if not h.any():
         if spill > 60:

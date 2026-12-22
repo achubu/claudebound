@@ -10,7 +10,7 @@
 // fight, XP by source (battles, bounties, quests) and how much XP the level-gap rule took away.
 // On arrival in a world (and after each boss) the bot walks up to every object (chests, pickups, Patch, quest NPCs; not
 // campfires, the merchant, the Cardsmith or portals); NO_EXPLORE=1 skips that. WORLDS=<n> stops after n worlds;
-// VERBOSE=1 prints every fight; START=<world> plays every world before it with health refilled each turn (a clean clear, cards still used) and plays from it (START=all: every world; Round 831: the kit such a player has on arriving in and leaving each world, kitIn/kitOut, is what the Difficulty lab plays with, SIM_KIT); PLAN=<lab plan>; OUT=<json>. A whole run takes about 20 minutes.
+// VERBOSE=1 prints every fight; PRE='<js>' runs in the page before play (a rule to try); START=<world> plays every world before it with health refilled each turn (a clean clear, cards still used) and plays from it (START=all: every world; Round 831: the kit such a player has on arriving in and leaving each world, kitIn/kitOut, is what the Difficulty lab plays with, SIM_KIT); PLAN=<lab plan>; OUT=<json>. A whole run takes about 20 minutes.
 // Since Round 829 it spends its Shards on card upgrades before each fight (SPEND=0: not). Since Round 832 it saves for
 // Soulbinding a level-2+ card (SOULBIND=0: not), spends Upgrade Crystals on Soulbound cards, and on a defeat gives up its three
 // cheapest cards when they are worth less than an average random card (CHOOSE=0: always the random card). The bot is weaker than a person (no merchant, first card offered), so read its losses with care; its XP
@@ -31,6 +31,7 @@ const SEED = +(process.env.SEED || 77), RETRIES = +(process.env.RETRIES || 3), P
     newGame(); state.seed = seed; if (typeof cityGenEnsure === 'function') cityGenEnsure(); configureRegion('city'); state.region = 'city';
     tutorialFinish(state.pool.slice(0, TUTORIAL_PICK)); closeMenu();
   }, { seed: SEED, plan: PLAN, NOEX: !!process.env.NO_EXPLORE, NOSPEND: process.env.SPEND === '0', NOCHOOSE: process.env.CHOOSE === '0', NOSB: process.env.SOULBIND === '0', START: process.env.START || null });
+  if (process.env.PRE) await page.evaluate(code => (0, eval)(code), process.env.PRE); // (Round 843) try a rule change without editing the game, e.g. PRE='PAIR.world.sky = [0.6, 0.7]'
   if (process.env.XP_GAP) await page.evaluate(m => { XP_GAP_MULT.length = 0; XP_GAP_MULT.push(...m); }, JSON.parse(process.env.XP_GAP)); // try another gap rule
 
   page.setDefaultTimeout(0);
