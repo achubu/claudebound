@@ -49,7 +49,7 @@ const BALANCE={
  // builds covering every talent path.
  // Round 288 (owner): win-rate targets 20% lower: regular fights about 58% and bosses about 33% for the average
  // build (Solaris was 72% / 41%). Extra health per world, set with the Difficulty lab; bosses include mini-bosses.
- targetHp:{regular:{city:1.15,elaris:1.29,sky:1.34,wilds:1.13,vespera:1.26,chronospire:1.13},boss:{city:1.074,elaris:1.025,sky:1.054,wilds:1.04,vespera:1.06,chronospire:1.074}},
+ targetHp:{regular:{city:1.15,elaris:1.29,sky:1.206,wilds:1.13,vespera:1.26,chronospire:1.13},boss:{city:1.074,elaris:1.025,sky:1.054,wilds:1.04,vespera:1.06,chronospire:1.074}},
  perEnemy:{
   // Round 183: re-tuned with gear worn (assets/sim/lab.js); Neon Aftermath's three bosses at about 40% (owner request). Round 185: Crown Sentinel, Noon Toller and Resonant Phantom re-tuned for their mechanic afflictions.
   // Round 253: every boss re-tuned to about 40 percent for the average build with full decks.
@@ -60,7 +60,9 @@ const BALANCE={
   drownedHeron:{hp:0.85},stormMoth:{hp:0.9},
   // Round 643 (owner: the later fights should be won with Hack or a proper build): Neon Aftermath's last two regular enemies,
   // to about 58% for decks combining Hack, talents and other cards; the starter deck loses most of them.
-  forgeBeast:{hp:1.45},crownEye:{hp:1.1}
+  forgeBeast:{hp:1.45},crownEye:{hp:1.1},
+  // Round 832: the Sky Isles eased toward the targets with the full-game lab (tools/balance/r831-tuning.patch, its Sky Isles part only)
+  skyRam:{hp:.85}
  }
 };
 

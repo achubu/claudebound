@@ -42,3 +42,21 @@ for (const boss of [true, false]) {
 }
 assert(!r.small.offered && r.small.lost, 'two cards in the deck: the random loss stands');
 console.log('boss-loss ok');
+// Round 832 (owner: "the card loss can never impact soulbound cards"): over many defeats, neither the random loss nor the
+// three-card choice ever takes a Soulbound card, whether it is Soulbound by its card (Glacial Covenant) or bought at the Cardsmith.
+const sb = JSON.parse(run(`(() => { const out = { tries: 0, soulTaken: 0, offeredSoul: 0, pickRefused: 0, randomOnly: 0 };
+  for (let i = 0; i < 60; i++) { newGame(); configureRegion('city');
+    state.pool = ['strike', 'cleave', 'guard', 'bastion', 'focus', 'glacial'].map(id => make(id)); state.pool[0].soulbound = true;
+    state.deck = state.pool.map(c => c.uid); const soul = state.pool.filter(c => c.soulbound).map(c => c.uid);
+    const k = Object.keys(rooms).find(k => roomSpawns(k).some(s => !s.boss)); state.room = k;
+    startBattle(roomSpawns(k).find(s => !s.boss).uid); state.hp = 0; loseBattle(); const b = state.battle, L = b.lossChoice; out.tries++;
+    if (L) { if (L.cands.some(u => soul.includes(u))) out.offeredSoul++;
+      if (lossChooseCards([soul[0], ...L.cands.filter(u => !soul.includes(u)).slice(0, 2)])) out.soulTaken += 100;
+      else out.pickRefused++;
+      if (i % 2) lossKeepRandom(); else lossChooseCards(L.cands.slice(0, 3)); } else out.randomOnly++;
+    out.soulTaken += soul.filter(u => !state.pool.some(c => c.uid === u)).length; }
+  return JSON.stringify(out); })()`));
+assert.strictEqual(sb.soulTaken, 0, 'no defeat ever takes a Soulbound card ' + JSON.stringify(sb));
+assert.strictEqual(sb.offeredSoul, 0, 'Soulbound cards are never offered among the three');
+assert.strictEqual(sb.pickRefused, sb.tries - sb.randomOnly, 'a pick naming a Soulbound card is refused');
+console.log('PASS: no defeat, random or chosen, ever takes a Soulbound card (' + sb.tries + ' defeats).');
