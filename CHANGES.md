@@ -11953,6 +11953,19 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 845: Elaris's yards become overgrowth; more clearings
+
+Owner: "get rid of yards, lets only use swatches of overgrowth where they were"; "we will need different textures for other worlds
+but elaris will use overgrowth"; "can we have it have more gaps or like openings in the overgrowth".
+
+- `GEN.yardsGrow` (a theme setting, Elaris on): every yard lot is plain ground with no pieces or rim (`l.bare`, `l.grown`), and
+  `genGrowthCorner` turns every point touching one on, so a swatch of overgrowth lies where each yard was.
+- Clearings: a third, finer noise opens holes in the patches (`overgrowth.holes`, `holePeriod`); with the threshold eased a notch,
+  about 30-37% of points are overgrown (was 42-54%), main roads 7-8%.
+- The colour drift toward gold and lime is softer.
+- Other worlds keep their yards; if they take the overgrowth later, it is with their own tiles and fill (owner).
+- Tests: `tests/overgrowth.test.cjs` now expects a quarter to a half of points overgrown.
+
 ## Round 844: overgrowth in Elaris, for any world
 
 Owner: "we need it to feel more like an overgrown techno city partially in ruins"; "the overgrowth needs to be more random and

@@ -28,7 +28,7 @@ assert.strictEqual(r.tiles.length, 16, '16 overgrowth tiles');
 for (const t of r.tiles) assert(fs.existsSync(path.join(__dirname, '..', 'assets/environment/wilds-gen', t + '.webp')), t + ' is on disk');
 for (const s of r.seeds) {
   assert.strictEqual(s.wet, 0, s.sd + ': no overgrowth on the water');
-  assert(s.share > 0.33 && s.share < 0.6, s.sd + ': patches, not a carpet or nothing (' + Math.round(s.share * 100) + '%)');
+  assert(s.share > 0.25 && s.share < 0.5, s.sd + ': patches, not a carpet or nothing (' + Math.round(s.share * 100) + '%)');
   assert(s.roads < 0.25, s.sd + ': main roads stay mostly clear (' + Math.round(s.roads * 100) + '%)');
   assert.strictEqual(s.same, 200, s.sd + ': the same answer from every room');
   console.log('seed ' + s.sd + ': ' + Math.round(s.share * 100) + '% overgrown, main roads ' + Math.round(s.roads * 100) + '%');
