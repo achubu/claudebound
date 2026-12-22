@@ -33,7 +33,7 @@ this set is in.
 
 **One prompt at a time** (owner: "one prompt at a time, fit as many objects or buildings or textures as you can in each
 prompt"). There are seven prompts, each packed full. Each one is written here when it is handed over, after the one before
-it is in:
+it is in (Round 834: prompt 2 written on the owner's "next"):
 1. 16 buildings, four quarters of four (4x4).
 2. 12 more buildings, slim spires among them, plus 4 landmarks.
 3. 9 ground textures and 5 edge strips.
@@ -68,4 +68,32 @@ ROW 4, the SKY GARDENS quarter, full of lawns and trees: (1) a glass conservator
 COLOURS: white stone, pale silver, cool steel, sapphire and azure glass, lush fresh green lawns and leaves, small glowing blue light lines. Clean, elegant and futuristic. Never pink, purple, violet or magenta in the buildings.
 
 NOT IN THE PICTURE: no ground, no paving, terrace or island under the buildings; no clouds; no cast shadows; no glow spilling onto the magenta; no people or animals; nothing floating between the buildings.
+```
+
+## Prompt 2: 12 more buildings and 4 landmarks
+
+Cut with `KEY=magenta tools/cut_building_sheet.py` (4x4). Rows 1-3 are buildings, with one slim spire per quarter (column 4);
+row 4 is landmarks (keyed at up to 512px, Round 541).
+
+```
+A sprite sheet of 12 separate buildings and 4 grand monuments for a top-down 2D video game, on a flat solid pure magenta background (#FF00FF) with no gradient, pattern or texture in the background.
+
+LAYOUT: an invisible grid of 4 columns by 4 rows of equal cells; each cell is a tall rectangle, 3 units wide by 4 units tall. Exactly one building or monument in each cell, centred, with clear magenta space between every one and on every side. Nothing crosses from one cell into another. No labels, numbers, letters or text anywhere. No title, no frame, no poster layout. Drawn at high resolution with crisp line work, so everything stays sharp when shown large.
+
+ROWS 1 TO 3, BUILDINGS: in every row, columns 1 and 2 are WIDE buildings (as wide as the cell), column 3 is a NARROW building (two thirds as wide as the cell) and column 4 is a SLIM spire building (half as wide as the cell). Every building's roof fills the top half of the building and its front wall the bottom half. Every building has three floors. All 12 share one scale: every floor is the same height in every building, and a doorway is the same height in every building.
+
+ROW 4, MONUMENTS: each nearly fills its cell, drawn larger than a building's floor would suggest, standing on its own plinth or base.
+
+CAMERA: seen from HIGH ABOVE. Each building is a straight front elevation: its front wall is a flat rectangle facing the viewer, parallel to the bottom edge of the image, and above it the roof is seen from above as a rectangle the same width. Domes, spires and gardens stand on the roof, inside its edges. Monuments are seen the same way: their front faces the viewer and the bottom of the image, their top seen from above. NOT isometric: no corner points at the viewer, no side walls visible, no diagonal edges. Straight crisp edges, a bold dark outline round each one, flat clean shading. Every window is whole; the ground floor has its doorway or shop opening.
+
+THE WORLD: the Sky Isles, a gleaming city of white stone and pale silver steel floating high above a sea of white clouds in bright clear daylight, its towers crowned with slender spires and glowing sapphire-blue glass domes, round tiered terraces with lush green lawns and roof gardens, thin glowing blue light lines along every rim.
+
+ROW 1: (1) a skyport bazaar arcade, a long white building with a row of arched shopfronts under blue glass canopies, a roof of small blue domes; (2) an apartment court of white stone and pale grey with long balconies and climbing green plants, a roof garden with small trees; (3) a narrow white chapel-like hall with one tall arched blue window, a blue dome on its roof; (4) a slim bazaar shop spire with a blue glass shopfront, a small dome and a slender silver spire on its roof.
+ROW 2: (1) an aether refinery of silver steel and white panels with blue-glowing pipes running up its front, glowing crystal tanks on its roof; (2) a grand library of white stone with tall columns and blue glass windows, a large sapphire dome on its roof; (3) a narrow lift-tower station with a glass lift shaft lit blue up its front, a round landing pad on its roof; (4) a slim house with balconies and potted plants, a small lawn and a spire on its roof.
+ROW 3: (1) an observatory of white stone with a big rotating silver telescope dome on its roof; (2) a bathhouse of white marble with round windows, a roof of shallow round blue pools in a green lawn; (3) a narrow greenhouse tower of white frames and blue-tinted glass full of green plants; (4) a slim relay tower of silver steel with a glowing blue crystal on its roof.
+ROW 4, MONUMENTS: (1) the Sky Heart, a huge glowing sapphire-blue crystal floating above a round white stone plinth ringed by silver arches; (2) a round tiered white terrace with a green lawn on each tier rising to a tall slender white spire with a glowing blue tip; (3) a statue of a winged guardian in white stone on a square pedestal, wings spread, between two small blue light pillars; (4) a round three-tiered fountain of white marble with glowing blue water falling from tier to tier.
+
+COLOURS: white stone and marble, pale silver, cool steel, sapphire and azure glass and glow, lush fresh green lawns and leaves, small glowing blue light lines. Clean, elegant and futuristic. Never pink, purple, violet or magenta.
+
+NOT IN THE PICTURE: no ground, no paving, terrace or island under the buildings or monuments (except each monument's own plinth or base); no clouds; no cast shadows; no glow spilling onto the magenta; no people or animals; nothing floating between the cells.
 ```
