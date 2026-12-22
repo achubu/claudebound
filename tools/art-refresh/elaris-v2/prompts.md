@@ -176,3 +176,30 @@ STYLE: rich, vibrant, saturated, highly detailed game art with crisp clean shape
 
 NOT IN THE PICTURE: no ground, paving or moss patch under the objects (except a piece's own pad, stand or planter); no fog; no cast shadows; no people or animals; no glow spilling onto the background; nothing floating between the objects.
 ```
+
+## Prompt 6: 36 pieces of lake dressing
+
+Elaris's three lakes are its open water, as the sky is the Sky Isles'. These go on the water the way the Sky Isles' islets go on the
+sky (new code, like `genSkyIslets`: placed in world positions, clear of the shore, under the bridges). Cut with `KEY=magenta
+GRID=6 tools/cut_building_sheet.py` (6x6) into a new slot, `lake/`; rows 1-2 lie flat on the water, rows 3-6 stand in it.
+
+```
+A sprite sheet of 36 separate pictures of things on and in a lake, for a top-down 2D game set in Elaris: a breathtaking techno-future city grown into an ancient enchanted forest, its sleek graphite and chrome towers stacked with glossy saucer-shaped pods ringed with glowing amber and gold lights, vivid glowing teal and cyan light panels, lush emerald moss, ferns and glowing blue flowers everywhere, and blazing orange and red autumn trees. The city's lakes are deep dark teal water with glowing cyan ripples. On a flat solid pure magenta background (#FF00FF), with no gradient, pattern or texture in the background.
+
+LAYOUT: an invisible grid of 6 columns by 6 rows of equal SQUARE cells. Exactly one picture in each cell, centred, with clear magenta space between every picture and on every side. Nothing crosses from one cell into another. No labels, numbers, letters or text anywhere. No title, no frame, no poster layout. Drawn at high resolution with crisp line work.
+
+ONE SCALE FOR ALL 36: a person would be as tall as the floating lantern buoy in row 3. Each picture fills as much of its cell as its size allows; the small islets in row 5 nearly fill their cells.
+
+ROW 1, FLOATING PLANTS (flat on the water, seen from straight above): (1) a cluster of three round emerald lily pads; (2) lily pads with one big glowing sapphire-blue water lily; (3) a cluster of glowing teal lotus flowers on round pads; (4) a scatter of floating orange and red autumn leaves; (5) a long drift of small lily pads with tiny glowing white flowers; (6) a ring of floating moss with small glowing blue buds.
+ROW 2, MORE ON THE SURFACE (flat, seen from straight above): (1) a fallen mossy log floating, with ferns on it; (2) a small raft of planks with a glowing gold lantern on it; (3) a floating round lantern ring of six small amber lights; (4) a patch of floating golden leaves round a single blue lily; (5) a soft glowing teal circle of ripples, as if something just surfaced; (6) a cluster of floating glowing blue seed pods.
+ROW 3, IN THE WATER, SMALL: (1) a floating lantern buoy, a graphite float with a glowing gold orb on a short mast; (2) a clump of tall reeds and cattails with a few glowing blue tips; (3) a mossy boulder breaking the surface; (4) three stepping stones of dark stone with moss; (5) a channel marker post of chrome with a teal light ring; (6) a cluster of small dark rocks with glowing blue mushrooms on them.
+ROW 4, HIGH-TECH RUINS IN THE WATER: (1) a half-sunken saucer pod tilted in the water, moss on its dome, its amber rim lights still faintly glowing; (2) the top of a drowned data spire sticking out of the water, a faint cyan light seam on it; (3) a broken chrome arch rising from the water, vines hanging from it; (4) a sunken hover car with only its glass canopy above the water, ferns growing on it; (5) a toppled graphite pillar lying in the shallows with a small tree on it; (6) a half-sunken round hatch with a glowing teal ring round it.
+ROW 5, SMALL ISLETS (seen from above, each a little island with a rocky moss edge): (1) a tiny islet with one blazing orange autumn tree; (2) an islet with a red maple and a stone lantern glowing gold; (3) an islet with tall emerald ferns and a glowing blue flower patch; (4) a rocky islet with a dark green fir; (5) an islet with a small pod shrine, a glossy saucer pod on a short stem ringed with amber lights; (6) an islet with a golden-leaved birch and a mossy bench.
+ROW 6, BOATS AND WATER LIFE: (1) a small graphite rowing boat moored, a gold lantern at its bow, facing right; (2) a sleek little teal-lit hover-boat, facing right; (3) a round glass-domed tour pod floating, gold lights round its rim; (4) a pair of white swans with faint glowing blue wing tips; (5) a group of three ducks; (6) a large glowing teal fish just under the surface, seen from above.
+
+VIEW: rows 1 and 2 are seen from straight above, flat on the water. Rows 3 to 6 are seen from above, tilted 30 degrees from straight down, orthographic (no perspective, no vanishing point): you see the top of each thing and a little of its front, which faces the viewer and the bottom of the image. Everything that stands, stands upright. Each picture has a 1-pixel dark outline round its whole shape.
+
+STYLE: rich, vibrant, saturated, highly detailed game art with crisp clean shapes and fine dark line work, like premium hand-painted concept art for a top game. Polished graphite, gunmetal and chrome; glowing teal and cyan; warm amber and gold; rich emerald moss and ferns; blazing autumn orange, red and gold leaves; glowing sapphire-blue flowers. No pink, purple, violet or magenta anywhere in the art.
+
+NOT IN THE PICTURE: no water under or round the pictures (the game draws the lake), no shore, no fog, no cast shadows, no reflections, no people, no glow spilling onto the background; nothing floating between the cells.
+```
