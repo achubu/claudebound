@@ -11953,6 +11953,12 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 837: Sky Isles prompt 5
+
+Owner: "next". The fifth packed prompt is in `tools/art-refresh/sky-v2/prompts.md`: 36 objects on one 6x6 sheet (`GRID=6`):
+cargo, hover vehicles facing right and up, trees, street objects, rooftop kit and clutter, all at one scale. No game code
+changed.
+
 ## Round 836: Sky Isles prompt 4
 
 Owner: "next". The fourth packed prompt is in `tools/art-refresh/sky-v2/prompts.md`: 10 ruins and 15 walkable roof gardens on

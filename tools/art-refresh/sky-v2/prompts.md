@@ -38,7 +38,7 @@ it is in (Round 834: prompt 2 written on the owner's "next"):
 2. 12 more buildings, slim spires among them, plus 4 landmarks.
 3. 12 ground textures and 6 edge strips.
 4. 10 ruins and 15 walkable roof gardens (5x5).
-5. 25 objects (5x5): yard pieces, vehicles, trees, street objects, rooftop kit and clutter.
+5. 36 objects (6x6): yard pieces, vehicles, trees, street objects, rooftop kit and clutter.
 6. The islands' rock undersides and distant islets.
 7. Skyway rails.
 
@@ -156,4 +156,31 @@ VIEW: seen from above, tilted 30 degrees from straight down, orthographic (no pe
 STYLE: detailed 2D game art, crisp clean shapes and thin dark line work, flat colours with light, simple shading. White stone and marble, pale silver, sapphire and azure glass and water, lush fresh green lawns and leaves, small glowing blue lights. Never pink, purple, violet or magenta.
 
 NOT IN THE PICTURE: no walkways or paving outside each picture's rectangle; no clouds; no cast shadows; no people or animals; no glow spilling onto the background; nothing floating between the pictures.
+```
+
+## Prompt 5: 36 objects
+
+Cut with `KEY=magenta GRID=6 tools/cut_building_sheet.py` (6x6), `ENCLOSED=clear` for frames and racks. Slots: row 1 `cargo`,
+row 2 `car`, row 3 `tree`, row 4 `lamp`, `traffic-light`, `sign-traffic` and `clutter`, row 5 `prop-ac`, `prop-solar`,
+`prop-tank`, `prop-vent` and two more rooftop pieces, row 6 `clutter`.
+
+```
+A sprite sheet of 36 separate objects for a top-down 2D game set in the Sky Isles, a gleaming city of white stone and pale silver steel floating high above a sea of white clouds in bright clear daylight, its towers crowned with slender spires and glowing sapphire-blue glass domes, lush green lawns and trees, thin glowing blue light lines along every rim. On a flat solid pure magenta background (#FF00FF), with no gradient, pattern or texture in the background.
+
+LAYOUT: an invisible grid of 6 columns by 6 rows of equal SQUARE cells. Exactly one object in each cell, centred, with clear magenta space between every object and on every side. Nothing crosses from one cell into another. No labels, numbers, letters or text anywhere. No title, no frame, no poster layout. Drawn at high resolution with crisp line work, each object filling as much of its cell as its size allows.
+
+ONE SCALE FOR ALL 36: a person would stand exactly as tall as the vending machine. Rows 1 and 2 are large pieces that nearly fill their cells; trees are taller than a person; street objects are tall and thin; rooftop kit and clutter are about half the height of their cells.
+
+ROW 1, CARGO AND YARD PIECES: (1) a stack of rounded white cargo pods with blue stripes; (2) a hover pallet of silver crates with a soft blue glow under it; (3) a small white delivery drone resting on its round landing pad; (4) a white cargo crane arm on a steel base; (5) a rack of glowing blue fuel cells in a white steel frame; (6) a folded white airship sail bundled and tied on a low cart.
+ROW 2, VEHICLES (no wheels; they hover): (1) a sleek white sky-skiff with a blue glass canopy, facing right; (2) the same sky-skiff facing the top of the image; (3) a white delivery hover-van with blue trim, facing right; (4) the same hover-van facing the top of the image; (5) a small round white air-taxi pod with a blue glass bubble, facing right; (6) a white hover-bike with a blue light strip, facing right.
+ROW 3, TREES AND PLANTS (seen from above, round crowns): (1) a round tree with lush green leaves; (2) a tree with white blossoms among green leaves; (3) a slim tall cypress-like green tree; (4) a small tree in a round white stone planter; (5) a cluster of round green shrubs; (6) a young tree with pale silver-green leaves.
+ROW 4, STREET OBJECTS: (1) a tall slim white street lamp with a glowing blue globe; (2) a slim traffic beacon post with blue, white and amber lights; (3) a slim sign post with a glowing blue panel without readable text; (4) a short white bollard with a glowing blue ring; (5) a holo-map kiosk, a white stand with a glowing blue map panel without readable text; (6) a slim flag pole with a long blue banner without letters or symbols.
+ROW 5, ROOFTOP KIT: (1) a white rooftop air unit with a fan; (2) a small solar panel on a tilted stand; (3) a round steel water tank on legs; (4) a white rooftop vent; (5) a small white satellite dish; (6) a small white wind turbine with three blades.
+ROW 6, CLUTTER: (1) a curved white bench; (2) a round white planter with white and blue flowers; (3) a white recycling bin with a glowing blue light; (4) a white vending machine with glowing blue buttons; (5) a small market kiosk with a white awning and blue fruit crates; (6) a small pile of white and silver crates.
+
+VIEW: seen from above, tilted 30 degrees from straight down, orthographic (no perspective, no vanishing point): you see the top of each object and a little of its front, which faces the viewer and the bottom of the image. Everything stands upright. Each object has a 1-pixel dark outline round its whole shape.
+
+STYLE: detailed 2D game art, crisp clean shapes and thin dark line work, flat colours with light, simple shading. White, pale silver, cool steel, sapphire and azure glass and glow, fresh green leaves, a little amber only on the traffic beacon. Never pink, purple, violet or magenta.
+
+NOT IN THE PICTURE: no ground, no paving or lawn patch under the objects (except a piece's own pad, stand or planter); no clouds; no cast shadows; no people or animals; no glow spilling onto the background; nothing floating between the objects.
 ```
