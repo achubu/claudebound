@@ -11983,6 +11983,9 @@ sapphire city floating over the clouds. All the art is ChatGPT's, cut from `asse
   - A world with west and east rails of its own draws `w-*` and `e-*`, not `v-*`.
   - Solaris's rule of running a span on over the sandy beach is skipped where islands float (`GEN.skyEdge`). With no beach, it
     only pushed bridges into each other.
+- **Kerb over the bridges** (owner, during the round: "run the road edge/curb along the inside of the bridge ... currently it stops at
+the bridge and theres a gap"). The street's kerb now runs on across a floating world's bridge, inside the rails, not stopping
+where the island ends. In `assets/chrono-gen.js`, the kerb's keep test always lets a bridge cell keep its kerb on its sky side.
 - **Undersides and islets.** These are new code in `assets/chrono-gen.js`, drawn into the sky layer so the islands, roads and
   bridges stay on top. They are placed in world positions, so both rooms at a seam draw them the same.
   - `genSkyUndersides`: the rock under every island's south edge (a left end, middle sections side by side, a right end), or one
@@ -12016,7 +12019,8 @@ of every other theme's settings before and after the change matched.
 - `SEED=77 node tests/playtest-walk.cjs sky` walks every door and item with no problems.
 - The contract, scale, world-contract, building, key, sprite and door tests pass.
 
-**Still open:** `tests/sky-isles.test.cjs`'s check "more buildings than empty yards" already failed on main (39 to 43 on seed
+**Still open** (all four fail the same way on main): `tests/placement-report.test.cjs` (Solaris merchant, seed 1),
+`tests/duel-minis.test.cjs` (a counter card's wording) and `tests/exploration.test.cjs` ("clear of patrols"); and `tests/sky-isles.test.cjs`'s check "more buildings than empty yards" already failed on main (39 to 43 on seed
 77). It is closer with the new art (33 to 34) but still fails. Most of those yards are 75-100px lots too shallow for any building.
 
 ## Round 840: Sky Isles prompt 8, objects and gate
