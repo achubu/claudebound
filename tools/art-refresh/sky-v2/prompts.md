@@ -1,0 +1,71 @@
+# Sky Isles, white-and-sapphire floating city (Round 833)
+
+Owner (Dec 22), with `reference.webp`: "using this as a reference style for sky isles please generate prompts that will allow us
+to replicate this world for sky isles rather than the current world".
+
+What the reference shows, and what each prompt asks for:
+- **Buildings:** gleaming white stone and pale silver steel towers crowned with slender spires, and glowing sapphire-blue glass
+  domes and round pools. The buildings stand on round, tiered terraces with lush green lawns and roof gardens.
+- **Islands:** each is a platform of grey rock hanging over a sea of white clouds. Glowing blue crystal veins run through the
+  rock, and crystals and cables hang beneath it.
+- **Bridges:** slim white skyways with thin blue light lines.
+- **Light:** bright, clear daylight.
+- **Colours:** white, silver, cool steel, sapphire and azure glass, and fresh lawn green. This keeps the Round 583 rule: never
+  pink, purple, violet or magenta.
+
+How the sheets are made:
+- **Background:** the object sheets are drawn on flat **magenta** (#FF00FF), since the art has real greens (lawns, trees). Cut
+  them with `KEY=magenta`, as Elaris's were (Round 549).
+- **Textures:** the texture sheet keeps green gaps for `tools/cut_texture_sheet.py`, and its tiles have no green.
+- **Prompts:** each prompt is complete on its own (Round 494). Buildings follow the Solaris camera that works:
+  front elevation, roof filling the top half.
+- **Bridges:** side rails only, along a road the game draws over the sky (Round 808).
+
+New code these sheets need when they come in:
+- Prompt 6, **the island's underside:** a cliff of rock hung below every south-facing island edge, out over the clouds. Today
+  the island just ends at its flat `deck-rim`.
+- Prompt 6, **distant islets:** small floating islands drawn in the open sky as scenery. They are not walkable and are drawn
+  under everything else.
+
+Everything else drops into the existing slots: `surfaces/*`, `props/building-<quarter>`, `ruinpic-*`, `parkpic-*`, cargo,
+clutter, landmark, car, tree, `prop-*`, lamp, sign and bridge. The old pink-born art and `tools/recolor_sky.py` retire once
+this set is in.
+
+**One prompt at a time** (owner: "one prompt at a time, fit as many objects or buildings or textures as you can in each
+prompt"). There are seven prompts, each packed full. Each one is written here when it is handed over, after the one before
+it is in:
+1. 16 buildings, four quarters of four (4x4).
+2. 12 more buildings, slim spires among them, plus 4 landmarks.
+3. 9 ground textures and 5 edge strips.
+4. 8 ruins and 8 walkable roof gardens.
+5. 25 objects (5x5): yard pieces, vehicles, trees, street objects, rooftop kit and clutter.
+6. The islands' rock undersides and distant islets.
+7. Skyway rails.
+
+## Prompt 1: 16 buildings
+
+Cut with `KEY=magenta tools/cut_building_sheet.py` (4x4). Quarters by row: bazaar, homes, aether works, gardens.
+
+```
+A sprite sheet of 16 separate buildings for a top-down 2D video game, on a flat solid pure magenta background (#FF00FF) with no gradient, pattern or texture in the background.
+
+LAYOUT: an invisible grid of 4 columns by 4 rows of equal cells; each cell is a tall rectangle, 3 units wide by 4 units tall. Exactly one building in each cell, centred, with clear magenta space between every building and on every side. Nothing crosses from one cell into another. No labels, numbers, letters or text anywhere. No title, no frame, no poster layout.
+
+In every row, columns 1 and 2 are WIDE buildings and columns 3 and 4 are NARROW buildings:
+- A WIDE building is as wide as its cell. Its roof fills the top half of the building and its front wall the bottom half.
+- A NARROW building is two thirds as wide as its cell. Its roof fills the top half of the building and its front wall the bottom half.
+Every building has three floors. All 16 share one scale: every floor is the same height in every building, and a doorway is the same height in every building.
+
+CAMERA: seen from HIGH ABOVE. Each building is a straight front elevation: its front wall is a flat rectangle facing the viewer, parallel to the bottom edge of the image, and above it the roof is seen from above as a rectangle the same width. Domes, spires and gardens stand on the roof, inside its edges. NOT isometric: no corner points at the viewer, no side walls visible, no diagonal edges. Straight crisp edges, a bold dark outline round each building, flat clean shading. Every window is whole; the ground floor has its doorway or shop opening.
+
+THE WORLD: the Sky Isles, a gleaming city of white stone and pale silver steel floating high above a sea of white clouds in bright clear daylight, its towers crowned with slender spires and glowing sapphire-blue glass domes, round tiered terraces with lush green lawns and roof gardens, thin glowing blue light lines along every rim.
+
+ROW 1, the SKYPORT BAZAAR quarter, busy and full of life: (1) a white market hall with tall arched glass shopfronts and slim white awnings, a large glowing sapphire glass dome on its roof; (2) a food hall with an open glass front showing counters and warm white lights, three small blue domes and air units on its roof; (3) a narrow airship-ticket tower with a vertical glowing blue sign strip without letters, a slender silver spire on its roof; (4) a narrow traders' house with round windows and small hanging blue lanterns, a roof terrace of green lawn with little white tables.
+ROW 2, the SKY HOMES quarter, calm and lived-in: (1) a terraced apartment block of white stone with deep balconies full of potted plants, a roof garden of green lawn round a small round blue pool; (2) a row of three joined townhouses in white and pale grey with blue doors, solar panels and a strip of lawn on the roof; (3) a narrow tower house with bay windows on every floor, a small blue dome topped by a slender spire; (4) a narrow villa of white stone with tall blue-glass windows, a round sapphire dome and a small tree on its roof.
+ROW 3, the AETHER WORKS quarter, the machinery that keeps the city afloat: (1) a levitation-engine hall of silver steel and white panels with a wide hangar door and blue guide lights, a big glowing sapphire crystal core in a ring of silver clamps on its roof; (2) an airship dock of white steel, a round landing pad with a blue light ring and a mooring mast on its roof; (3) a narrow beacon house of white stone with a vertical blue light seam up its front, a tall slender silver spire with a glowing blue tip; (4) a narrow weather station of steel and blue glass, a round sensor dish and wind vanes on its roof.
+ROW 4, the SKY GARDENS quarter, full of lawns and trees: (1) a glass conservatory of white steel frames and clear blue-tinted glass full of green plants, its roof one big glass dome; (2) a garden pavilion of white stone with tall arches, a roof garden in rings of green lawn round a round blue fountain pool; (3) a narrow bell tower of white stone with a small blue dome and a slender spire; (4) a narrow hydroponic farm house with green crops behind tall windows, green planting beds on its roof.
+
+COLOURS: white stone, pale silver, cool steel, sapphire and azure glass, lush fresh green lawns and leaves, small glowing blue light lines. Clean, elegant and futuristic. Never pink, purple, violet or magenta in the buildings.
+
+NOT IN THE PICTURE: no ground, no paving, terrace or island under the buildings; no clouds; no cast shadows; no glow spilling onto the magenta; no people or animals; nothing floating between the buildings.
+```

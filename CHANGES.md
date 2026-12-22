@@ -11953,6 +11953,19 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 833: prompts for a new Sky Isles look, from the owner's reference
+
+Owner (Dec 22), with a reference picture (`tools/art-refresh/sky-v2/reference.webp`): "using this as a reference style for sky
+isles please generate prompts that will allow us to replicate this world for sky isles rather than the current world"; then
+"one prompt at a time, fit as many objects or buildings or textures as you can in each prompt".
+
+The reference's look: a gleaming white-stone and silver city with slender spires and sapphire glass domes, on round lawned
+terraces, its islands grey rock with blue crystal veins hanging over a sea of white clouds, and slim white skyways.
+
+The plan is in `tools/art-refresh/sky-v2/prompts.md`: seven packed prompts, handed over one at a time, the first (16 buildings)
+written. Object sheets are on magenta, since the art has real greens. Two new things will need code when their art comes in:
+the islands' rock undersides hung below south edges, and distant islets as scenery in the open sky. No game code changed.
+
 ## Round 832: counter cards read plainly; the test player chooses its losses and Soulbinds; the Sky Isles a little easier
 
 - **Counter cards (owner: Sunpiercer "doesn't make sense for a player to use")**: the ⚑ line said "The Sun Pharaoh, once a
