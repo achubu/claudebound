@@ -3,6 +3,11 @@
 Owner (Dec 22), with `reference.webp`: "using this as a reference style for sky isles please generate prompts that will allow us
 to replicate this world for sky isles rather than the current world".
 
+**Round 841: all eight sheets are in the game** (`assets/environment/sky-gen/src/v2/`, its README). What came back differently
+from what was asked: prompt 4's columns are of unequal width (cut one cell at a time); prompt 8's two side-gate cells are
+drawn from the front, so the side gates are built from the plain pillars (`tools/cut_gate_sheet.py --row4`). Next time, ask for
+the side gate as the old one was: two pillars one above the other, the door between them seen edge-on.
+
 What the reference shows, and what each prompt asks for:
 - **Buildings:** gleaming white stone and pale silver steel towers crowned with slender spires, and glowing sapphire-blue glass
   domes and round pools. The buildings stand on round, tiered terraces with lush green lawns and roof gardens.

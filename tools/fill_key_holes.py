@@ -15,8 +15,7 @@ KINDS = ('building', 'ruinpic', 'parkpic')
 
 
 def pictures():
-    # the Sky Isles' kept originals too, so tools/recolor_sky.py brings back no holes
-    return sorted(f for f in glob.glob('assets/environment/*-gen/props/*/*.webp') + glob.glob('unused assets/environment/sky-gen-pink/props/*/*.webp')
+    return sorted(f for f in glob.glob('assets/environment/*-gen/props/*/*.webp')
                   if any(f.split('/')[-2].startswith(k) for k in KINDS))
 
 

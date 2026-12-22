@@ -1,194 +1,214 @@
 {
-"holo-shop": [
-172,
-209
-],
-"glass-market": [
-186,
-212
-],
-"drone-stall": [
-111,
-168
-],
-"tea-bar": [
-100,
-162
-],
-"balcony-block": [
-138,
-221
-],
-"garden-terrace": [
-141,
-204
-],
-"dome-pod": [
-138,
-143
-],
-"bay-tower": [
-71,
-205
-],
-"crystal-hall": [
-170,
-180
-],
-"dock-tower": [
-131,
-207
-],
-"data-spire": [
-73,
-208
-],
-"antenna-house": [
-57,
-200
-],
-"glass-greenhouse": [
-168,
-177
-],
-"tea-pavilion": [
-174,
-174
-],
-"hydro-house": [
-133,
-173
-],
-"bell-tower": [
-87,
-200
-],
-"boutique": [
-209,
-199
-],
-"courier-depot": [
-184,
-172
-],
-"sky-arcade": [
-141,
-174
-],
-"lantern-shop": [
-86,
-175
-],
-"townhouses": [
-236,
+"sk-market-hall": [
+210,
 218
 ],
-"courtyard-apts": [
-206,
-201
+"sk-food-hall": [
+210,
+184
 ],
-"pod-cluster": [
-193,
-216
-],
-"round-window-apt": [
-109,
-333
-],
-"turbine-hall": [
-219,
-197
-],
-"weather-station": [
-203,
-211
-],
-"crystal-battery": [
-66,
-212
-],
-"beacon-house": [
-59,
-193
-],
-"cloud-temple": [
-205,
-220
-],
-"blossom-pavilion": [
-251,
-158
-],
-"sky-observatory": [
-79,
-204
-],
-"shrine-gate": [
-220,
-107
-],
-"wrecked-hall": [
-196,
+"sk-ticket-tower": [
+78,
 219
 ],
-"shattered-greenhouse": [
+"sk-traders-house": [
+97,
+177
+],
+"sk-terrace-apts": [
+206,
+194
+],
+"sk-townhouses": [
 208,
-192
+178
 ],
-"broken-block": [
-145,
-246
+"sk-tower-house": [
+79,
+221
 ],
-"snapped-antenna": [
-92,
+"sk-dome-villa": [
+81,
+193
+],
+"sk-engine-hall": [
+208,
+216
+],
+"sk-airship-dock": [
+209,
+214
+],
+"sk-beacon-house": [
+77,
+228
+],
+"sk-weather-station": [
+81,
+189
+],
+"sk-conservatory": [
+206,
+219
+],
+"sk-garden-pavilion": [
+211,
+197
+],
+"sk-bell-tower": [
+57,
+216
+],
+"sk-hydro-farm": [
+81,
+178
+],
+"sk-bazaar-arcade": [
+164,
+180
+],
+"sk-apartment-court": [
+163,
+177
+],
+"sk-chapel-hall": [
+119,
+203
+],
+"sk-shop-spire": [
+64,
+212
+],
+"sk-refinery": [
+163,
+189
+],
+"sk-library": [
+169,
+222
+],
+"sk-lift-station": [
+106,
+180
+],
+"sk-slim-house": [
+65,
 208
 ],
-"burnt-arcade": [
-193,
-186
+"sk-observatory": [
+163,
+215
 ],
-"crashed-gondola": [
-209,
-211
+"sk-bathhouse": [
+164,
+185
 ],
-"cracked-pod": [
-159,
-149
+"sk-greenhouse-tower": [
+103,
+188
 ],
-"broken-skygate": [
-121,
+"sk-relay-tower": [
+66,
+204
+],
+"sk-wrecked-hall": [
+163,
+164
+],
+"sk-burnt-engine": [
+160,
+162
+],
+"sk-shattered-glasshouse": [
+109,
+175
+],
+"sk-broken-block": [
+99,
+178
+],
+"sk-snapped-spire": [
+75,
+184
+],
+"sk-crashed-gondola": [
+161,
+176
+],
+"sk-fallen-library": [
+162,
+188
+],
+"sk-cracked-villa": [
+102,
+178
+],
+"sk-broken-belfry": [
+106,
+170
+],
+"sk-broken-gate": [
+75,
+144
+],
+"sk-pool-court": [
+163,
+136
+],
+"sk-ring-garden": [
+163,
+132
+],
+"sk-lantern-garden": [
+101,
+141
+],
+"sk-tree-path": [
+97,
+134
+],
+"sk-blossom-strip": [
+72,
+147
+],
+"sk-fountain-court": [
+164,
+135
+],
+"sk-flower-beds": [
+164,
+132
+],
+"sk-cushion-terrace": [
+101,
+140
+],
+"sk-stepping-stones": [
+98,
+132
+],
+"sk-potted-walk": [
+72,
+132
+],
+"sk-sky-terrace": [
+164,
+137
+],
+"sk-reflecting-pool": [
+162,
+132
+],
+"sk-herb-garden": [
+101,
 131
 ],
-"blossom-court": [
-159,
-210
+"sk-bench-lawn": [
+98,
+132
 ],
-"tea-garden": [
-170,
-198
-],
-"lantern-garden": [
-124,
-198
-],
-"garden-path": [
-131,
-208
-],
-"fountain-court": [
-159,
-200
-],
-"flower-beds": [
-171,
-200
-],
-"cushion-terrace": [
-124,
-200
-],
-"stream-garden": [
-117,
-200
+"sk-shrub-garden": [
+72,
+132
 ]
 }
