@@ -36,7 +36,7 @@ prompt"). There are seven prompts, each packed full. Each one is written here wh
 it is in (Round 834: prompt 2 written on the owner's "next"):
 1. 16 buildings, four quarters of four (4x4).
 2. 12 more buildings, slim spires among them, plus 4 landmarks.
-3. 9 ground textures and 5 edge strips.
+3. 12 ground textures and 6 edge strips.
 4. 8 ruins and 8 walkable roof gardens.
 5. 25 objects (5x5): yard pieces, vehicles, trees, street objects, rooftop kit and clutter.
 6. The islands' rock undersides and distant islets.
@@ -96,4 +96,32 @@ ROW 4, MONUMENTS: (1) the Sky Heart, a huge glowing sapphire-blue crystal floati
 COLOURS: white stone and marble, pale silver, cool steel, sapphire and azure glass and glow, lush fresh green lawns and leaves, small glowing blue light lines. Clean, elegant and futuristic. Never pink, purple, violet or magenta.
 
 NOT IN THE PICTURE: no ground, no paving, terrace or island under the buildings or monuments (except each monument's own plinth or base); no clouds; no cast shadows; no glow spilling onto the magenta; no people or animals; nothing floating between the cells.
+```
+
+## Prompt 3: 12 ground textures and 6 edge strips
+
+Green gaps (no green in any tile or strip, so nothing in the art is keyed out). The tile grid is cut with
+`GRID=4 tools/cut_texture_sheet.py` (4 columns, 3 rows; check with `tools/tile_check.py`), the strips with
+`tools/cut_edge_strips.py`, the sheet split at the wide green band between them.
+
+```
+One sprite sheet, in a tall portrait picture (2:3), of 12 seamless ground textures and 6 seamless edge strips for a top-down 2D game set in the Sky Isles: a gleaming city of white stone and pale silver steel floating high above a sea of white clouds in bright clear daylight, its towers crowned with slender spires and glowing sapphire-blue glass domes, thin glowing blue light lines along every rim. Drawn in clean, crisp game art with thin dark line work.
+
+BACKGROUND AND LAYOUT: a flat solid pure green (#00FF00) background with no gradient, pattern or texture. The top two thirds of the picture: a grid of 4 columns by 3 rows of equal SQUARE tiles, each tile filling its whole square, with a thin green gap between tiles. Then a wide green gap. The bottom third: 6 long horizontal strips stacked one above the other, each filling the width of the picture, with a thin green gap between strips. A thin green gap round the edge of the whole sheet. No labels, numbers, letters or text anywhere.
+
+EVERY TILE IS SEAMLESS: its pattern runs off all four edges and continues exactly on the opposite edge, so the tile repeats without any visible seam or border. No frame, vignette, edge shading or darker rim on any tile; no single big feature in the middle; even detail spread across the whole square. NO TILE HAS A DIRECTION: no stripes, rows, planks or grain running one way.
+
+EVERY STRIP IS SEAMLESS ALONG ITS LENGTH: its left end continues exactly into its right end, the same height and look along its whole length. No end caps, no corners, no frame.
+
+VIEW: straight down from above, everything flat, no perspective, no horizon.
+
+TILES, ROW 1: (1) the island ground: large smooth white stone paving slabs in a mixed square pattern with very thin pale silver seams; (2) the sidewalk: small square pale grey-white tiles with thin cool grey seams and a few tiny sapphire-blue glass tiles scattered; (3) the street: smooth cool steel-grey composite road surface, clearly darker than the paving, with faint fine speckles and tiny blue glints; (4) THE OPEN SKY seen from far above: a sea of soft, bright white clouds with gentle pale blue shadows between them, fluffy and even all over.
+TILES, ROW 2: (5) a plaza: polished white marble with a fine sapphire-blue and silver inlay of small circles and lines spread evenly; (6) a cargo deck: brushed steel plates with small bolts and thin blue seam lights; (7) a market floor: white and pale azure ceramic tiles in a simple checker of small squares; (8) a second open sky: thinner white clouds with glimpses of deep blue haze far below between them, even all over.
+TILES, ROW 3: (9) the deck beside the open sky: fine pale silver metal grating with small holes; (10) a garden path: fine white and pale grey gravel with tiny blue pebbles; (11) a courtyard: pale grey and white hexagonal stone pavers with thin silver seams; (12) a works floor: dark steel-blue metal plating in square panels with small round blue indicator lights spread evenly.
+
+STRIPS, top to bottom: (1) a kerb: a straight white stone kerb with a thin silver top edge and a row of small glowing blue light dots; (2) a yard rail: a low railing of slim white steel posts with a solid white panel and a thin glowing blue line along its top, seen from above; (3) a garden rim: a border of smooth white stone planter blocks with small white and pale blue flowers in them; (4) a terrace step: a low straight white stone step with a thin glowing blue line along its edge; (5) the island's rim over the open sky: a thick straight lip of white stone and silver steel with a glowing sapphire-blue light strip along its outer side; (6) a pool edge: a straight white marble lip with a thin silver trim line, its outer side stepping down to clear blue water.
+
+STYLE: crisp clean shapes and thin dark line work, flat colours with light, simple shading, no photo texture, no blur, no noise. Bright, clean daylight colours: white, pale silver, cool steel grey, steel blue, sapphire and azure blue, soft white clouds. No green anywhere in the art. Never pink, purple, violet or magenta. The ground calm enough that buildings and people stand out on top.
+
+NOT IN THE PICTURE: no objects standing on the ground, no buildings, no plants, no people, no shadows, no glow spilling onto the green, no lines or markings on the streets.
 ```
