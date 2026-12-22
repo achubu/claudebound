@@ -32,6 +32,15 @@ The plan, one prompt at a time, in the order of the Sky Isles' (Rounds 833-840):
 7. bridge rails
 8. map objects, events and the boss gate
 
+Owner (after the first eight were in): "we need it to feel more like an overgrown techno city partially in ruins"; "the overgrowth
+needs to be more random and not just rectangular areas, maybe we can combine texture tiles and pre generated graphics"; "lets just
+try all 4": (1) moss tiles with drawn ragged edges, chosen by which corners are overgrown (a dual grid, 16 tiles); (2) a noise
+map of where nature has won, thicker near ruins, gardens and lakes, thinner on main roads; (3) cut-out overgrowth pieces
+scattered along the moss edges and round ruins; (4) vines along walls, kerbs and railings.
+9. overgrowth tiles (techniques 1 and 2)
+10. overgrowth pieces (technique 3)
+11. vine strips (technique 4)
+
 ## Prompt 1: 16 buildings
 
 Cut with `KEY=magenta tools/cut_building_sheet.py` (4x4). Quarters by row: canopy market, pod homes, relay works, grove
@@ -257,4 +266,32 @@ ROW 3: (1) the Glowing Seedpod: a seedpod as big as a lantern, glowing soft teal
 STYLE: rich, vibrant, saturated, crisp clean shapes and fine dark line work, no photo texture, no blur, no noise, no pixel art. Polished graphite, gunmetal and chrome; glowing teal and cyan; warm amber and gold; rich emerald moss and ferns; blazing autumn orange and red leaves; glowing sapphire-blue flowers. People in plain practical clothes in muted colours. No pink, purple, violet or magenta anywhere in the art.
 
 NOT IN THE PICTURE: no ground, forest floor or paving under the objects (except an object's own base, roots or platform), no fog, no cast shadows, no glow spilling onto the magenta, no text.
+```
+
+## Prompt 9: 16 overgrowth tiles
+
+Moss only, on magenta; the game's paving shows through. Each tile is the corners named (a dual grid: the game picks a tile by
+which of the four cell corners around it are overgrown, from a noise map); the edge meets every side at its middle. Cut with
+`KEY=magenta GRID=4 tools/cut_texture_sheet.py`, keeping the magenta see-through.
+
+```
+One sprite sheet, in a square picture (1:1), of 16 square tiles of overgrowth for a top-down 2D game set in Elaris: a breathtaking techno-future city grown into an ancient enchanted forest, where nature is reclaiming the streets: sleek graphite and chrome towers with glossy saucer-shaped pods ringed with glowing amber lights, vivid glowing teal light panels, lush emerald moss, ferns and glowing blue flowers everywhere, and blazing orange and red autumn trees. Drawn in rich, vibrant, highly detailed game art with crisp dark line work.
+
+BACKGROUND AND LAYOUT: a flat solid pure magenta (#FF00FF) background with no gradient, pattern or texture. A grid of 4 columns by 4 rows of equal SQUARE tiles filling the picture, with a thin magenta gap between tiles and round the edge of the sheet. No labels, numbers, letters, grid lines or text anywhere.
+
+WHAT A TILE IS: each tile shows ONLY a mat of overgrowth lying flat on the ground: thick lush emerald moss with small ferns, low grass tufts, tiny glowing sapphire-blue flowers, a few fallen orange and red autumn leaves, and a few thin roots. Wherever a tile has no overgrowth it is plain flat magenta, so the game's own paving shows through there. No paving, stone, road or ground of any kind is drawn: only the moss mat.
+
+HOW THE TILES JOIN: think of every tile as four equal corner quarters: top-left, top-right, bottom-right and bottom-left. In each tile the moss covers exactly the corner quarters listed below, and the rest is magenta. Where the moss meets the magenta, its edge is ragged, organic and uneven, with tufts, fern tips, small clumps and loose leaves breaking it up, never a straight line or a smooth curve. That edge ALWAYS meets the tile's sides at exactly the MIDDLE of each side. A side whose two corners are both covered is moss along its whole length, right to the tile's border. A side whose two corners are both bare is magenta along its whole length. This way any tile can sit beside any other and the moss joins up into one long winding patch.
+
+THE 16 TILES, row by row, left to right (moss in):
+ROW 1: (1) top-left only; (2) top-right only; (3) bottom-right only; (4) bottom-left only.
+ROW 2: (5) top-left and top-right (the top half, edge across the middle, wandering); (6) top-right and bottom-right (the right half); (7) bottom-right and bottom-left (the bottom half); (8) bottom-left and top-left (the left half).
+ROW 3: (9) every corner except bottom-right (moss with a ragged bite out of the bottom-right); (10) every corner except bottom-left; (11) every corner except top-left; (12) every corner except top-right.
+ROW 4: (13) top-left and bottom-right (two separate patches, the middle of the tile bare); (14) top-right and bottom-left (two separate patches); (15) all four corners: the whole tile is moss to every edge, seamless, its pattern continuing on the opposite edge; (16) all four corners again, a second version of tile 15 with different ferns, flowers and leaves, also seamless.
+
+VIEW: straight down from above, everything flat, no perspective, no horizon.
+
+STYLE: rich, vibrant, saturated colour and crisp clean shapes with fine dark line work, detailed but calm enough that buildings, people and creatures stand out on top. Lush emerald and deep forest green moss, bright green fern fronds, glowing sapphire-blue flowers, blazing autumn orange and red leaves, a few dark brown roots. No photo texture, no blur, no noise. No pink, purple, violet or magenta anywhere in the art itself.
+
+NOT IN THE PICTURE: no paving, no stones, no buildings, no trees, no objects, no people, no shadows, no dark outline or rim round the moss patches, no glow spilling onto the magenta.
 ```
