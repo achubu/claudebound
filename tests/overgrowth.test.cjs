@@ -1,5 +1,6 @@
 'use strict';
 // Round 844 (owner: "the overgrowth needs to be more random and not just rectangular areas"; "more variety in the overgrowth and
+// Round 847: the moss trails (16 edge tiles, off water and roads, the same answer from a fresh start).
 // Round 846: the 30 pieces in the growth are listed, on disk and sized under the hero.
 // open spaces with object in the growth"): GEN.overgrowth (assets/chrono-gen.js, genGrowthCorner / genPaintGrowth), Elaris first.
 // On a few seeds:
@@ -38,4 +39,16 @@ for (const s of r.seeds) {
 const pc = run(`genWith('wilds', () => GEN.overgrowth.pieces.map(([sl, n, w]) => [cityArtPath(sl, n), w, (GEN.tdArt[sl] || []).includes(n)]))`);
 assert.strictEqual(pc.length, 30, '30 pieces in the growth');
 for (const [path, w, listed] of pc) { assert(listed, path + ' listed in its slot'); assert(fs.existsSync(require('path').join(__dirname, '..', 'assets/environment/wilds-gen', path + '.webp')), path + ' on disk'); assert(w >= 30 && w <= 72, path + ' sized under the hero'); }
+// Round 847: the moss trails: 16 edge tiles on disk (t<mask>, N 1 E 2 S 4 W 8), strands never on water or a road, some in the
+// world, and the same answer from a fresh start (the lot map is built by the trail itself, not left to whoever asked first)
+const tr = run(`genWith('wilds', () => { const seed = chronoSeed(), wl = genWorld(seed), T = GEN.overgrowth.trails, S = T.step, C = FG_CELL, out = { tiles: GEN.tdArt[T.tiles].map(n => cityArtPath(T.tiles, n)), on: 0, bad: 0, cells: 0, first: [] };
+  for (let b = 0; b < Math.floor(wl.CH * C / S); b++) for (let a = 0; a < Math.floor(wl.CW * C / S); a++) { out.cells++; if (!genTrailOn(seed, a, b)) continue; out.on++; if (out.first.length < 50) out.first.push([a, b]);
+    for (let y = Math.floor(a * 0 + b * S / C); y < Math.floor((b + 1) * S / C); y++) for (let x = Math.floor(a * S / C); x < Math.floor((a + 1) * S / C); x++) if (wl.cell[y * wl.CW + x] === 2 || (GEN.hole && GEN.hole(seed, Math.floor(x / 2), Math.floor(y / 2)))) out.bad++; }
+  genTrailMemo.clear(); delete wl.lotIndex; out.again = out.first.every(([a, b]) => genTrailOn(seed, a, b)); return out; })`);
+assert.strictEqual(new Set(tr.tiles).size, 16, '16 trail tiles');
+for (const t of tr.tiles) assert(fs.existsSync(path.join(__dirname, '..', 'assets/environment/wilds-gen', t + '.webp')), t + ' on disk');
+assert.strictEqual(tr.bad, 0, 'no trail on water or a road');
+assert(tr.on > tr.cells * 0.05 && tr.on < tr.cells * 0.3, 'trails in 5-30% of their cells (' + tr.on + ' of ' + tr.cells + ')');
+assert(tr.again, 'a trail cell is trail again from a fresh start');
+console.log('trails: ' + tr.on + ' of ' + tr.cells + ' cells');
 console.log('overgrowth ok');
