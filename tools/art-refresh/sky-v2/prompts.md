@@ -32,7 +32,7 @@ clutter, landmark, car, tree, `prop-*`, lamp, sign and bridge. The old pink-born
 this set is in.
 
 **One prompt at a time** (owner: "one prompt at a time, fit as many objects or buildings or textures as you can in each
-prompt"). There are seven prompts, each packed full. Each one is written here when it is handed over, after the one before
+prompt"). There are eight prompts, each packed full. Each one is written here when it is handed over, after the one before
 it is in (Round 834: prompt 2 written on the owner's "next"):
 1. 16 buildings, four quarters of four (4x4).
 2. 12 more buildings, slim spires among them, plus 4 landmarks.
@@ -41,6 +41,7 @@ it is in (Round 834: prompt 2 written on the owner's "next"):
 5. 36 objects (6x6): yard pieces, vehicles, trees, street objects, rooftop kit and clutter.
 6. 18 island undersides and 18 distant islets and rocks (6x6).
 7. Skyway rails, 20 pieces (three middle sections per rail).
+8. The objects, the four events, the door piece and the boss gate (21 pictures, 7x3).
 
 ## Prompt 1: 16 buildings
 
@@ -243,4 +244,30 @@ VIEW: seen from above, tilted 30 degrees from straight down, orthographic (no pe
 STYLE: detailed 2D game art, crisp clean shapes and thin dark line work, flat colours with light, simple shading, a 1-pixel dark outline round each piece. White stone, pale silver, sapphire-blue glow. Never pink, purple, violet or magenta in the rails. No labels, numbers, letters or text anywhere.
 
 NOT IN THE PICTURE: no road, no deck, no landing plates, no clouds, no sky, no island, no ground; no cast shadows; no glow spilling onto the magenta background; no people or vehicles; nothing floating between the pieces.
+```
+
+## Prompt 8: the Sky Isles' objects, events, door piece and boss gate (21 pictures)
+
+Owner: "next" after the seventh. The old objects (`assets/items/poi/sky-*.webp`) are already white, blue and gold, but each one
+sits on a puff of cloud. The new islands are paved, so these stand on nothing.
+
+How to cut it:
+- Cells 1-17 with `KEY=magenta COLS=7 ROWS=3 MAX=256 tools/cut_object_sheet.py` into `assets/items/poi/`, as `sky-<type>`,
+  `events/<event>` and `pieces/compass-needle`. The four event pictures replace the shared ones for the Sky Isles only.
+- The four gate pictures in row 3 with `tools/cut_gate_sheet.py`, as the `sky` row.
+
+```
+One sprite sheet, in a wide landscape picture (7:3), of 21 separate pictures for a top-down 2D video game set in the Sky Isles: a gleaming city of white stone and pale silver steel floating high above a sea of white clouds in bright clear daylight, its towers crowned with slender spires and glowing sapphire-blue glass domes, round terraces with lush green lawns, thin glowing blue light lines along every rim, small touches of polished gold. Drawn in clean, crisp game art with a bold dark outline round each picture and flat clean shading, as sharp and detailed as a modern hand-drawn game.
+
+BACKGROUND AND LAYOUT: a flat solid pure magenta (#FF00FF) background with no gradient, pattern or texture. An invisible grid of 7 columns by 3 rows of equal SQUARE cells, exactly one picture centred in each cell and filling about three quarters of it, clear magenta space between every picture and on every side; nothing crosses from one cell into another. No labels, numbers, letters or text anywhere. No title, no frame, no poster layout.
+
+CAMERA: seen from HIGH ABOVE, like a top-down city game, the same view for every picture: its front side facing the viewer, parallel to the bottom edge of the picture, its top seen from above, standing up with a little of its front showing. NOT isometric: no corner pointing at the viewer, no diagonal edges, no side faces. Everything stands upright, never upside down.
+
+ROW 1: (1) the Cardsmith's forge: a round white marble workbench under a small white and blue canopy, a glowing blue anvil-plate on it and a few blank glowing cards in a silver rack; (2) the merchant's stall: a white stall with a blue-and-white striped awning, shelves of small glowing goods, and the merchant beside it, a friendly middle-aged man with short natural brown hair in a practical muted blue-grey coat, no uniform, no insignia; (3) a lore stone: a tall slim white marble pillar with a glowing blue band of carved lines (no readable letters) and a small gold cap; (4) a Nexus Waypoint: a round white stone platform ringed by three curved silver arches, a swirl of glowing sapphire light rising in its middle; (5) the Gale Strongbox: a heavy white and gold vault-chest bound in silver chains, a glowing blue lock on its front; (6) a wind vane: a slim white pillar with a gold weather vane and a small spinning blue crystal propeller on top, a short blue pennant streaming from it; (7) a shrine: a white marble pedestal holding a glowing sapphire crystal between two small gold wings.
+ROW 2: (1) a campfire: a round gold brazier on three short legs with a calm blue-white flame, a folded blue blanket beside it; (2) a supply cache: two white travel trunks with gold corners and a coil of rope, a pale canvas cloth over one; (3) a sealed door-chest: a large white chest with silver bands and a glowing blue seal on its lid, locked; (4) a treasure chest: a white and gold chest with a gentle blue glow at its seam; (5) a portal: a tall upright arch of white stone with gold trim and a small spire on its top, blue lights down its sides, the space inside filled with a swirling bright sapphire and white light (no scene or city inside it); (6) a compass needle: one long slim needle of polished gold with a sapphire-blue tip and a small round hole at its middle, as if broken off a great compass rose; (7) an updraft well: a round hole in white paving ringed by a low silver rim, white feathers spinning upward in a pale blue swirl of rising air.
+ROW 3: (1) an abandoned aerie: a huge round nest of pale woven twigs as wide as a cart, lined with a few lost travellers' things (a satchel, a lantern, a scarf); (2) singing chimes: a bare white-barked tree hung with dozens of small silver and blue glass chimes; (3) a starwell: a round white marble pool whose water shows a deep night sky full of stars even in daylight; (4) the boss GATE seen from the front, CLOSED: two white stone pillars with gold trim, a small blue dome and spire on each, the space between them filled by closed doors of sapphire glass framed in silver, a glowing gold compass-rose seal in the middle; wide and short; (5) the same gate from the front, OPEN: the same two pillars in the same place, the doors swung wide open against the pillars, the space between them empty; (6) the same gate from the side, CLOSED: a tall thin picture, one pillar at the top and one at the bottom, the closed doors seen edge-on as a thin straight bar of silver and blue glass joining them; (7) the same gate from the side, OPEN: the same tall thin picture with the same two pillars and nothing between them. The pillars are exactly the same in the closed and open pictures; the seal glows only on the closed ones.
+
+STYLE: crisp clean shapes and thin dark line work, flat colours with light, simple shading, no photo texture, no blur, no noise, no pixel art. White stone and marble, pale silver, polished gold accents, sapphire and azure glass and glow, a little fresh green only where a plant belongs. Never pink, purple, violet or magenta in any picture.
+
+NOT IN THE PICTURE: no clouds or cloud puffs under the objects, no ground or paving under them (except an object's own base or platform), no cast shadows, no glow spilling onto the magenta, no text.
 ```

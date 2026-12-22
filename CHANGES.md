@@ -11953,6 +11953,18 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 840: Sky Isles prompt 8, objects and gate
+
+Owner: "next" after the seventh prompt. The eighth prompt is in `tools/art-refresh/sky-v2/prompts.md`: 21 pictures on a 7x3
+sheet:
+- the 11 objects and the chest;
+- the portal and the Compass Needle;
+- the four Sky Isles events (which get their own pictures);
+- the boss gate's four views.
+
+The old objects are already white, blue and gold, but each sits on a cloud puff that doesn't fit paved islands; the new ones
+stand on their own bases. No game code changed.
+
 ## Round 839: Sky Isles prompt 7, the last
 
 Owner: "next". The seventh and last prompt is in `tools/art-refresh/sky-v2/prompts.md`: the skyway's side rails (Round 808
