@@ -11953,6 +11953,32 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 843: Elaris becomes an overgrown techno city
+
+Owner: "this is the style i want to have for Elaris, techno future vibes with high tech ruins and also sprawling podlike city";
+"push the art to be more vibrant and even more impressive than sky isles"; "we need it to feel more like an overgrown techno city
+partially in ruins".
+
+- Eight prompts (`tools/art-refresh/elaris-v2/prompts.md`, the reference beside them); the owner's eight sheets are cut into
+  `assets/environment/wilds-gen/` (its README says what came from where). Everything the old forest used there was deleted.
+- `GEN_THEMES.wilds` now runs on the Sky Isles' machinery: each lake is exactly its cells with a shore wall on the grid
+  (`plainSea`, `skyEdge`, `isleEdge`), crossed by rail bridges (`railDims`), dressed with 36 lake pieces (`skyFlyers`, slot
+  `lake`; `skyFlyGap`, a theme's own clearance from the rim). New buildings, ruins, gardens, landmarks, cargo, cars, trees,
+  posts, clutter, textures and edges; map objects, events, portal and the boss gate (`GATE_*` in `boss-doors.js`).
+- Overgrown and ruined: wider blast zones (`blastShare` 0.32), more ruins outside them (`ruinOut` 0.14), more walkable gardens
+  (`parkShare`, a new theme setting, 12 in 100 lots), denser street clutter (`clutterGap`, `clutterTake`, new settings).
+- Fixes found on the way: rail bridges were drawn only when a world had a `bridge-edge` picture (Elaris has none, so its roads
+  crossed the lakes bare); clutter drew a picture picked again at paint time, not the one it was placed, measured and kept
+  one-of-a-kind as (Round 824's rule now reaches the screen); `genSkyTraffic` no longer puts a piece under a road over the sky
+  or water.
+- Tools: `cut_texture_sheet.py` `KEY=magenta`; `cut_sky_rails.py` takes the sheet as an argument and `TRIM_FEET=1` (rails with
+  wider feet at their ends); `cut_gate_sheet.py` `OPEN_HALVES=1`; `fill_key_holes.py` clears the purple fringe with a margin so
+  WebP rounding can't bring it back; `tests/full-campaign.cjs` `PRE=` (code run before the campaign, for balance experiments).
+- New test: `tests/elaris-art.test.cjs`.
+- Tests: wilds-gen, gen-theme-contract, gen-world-contract, sprite-overlap, scale, key-holes, elaris-art, city-buildings,
+  sprites-page, sky-art, boss-doors, helmets pass; `SEED=77`, `1` and `9 node tests/playtest-walk.cjs wilds` clean;
+  `WORLD=wilds node tests/sky-bridges.cjs 77,1` clean. `sky-isles` still fails its buildings-to-yards count, as on main.
+
 ## Round 842: an edge along every street beside the sky; traffic over the clouds
 
 - **Edges** (owner, with a picture of a road running beside the open sky past where its bridge rails stopped: "need an edge here,
