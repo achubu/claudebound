@@ -11953,6 +11953,11 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 834: Sky Isles prompt 2
+
+Owner: "next". The second packed prompt is in `tools/art-refresh/sky-v2/prompts.md`: 12 more buildings (one slim spire per
+quarter for narrow lots) and the world's 4 landmarks on one 4x4 sheet. No game code changed.
+
 ## Round 833: prompts for a new Sky Isles look, from the owner's reference
 
 Owner (Dec 22), with a reference picture (`tools/art-refresh/sky-v2/reference.webp`): "using this as a reference style for sky
