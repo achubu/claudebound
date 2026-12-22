@@ -1,5 +1,6 @@
 'use strict';
 // Round 844 (owner: "the overgrowth needs to be more random and not just rectangular areas"; "more variety in the overgrowth and
+// Round 846: the 30 pieces in the growth are listed, on disk and sized under the hero.
 // open spaces with object in the growth"): GEN.overgrowth (assets/chrono-gen.js, genGrowthCorner / genPaintGrowth), Elaris first.
 // On a few seeds:
 //  1. every one of the 15 corner layouts has a drawn tile (a tile, or one of its group a quarter-turn round), and the 16 tiles are on disk;
@@ -33,4 +34,8 @@ for (const s of r.seeds) {
   assert.strictEqual(s.same, 200, s.sd + ': the same answer from every room');
   console.log('seed ' + s.sd + ': ' + Math.round(s.share * 100) + '% overgrown, main roads ' + Math.round(s.roads * 100) + '%');
 }
+// Round 846: the pieces in the growth are the owner's sheet, every one listed and on disk, sized for the hero (~60px)
+const pc = run(`genWith('wilds', () => GEN.overgrowth.pieces.map(([sl, n, w]) => [cityArtPath(sl, n), w, (GEN.tdArt[sl] || []).includes(n)]))`);
+assert.strictEqual(pc.length, 30, '30 pieces in the growth');
+for (const [path, w, listed] of pc) { assert(listed, path + ' listed in its slot'); assert(fs.existsSync(require('path').join(__dirname, '..', 'assets/environment/wilds-gen', path + '.webp')), path + ' on disk'); assert(w >= 30 && w <= 72, path + ' sized under the hero'); }
 console.log('overgrowth ok');
