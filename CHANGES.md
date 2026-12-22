@@ -11953,6 +11953,12 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 839: Sky Isles prompt 7, the last
+
+Owner: "next". The seventh and last prompt is in `tools/art-refresh/sky-v2/prompts.md`: the skyway's side rails (Round 808
+technique), 20 pieces. Each of the four rails has two end pillars and three middle sections that join any to any: plain,
+with a lamp, and with a crystal bay. No game code changed; the set is complete and waits for the owner's sheets.
+
 ## Round 838: Sky Isles prompt 6
 
 Owner: "next". The sixth packed prompt is in `tools/art-refresh/sky-v2/prompts.md`, on one 6x6 sheet:
