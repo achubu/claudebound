@@ -37,7 +37,7 @@ it is in (Round 834: prompt 2 written on the owner's "next"):
 1. 16 buildings, four quarters of four (4x4).
 2. 12 more buildings, slim spires among them, plus 4 landmarks.
 3. 12 ground textures and 6 edge strips.
-4. 8 ruins and 8 walkable roof gardens.
+4. 10 ruins and 15 walkable roof gardens (5x5).
 5. 25 objects (5x5): yard pieces, vehicles, trees, street objects, rooftop kit and clutter.
 6. The islands' rock undersides and distant islets.
 7. Skyway rails.
@@ -124,4 +124,36 @@ STRIPS, top to bottom: (1) a kerb: a straight white stone kerb with a thin silve
 STYLE: crisp clean shapes and thin dark line work, flat colours with light, simple shading, no photo texture, no blur, no noise. Bright, clean daylight colours: white, pale silver, cool steel grey, steel blue, sapphire and azure blue, soft white clouds. No green anywhere in the art. Never pink, purple, violet or magenta. The ground calm enough that buildings and people stand out on top.
 
 NOT IN THE PICTURE: no objects standing on the ground, no buildings, no plants, no people, no shadows, no glow spilling onto the green, no lines or markings on the streets.
+```
+
+## Prompt 4: 10 ruins and 15 walkable roof gardens
+
+Cut with `KEY=magenta GRID=5 tools/cut_building_sheet.py` (5x5; `ENCLOSED=dark` for the ruins' holes). Ruins go to
+`ruinpic-<quarter>`, gardens to `parkpic-<quarter>`.
+
+```
+A sprite sheet of 25 separate pictures for a top-down 2D game set in the Sky Isles, a gleaming city of white stone and pale silver steel floating high above a sea of white clouds in bright clear daylight, its towers crowned with slender spires and glowing sapphire-blue glass domes, round tiered terraces with lush green lawns. On a flat solid pure magenta background (#FF00FF), with no gradient, pattern or texture in the background: rows 1 and 2 are wrecked, storm-damaged buildings; rows 3, 4 and 5 are small walkable gardens.
+
+LAYOUT: an invisible grid of 5 columns by 5 rows of equal cells; each cell is a tall rectangle, 3 units wide by 4 units tall. Exactly one picture in each cell, centred, with clear magenta space between every picture and on every side. Nothing crosses from one cell into another. No labels, numbers, letters or text anywhere. No title, no frame, no poster layout. Drawn at high resolution with crisp line work.
+
+In every row, columns 1 and 2 are WIDE, columns 3 and 4 are NARROW and column 5 is SLIM:
+- A WIDE picture is as wide as its cell and about as tall as its cell.
+- A NARROW picture is two thirds as wide as its cell and about as tall as its cell.
+- A SLIM picture is half as wide as its cell and about as tall as its cell.
+All 25 share one scale: a doorway is the same size in every picture.
+
+ROWS 1 AND 2, RUINS (blocked, solid wrecks): each keeps the straight outline of the building it was, with all its wreckage inside that rectangle and nothing spilling outside it. What is left of the roof fills the top half and the broken front wall the bottom half, 1 or 2 floors still standing. Cracked white stone, bent silver steel, shattered blue glass, dark dead crystals.
+ROW 1: (1) a storm-wrecked market hall with a caved-in blue dome; (2) a burnt-out engine hall with a cracked dark crystal core on its roof; (3) a shattered glass conservatory; (4) a broken apartment block with one wall standing; (5) a snapped beacon spire.
+ROW 2: (1) a crashed airship gondola resting on a broken roof; (2) a collapsed library with fallen columns inside its outline; (3) a cracked domed villa; (4) a broken bell tower with its dome fallen in; (5) a narrow broken gate with half an arch.
+
+ROWS 3 TO 5, ROOF GARDENS (places to walk): each is a flat, solid rectangle of ground with straight, crisp edges and square corners, filling its whole rectangle, with a low white stone planter border round all four sides and an open gap in the border at the middle of the bottom side (the entrance). Most of each garden is open green lawn or white paving that a person can walk across; things in it stay small and low or sit along the edges. The middle stays open.
+ROW 3: (1) a lawn court with a small round blue pool in one corner and white benches; (2) a ring garden of green lawn round a paved white centre; (3) a lantern garden with small blue lanterns on slim poles along one side; (4) a narrow garden path between small round trees; (5) a slim lawn strip with a single blossom tree at the top.
+ROW 4: (1) a fountain court with a small white fountain off-centre; (2) a flower garden in low raised white beds with white and blue flowers; (3) a terrace of cushions and low tables under a light white canopy; (4) a narrow stepping-stone garden beside a small channel of blue water; (5) a slim paved walk with potted plants along both sides.
+ROW 5: (1) a sky-viewing terrace of white paving with a low silver telescope on a stand in one corner; (2) a reflecting pool court, a long shallow blue pool along one side and lawn beside it; (3) a herb garden in small square beds with white gravel paths; (4) a narrow lawn with a curved white bench and a small blue light pillar; (5) a slim garden of small round shrubs on white gravel.
+
+VIEW: seen from above, tilted 30 degrees from straight down, orthographic (no perspective, no vanishing point). The ground of a garden is flat, so it fills its rectangle; anything standing on it shows a little of its front. A ruin shows its roof from above and its front wall below it, facing the viewer; no side walls. Each picture has a 1-pixel dark outline round its whole shape.
+
+STYLE: detailed 2D game art, crisp clean shapes and thin dark line work, flat colours with light, simple shading. White stone and marble, pale silver, sapphire and azure glass and water, lush fresh green lawns and leaves, small glowing blue lights. Never pink, purple, violet or magenta.
+
+NOT IN THE PICTURE: no walkways or paving outside each picture's rectangle; no clouds; no cast shadows; no people or animals; no glow spilling onto the background; nothing floating between the pictures.
 ```
