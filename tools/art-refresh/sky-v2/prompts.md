@@ -276,3 +276,30 @@ STYLE: crisp clean shapes and thin dark line work, flat colours with light, simp
 
 NOT IN THE PICTURE: no clouds or cloud puffs under the objects, no ground or paving under them (except an object's own base or platform), no cast shadows, no glow spilling onto the magenta, no text.
 ```
+
+## Prompt 9: sky traffic (24 pictures)
+
+Owner (Round 842): "lets add some objects like birds, hover cars, transport ships, floating cargo, birds, futuristic transport to
+the sky/cloud area". Until this sheet comes, the sky's traffic is three pictures from prompt 5 (owner: "dont place motorcycles in the clouds": no hover bikes or motorcycles in this sheet either) (`GEN.skyFlyers`). Cut it with
+`KEY=magenta COLS=6 ROWS=4 tools/cut_object_sheet.py` into `assets/environment/sky-gen/props/flyer/`, then list the pictures
+with their widths in `GEN.skyFlyers` (birds about 24-40px, hover cars about 50-64px, ships and barges up to about 180px).
+
+```
+One sprite sheet, in a wide landscape picture (3:2), of 24 separate pictures for a top-down 2D video game set in the Sky Isles: a gleaming city of white stone and pale silver steel floating high above a sea of clouds. Everything in this sheet is FLYING through the open sky between the floating islands: birds, hover cars, transport ships and floating cargo.
+
+BACKGROUND AND LAYOUT: a flat solid pure magenta (#FF00FF) background with no gradient, pattern or texture. An invisible grid of 6 columns by 4 rows of equal cells, exactly one picture centred in each cell, with a wide margin of plain magenta round every picture; nothing touches or crosses a cell's edge or another picture. No grid lines, no borders, no labels, no numbers, no text anywhere.
+
+CAMERA: seen from HIGH ABOVE, like a top-down city game, the same view for every picture: looking down at the top of each thing at a steep angle, so its top is seen and a little of its front side. Every vehicle and bird travels SIDEWAYS, from left to right across the picture, its nose or beak pointing to the RIGHT.
+
+ROW 1, birds (small, each picture a little flock or a single bird, wings spread in flight): (1) a single white gull gliding, wings wide; (2) three white gulls flying together in a loose line; (3) a single slender blue-grey swallow mid wing-beat; (4) a V of five small white birds; (5) a large white sky-heron with long trailing legs and broad wings; (6) a pair of pale silver-blue doves side by side.
+
+ROW 2, hover cars and small craft: (1) a sleek two-seat white hover car with a blue glass canopy and two glowing sapphire thrusters at the back; (2) a rounded white air taxi with a big domed blue window and four small glowing rotor rings; (3) a small round white courier pod with one porthole window and three short silver fins, a sapphire glow under it; (4) a long low white hover limousine with silver trim and a row of blue windows; (5) a small white delivery drone with four rotor rings carrying one silver parcel under it; (6) a white open sky skiff like a small speedboat with a curved windscreen, silver fins and a blue glow under its hull.
+
+ROW 3, transport ships (the largest pictures, each filling most of its cell): (1) a white passenger sky ferry: a long rounded hull with a row of round blue windows, a small upper deck with a rail, and glowing sapphire engines at the back; (2) a silver cargo freighter: a long flat-topped hull carrying four white shipping containers, two engine pods at the sides; (3) a white airship: a long silver-white gas envelope with thin sapphire bands and a small gondola with blue windows hanging under it; (4) a white sky tram: three short rounded carriages joined in a line, blue window strips, a small glow under each; (5) a white and silver air bus with a long blue window band and two side thrusters; (6) a small white patrol cutter with swept-back wings and a single blue light on top (no insignia, no lettering).
+
+ROW 4, floating cargo: (1) a single white shipping container hanging from a small four-rotor lifting drone; (2) a stack of three silver crates on a hovering pallet with glowing blue pads under its corners; (3) a cluster of five white cargo spheres held together by a silver net, floating; (4) a round white cargo balloon with a silver basket of crates hanging under it; (5) a flat white hover barge loaded with sacks and crates, a small sapphire glow along its sides; (6) a line of three small white cargo pods towed by one little silver tug drone, joined by thin cables.
+
+STYLE: detailed 2D game art, crisp clean shapes and thin dark line work, flat colours with light, simple shading, a 1-pixel dark outline round each picture, no photo texture, no blur, no noise, no pixel art. White and pale silver with polished metal, sapphire-blue glass and sapphire-blue glowing engines and pads. No pink, no purple, no magenta anywhere on the pictures themselves. People, if any, in plain practical clothes in muted colours.
+
+NOT IN THE PICTURE: no clouds, no sky, no ground, no islands, no roads; no cast shadows; no motion lines or speed streaks; no glow spilling onto the magenta background; no text, logos or insignia.
+```

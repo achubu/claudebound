@@ -105,8 +105,8 @@ for (const seed of [9, 1]) {
         for (let u = b.horiz ? b.y0 : b.x0; u < (b.horiz ? b.y1 : b.x1); u++) { const X = b.horiz ? b.x0 + t : u, Y = b.horiz ? u : b.y0 + t; if (!road(X, Y)) ends = false; if (river(X, Y)) wet = true; }
         if (wet) water++; if ((t === 0 || t === len - 1) && wet) ends = false; }
       out.push({ len, water, ends }); } }
-    return JSON.stringify({ out, rails: GEN.bridgeRails, over: !!GEN.bridgeRoadOver, pieces: CITY_TD_ART.bridge, sky: genWith('sky', () => [!!GEN.bridgeRoadOver, !!GEN.bridgeRails]) }); })`));
-  assert(r.rails > 0 && r.over && !r.sky[0] && !r.sky[1], 'Round 809: Solaris bridges are rails round the road, drawn over; not the Sky Isles');
+    return JSON.stringify({ out, rails: GEN.bridgeRails, over: !!GEN.bridgeRoadOver, pieces: CITY_TD_ART.bridge, sky: genWith('sky', () => [!!GEN.bridgeRoadOver, !!GEN.bridgeRails, !!GEN.railDims]), solDims: !GEN.railDims }); })`));
+  assert(r.rails > 0 && r.over && r.solDims && r.sky.every(Boolean), 'Round 809: Solaris bridges are rails round the road, drawn over (Round 841: the Sky Isles too, with their own railDims)');
   assert(r.out.length >= 3, 'Round 809: Solaris seed 77 has bridges');
   assert(r.out.every(o => o.ends && o.len >= o.water + 2), 'Round 809: every bridge runs on the road from dry ground to dry ground: ' + JSON.stringify(r.out));
   assert(r.out.filter(o => o.len > o.water + 2).length >= 1, 'Round 809: some bridges reach across a sandy bank: ' + JSON.stringify(r.out));
