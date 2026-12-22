@@ -52,4 +52,14 @@ assert.strictEqual(JSON.parse(run(`JSON.stringify([GEN_THEMES.sky.isleEdge, !GEN
 { const g = JSON.parse(run(`JSON.stringify([genBridgeFit(150, 300, 100, { runA: 1, runB: 8 }), genBridgeWide(50)])`));
   assert(g[0].eA <= 25 && g[0].eB <= 100, 'each side held to its road\'s straight run ' + JSON.stringify(g[0]));
   assert.strictEqual(g[1], 60, 'a bridge is its road plus 5px of kerb each side'); }
+// Round 842 (owner: "need an edge here, fix the generator so it can't happen in other areas"): in every floating world, every
+// side of a street that faces the open sky (on a bridge, on the island, or past a bridge's rails) gets the street's kerb; the
+// island's rim is never drawn along a street, so nothing else would edge it
+for (const theme of Object.keys(JSON.parse(run(`JSON.stringify(Object.fromEntries(Object.entries(GEN_THEMES).filter(([k, t]) => t.skyEdge && GEN_REGIONS && Object.values(GEN_REGIONS).some(r => r.theme === k)).map(([k]) => [k, 1])))`)))) {
+  const r = JSON.parse(run(`genWith(${JSON.stringify(theme)}, () => { const wl = genWorld(chronoSeed()), sd = chronoSeed();
+    const road = (X, Y) => X >= 0 && Y >= 0 && X < wl.CW && Y < wl.CH && wl.cell[Y * wl.CW + X] === 2, land = (X, Y) => road(X, Y) || !GEN.hole(sd, Math.floor(X / 2), Math.floor(Y / 2));
+    let seams = 0, bare = 0; for (let Y = 0; Y < wl.CH; Y++) for (let X = 0; X < wl.CW; X++) if (road(X, Y)) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (!land(X + dx, Y + dy)) { seams++; if (!genKerbFacesSky(X, Y, X + dx, Y + dy, (a, b) => !land(a, b))) bare++; }
+    return JSON.stringify({ seams, bare }); })`));
+  assert.strictEqual(r.bare, 0, theme + ': every street side facing the open sky has its kerb (' + r.seams + ' seams)');
+  console.log(theme + ': ' + r.seams + ' street sides facing the sky, all kerbed'); }
 console.log('sky-isles ok');

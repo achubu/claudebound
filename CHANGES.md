@@ -11953,6 +11953,31 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 842: an edge along every street beside the sky; traffic over the clouds
+
+- **Edges** (owner, with a picture of a road running beside the open sky past where its bridge rails stopped: "need an edge here,
+  fix the generator so it can't happen in other areas"). In a floating world, the island's rim is never drawn along a street,
+  because the street's kerb is meant to edge it. But the kerb stopped wherever the next cell was open sky, unless the street
+  there was on a bridge. So a street on the island beside the sky had no edge at all: 115 such sides on seed 77.
+  - Now the street's kerb owns every side that faces the open sky (`genKerbFacesSky` in `assets/chrono-gen.js`): on a bridge,
+    inside the rails; on the island; and past where the rails stop. This covers the Chronospire's chasm edges too.
+  - `tests/sky-isles.test.cjs` checks every street side facing the sky in every floating world on the generator: 868 on the Sky
+    Isles and 28 in the Chronospire, all kerbed.
+- **Sky traffic** (owner: "lets add some objects like birds, hover cars, transport ships, floating cargo, birds, futuristic
+  transport to the sky/cloud area").
+  - `genSkyTraffic` places flying things over the open sky. They sit above the clouds and under the islands, roads and bridges,
+    clear of land by 25px, facing either way.
+  - Each one gets its own cell on a 180px world grid, about two a room, so they never overlap. The pictures follow a fixed
+    pattern over the grid, so neighbouring flyers side by side or one above the other are never the same picture.
+  - World positions, so seams match: `node tests/seam-check.cjs sky 77` finds no cut stretches.
+  - For now these are three pictures from prompt 5: the air taxi, the skiff and the hover pallet (`GEN.skyFlyers`). Owner: "dont
+    place motorcycles in the clouds", so the hover bike was taken out.
+  - Prompt 9 in `tools/art-refresh/sky-v2/prompts.md` asks for a sheet of 24 sky things: birds, hover cars and small craft,
+    transport ships, and floating cargo. It has no motorcycles.
+  - Elaris and Vespera (and so the Chronospire) turn the traffic off.
+- `tests/solaris-gen.test.cjs` assumed the Sky Isles had no rail bridges. It now checks that they have them, with their own
+  `railDims`.
+
 ## Round 841: the new Sky Isles are in the game
 
 The owner sent the eight sheets made from the Round 833-840 prompts. The Sky Isles are now the reference's white, silver and

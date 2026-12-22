@@ -627,14 +627,14 @@ GEN_THEMES.sky = Object.assign({}, GEN_THEMES.solaris, genTileRooms('sky'), { id
   clutterH: { 'sk-bench': 32, 'sk-planter': 32, 'sk-recycle-bin': 36, 'sk-crate-pile': 38, 'sk-bollard': 30, 'sk-flag-pole': 72, 'sk-potted-tree': 50, 'sk-shrubs': 30 },
   // Round 841: rail bridges (Round 808): the street runs on over the sky and a rail is laid along each side of it (props/bridge/,
   // tools/cut_sky_rails.py; the bar's offsets in each rail's own px: n its bottom, s its top, w its east edge, e its west edge)
-  undersideScale: 0.25, bridgeRails: 0.2, railDims: { n: [168, 157], s: [189, 90], w: [92, 80], e: [92, 12] }, bridgeRoadOver: true, bridgeKerbClear: 8, bridgeFitBank: false });
+  undersideScale: 0.25, skyFlyers: [['car', 'sk-air-taxi', 58], ['car', 'sk-skiff', 64], ['cargo', 'sk-hover-pallet', 54]] /* Round 842: until the sky traffic sheet comes (owner: "dont place motorcycles in the clouds": no hover bike) */, bridgeRails: 0.2, railDims: { n: [168, 157], s: [189, 90], w: [92, 80], e: [92, 12] }, bridgeRoadOver: true, bridgeKerbClear: 8, bridgeFitBank: false });
 // =====================================================================
 // Round 552 (owner: "lets do whatever will yield us consistent results across worlds when using our procedural algorithm"):
 // Elaris, the forest, on the generator: the Sky Isles' room hooks on Elaris's own rooms (TILE_WORLD_DATA.wilds.layout) and the
 // owner's forest art (assets/environment/wilds-gen/, Rounds 549-550). Three lakes from the journey's seed take the place of the
 // rivers (the same machinery: nothing is built on their muddy banks, a road crossing one is the boardwalk bridge).
 // =====================================================================
-GEN_THEMES.wilds = Object.assign({}, GEN_THEMES.sky, genTileRooms('wilds'), { id: 'wilds', bridgePieces: [438, 383, 438], bridgeTrim: { out: 0, inner: 185, v: { north: 200, south: 100 } } /* (Round 841: were the Sky Isles' own, inherited) */, bridgeRails: undefined, railDims: undefined, bridgeRoadOver: undefined, bridgeKerbClear: undefined, bridgeFitBank: undefined, furnitureAspect: { lamp: 0.44, 'traffic-light': 0.75, 'sign-traffic': 0.78 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/wilds-gen/', version: () => '817' /* Round 817 */, shoreGap: 3, plainSea: false, noDocks: false, buildFit: null, yardsBuild: false, samePics: null, skyEdge: false, isleEdge: null /* (not the Sky Isles' settings) */,
+GEN_THEMES.wilds = Object.assign({}, GEN_THEMES.sky, genTileRooms('wilds'), { id: 'wilds', skyFlyers: undefined, bridgePieces: [438, 383, 438], bridgeTrim: { out: 0, inner: 185, v: { north: 200, south: 100 } } /* (Round 841: were the Sky Isles' own, inherited) */, bridgeRails: undefined, railDims: undefined, bridgeRoadOver: undefined, bridgeKerbClear: undefined, bridgeFitBank: undefined, furnitureAspect: { lamp: 0.44, 'traffic-light': 0.75, 'sign-traffic': 0.78 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/wilds-gen/', version: () => '817' /* Round 817 */, shoreGap: 3, plainSea: false, noDocks: false, buildFit: null, yardsBuild: false, samePics: null, skyEdge: false, isleEdge: null /* (not the Sky Isles' settings) */,
   // three lakes (50px world cells), one in each third of the forest from west to east, each a rounded shape with a wavy
   // shore, kept small enough that a road crossing one is a bridge (cityBridgeSpans takes crossings of up to 20 cells of 25px)
   rivers: seed => { const T = GEN_THEMES.wilds, ck = String(seed); if (T.riverCache && T.riverCache.ck === ck) return T.riverCache.set;
@@ -734,7 +734,7 @@ function genLakeSet(id, seed, o) { const T = GEN_THEMES[id], ck = String(seed);
       if (lake[i]) for (const [x, y] of lake[i]) for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) taken.add((x + a) + ',' + (y + b)); }
     for (const cells of lake) if (cells) for (const [x, y] of cells) set.add(x + ',' + y);
     return set; }
-GEN_THEMES.vespera = Object.assign({}, GEN_THEMES.sky, genTileRooms('vespera'), { id: 'vespera', bridgeRails: undefined, railDims: undefined, bridgeRoadOver: undefined, bridgeKerbClear: undefined, bridgeFitBank: undefined, furnitureAspect: { lamp: 0.36, 'traffic-light': 0.41, 'sign-traffic': 0.58 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/vespera-gen/', version: () => '817' /* Round 817 */, shoreGap: 3, plainSea: false, noDocks: false, buildFit: null, yardsBuild: false, samePics: null, skyEdge: false, isleEdge: null /* (not the Sky Isles' settings) */,
+GEN_THEMES.vespera = Object.assign({}, GEN_THEMES.sky, genTileRooms('vespera'), { id: 'vespera', skyFlyers: undefined, bridgeRails: undefined, railDims: undefined, bridgeRoadOver: undefined, bridgeKerbClear: undefined, bridgeFitBank: undefined, furnitureAspect: { lamp: 0.36, 'traffic-light': 0.41, 'sign-traffic': 0.58 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/vespera-gen/', version: () => '817' /* Round 817 */, shoreGap: 3, plainSea: false, noDocks: false, buildFit: null, yardsBuild: false, samePics: null, skyEdge: false, isleEdge: null /* (not the Sky Isles' settings) */,
   // three lakes (50px world cells), one in each third of the forest from west to east, each a rounded shape with a wavy
   // shore, kept small enough that a road crossing one is a bridge (cityBridgeSpans takes crossings of up to 20 cells of 25px)
   rivers: seed => { const T = GEN_THEMES.vespera, ck = String(seed); if (T.riverCache && T.riverCache.ck === ck) return T.riverCache.set;
@@ -1558,6 +1558,28 @@ function genSkyIslets(ctx, key, seaMask, K, W, H, imgs) {
     let clear = true; for (let y = y0 - 60; y <= y0 + hh + 25 && clear; y += 25) for (let x = x0 - 25; x <= x0 + w + 25; x += 25) if (!sky(x, y)) { clear = false; break; }
     if (!clear) continue; const x = x0 - ox, y = y0 - oy; if (x > 800 || y > 500 || x + w < 0 || y + hh < 0) continue;
     g.drawImage(img, x * K, y * K, w * K, hh * K); any = true; }
+  if (!any) return; g.globalCompositeOperation = 'destination-in'; g.drawImage(seaMask, 0, 0); ctx.drawImage(c, 0, 0); }
+// Round 841 (owner: "run the road edge/curb along the inside of the bridge ... currently it stops at the bridge and theres a gap")
+// and Round 842 (owner: "need an edge here, fix the generator so it can't happen in other areas"): in a floating world the island's
+// rim is never drawn along a road (coastWallDraw skips road cells), so a street's kerb owns every side of it that faces the open
+// sky: on a bridge (inside the rails), on the island, and where a bridge's rails stop short. Elsewhere a street's kerb stops at
+// the sand (Round 462). Whether the street kerb is drawn on the seam between street cell X,Y and the cell NX,NY beside it.
+function genKerbFacesSky(X, Y, NX, NY, sandCell) { return !!GEN.skyEdge || !sandCell(NX, NY); }
+// Round 842 (owner: "lets add some objects like birds, hover cars, transport ships, floating cargo, birds, futuristic transport
+// to the sky/cloud area"): traffic over the open sky, above the clouds and under the islands, roads and bridges. GEN.skyFlyers
+// lists [slot, picture, width px]; one may stand in each STEP-px cell of the world (a seeded roll), facing either way, only
+// where open sky clears its box by 25px. World positions, so both rooms at a seam draw the same.
+function genSkyTraffic(ctx, key, seaMask, K, W, H, imgs) {
+  const all = (GEN.skyFlyers || []).map(([slot, n, w]) => [imgs[cityArtPath(slot, n)], w]).filter(([i]) => i && i.naturalWidth); if (!all.length) return;
+  const seed = chronoSeed(), [wx, wy] = GEN.world(key), ox = wx * 800, oy = wy * 500, STEP = GEN.skyFlyStep || 180, M = 160, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); let any = false;
+  const sky = (x, y) => GEN.hole(seed, Math.floor(x / 50), Math.floor(y / 50));
+  for (let gy = Math.floor((oy - M) / STEP); gy <= Math.floor((oy + 500 + M) / STEP); gy++) for (let gx = Math.floor((ox - M) / STEP); gx <= Math.floor((ox + 800 + M) / STEP); gx++) {
+    const h = chronoHash(seed + ':flyer:' + gx + ',' + gy), u = k => ((h >>> k) & 255) / 255; if (u(0) > (GEN.skyFlyChance || 0.6)) continue;
+    const [img, base] = all[(((gx + 2 * gy + (chronoHash(seed + ':flyers') % all.length)) % all.length) + all.length) % all.length] /* side by side and above and below never the same picture (and with 4+ pictures, not on the diagonals either) */, w = Math.min(img.naturalWidth, base * (0.9 + 0.2 * u(16))), hh = w * img.naturalHeight / img.naturalWidth;
+    const x0 = gx * STEP + (STEP - w) * (0.1 + 0.8 * u(24)), y0 = gy * STEP + (STEP - hh) * (0.1 + 0.8 * u(4));
+    let clear = true; for (let y = y0 - 25; y <= y0 + hh + 25 && clear; y += 25) for (let x = x0 - 25; x <= x0 + w + 25; x += 25) if (!sky(x, y)) { clear = false; break; }
+    if (!clear) continue; const x = x0 - ox, y = y0 - oy; if (x > 800 || y > 500 || x + w < 0 || y + hh < 0) continue;
+    g.save(); if (u(20) < 0.5) { g.translate((x + w / 2) * K * 2, 0); g.scale(-1, 1); } g.drawImage(img, x * K, y * K, w * K, hh * K); g.restore(); any = true; }
   if (!any) return; g.globalCompositeOperation = 'destination-in'; g.drawImage(seaMask, 0, 0); ctx.drawImage(c, 0, 0); }
 // Round 809 (owner: "Roads continue over water and then bridge pieces are added around the road to make it resemble a bridge"):
 // a bridge is its road run on over the river, with a rail laid along each side of it from bank to bank (the span's box, one
@@ -3040,6 +3062,7 @@ function paintChronoRoom(canvas, key) {
       genSkyIslets(skyPainted.getContext('2d'), key, skyMask, K, W, H, imgs); // Round 841: distant islets, under the clouds
       genSkyClouds(skyPainted.getContext('2d'), key, skyMask, K, W, H, imgs);
       genSkyUndersides(skyPainted.getContext('2d'), key, skyMask, K, W, H, imgs); // Round 841: the rock under the islands
+      genSkyTraffic(skyPainted.getContext('2d'), key, skyMask, K, W, H, imgs); // Round 842: hover traffic over the clouds
       ctx.drawImage(skyPainted, 0, 0);
       // Round 556 (owner: "we need edges where the ground meets open sky"): an edge strip on every seam between ground (a road
       // counts as ground, so a bridge's sides are left to its own parapet) and open sky, on the 25px grid by the 3x3 bitmask
@@ -3227,7 +3250,7 @@ function paintChronoRoom(canvas, key) {
       // on the bridge's own seams broke an inner corner's arc where they ended; the same kerb is already drawn outside the clip)
       if (any && curbArt) { const cs = [...overCells].map(k => k.split(',').map(Number)), gx0 = Math.min(...cs.map(c => c[0])) - 2, gy0 = Math.min(...cs.map(c => c[1])) - 2, gx1 = Math.max(...cs.map(c => c[0])) + 3, gy1 = Math.max(...cs.map(c => c[1])) + 3;
         ctx.save(); ctx.beginPath(); ctx.rect((gx0 * C - gridRoad.ox) * K, (gy0 * C - gridRoad.oy) * K, (gx1 - gx0) * C * K, (gy1 - gy0) * C * K); ctx.clip();
-        cityGridKerb(ctx, gridRoad.fn, gridRoad.x0, gridRoad.y0, FG_COLS, FG_ROWS, FG_CELL, GEN.gridR || 12, K, curbArt, 7, gridRoad.ox, gridRoad.oy, coastSandCell ? (X, Y, NX, NY) => (GEN.skyEdge && overCells.has(X + ',' + Y)) /* Round 841 (owner: "run the road edge/curb along the inside of the bridge ... currently it stops at the bridge and theres a gap"): over a floating world's bridge the kerb runs on beside the open sky, inside the rails */ || !coastSandCell(NX, NY) : undefined); ctx.restore(); } }
+        cityGridKerb(ctx, gridRoad.fn, gridRoad.x0, gridRoad.y0, FG_COLS, FG_ROWS, FG_CELL, GEN.gridR || 12, K, curbArt, 7, gridRoad.ox, gridRoad.oy, coastSandCell ? (X, Y, NX, NY) => genKerbFacesSky(X, Y, NX, NY, coastSandCell) : undefined); ctx.restore(); } }
     // Round 809: the rails along both sides of the road over each river, on top of everything (as the deck pictures were, Round 526)
     if (GEN.bridgeRails && bridgeArt && bridgeSpans.length) { const P = {}; for (const n of CITY_TD_ART.bridge || []) P[n] = imgs[cityArtPath('bridge', n)];
       if (Object.values(P).every(i => i && i.naturalWidth)) for (const cx2 of [ctx, cityEdgeMask && cityEdgeMask.getContext('2d')]) if (cx2) for (const b of bridgeSpans) cityBridgeRails(cx2, b, gridRoad.ox, gridRoad.oy, K, P);
