@@ -11953,6 +11953,32 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 832: counter cards read plainly; the test player chooses its losses and Soulbinds; the Sky Isles a little easier
+
+- **Counter cards (owner: Sunpiercer "doesn't make sense for a player to use")**: the ⚑ line said "The Sun Pharaoh, once a
+  fight: strips its Block and Armor; double damage; it skips a move", which never said the bonus works only against that
+  boss and only on the card's first play. Every counter card now reads one sentence: "⚑ Against the Sun Pharaoh, the first
+  time each fight: also deals double damage, strips its Block and Armor and makes it skip its next move." (`counterText` in
+  `assets/counter-cards.js`; a duel boss's ward names its finisher in brackets). `tests/counter-card-face.cjs`: all 28 fit at
+  three widths. The cards' effects are unchanged.
+- **The playthrough bot plays like a player after a defeat** (owner: players can give up 3 cards to keep their best, and
+  Soulbind any card for ◇500): `tests/full-campaign.cjs` weighs the 3 cheapest cards against the average card (`C.worth`,
+  `C.lossChoice`), Soulbinds its best upgraded card once it has 500 Shards (saving for it before upgrading further,
+  `C.soulbind`) and upgrades Soulbound cards with Upgrade Crystals; `CHOOSE=0`, `SOULBIND=0` turn these off; `BASE` sets the
+  server. `tests/boss-loss.test.cjs`: 60 defeats never take, offer or accept a Soulbound card (owner: "the card loss can never
+  impact soulbound cards").
+- **Sky Isles balance**: regular enemies 10% less health (`targetHp.regular.sky` 1.34 → 1.206), the Thunderhorn Ram 15% less
+  (`perEnemy.skyRam`), the Stormbell Warden and Zenith Roc duels lighter (`DUEL_HP` .53 → .453, .625 → .5625). The rest of the
+  Round 831 candidate (`tools/balance/r831-tuning.patch`) made the city and Solaris swing too much in real play, so it stays out.
+  Real play, worlds 1-3, seeds 77 / 1 / 9 (defeats in the Sky Isles; first-try wins):
+
+  | | Sky defeats | pair fights | elites | bosses and mini-bosses |
+  |---|---|---|---|---|
+  | before | 80 / 85 / 45 | 25/64 (39%) | 9/17 | 1/6 |
+  | after | 44 / 61 / 44 | 28/49 (57%) | 7/13 | 3/8 |
+
+  The city (0-10 defeats) and Solaris (2-16) are unchanged rules; worlds 4-6 are still to be checked in real play.
+
 ## Round 831: a lab that plays the whole game, with a player's kit
 
 Owner: "go ahead and try that" (retune the worlds to the targets at equal level), then: "make sure you are factoring all
