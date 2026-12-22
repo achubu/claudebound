@@ -116,3 +116,36 @@ STYLE: rich, vibrant, saturated colour and crisp clean shapes with fine dark lin
 
 NOT IN THE PICTURE: no objects standing on the ground, no buildings, no trees, no people, no shadows, no glow spilling onto the magenta, no lines or markings on the streets.
 ```
+
+## Prompt 4: 10 high-tech ruins and 15 walkable forest gardens
+
+Cut with `KEY=magenta GRID=5 tools/cut_building_sheet.py` (5x5; `ENCLOSED=dark` for the ruins' holes). Ruins go to
+`ruinpic-<quarter>`, gardens to `parkpic-<quarter>`. The owner asked for "high tech ruins": rows 1 and 2 are the old
+tech city reclaimed by the forest.
+
+```
+A sprite sheet of 25 separate pictures for a top-down 2D game set in Elaris: a breathtaking techno-future city grown into an ancient enchanted forest, its sleek graphite and chrome towers stacked with glossy saucer-shaped pods ringed with glowing amber and gold lights, vivid glowing teal and cyan light panels, lush emerald moss, ferns and glowing blue flowers everywhere, and blazing orange and red autumn trees. On a flat solid pure magenta background (#FF00FF), with no gradient, pattern or texture in the background: rows 1 and 2 are high-tech ruins, the remains of an older tech city that the forest has taken back; rows 3, 4 and 5 are small walkable forest gardens.
+
+LAYOUT: an invisible grid of 5 columns by 5 rows of equal cells; each cell is a tall rectangle, 3 units wide by 4 units tall. Exactly one picture in each cell, centred, with clear magenta space between every picture and on every side. Nothing crosses from one cell into another. No labels, numbers, letters or text anywhere. No title, no frame, no poster layout. Drawn at high resolution with crisp line work.
+
+In every row, columns 1 and 2 are WIDE, columns 3 and 4 are NARROW and column 5 is SLIM:
+- A WIDE picture is as wide as its cell and about as tall as its cell.
+- A NARROW picture is two thirds as wide as its cell and about as tall as its cell.
+- A SLIM picture is half as wide as its cell and about as tall as its cell.
+All 25 share one scale: a doorway is the same size in every picture.
+
+ROWS 1 AND 2, HIGH-TECH RUINS (blocked, solid wrecks): each keeps the straight outline of the building it was, with all its wreckage inside that rectangle and nothing spilling outside it. What is left of the roof fills the top half and the broken front wall the bottom half, 1 or 2 floors still standing. Cracked graphite plating, bent chrome beams, shattered glass, broken saucer pods, dangling cables, and the forest growing through it all: thick emerald moss, ferns, vines, small orange-leaved saplings and glowing blue flowers. A few old teal and amber lights still flicker in the wreckage, faint and beautiful.
+ROW 1: (1) a toppled pod tower lying in the wreck of a hall, its big saucer pod cracked open and full of ferns; (2) a dead power hall whose huge energy core is cracked and dark, with a faint teal glow still inside, vines over its clamps; (3) a shattered greenhouse dome with a young autumn tree growing up through the broken glass; (4) a broken pod apartment block with one wall of round windows still standing, moss pouring from them; (5) a snapped data spire, its top half gone, cables hanging, a faint cyan light seam still glowing.
+ROW 2: (1) a crashed transport ship resting on a broken roof, its hull split and grown over with moss and blue flowers; (2) a collapsed relay station with a fallen dish and a bent lattice mast wrapped in vines; (3) a cracked round seed vault with its round door fallen open, roots spilling out; (4) a broken cooling tower with its pipes burst and ferns growing from them; (5) a narrow broken gateway of two graphite pillars, one fallen, an old amber lamp still lit on the standing one.
+
+ROWS 3 TO 5, FOREST GARDENS (places to walk): each is a flat, solid rectangle of ground with straight, crisp edges and square corners, filling its whole rectangle, with a low graphite planter border overflowing with ferns round all four sides and an open gap in the border at the middle of the bottom side (the entrance). Most of each garden is open emerald moss lawn or dark stone paving that a person can walk across; things in it stay small and low or sit along the edges. The middle stays open.
+ROW 3: (1) a moss court with a small round pool of glowing teal water in one corner and two graphite benches; (2) a ring garden of emerald moss round a paved centre inlaid with glowing teal circuit lines; (3) a lantern garden with glowing gold lantern orbs on slim chrome poles along one side; (4) a narrow fern path between small blazing orange autumn trees; (5) a slim moss strip with a single red-leaved maple at the top.
+ROW 4: (1) a fountain court with a small graphite fountain of glowing teal water off-centre; (2) a flower garden in low raised beds of glowing blue flowers and orange blossoms; (3) a resting terrace of cushions and low tables under a light canopy strung with small amber lights; (4) a narrow stepping-stone garden beside a small channel of glowing teal water; (5) a slim paved walk with potted ferns and small glowing mushrooms along both sides.
+ROW 5: (1) a stargazing terrace of dark paving with a small chrome telescope on a stand in one corner; (2) a reflecting pool court, a long shallow pool of glowing teal water along one side and moss lawn beside it; (3) a herb garden in small square beds with dark gravel paths and tiny glowing blue pebbles; (4) a narrow moss lawn with a curved graphite bench and a small amber light post; (5) a slim garden of small round shrubs in autumn orange and green on dark gravel.
+
+VIEW: seen from above, tilted 30 degrees from straight down, orthographic (no perspective, no vanishing point). The ground of a garden is flat, so it fills its rectangle; anything standing on it shows a little of its front. A ruin shows its roof from above and its front wall below it, facing the viewer; no side walls. Each picture has a 1-pixel dark outline round its whole shape.
+
+STYLE: rich, vibrant, saturated, highly detailed game art with crisp clean shapes and fine dark line work, like premium hand-painted concept art for a top game. Polished graphite, gunmetal and chrome; glowing teal and cyan; warm amber and gold; rich emerald moss and ferns; blazing autumn orange and red leaves; glowing sapphire-blue flowers. No pink, purple, violet or magenta anywhere in the art.
+
+NOT IN THE PICTURE: no paths or paving outside each picture's rectangle; no fog; no cast shadows; no people or animals; no glow spilling onto the background; nothing floating between the pictures.
+```
