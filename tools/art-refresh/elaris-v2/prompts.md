@@ -203,3 +203,33 @@ STYLE: rich, vibrant, saturated, highly detailed game art with crisp clean shape
 
 NOT IN THE PICTURE: no water under or round the pictures (the game draws the lake), no shore, no fog, no cast shadows, no reflections, no people, no glow spilling onto the background; nothing floating between the cells.
 ```
+
+## Prompt 7: lake bridge rails, 20 pieces
+
+Side rails only (Round 808): the game draws the road over the lake and lays these along both sides, with the street's kerb
+inside them (Round 841). Each rail has three middle sections that join any to any. Cut with `tools/cut_sky_rails.py`, adapted
+to Elaris's folder; it prints the `railDims` for the theme.
+
+```
+A sprite sheet of bridge side rails for a top-down 2D game set in Elaris: a breathtaking techno-future city grown into an ancient enchanted forest, its sleek graphite and chrome towers stacked with glossy saucer-shaped pods ringed with glowing amber and gold lights, vivid glowing teal and cyan light panels, lush emerald moss and ferns, and blazing orange and red autumn trees. Its roads are smooth dark gunmetal, and they cross the city's dark teal lakes on bridges. Drawn in rich, vibrant, crisp game art with dark outlines. On a flat solid pure magenta (#FF00FF) background, with no gradient, pattern or texture in the background.
+
+WHAT THEY ARE: the two side edges of an elegant high-tech bridge crossing a lake, drawn WITHOUT the road between them. The game places one rail along each side of its own road, so the road itself is never drawn here. Each rail is ONE LONG NARROW STRIP: on its inner side (the side the road would be on) a low solid parapet of polished graphite with a chrome cap and a glowing teal light line along its top; on its outer side (the side the water would be on) a narrow dark ledge with a thin chrome fascia below it, a little emerald moss and trailing fern along it. Slim graphite posts topped with small glowing gold lantern orbs stand in the parapet at even spacing, sitting INSIDE the strip's width or bulging only to the OUTER side, never into the road side. The inner edge of every strip is one perfectly straight clean line along its whole length, so it sits flush against the road. Solid, not see-through: no glass panels, no cables, no canopies.
+
+THE ENDS: each rail ends at both ends in a slightly wider square end pillar of graphite with a glossy little saucer pod on its top ringed with amber lights, standing on the outer side of the strip; its inner edge stays on the same straight line as the rest of the rail. The two ends of every rail are mirror images of each other, the same size.
+
+THREE MIDDLE SECTIONS PER RAIL, each with straight cuts at both ends, all the same length and thickness, all with the same parapet and cap where they meet, so any one can follow any other and each repeats seamlessly on its own: (A) plain rail with one post in its middle; (B) the same with a slim graphite lamp post with a hanging glowing gold lantern orb in place of the post, standing on the outer side; (C) the same with a small round bay jutting out on the outer side, holding a planter of glowing blue flowers and orange leaves.
+
+THE PIECES, each one separate, with clear magenta space between every piece and round the edge of the sheet, all at the same scale (each strip the same thickness), five pieces in each row:
+ROW 1, THE NORTH RAIL of an east-west bridge (road below it): a horizontal strip, its straight inner edge along its BOTTOM: the WEST END (end pillar and the start of the rail, its right edge a straight vertical cut), MIDDLE A, MIDDLE B, MIDDLE C (straight vertical cuts at both ends), the EAST END (the end of the rail and the end pillar, its left edge a straight vertical cut).
+ROW 2, THE SOUTH RAIL of the same bridge (road above it): the same five pieces, its straight inner edge along its TOP, and because the view is tilted you also see the parapet's front face, a band of dark wall below its cap.
+ROW 3, THE WEST RAIL of a north-south bridge (road to its right): a vertical strip, its straight inner edge along its RIGHT side; five pieces side by side: the NORTH END (end pillar and the start of the rail, its bottom edge a straight horizontal cut), MIDDLE A, MIDDLE B, MIDDLE C (straight horizontal cuts top and bottom), the SOUTH END (the end of the rail and the end pillar, its top edge a straight horizontal cut).
+ROW 4, THE EAST RAIL of the same bridge (road to its left): the same five pieces, its straight inner edge along its LEFT side; it is the west rail mirrored left to right.
+
+EVERYTHING STANDS UPRIGHT: every post, lamp and end pillar in every piece stands the right way up, its cap, pod or lantern at the top of the image, at both ends of every rail. The pillars at the south end of the north-south rails stand upright exactly like the ones at the north end: never upside down, never hanging below, never mirrored top to bottom.
+
+VIEW: seen from above, tilted 30 degrees from straight down, orthographic (no perspective, no vanishing point), like the buildings: you see the tops of the parapets and posts, and a little of their south-facing fronts. The strips are straight: their long edges are straight lines.
+
+STYLE: rich, vibrant, highly detailed game art, crisp clean shapes and fine dark line work, a 1-pixel dark outline round each piece. Polished graphite and chrome, glowing teal, warm amber and gold, emerald moss. No pink, purple, violet or magenta in the rails. No labels, numbers, letters or text anywhere.
+
+NOT IN THE PICTURE: no road, no deck, no landing plates, no water, no shore, no ground; no cast shadows; no glow spilling onto the magenta background; no people or vehicles; nothing floating between the pieces.
+```
