@@ -295,3 +295,28 @@ STYLE: rich, vibrant, saturated colour and crisp clean shapes with fine dark lin
 
 NOT IN THE PICTURE: no paving, no stones, no buildings, no trees, no objects, no people, no shadows, no dark outline or rim round the moss patches, no glow spilling onto the magenta.
 ```
+
+## Prompt 10: 30 pieces for inside the overgrowth
+
+Owner: "more variety in the overgrowth and open spaces with object in the growth". Flat pieces lying in the moss (walked over,
+drawn on the ground), so the patches hold things: plants, rubble and overgrown tech. Cut with `KEY=magenta GRID=6 ROWS=5
+tools/cut_object_sheet.py`; listed in the theme's `overgrowth.pieces`. They replace the lake pieces lent to it in Round 844.
+
+```
+One sprite sheet, in a picture 6 wide by 5 tall (6:5), of 30 separate small pieces of overgrowth for a top-down 2D game set in Elaris: a breathtaking techno-future city grown into an ancient enchanted forest, where nature is reclaiming the streets: sleek graphite and chrome towers with glossy saucer-shaped pods ringed with glowing amber lights, vivid glowing teal light panels, lush emerald moss, ferns and glowing blue flowers everywhere, and blazing orange and red autumn trees. Drawn in rich, vibrant, highly detailed game art with crisp dark line work.
+
+BACKGROUND AND LAYOUT: a flat solid pure magenta (#FF00FF) background with no gradient, pattern or texture. A grid of 6 columns by 5 rows; each piece stands alone in the middle of its own cell, with plenty of magenta all round it, never touching its cell's edge or another piece. No labels, numbers, letters, grid lines or text anywhere.
+
+VIEW: seen from HIGH ABOVE, almost straight down, as things lying on the ground. Every piece is low and flat: nothing tall, no tree trunks, no standing posts.
+
+THE 30 PIECES, row by row, left to right:
+ROW 1, plants: (1) a clump of bright green fern fronds spreading out flat; (2) a tuft of long wild grass with seed heads; (3) a patch of glowing sapphire-blue flowers on dark leaves; (4) a cluster of glowing teal mushrooms; (5) a low round shrub with blazing orange autumn leaves; (6) a ring of small white and gold wildflowers.
+ROW 2, roots and vines: (7) thick tree roots creeping across in an S shape; (8) a mat of dark green ivy spreading out; (9) a tangle of vines with small orange berries; (10) a pile of fallen orange, red and gold autumn leaves; (11) a carpet of soft emerald moss with tiny glowing blue spores; (12) a twisted root knot with moss and a few small ferns.
+ROW 3, rubble: (13) cracked graphite paving slabs pushed up by roots, moss in the cracks; (14) a scatter of mossy broken stones; (15) a fallen graphite column section lying flat, overgrown with ivy; (16) a broken chrome panel half buried in moss with a faint teal light still glowing; (17) a small heap of rubble with ferns growing through; (18) a toppled stone planter spilling soil and flowers.
+ROW 4, overgrown tech: (19) a fallen street lamp lying flat in the moss, its amber light still faintly glowing, vines over it; (20) a wrecked small hover-scooter on its side, rusted, ferns growing round it; (21) a broken round maintenance drone lying in moss, one teal eye still lit; (22) a coiled thick cable with vines wound round it; (23) an old round pod hatch lying flat, cracked, with moss over half of it; (24) a broken teal light panel lying face up, cracked, with small flowers growing through the cracks.
+ROW 5, more: (25) a moss-covered bench lying on its back; (26) a shallow puddle with lily pads and a glowing blue flower; (27) a fairy ring of small glowing mushrooms; (28) a scatter of large fallen pine cones and seed pods; (29) a nest of twigs and moss with three teal eggs; (30) a small cracked statue head lying on its side, overgrown with moss and ferns.
+
+STYLE: rich, vibrant, saturated colour and crisp clean shapes with fine dark line work. Lush emerald and forest green, glowing sapphire blue, warm amber and teal lights, blazing autumn orange, red and gold, graphite and weathered chrome. No photo texture, no blur, no noise. No pink, purple, violet or magenta anywhere in the art itself.
+
+NOT IN THE PICTURE: no ground, paving, grass or texture under the pieces (only magenta round each one), no shadows, no glow spilling onto the magenta, no people, no creatures, no buildings.
+```

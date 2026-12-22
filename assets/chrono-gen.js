@@ -637,7 +637,7 @@ GEN_THEMES.sky = Object.assign({}, GEN_THEMES.solaris, genTileRooms('sky'), { id
 // podlike city"): the owner's graphite, teal and amber pod city in the forest. Its lakes end at a stone rim on the grid (GEN.skyEdge,
 // as the Sky Isles' islands do), roads cross them on rail bridges, and lake pieces (lilies, boats, islets, sunken ruins) float on them.
 // =====================================================================
-GEN_THEMES.wilds = Object.assign({}, GEN_THEMES.sky, genTileRooms('wilds'), { id: 'wilds', skyFlyers: [['lake', 'lily-pads', 50], ['lake', 'blue-lily', 54], ['lake', 'teal-lotus', 54], ['lake', 'autumn-leaves', 46], ['lake', 'lily-drift', 56], ['lake', 'moss-ring', 48], ['lake', 'mossy-log', 54], ['lake', 'lantern-raft', 46], ['lake', 'lantern-ring', 50], ['lake', 'golden-leaves', 46], ['lake', 'ripples', 44], ['lake', 'seed-pods', 36], ['lake', 'buoy', 28], ['lake', 'reeds', 36], ['lake', 'boulder', 40], ['lake', 'stepping-stones', 50], ['lake', 'marker-post', 22], ['lake', 'mushroom-rocks', 40], ['lake', 'sunken-pod', 60], ['lake', 'drowned-spire', 30], ['lake', 'broken-arch', 54], ['lake', 'sunken-car', 60], ['lake', 'toppled-pillar', 56], ['lake', 'hatch', 40], ['lake', 'islet-orange', 66], ['lake', 'islet-maple', 68], ['lake', 'islet-ferns', 66], ['lake', 'islet-fir', 60], ['lake', 'islet-shrine', 66], ['lake', 'islet-birch', 62], ['lake', 'rowboat', 54], ['lake', 'hover-boat', 60], ['lake', 'tour-pod', 50], ['lake', 'swans', 48], ['lake', 'ducks', 38], ['lake', 'fish', 34]] /* Round 843: Elaris's lakes dressed with the owner's lake pieces (genSkyTraffic: one may stand in each skyFlyStep cell of open water) */, skyFlyStep: 80, skyFlyChance: 0.9, skyFlyGap: 6, blastShare: 0.32, ruinOut: 0.14, parkShare: 12, clutterGap: 100, clutterTake: 0.8 /* (Round 843, owner: "an overgrown techno city partially in ruins") */, railDims: { n: [186, 172], s: [217, 98], w: [118, 105], e: [117, 12] } /* Round 843: the owner's graphite lake rails (tools/cut_sky_rails.py, TRIM_FEET=1) */, furnitureAspect: { lamp: 0.381, 'traffic-light': 0.215, 'sign-traffic': 0.346, 'el-banner-pole': 0.347, 'el-bench': 1.083, 'el-bollard': 0.429, 'el-crate-pile': 1.057, 'el-ferns': 1.159, 'el-flame-shrub': 1.205, 'el-glow-mushrooms': 1.158, 'el-planter': 1.09, 'el-potted-tree': 0.753, 'el-recycle-bin': 0.611 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/wilds-gen/', version: () => '843' /* Round 843: the techno-future forest city; its lakes end at a stone rim (GEN.skyEdge) */, shoreGap: 3, plainSea: true, noDocks: false, samePics: [['surfaces/ground/el-paving', 'surfaces/sidewalk/el-paving']] /* (one paving picture in two files) */, skyEdge: true /* Round 843: a lake is exactly its cells, edged on the grid by the stone rim (isleEdge), crossed by rail bridges */, isleEdge: ['waterfront-edge', 'el-shore'], isleEdgeT: 12, isleShare: undefined, isletChance: undefined, undersideScale: undefined,
+GEN_THEMES.wilds = Object.assign({}, GEN_THEMES.sky, genTileRooms('wilds'), { id: 'wilds', skyFlyers: [['lake', 'lily-pads', 50], ['lake', 'blue-lily', 54], ['lake', 'teal-lotus', 54], ['lake', 'autumn-leaves', 46], ['lake', 'lily-drift', 56], ['lake', 'moss-ring', 48], ['lake', 'mossy-log', 54], ['lake', 'lantern-raft', 46], ['lake', 'lantern-ring', 50], ['lake', 'golden-leaves', 46], ['lake', 'ripples', 44], ['lake', 'seed-pods', 36], ['lake', 'buoy', 28], ['lake', 'reeds', 36], ['lake', 'boulder', 40], ['lake', 'stepping-stones', 50], ['lake', 'marker-post', 22], ['lake', 'mushroom-rocks', 40], ['lake', 'sunken-pod', 60], ['lake', 'drowned-spire', 30], ['lake', 'broken-arch', 54], ['lake', 'sunken-car', 60], ['lake', 'toppled-pillar', 56], ['lake', 'hatch', 40], ['lake', 'islet-orange', 66], ['lake', 'islet-maple', 68], ['lake', 'islet-ferns', 66], ['lake', 'islet-fir', 60], ['lake', 'islet-shrine', 66], ['lake', 'islet-birch', 62], ['lake', 'rowboat', 54], ['lake', 'hover-boat', 60], ['lake', 'tour-pod', 50], ['lake', 'swans', 48], ['lake', 'ducks', 38], ['lake', 'fish', 34]] /* Round 843: Elaris's lakes dressed with the owner's lake pieces (genSkyTraffic: one may stand in each skyFlyStep cell of open water) */, skyFlyStep: 80, skyFlyChance: 0.9, skyFlyGap: 6, blastShare: 0.32, ruinOut: 0.14, overgrowth: { tiles: 'moss', fill: ['park', 'el-forest-floor'], step: 100, period: 6, fine: 1.7, broad: 0.65, cut: 0.54, nearBonus: 0.1, roadCut: 0.22, near: 100, fringe: 7, tints: ['rgba(0,40,30,.22)', 'rgba(0,0,0,0)', 'rgba(255,255,255,0)', 'rgba(150,170,0,.12)', 'rgba(255,120,20,.16)'], tintPeriod: 4, pieceChance: 0.6, pieces: [['lake', 'autumn-leaves', 46], ['lake', 'moss-ring', 40], ['lake', 'seed-pods', 34], ['lake', 'stepping-stones', 44], ['lake', 'mushroom-rocks', 40], ['clutter', 'el-ferns', 30], ['clutter', 'el-glow-mushrooms', 26]] }, parkShare: 12, clutterGap: 100, clutterTake: 0.8 /* (Round 843, owner: "an overgrown techno city partially in ruins") */, railDims: { n: [186, 172], s: [217, 98], w: [118, 105], e: [117, 12] } /* Round 843: the owner's graphite lake rails (tools/cut_sky_rails.py, TRIM_FEET=1) */, furnitureAspect: { lamp: 0.381, 'traffic-light': 0.215, 'sign-traffic': 0.346, 'el-banner-pole': 0.347, 'el-bench': 1.083, 'el-bollard': 0.429, 'el-crate-pile': 1.057, 'el-ferns': 1.159, 'el-flame-shrub': 1.205, 'el-glow-mushrooms': 1.158, 'el-planter': 1.09, 'el-potted-tree': 0.753, 'el-recycle-bin': 0.611 } /* Round 663: its own pictures' proportions (checked by tests/gen-theme-contract.test.cjs) */, art: 'assets/environment/wilds-gen/', version: () => '844' /* Round 843: the techno-future forest city; its lakes end at a stone rim (GEN.skyEdge) */, shoreGap: 3, plainSea: true, noDocks: false, samePics: [['surfaces/ground/el-paving', 'surfaces/sidewalk/el-paving']] /* (one paving picture in two files) */, skyEdge: true /* Round 843: a lake is exactly its cells, edged on the grid by the stone rim (isleEdge), crossed by rail bridges */, isleEdge: ['waterfront-edge', 'el-shore'], isleEdgeT: 12, isleShare: undefined, isletChance: undefined, undersideScale: undefined,
   // three lakes (50px world cells), one in each third of the forest from west to east, each a rounded shape with a wavy
   // shore, kept small enough that a road crossing one is a bridge (cityBridgeSpans takes crossings of up to 20 cells of 25px)
   rivers: seed => { const T = GEN_THEMES.wilds, ck = String(seed); if (T.riverCache && T.riverCache.ck === ck) return T.riverCache.set;
@@ -688,7 +688,7 @@ GEN_THEMES.wilds = Object.assign({}, GEN_THEMES.sky, genTileRooms('wilds'), { id
     cargo: ['el-cargo-pods', 'el-hover-pallet', 'el-drone-pad', 'el-cargo-crane', 'el-power-cells', 'el-log-sled', 'el-fruit-stall', 'el-map-kiosk', 'el-vending'], clutter: ['el-bench', 'el-planter', 'el-recycle-bin', 'el-crate-pile', 'el-bollard', 'el-banner-pole', 'el-potted-tree', 'el-ferns', 'el-glow-mushrooms', 'el-flame-shrub'],
     'ruinpic-garden': ['el-broken-dome', 'el-cracked-vault'], 'ruinpic-homes': ['el-broken-flats', 'el-burst-tower'], 'ruinpic-tech': ['el-dead-core', 'el-snapped-spire', 'el-fallen-relay'], 'ruinpic-market': ['el-toppled-pod', 'el-crashed-ship', 'el-broken-gate'],
     'parkpic-garden': ['el-ring-garden', 'el-fern-path', 'el-maple-strip', 'el-flower-beds', 'el-stepping-stones'], 'parkpic-homes': ['el-moss-court', 'el-potted-walk', 'el-reflecting-pool', 'el-herb-garden'], 'parkpic-market': ['el-lantern-garden', 'el-fountain-court', 'el-rest-terrace'], 'parkpic-tech': ['el-star-terrace', 'el-bench-lawn', 'el-shrub-garden'],
-    underside: [], islet: [], cloud: [], lake: ['lily-pads', 'blue-lily', 'teal-lotus', 'autumn-leaves', 'lily-drift', 'moss-ring', 'mossy-log', 'lantern-raft', 'lantern-ring', 'golden-leaves', 'ripples', 'seed-pods', 'buoy', 'reeds', 'boulder', 'stepping-stones', 'marker-post', 'mushroom-rocks', 'sunken-pod', 'drowned-spire', 'broken-arch', 'sunken-car', 'toppled-pillar', 'hatch', 'islet-orange', 'islet-maple', 'islet-ferns', 'islet-fir', 'islet-shrine', 'islet-birch', 'rowboat', 'hover-boat', 'tour-pod', 'swans', 'ducks', 'fish'] /* Round 843: genSkyTraffic's pieces (skyFlyers) */,
+    moss: ['m01', 'm02', 'm03', 'm04', 'm05', 'm06', 'm07', 'm08', 'm09', 'm10', 'm11', 'm12', 'm13', 'm14', 'm15', 'm16'] /* Round 844: the overgrowth's dual-grid tiles (GEN.overgrowth) */, underside: [], islet: [], cloud: [], lake: ['lily-pads', 'blue-lily', 'teal-lotus', 'autumn-leaves', 'lily-drift', 'moss-ring', 'mossy-log', 'lantern-raft', 'lantern-ring', 'golden-leaves', 'ripples', 'seed-pods', 'buoy', 'reeds', 'boulder', 'stepping-stones', 'marker-post', 'mushroom-rocks', 'sunken-pod', 'drowned-spire', 'broken-arch', 'sunken-car', 'toppled-pillar', 'hatch', 'islet-orange', 'islet-maple', 'islet-ferns', 'islet-fir', 'islet-shrine', 'islet-birch', 'rowboat', 'hover-boat', 'tour-pod', 'swans', 'ducks', 'fish'] /* Round 843: genSkyTraffic's pieces (skyFlyers) */,
     landmark: ['el-elder-tree', 'el-pod-tower', 'el-guardian', 'el-fountain'],
     'building-market': ['el-market-hall', 'el-food-hall', 'el-trader-tower', 'el-repair-shop', 'el-canopy-arcade', 'el-tea-house', 'el-lantern-workshop'], 'building-homes': ['el-pod-flats', 'el-pod-row', 'el-pod-house', 'el-forest-cottage', 'el-apartment-court', 'el-pod-spire', 'el-bathhouse'],
     'building-tech': ['el-power-hall', 'el-relay-station', 'el-cooling-tower', 'el-data-spire', 'el-bio-lab', 'el-lift-station', 'el-rail-station', 'el-beacon-spire'], 'building-garden': ['el-greenhouse', 'el-seed-vault', 'el-water-tower', 'el-hydro-tower', 'el-archive', 'el-vine-spire'] } /* Round 843: the owner's techno-future forest city (tools/art-refresh/elaris-v2/prompts.md) */,
@@ -2748,6 +2748,73 @@ function genCoastSand(seed) { const ck = GEN.id + ':' + seed; if (genCoastSandCa
       return (X, Y) => { const u = X - gx + M, v = Y - gy + M; return u >= 0 && v >= 0 && u < NX && v < NY ? !!ok[v * NX + u] : sandy(X, Y) && !street(X, Y); }; })();
 }
 
+// Round 844 (owner: "the overgrowth needs to be more random and not just rectangular areas, maybe we can combine texture tiles and
+// pre generated graphics"; "lets just try all 4"; "if this looks good we may want to implement this in other worlds with other
+// textures"; "more variety in the overgrowth and open spaces with object in the growth"): GEN.overgrowth, any theme's.
+//  1. a dual grid: a lattice every `step` px; each lattice point is overgrown or not (genGrowthCorner), and each square between
+//     four points draws the tile drawn for its corners (16 tiles, `tiles` slot, m01..m16 in the order of the prompt; every tile
+//     also stands in, a quarter-turn round, for the others of its group);
+//  2. the points come from world noise (a broad field and a fine one, so patches have clearings and islands), thicker near ruins
+//     and garden pictures, thinner on the main roads, never on the water;
+//  3. the tiles give only the outline and its drawn fringe: inside it, `fill` (a seamless texture, in line across the world),
+//     so the tiles' own corner motifs never show as a grid; the colour drifts across the city (`tints`, from noise);
+//  4. flat pieces lie inside the growth (`pieces`, [slot, name, width]), on wholly overgrown squares, off every lot.
+// Drawn on the ground after the roads and before the kerbs, rims, lots and sprites; walkable (it is ground).
+const GEN_GROWTH_TILE = [1, 2, 4, 8, 3, 6, 12, 9, 11, 7, 14, 13, 5, 10, 15, 15]; // each drawn tile's corners: TL 1, TR 2, BR 4, BL 8
+const genGrowthMemo = new Map();
+function genGrowthCorner(seed, i, j) { const O = GEN.overgrowth, mk = GEN.id + ':' + seed + ':' + i + ',' + j; if (genGrowthMemo.has(mk)) return genGrowthMemo.get(mk);
+  if (genGrowthMemo.size > 200000) genGrowthMemo.clear();
+  const P = O.step, C = FG_CELL, X = Math.round(i * P / C), Y = Math.round(j * P / C), wl = genWorld(seed);
+  let on = false;
+  const wet = (x, y) => GEN.hole && GEN.hole(seed, Math.floor(x / 2), Math.floor(y / 2)) && !(x >= 0 && y >= 0 && x < wl.CW && y < wl.CH && wl.cell[y * wl.CW + x] === 2);
+  if (X >= 0 && Y >= 0 && X <= wl.CW && Y <= wl.CH && ![[-1, -1], [0, -1], [-1, 0], [0, 0]].some(([a, b]) => wet(X + a, Y + b))) {
+    let n = (O.broad || 0.65) * chronoNoise(seed, 'growth', i, j, O.period || 6) + (1 - (O.broad || 0.65)) * chronoNoise(seed, 'growth2', i, j, O.fine || 1.7);
+    const lotAt = (x, y) => { if (x < 0 || y < 0 || x >= wl.CW || y >= wl.CH || !wl.lotIndex) return null; const k = wl.lotIndex[y * wl.CW + x]; return k >= 0 ? wl.lotsPx[k] : null; };
+    const R = Math.round((O.near || 100) / C); let near = false;
+    for (const [a, b] of [[R, 0], [-R, 0], [0, R], [0, -R], [R, R], [-R, -R], [R, -R], [-R, R], [0, 0]]) { const l = lotAt(X + a, Y + b); if (l && (l.ruinPic || l.ruin || l.use === 'parkpic')) { near = true; break; } }
+    if (!near && GEN.hole) for (const [a, b] of [[R, 0], [-R, 0], [0, R], [0, -R]]) if (wet(X + a, Y + b)) { near = true; break; }
+    if (near) n += O.nearBonus || 0.12;
+    if (X < wl.CW && Y < wl.CH && wl.cell[Y * wl.CW + X] === 2) n -= O.roadCut || 0.1;
+    on = n > (O.cut || 0.55); }
+  genGrowthMemo.set(mk, on); return on; }
+function genPaintGrowth(ctx, key, K, imgs, fill) { const O = GEN.overgrowth; if (!O) return;
+  const tiles = []; for (let t = 1; t <= 16; t++) { const im = imgs[cityArtPath(O.tiles, 'm' + String(t).padStart(2, '0'))]; if (!im || !im.naturalWidth) return; tiles.push(im); }
+  const fillImg = imgs[cityArtPath(O.fill[0], O.fill[1])]; if (!fillImg || !fillImg.naturalWidth) return;
+  // (painted with a margin round the room, so the fringe's blur sees the growth across the seam and the rooms match)
+  const seed = chronoSeed(), [wx, wy] = GEN.world(key), PAD = 60, ox = wx * 800 - PAD, oy = wy * 500 - PAD, P = O.step, W = (800 + 2 * PAD) * K, H = (500 + 2 * PAD) * K, wl = genWorld(seed), C = FG_CELL;
+  const rot = c => ((c << 1) | (c >> 3)) & 15, cand = {}; GEN_GROWTH_TILE.forEach((c0, t) => { let c = c0; for (let r = 0; r < 4; r++) { (cand[c] = cand[c] || []).push([t, r]); c = rot(c); } });
+  const i0 = Math.floor(ox / P) - 1, i1 = Math.ceil((ox + 800 + 2 * PAD) / P) + 1, j0 = Math.floor(oy / P) - 1, j1 = Math.ceil((oy + 500 + 2 * PAD) / P) + 1, at = (i, j) => genGrowthCorner(seed, i, j);
+  const M = document.createElement('canvas'); M.width = W; M.height = H; const mg = M.getContext('2d'); mg.imageSmoothingQuality = 'high'; let any = false;
+  const full = [];
+  for (let j = j0; j < j1; j++) for (let i = i0; i < i1; i++) { const c = (at(i, j) ? 1 : 0) | (at(i + 1, j) ? 2 : 0) | (at(i + 1, j + 1) ? 4 : 0) | (at(i, j + 1) ? 8 : 0); if (!c) continue;
+    const l = cand[c], [t, r] = l[chronoHash(seed + ':gt:' + i + ',' + j) % l.length], x = (i * P - ox) * K, y = (j * P - oy) * K, s = P * K;
+    mg.save(); mg.translate(x + s / 2, y + s / 2); mg.rotate(r * Math.PI / 2); mg.drawImage(tiles[t], -s / 2 - 0.5, -s / 2 - 0.5, s + 1, s + 1); mg.restore(); any = true;
+    if (c === 15) full.push([i, j]); }
+  if (!any) return;
+  // never on the water (a tile's fringe reaching past its corners)
+  if (GEN.hole) { mg.globalCompositeOperation = 'destination-out'; mg.fillStyle = '#000';
+    for (let Y = Math.floor(oy / C) - 1; Y <= Math.ceil((oy + 500 + 2 * PAD) / C); Y++) for (let X = Math.floor(ox / C) - 1; X <= Math.ceil((ox + 800 + 2 * PAD) / C); X++) if (GEN.hole(seed, Math.floor(X / 2), Math.floor(Y / 2)) && !(X >= 0 && Y >= 0 && X < wl.CW && Y < wl.CH && wl.cell[Y * wl.CW + X] === 2)) mg.fillRect((X * C - ox) * K, (Y * C - oy) * K, C * K, C * K);
+    mg.globalCompositeOperation = 'source-over'; }
+  // the inside: the seamless fill, fading in from the outline over `fringe` px
+  const F = document.createElement('canvas'); F.width = W; F.height = H; const fg = F.getContext('2d');
+  fg.filter = 'blur(' + (O.fringe || 7) * K + 'px)'; fg.drawImage(M, 0, 0); fg.filter = 'none';
+  { const d = fg.getImageData(0, 0, W, H), a = d.data; for (let p = 3; p < a.length; p += 4) { const v = (a[p] / 255 - 0.6) / 0.3; a[p] = v <= 0 ? 0 : v >= 1 ? 255 : v * 255; } fg.putImageData(d, 0, 0); }
+  fg.globalCompositeOperation = 'source-in'; fg.save(); fg.translate(PAD * K, PAD * K); fill(fg, fillImg); fg.restore(); // (the room's own part, in line with the world; the margin is only for the blur)
+  mg.globalCompositeOperation = 'source-atop'; mg.drawImage(F, 0, 0);
+  // colour drift: a coarse noise field of tints, smoothed up to the room
+  if (O.tints && O.tints.length) { const gw = Math.ceil((800 + 2 * PAD) / P) + 3, gh = Math.ceil((500 + 2 * PAD) / P) + 3, T = document.createElement('canvas'); T.width = gw; T.height = gh; const tg = T.getContext('2d');
+    const bx = Math.floor(ox / P) - 1, by = Math.floor(oy / P) - 1;
+    for (let b = 0; b < gh; b++) for (let a = 0; a < gw; a++) { const v = chronoNoise(seed, 'growthTint', bx + a, by + b, O.tintPeriod || 4), t = O.tints[Math.min(O.tints.length - 1, Math.floor(v * O.tints.length))]; tg.fillStyle = t; tg.fillRect(a, b, 1, 1); }
+    mg.imageSmoothingEnabled = true; mg.drawImage(T, 0.5, 0.5, gw - 1, gh - 1, (bx * P + P / 2 - ox) * K, (by * P + P / 2 - oy) * K, (gw - 1) * P * K, (gh - 1) * P * K); }
+  mg.globalCompositeOperation = 'source-over';
+  ctx.drawImage(M, PAD * K, PAD * K, 800 * K, 500 * K, 0, 0, 800 * K, 500 * K);
+  // flat pieces in the growth: on wholly overgrown squares, the whole piece off every lot and the water
+  const pieces = (O.pieces || []).map(([sl, n, w]) => [imgs[cityArtPath(sl, n)], w]).filter(([im]) => im && im.naturalWidth);
+  if (pieces.length) for (const [i, j] of full) { const h = chronoHash(seed + ':gp:' + i + ',' + j); if ((h % 1000) / 1000 >= (O.pieceChance || 0.35)) continue;
+    const [im, w] = pieces[(h >>> 10) % pieces.length], hh = w * im.naturalHeight / im.naturalWidth, cxw = i * P + P / 2 + ((h >>> 4) % 21 - 10), cyw = j * P + P / 2 + ((h >>> 7) % 21 - 10);
+    let ok = true; for (let Y = Math.floor((cyw - hh / 2) / C); Y <= Math.floor((cyw + hh / 2) / C) && ok; Y++) for (let X = Math.floor((cxw - w / 2) / C); X <= Math.floor((cxw + w / 2) / C); X++) { if (X < 0 || Y < 0 || X >= wl.CW || Y >= wl.CH || (wl.lotIndex && wl.lotIndex[Y * wl.CW + X] >= 0) || (GEN.hole && GEN.hole(seed, Math.floor(X / 2), Math.floor(Y / 2)))) { ok = false; break; } }
+    if (!ok) continue; ctx.save(); ctx.translate((cxw - ox - PAD) * K, (cyw - oy - PAD) * K); if (h & 1) ctx.scale(-1, 1); ctx.drawImage(im, -w / 2 * K, -hh / 2 * K, w * K, hh * K); ctx.restore(); }
+}
 function paintChronoRoom(canvas, key) {
   const theme = GEN.id, seed = chronoSeed(), plan = genPlan(theme, key, seed); if (!plan || typeof document === 'undefined') return false;
   const paintKey = theme + ':' + seed + '#' + key;
@@ -3204,6 +3271,7 @@ function paintChronoRoom(canvas, key) {
       rg.globalCompositeOperation = 'source-atop'; rg.drawImage(am, 0, 0); }
     if (GEN.topdown) { rg.globalCompositeOperation = 'source-atop'; rg.fillStyle = GEN.roadDim || 'rgba(4,6,12,.56)'; rg.fillRect(0, 0, W, H); }
     ctx.drawImage(rm, 0, 0);
+    if (GEN.topdown && GEN.overgrowth) genPaintGrowth(ctx, key, K, imgs, fill); // Round 844: overgrowth over the ground and roads, under the kerbs
     if (GEN.topdown) { // Round 447 (owner: "what you did with the water is great, can you similarly improve other textures and edges?"):
       // a road has depth like the water: a dark, damp gutter along both kerbs fading toward the crown of the road
       const inv0 = document.createElement('canvas'); inv0.width = W; inv0.height = H; const i0 = inv0.getContext('2d'); i0.fillStyle = '#fff'; i0.fillRect(0, 0, W, H); i0.globalCompositeOperation = 'destination-out'; i0.drawImage(f.shape, 0, 0);

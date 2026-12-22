@@ -11953,6 +11953,30 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 844: overgrowth in Elaris, for any world
+
+Owner: "we need it to feel more like an overgrown techno city partially in ruins"; "the overgrowth needs to be more random and
+not just rectangular areas, maybe we can combine texture tiles and pre generated graphics for this? can you investigate world
+building techniques"; "lets just try all 4"; "if this looks good we may want to implement this in other worlds with other
+textures"; "more variety in the overgrowth and open spaces with object in the growth".
+
+- `GEN.overgrowth`, a theme setting any world can use (`genGrowthCorner`, `genPaintGrowth` in `assets/chrono-gen.js`):
+  1. a dual grid: a lattice every 100px; each point is overgrown or not, and each square draws the tile for its four corners
+     (16 tiles, prompt 9; every tile also stands in, a quarter-turn round, for the others of its group: four drawings per layout);
+  2. the points come from two layers of world noise (patches with clearings and islands), thicker near ruins, garden pictures
+     and lakes, thinner on main roads, never on the water; about 45% of points, main roads 10-17%;
+  3. the tiles give only the outline and its drawn fringe; inside, the seamless forest floor, in line across the world (the
+     tiles' own corner ferns showed as a grid when tiled); the colour drifts from deep emerald to autumn gold (`tints`);
+  4. flat pieces lie in wholly overgrown squares, off every lot (`pieces`; Elaris's lake pieces that work on land until
+     prompt 10's arrive).
+  Drawn after the roads and before the kerbs, lots and sprites; it is ground, walked over.
+- `tools/cut_overgrowth_tiles.py`: cuts the 4x4 sheet and lifts its dark border band (measured on the two all-moss tiles).
+- Prompts 9 (tiles) and 10 (pieces) in `tools/art-refresh/elaris-v2/prompts.md`.
+- New test: `tests/overgrowth.test.cjs`.
+- Tests: overgrowth, elaris-art, scale, gen-theme-contract, gen-world-contract, sprite-overlap, wilds-gen, sprites-page pass;
+  `SEED=77` and `1 node tests/playtest-walk.cjs wilds` clean; `WORLD=wilds node tests/sky-bridges.cjs 77` clean; `seam-check wilds 77`
+  lists one stretch that was there before this round and one 10px stretch under a garden rim (not visible).
+
 ## Round 843: Elaris becomes an overgrown techno city
 
 Owner: "this is the style i want to have for Elaris, techno future vibes with high tech ruins and also sprawling podlike city";
