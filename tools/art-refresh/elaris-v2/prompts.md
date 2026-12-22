@@ -149,3 +149,30 @@ STYLE: rich, vibrant, saturated, highly detailed game art with crisp clean shape
 
 NOT IN THE PICTURE: no paths or paving outside each picture's rectangle; no fog; no cast shadows; no people or animals; no glow spilling onto the background; nothing floating between the pictures.
 ```
+
+## Prompt 5: 36 objects
+
+Cut with `KEY=magenta GRID=6 tools/cut_building_sheet.py` (6x6), `ENCLOSED=clear` for frames and racks. Slots: row 1
+`cargo`, row 2 `car`, rows 3 and 5 `tree`, row 4 `lamp`, `traffic-light`, `sign-traffic` and `clutter`, row 6 `clutter`. No
+rooftop kit (every Elaris building will be a picture); a second row of trees instead.
+
+```
+A sprite sheet of 36 separate objects for a top-down 2D game set in Elaris: a breathtaking techno-future city grown into an ancient enchanted forest, its sleek graphite and chrome towers stacked with glossy saucer-shaped pods ringed with glowing amber and gold lights, vivid glowing teal and cyan light panels, lush emerald moss, ferns and glowing blue flowers everywhere, and blazing orange and red autumn trees. On a flat solid pure magenta background (#FF00FF), with no gradient, pattern or texture in the background.
+
+LAYOUT: an invisible grid of 6 columns by 6 rows of equal SQUARE cells. Exactly one object in each cell, centred, with clear magenta space between every object and on every side. Nothing crosses from one cell into another. No labels, numbers, letters or text anywhere. No title, no frame, no poster layout. Drawn at high resolution with crisp line work, each object filling as much of its cell as its size allows.
+
+ONE SCALE FOR ALL 36: a person would stand exactly as tall as the vending machine. Rows 1 and 2 are large pieces that nearly fill their cells; trees are much taller than a person and nearly fill their cells; street objects are tall and thin; clutter is about half the height of its cell.
+
+ROW 1, CARGO AND YARD PIECES: (1) a stack of rounded graphite cargo pods with glowing teal stripes; (2) a hover pallet of chrome crates with a soft teal glow under it; (3) a small graphite delivery drone resting on its round landing pad ringed with amber lights; (4) a gunmetal cargo crane arm on a steel base with an amber beacon; (5) a rack of brilliantly glowing teal power cells in a dark steel frame; (6) a cart of fresh logs and glowing blue mushrooms on a hovering sled.
+ROW 2, VEHICLES (no wheels; they hover): (1) a sleek graphite hover car with a teal glass canopy and amber running lights, facing right; (2) the same hover car facing the top of the image; (3) a dark green and chrome forest hover-truck with a covered cargo bed, facing right; (4) the same hover-truck facing the top of the image; (5) a round glossy pod taxi with a big teal glass bubble and a ring of gold lights, facing right; (6) a small open two-seat hover-cart with a striped canopy and amber lights, facing right.
+ROW 3, TREES (seen from above, round crowns, trunks just showing at the bottom): (1) a huge ancient tree with a blazing orange autumn crown; (2) a big tree with a deep red maple crown; (3) a tall dark green fir with layered branches; (4) a broad tree with a lush emerald crown hung with small glowing gold lantern orbs; (5) a tree with a golden-yellow autumn crown; (6) a tree with emerald leaves and clusters of glowing blue blossoms.
+ROW 4, STREET OBJECTS: (1) a tall slim graphite street lamp with a glowing gold lantern orb hanging from a curved arm; (2) a slim traffic beacon post with teal, white and amber lights; (3) a slim sign post with a glowing teal panel without readable text; (4) a short graphite bollard with a glowing teal ring; (5) a holo-map kiosk, a dark stand with a glowing teal map panel without readable text; (6) a slim banner pole with a long amber banner without letters or symbols.
+ROW 5, MORE TREES AND PLANTS: (1) a giant mossy old tree whose trunk is wrapped in a chrome ring with a glowing teal band; (2) a cluster of tall emerald ferns; (3) a small autumn tree in a round graphite planter ringed with teal light; (4) a cluster of glowing blue mushrooms taller than a person; (5) a bush of flame-orange leaves; (6) a young silver birch with golden leaves.
+ROW 6, CLUTTER: (1) a curved graphite bench with a moss cushion; (2) a round graphite planter of glowing blue flowers and orange leaves; (3) a dark recycling bin with a glowing teal light; (4) a graphite vending machine with glowing teal buttons and a lit amber window; (5) a small market stall with an amber-lit awning and crates of bright fruit; (6) a small pile of chrome and graphite crates with moss on them.
+
+VIEW: seen from above, tilted 30 degrees from straight down, orthographic (no perspective, no vanishing point): you see the top of each object and a little of its front, which faces the viewer and the bottom of the image. Everything stands upright. Each object has a 1-pixel dark outline round its whole shape.
+
+STYLE: rich, vibrant, saturated, highly detailed game art with crisp clean shapes and fine dark line work, like premium hand-painted concept art for a top game. Polished graphite, gunmetal and chrome; glowing teal and cyan; warm amber and gold; rich emerald moss and ferns; blazing autumn orange, red and gold leaves; glowing sapphire-blue flowers and mushrooms. No pink, purple, violet or magenta anywhere in the art.
+
+NOT IN THE PICTURE: no ground, paving or moss patch under the objects (except a piece's own pad, stand or planter); no fog; no cast shadows; no people or animals; no glow spilling onto the background; nothing floating between the objects.
+```
