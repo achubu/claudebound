@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Round 587: cut the Sky Isles' bridges from the owner's sheet (prompt 12: src/bridge-sheet-blue.jpeg).
+"""Round 841: the Sky Isles' deck bridges are retired (rails, tools/cut_sky_rails.py) and their sheet deleted; this file is kept
+for its keying helpers, which tools/cut_chrono_bridges.py imports.
+
+Round 587: cut the Sky Isles' bridges from the owner's sheet (prompt 12: src/bridge-sheet-blue.jpeg).
 
 Top band: the whole east-west bridge (row 1, a reference) and its three pieces (row 2): west end, middle, east end. Bottom band:
 the whole north-south bridge (column 1, a reference), its north end and middle (column 2) and its south end (column 3).

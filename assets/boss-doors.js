@@ -270,18 +270,18 @@ restoreGame = function (s) {
 // side-on gate (owner: "just use the 3rd [column] for doors on the sides for now, that's the look im going for"). The front
 // gate is scaled so the opening between its pillars is the road's width at the doorway (its pillars stand on the kerbs); the
 // side gate's length spans the road. Open doors show the front gate open; a side gate is gone once its door opens.
-const GATE_ART_VERSION = 821; // Round 821: Solaris's gate redrawn (tools/cut_gate_sheet.py --row elaris)
+const GATE_ART_VERSION = 841; // Round 821: Solaris's gate redrawn (tools/cut_gate_sheet.py --row elaris); Round 841: the Sky Isles' white and gold gate (--row4 sky)
 // Round 651: the owner's second gate sheet, cut and assembled by tools/cut_gate_sheet.py (which prints these three tables).
-const GATE_PICS = {"city":{"front-sealed":[377,215],"front-open":[377,215],"side-sealed":[58,602],"side-open":[58,602]},"elaris":{"front-sealed":[465,484],"front-open":[465,484],"side-sealed":[97,717],"side-open":[97,717]},"sky":{"front-sealed":[377,212],"front-open":[377,212],"side-sealed":[60,594],"side-open":[60,594]},"wilds":{"front-sealed":[375,216],"front-open":[375,216],"side-sealed":[59,602],"side-open":[59,602]},"vespera":{"front-sealed":[380,217],"front-open":[380,217],"side-sealed":[64,608],"side-open":[64,608]},"chronospire":{"front-sealed":[380,217],"front-open":[380,217],"side-sealed":[62,582],"side-open":[62,582]}};
+const GATE_PICS = {"city":{"front-sealed":[377,215],"front-open":[377,215],"side-sealed":[58,602],"side-open":[58,602]},"elaris":{"front-sealed":[465,484],"front-open":[465,484],"side-sealed":[97,717],"side-open":[97,717]},"sky":{"front-sealed":[257,235],"front-open":[257,235],"side-sealed":[49,650],"side-open":[49,650]},"wilds":{"front-sealed":[375,216],"front-open":[375,216],"side-sealed":[59,602],"side-open":[59,602]},"vespera":{"front-sealed":[380,217],"front-open":[380,217],"side-sealed":[64,608],"side-open":[64,608]},"chronospire":{"front-sealed":[380,217],"front-open":[380,217],"side-sealed":[62,582],"side-open":[62,582]}};
 // the share of a front gate's width between its pillars' inner faces (measured on the sheet)
-const GATE_OPEN = {"city":0.719,"elaris":0.622,"sky":0.719,"wilds":0.712,"vespera":0.7,"chronospire":0.695};
+const GATE_OPEN = {"city":0.719,"elaris":0.622,"sky":0.556,"wilds":0.712,"vespera":0.7,"chronospire":0.695};
 // Round 662 (owner: "i want the road not to be visible behind it at the top, that can be a rule"): the share of a front gate's height,
 // from its top, down to the lowest first solid row over its road (between its outer pillars; see-through slits and glass aside). A north
 // gate is raised at least this far past the room's edge, so above it only the gate's own picture meets the edge (tools/cut_gate_sheet.py).
-const GATE_TOP = {"city":0.112,"elaris":0.25,"sky":0.189,"wilds":0.347,"vespera":0.327,"chronospire":0.373};
+const GATE_TOP = {"city":0.112,"elaris":0.25,"sky":0.209,"wilds":0.347,"vespera":0.327,"chronospire":0.373};
 const GATE_GAP = 6; // px clear between a front gate's picture and any other sprite
 const GATE_MIN_SCALE = 0.7; // a front gate shrinks no further than this to keep its gap (then it moves out past the edge instead)
-const GATE_SIDE = {"city":[215,387],"elaris":[244,458],"sky":[212,382],"wilds":[215,387],"vespera":[217,391],"chronospire":[208,374]}; // [pillar height, span between the pillars' feet]
+const GATE_SIDE = {"city":[215,387],"elaris":[244,458],"sky":[232,418],"wilds":[215,387],"vespera":[217,391],"chronospire":[208,374]}; // [pillar height, span between the pillars' feet]
 function doorGateToken(raw) { return raw && typeof raw === 'object' && typeof raw.requires === 'string' && /^(gate|chrono):/.test(raw.requires) ? raw.requires : null; }
 // The road at a doorway: its middle and width along the room's edge. In the generated worlds it is the run of street cells
 // (25px) on the room's edge row or column of the world's street plan, plus a kerb (GATE_KERB) on each side, so the pillars

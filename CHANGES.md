@@ -11953,6 +11953,72 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 841: the new Sky Isles are in the game
+
+The owner sent the eight sheets made from the Round 833-840 prompts. The Sky Isles are now the reference's white, silver and
+sapphire city floating over the clouds. All the art is ChatGPT's, cut from `assets/environment/sky-gen/src/v2/`, and
+`assets/environment/sky-gen/README.md` lists what came from where.
+
+**What's new:**
+- **Buildings, ruins and gardens.** 28 buildings, 10 ruins, 15 roof gardens and 4 landmarks (the Sky Heart, the terraced spire,
+  the winged guardian, the fountain). Each picture has an `sk-` name, so none clashes with another world's picture in
+  `CITY_BUILDING_PX`.
+  - The ruins-and-gardens sheet came back with columns of unequal width, so it was cut one cell at a time.
+  - `tools/fill_key_holes.py` filled the keyed holes in the ruins.
+- **Objects.** Yard pieces, clutter, four vehicles, trees, the street lamp, the traffic beacon and the sign post.
+  - The rooftop kit is left out: it only goes on generated roofs, and every Sky Isles building is a picture.
+  - New scale rules cover the flag pole and the potted tree.
+- **Ground and edges.**
+  - The ground is one picture: the white marble slabs, at 0.22 so a slab is about half the hero's height. Owner, Rounds 556
+    and 583: one ground. The slabs are cut on their own repeat, so they tile without a seam.
+  - The street is pale grey.
+  - The cloud sea has its large shading evened out, so its repeat doesn't show as bands.
+  - New edge strips: kerb, yard step, planter rim, and the island rim on the open sky.
+  - The sheet's other textures are not used.
+- **Rail bridges.** The Sky Isles' bridges are rails now, as in Solaris (Round 808): the street runs on over the sky with a
+  white rail along each side.
+  - `tools/cut_sky_rails.py` builds the rails from the north, south, west and east pieces. Each piece is lined up on its bar, the
+    middle repeats plain, lamp, plain, crystal bay, and the lamps and bays face outward.
+  - Each world can now set its own rail measurements (`GEN.railDims`, `cityRailDims`). Solaris's defaults are unchanged.
+  - A world with west and east rails of its own draws `w-*` and `e-*`, not `v-*`.
+  - Solaris's rule of running a span on over the sandy beach is skipped where islands float (`GEN.skyEdge`). With no beach, it
+    only pushed bridges into each other.
+- **Undersides and islets.** These are new code in `assets/chrono-gen.js`, drawn into the sky layer so the islands, roads and
+  bridges stay on top. They are placed in world positions, so both rooms at a seam draw them the same.
+  - `genSkyUndersides`: the rock under every island's south edge (a left end, middle sections side by side, a right end), or one
+    whole underside under a short edge.
+  - `genSkyIslets`: distant islets and loose rocks over open sky, beneath the loose clouds.
+  - Both pieces are cut by `tools/cut_sky_undersides.py`.
+- **Map objects and gate.** All 11 Sky Isles map objects, the chest, the portal, the Compass Needle and the four events are
+  redrawn. The old ones stood on cloud puffs.
+  - The boss gate is white and gold. Its two "side" cells came back drawn from the front, so
+    `tools/cut_gate_sheet.py --row4` builds the side gates from the plain pillars: one pillar above the other, with the door
+    leaves seen edge-on between them (the leaf split from each pillar by mirroring the pillar's clear side).
+  - The gate tables and `GATE_ART_VERSION` are updated.
+- **Colour and fringe.** Magenta and violet fringe was cleared from every piece (the Sky Isles are never pink or purple, Round
+  583), and so was the green in the edge strips' outer rows.
+
+**Elaris, Vespera and the Chronospire are unchanged.** All three themes inherit from the Sky Isles theme. Elaris now carries its
+own copy of the two deck-bridge settings it used to borrow, and both Elaris and Vespera turn the new rail settings off. A dump
+of every other theme's settings before and after the change matched.
+
+**Removed:**
+- The old Sky Isles art, its source sheets, the pink originals (`unused assets/environment/sky-gen-pink/`),
+  `tools/recolor_sky.py` and `tools/cut_sky_dressing.py`.
+- `tools/cut_sky_bridges.py` stays, for the helpers that `cut_chrono_bridges.py` imports.
+
+**Tests:**
+- `tests/sky-art.test.cjs` is rewritten. It checks that no picture is pink or purple, that no keying magenta or green is left,
+  and that `sky-gen` holds exactly the pictures the theme names.
+- `tests/sky-isles.test.cjs` now expects the new rim's name.
+- `tests/sky-bridges.cjs` had been checking nothing: nothing filled in the painted road and sky it compares. Rail bridges now
+  log their spans with the painted road and sky. On seeds 77 and 1, every street over the sky runs between rails.
+- `SEED=77 node tests/playtest-walk.cjs sky` walks every door and item with no problems.
+- The contract, scale, world-contract, building, key, sprite and door tests pass.
+
+**Still open:** `tests/sky-isles.test.cjs`'s check "more buildings than empty yards" already failed on main (39 to 43 on seed
+77). It is closer with the new art (33 to 34) but still fails. Most of those yards are 75-100px lots too shallow for any building.
+
 ## Round 840: Sky Isles prompt 8, objects and gate
 
 Owner: "next" after the seventh prompt. The eighth prompt is in `tools/art-refresh/sky-v2/prompts.md`: 21 pictures on a 7x3

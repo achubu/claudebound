@@ -46,7 +46,7 @@ assert.strictEqual(JSON.parse(run(`JSON.stringify([GEN_THEMES.sky.skyEdge, GEN_T
   assert(f[2].len <= 50 + 200 && f[2].f < 1, 'a very short one: drawn smaller, by one factor ' + JSON.stringify(f[2])); }
 // (Round 584, owner: "change the sky edges to clean straight cuts", "corners of the edges don't align") the sky is exactly the cells
 // that aren't land (the walk mask too), and the island's edge is the flat deck rim with square, mitred corners
-assert.strictEqual(JSON.parse(run(`JSON.stringify([GEN_THEMES.sky.isleEdge, !GEN_THEMES.sky.skyEdgeR])`)).join(), 'waterfront-edge,deck-rim,true', 'sky edges: the deck rim, square corners');
+assert.strictEqual(JSON.parse(run(`JSON.stringify([GEN_THEMES.sky.isleEdge, !GEN_THEMES.sky.skyEdgeR])`)).join(), 'waterfront-edge,sk-rim,true', 'sky edges: the island rim, square corners');
 // (Round 587, owner: "lets not have the bridge overlap with other edges as a rule, it can overlap the road") a side reaches only
 // along its own road's straight run (no side street), and a bridge is its road's width plus the kerbs
 { const g = JSON.parse(run(`JSON.stringify([genBridgeFit(150, 300, 100, { runA: 1, runB: 8 }), genBridgeWide(50)])`));

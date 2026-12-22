@@ -1,21 +1,30 @@
-# Sky Isles generator art (Round 545)
+# Sky Isles generator art (Round 841)
 
-The owner's eight sheets for a generated Sky Isles (`src/`, from the prompts in `tools/art-refresh/sky-gen-prompts.md`), cut
-like Solaris's art and sorted by slot. Not used by the game yet: the Sky Isles theme for the generator (`GEN_THEMES`) comes
-next.
+The owner's white, silver and sapphire floating city (reference `tools/art-refresh/sky-v2/reference.webp`, prompts in
+`tools/art-refresh/sky-v2/prompts.md`), drawn by ChatGPT on magenta (green for the textures) and kept in `src/v2/`. The Round
+545-587 art (lavender deck, glass walkways, deck bridges, the pink originals and `tools/recolor_sky.py`) was deleted; git
+history keeps it. Nothing is recoloured any more; `tests/sky-art.test.cjs` checks no picture is pink or purple, no keying colour
+is left, and that this folder holds exactly the pictures `GEN_THEMES.sky` names.
 
-- `surfaces/`: square ground textures (512px, tiled): `ground/deck` (open deck), `sidewalk/glass-tiles` (walkway edge),
-  `road/glass-walk` (walkways), `plaza/mosaic`, `plaza/pavers` and `plaza/glass-panes` (squares, garden paths; glass panes: Round 547, eight panes of the owner's 10 x 10 grid cut between inner frame lines, `src/plaza-sheet.jpeg`), `lot/cargo-plates` (cargo decks),
-  `sand/grating` (deck beside open sky), `water/clouds` (open sky, the "water" of this world). Deck, cargo plates and glass
-  tiles had their large soft shading evened out so they don't show a grid of blotches; the hexagonal glass plaza was left out
-  (its pattern isn't regular, so it can't tile). Edge strips (128px tall, cut on one repeat of their own, the dark background
-  keyed out): `curb/glass-kerb`, `yard-edge/glass-rail`, `park-edge/planter-rim`, `bridge-edge/glass-parapet`,
-  `waterfront-edge/deck-rim`.
-- `props/building-<quarter>/`: 32 buildings (market: the skyport bazaar; homes; tech: the aether works; garden: the sky
-  gardens), `props/ruinpic-<quarter>/` 8 wrecks, `props/parkpic-<quarter>/` 8 walkable roof gardens, cut with
-  `tools/cut_building_sheet.py` (sheet 1's dark cell frames were painted green first). `building-px.json` gives each one's
-  size in the game: each sheet scaled so its middle building is 200px tall (as Round 496).
-- `props/cargo`, `clutter`, `landmark`, `car`, `tree`, `prop-*`, `lamp`, `sign-traffic`, `traffic-light`: yard pieces,
-  clutter, four landmarks, two vehicles, two trees, rooftop kit and posts.
-- `props/bridge/`: the north-south bridge's `north` end, `vmid` section (repeats) and `south` end; the east-west bridge's
-  `west` end, `mid` section (repeats) and `east` end (Round 546, cut from the whole bridge in `src/bridge-sheet.jpg`).
+- `src/v2/buildings-1.jpg`, `buildings-2.jpg` (prompts 1 and 2): `props/building-<quarter>/sk-*` (28 buildings: market, the
+  skyport bazaar; homes; tech, the aether works; garden, the sky gardens) and `props/landmark/sk-*` (the Sky Heart crystal, the
+  terraced spire, the winged guardian, the fountain), cut with `KEY=magenta tools/cut_building_sheet.py`.
+- `src/v2/ruins-gardens.jpg` (prompt 4, its columns of unequal width cut one cell at a time): `props/ruinpic-<quarter>/sk-*`
+  (10 wrecks) and `props/parkpic-<quarter>/sk-*` (15 walkable roof gardens). `building-px.json` gives every building, ruin and
+  garden its size in the game: one scale, the middle building 200px tall.
+- `src/v2/objects.jpg` (prompt 5): yard pieces (`props/cargo/`), clutter, four vehicles, four trees, the street lamp, the traffic
+  beacon and the sign post. Its rooftop kit is left out (it goes on generated roofs only, and every building here is a picture).
+- `src/v2/textures-edges.jpg` (prompt 3): `surfaces/ground/sk-slabs` (the one ground, Round 583; the same picture as
+  `sidewalk/sk-slabs`; cut on its own repeat so it tiles), `road/sk-road`, `water/sk-clouds` (its large shading evened out so its
+  repeat doesn't show), and the edge strips `curb/sk-kerb`, `yard-edge/sk-step`, `park-edge/sk-planter-rim`,
+  `waterfront-edge/sk-rim` (the islands' edge on the open sky) and `bridge-edge/sk-rail`. The other textures on the sheet are
+  not used (owner, Rounds 556 and 583: one ground).
+- `src/v2/rails.jpg` (prompt 7): `props/bridge/<n|s|w|e>-<a|mid|b>`, the rails laid along both sides of a street over the sky
+  (Round 808), cut and lined up on their bars by `tools/cut_sky_rails.py`, which prints `railDims`.
+- `src/v2/undersides-islets.jpg` (prompt 6): `props/underside/` (the rock hung under the islands' south edges,
+  `genSkyUndersides`) and `props/islet/` (distant islets and loose rocks over the open sky, `genSkyIslets`), cut by
+  `tools/cut_sky_undersides.py`.
+- `src/v2/objects-gate.jpg` (prompt 8): the Sky Isles' map objects in `assets/items/poi/sky-*`, `events/{updraft,aerie,chimes,
+  starwell}`, `pieces/compass-needle` and `assets/environment/sky-portal` (`KEY=magenta COLS=7 ROWS=3 tools/cut_object_sheet.py`),
+  and its last four cells (`src/v2/gate-row.png`) the boss gate, `tools/cut_gate_sheet.py src/v2/gate-row.png --row4 sky`.
+- `props/cloud/`: the Round 553 loose clouds, kept.
