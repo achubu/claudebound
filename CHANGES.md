@@ -11953,6 +11953,22 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 847: moss trails winding through Elaris
+
+Owner ("can these be of use?"): a 4x4 sheet of moss strands that join their neighbours through the middle of each side, every
+combination (runs, bends, T-junctions, a crossing, dead ends and a lone clump).
+
+- `tools/cut_moss_trails.py` cuts `src/v2/moss-trails.jpg` into `props/trail/t<mask>.webp` (mask = sides joined, N 1 E 2 S 4
+  W 8; 220px, lossless) and prints where each stub meets the edge: 67-152px on every joined side of every tile.
+- `GEN.overgrowth.trails` (Elaris: an 80px grid) and `genTrailOn(seed, a, b)`: a cell is a strand where a smooth noise is near
+  its middle value, so strands follow its winding contour lines; never on water, a road or a landmark's lot, and not inside a
+  moss patch, so a strand runs out of one patch and ends in or near another. Each cell's tile is picked by which neighbours are
+  strands too. Buildings, ruins and gardens are drawn over them, so the moss runs up to their walls.
+- About 13% of the trail cells are strands. Drawn after the patches and before the pieces and kerbs.
+- `genTrailOn` builds the lot map itself (as `cityRimKeep` does), so its answer never depends on what was asked first.
+- Tests: `tests/overgrowth.test.cjs` checks the 16 tiles, no strand on water or a road, a share of 5-30%, and the same answer
+  from a fresh start.
+
 ## Round 846: the owner's 30 overgrowth pieces
 
 Owner: the sheet from prompt 10 (`assets/environment/wilds-gen/src/v2/growth-pieces.jpg`): ferns, flowers, roots, leaf piles,
