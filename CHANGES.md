@@ -11953,6 +11953,22 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 846: the owner's 30 overgrowth pieces
+
+Owner: the sheet from prompt 10 (`assets/environment/wilds-gen/src/v2/growth-pieces.jpg`): ferns, flowers, roots, leaf piles,
+mossy rubble, a fallen lamp, a wrecked scooter, a dead drone, a bench, a puddle, a fairy ring, a nest and a statue's head.
+
+- Cut with `KEY=magenta COLS=6 ROWS=5 tools/cut_object_sheet.py` into `props/growth/g-*.webp`. Shaded magenta left inside the
+  ring-shaped pieces (cable, flower ring, berry vine) was cleared, and the pieces saved lossless. `fill_key_holes.py` is for
+  buildings and was not used: a ring's middle should be see-through.
+- `GEN.overgrowth.pieces` names them (Elaris's borrowed lake pieces are gone), sized 34-70px against the ~60px hero.
+- They were hidden before: pieces were kept off every lot, and since Round 845 the yards grown over are lots. A grown lot
+  takes pieces now.
+- Each room picks its own pieces, none twice in a room (owner's rule for cars and yard pieces), and only wholly inside the room,
+  so no neighbour has to agree. A fully grown square takes one piece in its middle, or (one in three) two smaller ones on a
+  diagonal; 85% of such squares take something.
+- Tests: `tests/overgrowth.test.cjs` checks the 30 pieces are listed, on disk and sized under the hero.
+
 ## Round 845: Elaris's yards become overgrowth; more clearings
 
 Owner: "get rid of yards, lets only use swatches of overgrowth where they were"; "we will need different textures for other worlds
