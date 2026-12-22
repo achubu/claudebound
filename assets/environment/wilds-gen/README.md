@@ -19,3 +19,9 @@ folder holds exactly what the theme names.
   the lake's shore wall.
 - Map objects (`objects-gate.jpg`): `assets/items/poi/wilds-*`, the four events, `assets/environment/wilds-portal.webp`, and the
   boss gate (`tools/cut_gate_sheet.py`, `OPEN_HALVES=1`; the edge-on gate's bar from `src/v2/gate-row.png`).
+
+## Round 844: overgrowth
+
+`props/moss/m01..m16` (`src/v2/overgrowth.jpg`, prompt 9; `tools/cut_overgrowth_tiles.py`, which also lifts the sheet's dark
+border band): the dual-grid moss tiles `GEN.overgrowth` lays from a noise map. Inside each patch the game fills the seamless
+`surfaces/park/el-forest-floor`; the tiles give the outline and its fringe.
