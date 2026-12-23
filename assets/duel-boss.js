@@ -52,32 +52,32 @@ const DUEL_BOSSES = {
   thornWarden: { hp: 0.51, ramp: 0.25, gifts: ['briarLash', 'strangleRoots', 'thornCarapace', 'wardenCrush', 'wardenBloom', 'witherThorn'],
     finisher: { id: 'thicketsWrath', kind: 'heavy', mult: 1.5, rider: 'bleed' }, deck: [
     { id: 'thornJab', n: 2, kind: 'attack', mult: 0.9, basic: true },
-    { id: 'cleave', n: 2, kind: 'heavy', mult: 0.9 },
+    { id: 'cleave', n: 1, kind: 'heavy', mult: 0.9 },
     { id: 'barkWall', n: 2, kind: 'guard', guard: 0.45, basic: true },
-    { id: 'briarLash', n: 3, kind: 'attack', mult: 0.8, rider: 'bleed' },
-    { id: 'strangleRoots', n: 2, kind: 'guard', guard: 0.5, rider: 'frail' },
-    { id: 'thornCarapace', n: 1, kind: 'guard', guard: 0.9, rider: 'barrier' },
+    { id: 'briarLash', n: 2, kind: 'attack', mult: 0.85, rider: 'bleed' },
+    { id: 'strangleRoots', n: 2, kind: 'guard', guard: 0.5, rider: 'frail', heal: 0.03 },
+    { id: 'thornCarapace', n: 1, kind: 'guard', guard: 0.9, rider: 'barrier', heal: 0.03 },
     { id: 'wardenCrush', n: 2, kind: 'heavy', mult: 1, rider: 'crush', split: 0.5 },
     { id: 'witherThorn', n: 2, kind: 'attack', mult: 0.9, blight: 2 },
-    { id: 'wardenBloom', n: 1, kind: 'charge', heal: 0.06, draw: 1 }
+    { id: 'wardenBloom', n: 2, kind: 'charge', heal: 0.06 } // (Round 852: Rot, afflictions backed by healing)
   ] },
   // Round 686: Neon Aftermath's two mini-bosses fight the same way.
   moonKnight: { hp: 0.8, ramp: 0.2, finisher: { id: 'eclipseTide', kind: 'elemental', mult: 1.4, rider: 'rend' }, deck: [
     { id: 'nightBaton', n: 2, kind: 'attack', mult: 0.9, basic: true },
     { id: 'tideWard', n: 2, kind: 'guard', guard: 0.45, basic: true },
     { id: 'tideCleaver', n: 3, kind: 'attack', mult: 0.85, rider: 'rend' },
-    { id: 'moonShackle', n: 2, kind: 'attack', mult: 0.6, rider: 'shackle' },
+    { id: 'moonShackle', n: 1, kind: 'attack', mult: 0.6, rider: 'shackle', draw: 1 },
     { id: 'crescentGuard', n: 2, kind: 'guard', guard: 0.5, draw: 1 },
     { id: 'tidalSurge', n: 2, kind: 'elemental', mult: 1 },
-    { id: 'lunarRally', n: 1, kind: 'charge', heal: 0.06, draw: 1 }
+    { id: 'lunarRally', n: 2, kind: 'charge', draw: 1 } // (Round 852: Tide, quick attacks backed by card draw)
   ] },
   crownSentinel: { hp: 0.62, ramp: 0.2, finisher: { id: 'finalJudgement', kind: 'heavy', mult: 1.6 }, deck: [
     { id: 'gauntletBlow', n: 2, kind: 'attack', mult: 0.9, basic: true },
     { id: 'crownWard', n: 2, kind: 'guard', guard: 0.45, basic: true },
-    { id: 'crownEdict', n: 2, kind: 'attack', mult: 0.8, rider: 'empower' },
-    { id: 'staticVerdict', n: 3, kind: 'attack', mult: 0.85, rider: 'static' },
-    { id: 'sentinelAegis', n: 2, kind: 'guard', guard: 0.8 },
-    { id: 'judgementBolt', n: 2, kind: 'heavy', mult: 1.1 },
+    { id: 'crownEdict', n: 1, kind: 'attack', mult: 0.8, rider: 'empower' },
+    { id: 'staticVerdict', n: 1, kind: 'attack', mult: 0.85, rider: 'static' },
+    { id: 'sentinelAegis', n: 3, kind: 'guard', guard: 0.8 },
+    { id: 'judgementBolt', n: 3, kind: 'heavy', mult: 1.1 }, // (Round 852: Fortress, Block backed by heavy hits)
     { id: 'sentinelRepair', n: 1, kind: 'charge', heal: 0.05, draw: 2 }
   ] }
 };
@@ -119,36 +119,49 @@ const DUEL_FINISHERS = {
 };
 for (const [, [id, name, icon, kind]] of Object.entries(DUEL_FINISHERS)) tieredCard(id, name, 2, kind === 'elemental' ? 'Attack' : 'Attack', icon, kind === 'elemental'
   ? [{ damage: 5, hits: 3 }, { damage: 6, hits: 3 }, { damage: 7, hits: 3 }, { damage: 8, hits: 3 }] : [{ damage: 15 }, { damage: 17 }, { damage: 20 }, { damage: 24 }]);
+// Round 852 (owner: "make each boss deck unique in its approach"): every duel boss leans on its own ordered pair of card
+// kinds (counter-cards.js, COUNTER_VS): the first is what most of its deck does, the second what backs it up. No two
+// bosses share a pair, and each world's counter cards answer its bosses' kinds. tests/counter-cards.test.cjs measures the
+// decks against DUEL_APPROACH.
+const DUEL_APPROACH = {
+  thornWarden: ['Rot', 'afflict', 'heal'], moonKnight: ['Tide', 'strike', 'draw'], crownSentinel: ['Fortress', 'guard', 'heavy'],
+  tidewardenElaris: ['Cistern', 'heal', 'guard'], galeSovereign: ['Gale', 'strike', 'afflict'], bloomTyrant: ['Noon Charge', 'heavy', 'draw'],
+  stormbellWarden: ['Thunder Bell', 'afflict', 'heavy'], featherMatriarch: ['Nest', 'heal', 'draw'], zenithRoc: ['Dive', 'heavy', 'strike'],
+  tideboundWarden: ['Rootbound', 'guard', 'afflict'], galeSovereignElaris: ['Spore Storm', 'draw', 'afflict'], elarisTyrant: ['Old Growth', 'heal', 'heavy'],
+  arcSentinel: ['Bulwark', 'guard', 'strike'], resonantPhantom: ['Echo', 'draw', 'strike'], stormTyrant: ['Tempest', 'afflict', 'strike'],
+  clockwarden: ['Gearward', 'guard', 'draw'], paradoxTwin: ['Paradox', 'draw', 'heavy'], mainspringColossus: ['Mainspring', 'heavy', 'guard'],
+  hollowHour: ['Hollow', 'afflict', 'guard'], chronarch: ['Last Second', 'heavy', 'heal']
+};
 const DUEL_DECKS = {
   // Solaris
-  tidewardenElaris: ['elaris', [['cisternAegis', 2, 'guard', 0.6, { heal: 0.03, rider: 'barrier' }], ['venom', 3, 'attack', 0.8], ['scarabSwarm', 2, 'attack', 1], ['sandVeil', 2, 'guard', 0.5, { draw: 1 }], ['oasisDraught', 1, 'charge', 0, { heal: 0.06 }]]],
-  galeSovereign: ['elaris', [['noonPeal', 2, 'attack', 0.85, { rider: 'shackle' }], ['gale', 3, 'attack', 0.8], ['sunflare', 2, 'attack', 0.9, { rider: 'scorch' }], ['noonBlaze', 2, 'heavy', 1], ['heatwave', 1, 'charge', 0, { draw: 1, heal: 0.03 }]]],
-  bloomTyrant: ['elaris', [['solarLance', 2, 'heavy', 1, { rider: 'crush' }], ['scarabSwarm', 3, 'attack', 0.8, { rider: 'rend' }], ['sandVeil', 2, 'guard', 0.5], ['scorchingSands', 2, 'attack', 1, { rider: 'empower' }], ['oasisDraught', 1, 'charge', 0, { heal: 0.06, draw: 1 }]]],
+  tidewardenElaris: ['elaris', [['cisternAegis', 3, 'guard', 0.6, { heal: 0.04, rider: 'barrier' }], ['oasisDraught', 2, 'charge', 0, { heal: 0.07 }], ['sandVeil', 2, 'guard', 0.55, { heal: 0.03 }], ['venom', 2, 'attack', 0.85], ['scarabSwarm', 1, 'attack', 1]]],
+  galeSovereign: ['elaris', [['gale', 3, 'attack', 0.8, { rider: 'shackle' }], ['noonPeal', 2, 'attack', 0.8, { rider: 'scorch' }], ['sunflare', 2, 'attack', 0.85], ['scarabSwarm', 2, 'attack', 0.75, { rider: 'bleed' }], ['heatwave', 1, 'charge', 0, { heal: 0.03 }]]],
+  bloomTyrant: ['elaris', [['solarLance', 3, 'heavy', 1, { rider: 'crush' }], ['noonBlaze', 2, 'heavy', 0.95], ['oasisDraught', 2, 'charge', 0, { draw: 2 }], ['scorchingSands', 1, 'attack', 0.9, { draw: 1 }], ['sandVeil', 1, 'guard', 0.5, { draw: 1 }]]],
   // Sky Isles
-  stormbellWarden: ['sky', [['stormbellToll', 2, 'heavy', 1], ['thunderclap', 3, 'attack', 0.85, { rider: 'static' }], ['chainLightning', 2, 'attack', 0.9], ['featherguard', 2, 'guard', 0.5], ['stormBattery', 1, 'charge', 0, { draw: 1, heal: 0.03 }]]],
-  featherMatriarch: ['sky', [['featherfallGrace', 2, 'guard', 0.7, { heal: 0.03 }], ['cloudburst', 3, 'attack', 0.8, { rider: 'siphon' }], ['skyfall', 2, 'heavy', 1], ['windWall', 2, 'guard', 0.45, { rider: 'headwind' }], ['updraft', 1, 'charge', 0, { draw: 1, heal: 0.04 }]]],
-  zenithRoc: ['sky', [['skydive', 2, 'heavy', 1, { rider: 'crush' }], ['gustChain', 3, 'attack', 0.85, { rider: 'barrage' }], ['tempestSurge', 2, 'attack', 1], ['featherguard', 2, 'guard', 0.5], ['slipstream', 1, 'charge', 0, { draw: 1, heal: 0.05 }]]],
+  stormbellWarden: ['sky', [['thunderclap', 3, 'attack', 0.8, { rider: 'static' }], ['chainLightning', 2, 'heavy', 0.95, { rider: 'shackle' }], ['stormbellToll', 2, 'heavy', 1, { rider: 'frail' }], ['featherguard', 1, 'guard', 0.5], ['stormBattery', 1, 'charge', 0, { draw: 1 }]]],
+  featherMatriarch: ['sky', [['featherfallGrace', 3, 'guard', 0.6, { heal: 0.04 }], ['updraft', 2, 'charge', 0, { draw: 1, heal: 0.05 }], ['cloudburst', 2, 'attack', 0.85, { draw: 1 }], ['skyfall', 1, 'heavy', 1], ['windWall', 1, 'guard', 0.45, { draw: 1 }]]],
+  zenithRoc: ['sky', [['skydive', 3, 'heavy', 1, { rider: 'crush' }], ['tempestSurge', 3, 'heavy', 0.95], ['gustChain', 2, 'attack', 0.85, { rider: 'barrage' }], ['slipstream', 1, 'charge', 0, { heal: 0.04 }]]],
   // Elaris (the forest)
-  tideboundWarden: ['wilds', [['tidebound', 2, 'guard', 0.6, { heal: 0.03 }], ['thornlash', 3, 'attack', 0.8, { rider: 'bleed' }], ['rootbind', 2, 'guard', 0.5, { rider: 'shackle' }], ['elderRoot', 2, 'heavy', 0.95, { rider: 'venom' }], ['tidecall', 1, 'charge', 0, { draw: 2 }]]],
-  galeSovereignElaris: ['wilds', [['sovereignGale', 2, 'attack', 1], ['wildfire', 2, 'heavy', 1, { rider: 'crush' }], ['sporeCloud', 3, 'attack', 0.75, { rider: 'fog' }], ['barkskin', 2, 'guard', 0.45], ['verdantPact', 1, 'charge', 0, { heal: 0.05 }]]],
-  elarisTyrant: ['wilds', [['ancientOak', 2, 'heavy', 1], ['saplingStrike', 3, 'attack', 0.85, { rider: 'bleed' }], ['briarWall', 2, 'guard', 0.7, { rider: 'frail' }], ['thornbreaker', 2, 'attack', 0.9, { rider: 'rend' }], ['bloomMend', 1, 'charge', 0, { heal: 0.06, draw: 1 }]]],
+  tideboundWarden: ['wilds', [['tidebound', 3, 'guard', 0.65], ['rootbind', 3, 'guard', 0.55, { rider: 'shackle' }], ['thornlash', 2, 'attack', 0.85, { rider: 'bleed' }], ['elderRoot', 1, 'heavy', 0.95, { rider: 'venom' }], ['tidecall', 1, 'charge', 0, { heal: 0.03 }]]],
+  galeSovereignElaris: ['wilds', [['verdantPact', 2, 'charge', 0, { draw: 2 }], ['sporeCloud', 3, 'attack', 0.75, { rider: 'fog', draw: 1 }], ['sovereignGale', 2, 'attack', 0.9, { draw: 1, rider: 'frail' }], ['wildfire', 1, 'heavy', 1, { rider: 'crush' }], ['barkskin', 1, 'guard', 0.45, { rider: 'frail' }]]],
+  elarisTyrant: ['wilds', [['bloomMend', 2, 'charge', 0, { heal: 0.05 }], ['briarWall', 2, 'guard', 0.6, { heal: 0.03 }], ['ancientOak', 3, 'heavy', 1, { heal: 0.03 }], ['thornbreaker', 1, 'attack', 0.85], ['saplingStrike', 1, 'attack', 0.85, { rider: 'bleed' }]]],
   // Vespera
-  arcSentinel: ['vespera', [['arcBulwark', 2, 'guard', 0.7, { rider: 'barrier' }], ['crystalShard', 3, 'attack', 0.85, { rider: 'shackle' }], ['capacitorSpark', 2, 'attack', 0.9], ['crystalWard', 2, 'guard', 0.5], ['tidalDecision', 1, 'charge', 0, { draw: 1, heal: 0.04 }]]],
-  resonantPhantom: ['vespera', [['phantomResonance', 2, 'attack', 1, { rider: 'siphon' }], ['riptide', 3, 'attack', 0.8, { rider: 'static' }], ['mirrorguard', 2, 'guard', 0.5], ['lightningRod', 2, 'heavy', 0.95, { rider: 'dampen' }], ['squallStep', 1, 'charge', 0, { heal: 0.05 }]]],
-  stormTyrant: ['vespera', [['prismLance', 2, 'heavy', 1, { rider: 'crush' }], ['riptide', 3, 'attack', 0.85, { rider: 'barrage' }], ['thunderhead', 2, 'attack', 1, { rider: 'empower' }], ['crystalAegis', 2, 'guard', 0.5], ['staticCoil', 1, 'charge', 0, { heal: 0.05, draw: 1 }]]],
+  arcSentinel: ['vespera', [['arcBulwark', 3, 'guard', 0.75, { rider: 'barrier' }], ['crystalWard', 2, 'guard', 0.55], ['crystalShard', 3, 'attack', 0.85], ['capacitorSpark', 2, 'attack', 0.85, { rider: 'static' }]]],
+  resonantPhantom: ['vespera', [['squallStep', 2, 'charge', 0, { draw: 2 }], ['phantomResonance', 2, 'attack', 0.95, { draw: 1, rider: 'siphon' }], ['riptide', 3, 'attack', 0.8, { draw: 1 }], ['mirrorguard', 1, 'guard', 0.5, { draw: 1 }], ['lightningRod', 1, 'heavy', 0.95]]],
+  stormTyrant: ['vespera', [['riptide', 3, 'attack', 0.85, { rider: 'static' }], ['thunderhead', 2, 'attack', 0.95, { rider: 'shackle' }], ['prismLance', 2, 'heavy', 1, { rider: 'rend' }], ['staticCoil', 2, 'attack', 0.8, { rider: 'dampen' }], ['crystalAegis', 1, 'guard', 0.5]]],
   // Chronospire
-  clockwarden: ['chronospire', [['gearwardBulwark', 2, 'guard', 0.8, { draw: 1 }], ['chronoSpike', 3, 'attack', 0.85, { rider: 'shackle' }], ['clockworkVolley', 2, 'attack', 0.9], ['delayedBulwark', 2, 'guard', 0.5, { rider: 'rewind' }], ['rewindMend', 1, 'charge', 0, { heal: 0.06 }]]],
-  paradoxTwin: ['chronospire', [['paradoxEdge', 2, 'heavy', 1, { rider: 'rend' }], ['wardbreakerStep', 3, 'attack', 0.85, { rider: 'frail' }], ['afterimageWard', 2, 'guard', 0.5], ['temporalBarrage', 2, 'attack', 1], ['futureSight', 1, 'charge', 0, { draw: 2 }]]],
-  mainspringColossus: ['chronospire', [['temporalBarrage', 2, 'heavy', 1, { rider: 'crush' }], ['clockworkVolley', 3, 'attack', 0.85, { rider: 'barrage' }], ['delayedBulwark', 2, 'guard', 0.6], ['chronoSpike', 2, 'attack', 0.9, { rider: 'empower' }], ['accelerate', 1, 'charge', 0, { draw: 1, heal: 0.05 }]]],
-  hollowHour: ['chronospire', [['wardbreakerStep', 3, 'attack', 0.85, { rider: 'fog' }], ['chronoSpike', 2, 'attack', 1, { rider: 'siphon' }], ['afterimageWard', 2, 'guard', 0.5, { rider: 'entomb' }], ['temporalBarrage', 2, 'heavy', 1], ['rewindMend', 1, 'charge', 0, { heal: 0.06 }]]],
-  chronarch: ['chronospire', [['temporalBarrage', 2, 'heavy', 1.05, { rider: 'rend' }], ['clockworkVolley', 3, 'attack', 0.85, { rider: 'static' }], ['delayedBulwark', 2, 'guard', 0.6, { rider: 'barrier' }], ['chronoSpike', 2, 'attack', 1, { rider: 'empower' }], ['rewindMend', 1, 'charge', 0, { heal: 0.06, draw: 1 }]]]
+  clockwarden: ['chronospire', [['gearwardBulwark', 3, 'guard', 0.8, { draw: 1 }], ['delayedBulwark', 2, 'guard', 0.6], ['chronoSpike', 2, 'attack', 0.9], ['clockworkVolley', 1, 'attack', 0.9], ['rewindMend', 1, 'charge', 0, { heal: 0.04, draw: 1 }]]],
+  paradoxTwin: ['chronospire', [['futureSight', 2, 'charge', 0, { draw: 2 }], ['paradoxEdge', 3, 'heavy', 1, { rider: 'rend', draw: 1 }], ['temporalBarrage', 2, 'heavy', 0.95], ['wardbreakerStep', 2, 'attack', 0.85, { draw: 1 }], ['afterimageWard', 1, 'guard', 0.5]]],
+  mainspringColossus: ['chronospire', [['temporalBarrage', 3, 'heavy', 1, { rider: 'crush' }], ['chronoSpike', 1, 'heavy', 0.95], ['delayedBulwark', 3, 'guard', 0.65], ['clockworkVolley', 2, 'attack', 0.85], ['accelerate', 1, 'charge', 0, { heal: 0.04 }]]],
+  hollowHour: ['chronospire', [['wardbreakerStep', 2, 'attack', 0.9, { rider: 'fog' }], ['chronoSpike', 1, 'attack', 0.95, { rider: 'siphon' }], ['afterimageWard', 4, 'guard', 0.55, { rider: 'entomb' }], ['temporalBarrage', 1, 'heavy', 1, { rider: 'frail' }], ['rewindMend', 1, 'charge', 0, { heal: 0.05 }]]],
+  chronarch: ['chronospire', [['temporalBarrage', 3, 'heavy', 1.05, { rider: 'rend' }], ['chronoSpike', 2, 'heavy', 0.95, { heal: 0.03 }], ['rewindMend', 2, 'charge', 0, { heal: 0.07 }], ['delayedBulwark', 1, 'guard', 0.6, { heal: 0.03 }], ['clockworkVolley', 2, 'attack', 0.85]]]
 };
 function duelBossWorld(id) { return DUEL_DECKS[id] ? DUEL_DECKS[id][0] : 'city'; }
 // Health factors from the lab (Round 699): typical builds about 25-30%, as the first three.
 // Round 699: tuned in the Difficulty lab toward the owner's duel target (typical about 25-30%). hp scales his health, dmg every
 // card's damage (a boss's cards needn't match the player's versions, owner).
 const DUEL_HP = { tidewardenElaris: 0.41, galeSovereign: 0.655, bloomTyrant: 0.595, stormbellWarden: 0.453, featherMatriarch: 0.62, zenithRoc: 0.5625, tideboundWarden: 0.59, galeSovereignElaris: 0.655, elarisTyrant: 0.66, arcSentinel: 0.625, resonantPhantom: 0.39, clockwarden: 0.663, mainspringColossus: 0.429, paradoxTwin: 0.624, hollowHour: 0.429, chronarch: 0.64 }, // Round 827: the Chronospire's three re-tuned once the lab spent every talent point (0.655 / 0.55 / 0.52 gave 68% / 76% / 80%); Round 849: all five x0.78 after real play won 3 of 21 tries
-  DUEL_DMG = { tidewardenElaris: 0.72, galeSovereign: 0.955, bloomTyrant: 0.895, stormbellWarden: 0.83, featherMatriarch: 0.92, zenithRoc: 0.925, tideboundWarden: 0.92, galeSovereignElaris: 0.955, elarisTyrant: 0.96, arcSentinel: 0.925, resonantPhantom: 0.69, clockwarden: 0.955, chronarch: 0.82 };
+  DUEL_DMG = { tidewardenElaris: 0.78, galeSovereign: 1.02, bloomTyrant: 0.895, stormbellWarden: 0.76, featherMatriarch: 0.92, zenithRoc: 0.925, tideboundWarden: 1.2, galeSovereignElaris: 0.955, elarisTyrant: 0.76, arcSentinel: 0.925, resonantPhantom: 0.8, clockwarden: 0.955, chronarch: 0.82 };
 for (const [boss, [world, rows]] of Object.entries(DUEL_DECKS)) {
   if (!enemies[boss] || DUEL_BOSSES[boss]) continue;
   const [atk, def] = DUEL_WORLD_BASICS[world], [fid, , , fkind, fmult, frider] = DUEL_FINISHERS[boss];
@@ -391,9 +404,9 @@ endTurn = function () {
 // --- Round 683: counter cards (owner: "if a player finds a perfect counter, they should be rewarded"; "with counter cards we want
 // win to be above 50%"). Each boss gets one to three cards that beat what makes it hard; they are loot in the boss's own world.
 // The Thorn Warden's: ✂ Pruning Shears strips the enemy's Block before it hits and cuts back his reshuffle ramp one step.
-tieredCard('pruningShears', 'Pruning Shears', 1, 'Attack', '✂', [{ damage: 6, prune: 1 }, { damage: 7, prune: 1 }, { damage: 9, prune: 1 }, { damage: 11, prune: 1 }], { counterTo: 'thornWarden' });
-tieredCard('thornproofBark', 'Thornproof Bark', 1, 'Defense', '🛡', [{ block: 7, bark: 1 }, { block: 8, bark: 1 }, { block: 10, bark: 1 }, { block: 12, bark: 1 }], { counterTo: 'thornWarden' });
-if (typeof rules === 'function') { const rulesBeforePrune = rules; rules = function (c) { const out = rulesBeforePrune.apply(this, arguments); const d = stat(c); let t = d.prune ? 'Strip enemy Block. ' + out : out; const n = d.counterTo && enemies[d.counterTo] ? enemies[d.counterTo].name : ''; if (n && (d.bark || d.prune)) t += d.bark ? ' ⚑ ' + n + ': his next card deals half and can\'t split Block or Blight.' : ' ⚑ ' + n + ': double damage; his reshuffle power is lost.'; return t; }; }
+tieredCard('pruningShears', 'Pruning Shears', 1, 'Attack', '✂', [{ damage: 6, prune: 1 }, { damage: 7, prune: 1 }, { damage: 9, prune: 1 }, { damage: 11, prune: 1 }]);
+tieredCard('thornproofBark', 'Thornproof Bark', 1, 'Defense', '🛡', [{ block: 7 }, { block: 8 }, { block: 10 }, { block: 12 }]); // (Round 852: its counter is a kind, counter-cards.js)
+if (typeof rules === 'function') { const rulesBeforePrune = rules; rules = function (c) { const out = rulesBeforePrune.apply(this, arguments); return stat(c).prune ? 'Strip enemy Block; a boss\'s reshuffled cards lose their extra strength. ' + out : out; }; }
 const cardEffectBeforePrune = cardEffect;
 cardEffect = function (c) {
   const b = state && state.battle, d = stat(c);
@@ -401,10 +414,7 @@ cardEffect = function (c) {
     if (b.enemy.guard > 0) { b.logs.push('✂ ' + d.name + ' strips ' + b.enemy.guard + ' Block.'); b.enemy.guard = 0; }
     const D = duelOf(b); if (D && D.shuffles > 0) { D.shuffles = 0; b.logs.push('✂ Pruned: ' + b.enemy.name + '\'s cards are back to their normal strength.'); }
   }
-  if (b && d.bark && d.counterTo && b.id === d.counterTo) { b.barkTurn = b.turn; b.logs.push('⚑ Counter: ' + d.name + ' — his next card deals half damage.'); }
-  const args = [...arguments];
-  if (b && d.prune && d.counterTo && b.id === d.counterTo && d.damage) { args[2] = true; b.logs.push('⚑ Counter: ' + d.name + ' hits ' + b.enemy.name + ' twice as hard.'); }
-  return cardEffectBeforePrune.apply(this, args);
+  return cardEffectBeforePrune.apply(this, arguments);
 };
 // Counter cards are loot in their boss's world: quests, its vault, hidden chests and battle rewards (VARIETY_POOLS).
 const COUNTER_CARDS = { city: ['pruningShears', 'thornproofBark'] };

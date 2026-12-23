@@ -116,7 +116,7 @@ function botTurn(){
   const dmgOf=x=>{const r=rawOf(x);return r>0?(x.d.pierce?r:Math.max(0,r-(b.enemy.armor||0)))*(x.d.hits||1)+(x.d.burn?x.d.burn*2:0)+(x.d.poison?x.d.poison*2:0)+(x.d.kindle?x.d.kindle*2:0):0};
   const lethal=affordable.find(x=>dmgOf(x)>0&&dmgOf(x)>=b.enemy.hp+(b.enemy.guard||0));
   if(lethal){playCard(lethal.i);continue}
-  const counterCard=affordable.find(x=>x.d.counterTo&&x.d.counterTo===b.id);if(counterCard){playCard(counterCard.i);continue} // Round 685: a player holding this boss's counter plays it
+  const counterCard=typeof counterUseful==='function'&&affordable.find(x=>x.d.counterVs&&counterUseful(b,x.d.counterVs));if(counterCard){playCard(counterCard.i);continue} // Round 685: a player holding a counter plays it (Round 852: one that answers a kind this enemy uses)
   if((plan.kind==='charge'||plan.kind==='elemental')&&!b.counter){const cc=affordable.find(x=>x.d.counter);if(cc){playCard(cc.i);continue}}
   const mate=botMatePlan();
   if(mate&&(mate.kind==='charge'||mate.kind==='elemental')&&!b.counter){const cc=affordable.find(x=>x.d.counter);if(cc){playCard(cc.i);continue}}

@@ -50,7 +50,7 @@ assert(r.hidden.kind === 'hidden' && r.hidden.threat === r.hidden.max, 'his plan
 assert(r.ownable, 'every card in his deck is a real card');
 assert(r.turn.hand === 3 && r.turn.played === 1 && r.turn.discard === 3 && r.turn.fromHand && r.turn.fresh && r.turn.log, 'one card played from his hand, the rest discarded, a fresh three drawn: ' + JSON.stringify(r.turn));
 assert(r.guard > 0, 'Thorn Carapace gives him Block');
-assert(r.heal.hp > 40 && r.heal.hand === 4, 'Warden Bloom heals and draws an extra card (four next turn): ' + JSON.stringify(r.heal));
+assert(r.heal.hp > 40 && r.heal.hand === 3, 'Warden Bloom heals (Round 852: no draw; his approach is afflictions backed by healing): ' + JSON.stringify(r.heal));
 assert.strictEqual(r.lethal, 'wardenCrush', 'he takes a lethal hit');
 assert(/Warden's Crush/.test(r.named), 'a chosen plan is named after its card: ' + r.named);
 assert(r.ramp[1] === Math.round(r.ramp[0] * (1 + r.ramp[2])) || Math.abs(r.ramp[1] - r.ramp[0] * (1 + r.ramp[2])) <= 1, 'a reshuffle ramps his damage: ' + r.ramp);
@@ -58,9 +58,9 @@ assert(r.split, 'Warden\'s Crush halves your Block');
 assert(r.blight.set === 2 && r.blight.cut === 10 && r.blight.left === 1, 'his Withering Thorn halves your healing: ' + JSON.stringify(r.blight));
 assert(r.enemyBlight.set === 2 && r.enemyBlight.healed > 0 && r.enemyBlight.healed <= Math.ceil(r.enemyBlight.full / 2), 'your Withering Thorn halves his healing: ' + JSON.stringify(r.enemyBlight));
 assert(/Blight 2/.test(r.rule), 'the card says Blight: ' + r.rule);
-assert(r.prune.guard === 0 && r.prune.shuffles === 0 && r.prune.dealt >= 2 * r.prune.base - r.prune.armor - 1 && r.prune.dealt > r.prune.base - r.prune.armor, 'Pruning Shears strips Block, ends the ramp, hits double: ' + JSON.stringify(r.prune));
-assert(r.bark.half === Math.round(r.bark.full / 2) && r.bark.block > 0 && r.bark.noSplit, 'Thornproof Bark halves his next card: ' + JSON.stringify(r.bark));
-assert(r.loot && /⚑ Thorn Warden/.test(r.ruleP) && /⚑ Thorn Warden/.test(r.ruleB), 'counters are city loot and say so');
+assert(r.prune.guard === 0 && r.prune.shuffles === 0, 'Pruning Shears strips Block and ends the ramp (Round 852: no double damage against one boss): ' + JSON.stringify(r.prune));
+assert(r.bark.block > 0, 'Thornproof Bark blocks (Round 852: its counter answers afflictions, counter-cards.test.cjs): ' + JSON.stringify(r.bark));
+assert(r.loot && /⚑ Counters healing/.test(r.ruleP) && /⚑ Counters afflictions/.test(r.ruleB), 'counters are city loot and say what they answer: ' + r.ruleP + ' | ' + r.ruleB);
 assert(r.gift.inDeck && r.gift.added && r.gift.line, 'the reward is a card from his deck: ' + JSON.stringify(r.gift));
 console.log('duel-boss ok', JSON.stringify(r));
 // Before the side deck opens (the first fight), his cards carry no afflictions.
