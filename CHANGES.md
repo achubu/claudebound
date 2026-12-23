@@ -11953,6 +11953,38 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 850: rooms load ahead of time
+
+Owner: "we already take a long time to load between rooms"; "I often find myself looking at a blank screen before the
+graphics load".
+
+Measured in the real page (city, 1280x800):
+- Walking into a room took 0.4-2 s, almost all of it painting the room; seaside rooms were slowest.
+- A generated world's first room stays blank until every picture the world uses has loaded. That is 235 pictures
+  (5.8 MB) in the city and 85-207 (2.8-4.8 MB) elsewhere. They were first asked for when you walked into the world.
+
+Changes:
+- **Pictures fetched ahead** (`genPrefetchWorld`, `genPrefetchStep` in `assets/room-preload.js`):
+  - From the title screen, the save's world (or the city).
+  - In play, the world you are in, then the next world in `WORLD_ORDER`, then the one before it.
+  - One world at a time, low priority (`chronoArtImage(name, low)`).
+  - The painter's picture list is now one function, `chronoPaintNames`, so the prefetch asks for exactly what a room
+    waits for.
+- **Rooms painted ahead** (`paintRoomAhead`):
+  - While the hero has stood still for about a second, outside battles, the rooms next to him are painted into the
+    painter's cache, one per idle moment.
+  - The cache keeps 9 rooms (was 6) and now keeps the room used last.
+  - An ahead-painted room is pixel for pixel the same as one painted on entry (checked in city and Elaris).
+- **Two per-pixel lookups** in the coast code (`roadDrawnCell`, `cellAt`) computed the room's world position on every
+  call. They now compute it once, about 140 ms off each seaside room's paint.
+
+Results:
+- Walking between rooms after a pause of a few seconds: 40-120 ms (was 0.4-2 s), in the city and the Sky Isles.
+- First room after six seconds on the title screen, on a 20 Mbps connection: blank for 2.5 s (was 6.2 s).
+- Walking straight through without stopping still paints on entry, as before.
+
+Test: `tests/room-ahead.test.cjs`.
+
 ## Round 849: the Chronospire's balance
 
 Owner: "Fix chrono spire balance". In whole-game playthroughs (`tests/full-campaign.cjs`, Round 845) the Chronospire was the one
