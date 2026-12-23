@@ -11953,6 +11953,22 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 851: painted top-bar icons (a trial)
+
+Owner: "Let's try to use Canva to improve the interface but I may roll it back if it looks worse, the current interface
+is pretty solid."
+
+- Canva drew one sheet of six icons in the game's colours (dark metal, cyan glow, gold accents): a map, cards, a hero
+  bust, a helmet, a scroll with a gold "!", and a cog. Sheet: `tools/art-refresh/ui-icons/topbar-sheet.png`.
+- `tools/cut_ui_icons.py` cuts a sheet like this. It fills the background in from each cell's edges, stopping at the
+  icon's outline, so cyan inside an icon stays. Each icon is cropped, padded square and saved as a 64px WebP in
+  `assets/ui/topbar/` (19 KB for all six).
+- `assets/ui-icons.js` puts each icon in front of its top-bar label: 20px on desktop, 16px on phones.
+- **To roll back, set `UI_ICONS = false`.** Nothing else reads the icons.
+- Before and after: `tools/art-refresh/ui-icons/topbar-before-after.png`.
+
+Test: `tests/ui-icons.test.cjs`.
+
 ## Round 850: rooms load ahead of time
 
 Owner: "we already take a long time to load between rooms"; "I often find myself looking at a blank screen before the
