@@ -24,7 +24,7 @@ const BALANCE={
  // Level of a region's start rooms when a room has no hand-set level.
  // Elaris rooms are hand-set to 10-18 and Vespera's to 19-27.
  regionLevelBase:{city:1,elaris:1,vespera:37,chronospire:46},
- eliteHp:{city:1.15,elaris:1.25,vespera:1.25,chronospire:1.25},eliteAttack:2,
+ eliteHp:{city:1.15,elaris:1.25,vespera:1.25,chronospire:1.12},eliteAttack:2,
  bossHp:{city:.92,elaris:.9,sky:.8,wilds:.87,vespera:1,chronospire:1.1},bossAttack:0,         // extra for region bosses only (Round 259: +12% after the Disruption rework made Weaken stronger)
  miniBossHp:{city:.92,elaris:.9,sky:.8,wilds:.87,vespera:1,chronospire:1.1},miniBossAttack:0, // extra for mini-bosses only
  // Round 43: regular and elite enemies have 10% more health; bosses and mini-bosses unchanged.
@@ -49,7 +49,7 @@ const BALANCE={
  // builds covering every talent path.
  // Round 288 (owner): win-rate targets 20% lower: regular fights about 58% and bosses about 33% for the average
  // build (Solaris was 72% / 41%). Extra health per world, set with the Difficulty lab; bosses include mini-bosses.
- targetHp:{regular:{city:1.15,elaris:1.29,sky:1.206,wilds:1.13,vespera:1.26,chronospire:1.13},boss:{city:1.074,elaris:1.025,sky:1.054,wilds:1.04,vespera:1.06,chronospire:1.074}},
+ targetHp:{regular:{city:1.15,elaris:1.29,sky:1.206,wilds:1.13,vespera:1.26,chronospire:1.02},boss:{city:1.074,elaris:1.025,sky:1.054,wilds:1.04,vespera:1.06,chronospire:1.074}},
  perEnemy:{
   // Round 183: re-tuned with gear worn (assets/sim/lab.js); Neon Aftermath's three bosses at about 40% (owner request). Round 185: Crown Sentinel, Noon Toller and Resonant Phantom re-tuned for their mechanic afflictions.
   // Round 253: every boss re-tuned to about 40 percent for the average build with full decks.
