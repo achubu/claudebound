@@ -129,7 +129,7 @@ function simFight(region, enc, plan, policy, i, opts = {}) {
   state.bosses = [...(SIM_PRIOR_BOSSES[region] || [])]; // before the deck: bosses beaten open deck slots (Round 163/233)
   const kit = opts.noKit ? null : simKitFor(region, enc.level);
   if (kit) simSlotCrystals(kit.crystals, enc.kind !== 'zone'); // before the deck: a Capacity crystal is a deck slot
-  state.pool = simDeckFor(region, enc.level, opts.basicDecks).slice(0, maxDeckSize()).map(id => { const c = make(id); c.level = simCardLevelFor(level); return c; });
+  state.pool = [...(opts.extraCards || []), ...simDeckFor(region, enc.level, opts.basicDecks)].slice(0, maxDeckSize()).map(id => { const c = make(id); c.level = simCardLevelFor(level); return c; }); // Round 852: opts.extraCards (a counter card) go in first
   if (kit) simDeckLevels(state.pool, kit.cardLevel);
   state.deck = state.pool.map(c => c.uid); state.cooldowns = {};
   ensureSide(); for (const id of SIM_PRIOR_SIDE[region] || []) state.side.pool.push({ uid: 's' + (state.side.next++), id }); for (const c of state.side.pool) { if (state.side.deck.length >= sideDeckMax()) break; if (!state.side.deck.includes(c.uid)) state.side.deck.push(c.uid); } // the sim player equips what it has

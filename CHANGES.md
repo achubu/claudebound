@@ -11953,6 +11953,69 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 852: counter cards answer a kind of card; every boss deck has its own approach
+
+Owner: "I noticed you made the boss counter cards specific to the boss they counter, that was not the intention, the card
+should counter the bosses deck but still be functional against other bosses ... the cards in game should never be designed only
+to work fully against a specific enemy"; chose "answer a card kind"; "Also make each boss deck unique in it's approach"; "You
+can create new cards if needed" (none were needed: the 26 counters and every deck card already existed).
+
+- **Counters name no boss** (`assets/counter-cards.js`). Each answers one kind of card (`counterVs`, `COUNTER_VS`). From its first play
+  in a fight to the end of it, against any enemy, boss, mini-boss or regular:
+  - heavy: his heavy hits, finishers too, deal half, with no Crushing Blow or Barrage
+  - strike (quick attacks): his other attacks deal 25% less
+  - guard: he loses his Block and Armor and gains no more
+  - heal: he can't heal
+  - draw: he draws nothing extra and holds one card fewer (two instead of three)
+  - afflict: his cards inflict no afflictions, and those that would have deal 25% less
+  - finisher: his finisher is broken (outside a duel, a boss's twist)
+  The card says it: "⚑ Counters heavy hits: once played, … for the rest of the fight." Guard, heal and draw are cut when his card
+  resolves, not when he chooses: he can't see your counter, so a countered card is a wasted turn (cutting them at the choice made
+  the Tidebound Warden attack every turn and the counter made him harder, 36% to 6%).
+- The Thorn Warden's two counters too: Pruning Shears (healing) still strips Block and his reshuffle ramp; Thornproof Bark answers
+  afflictions. The old per-boss effects (snatch, sap, stun, double damage, halve the next card) are gone.
+- **Every boss deck leans on its own ordered pair of kinds** (`DUEL_APPROACH` in `assets/duel-boss.js`, `DUEL_DECKS` rewritten; the
+  three city decks re-weighted): Rot (afflict + heal), Tide (strike + draw), Fortress (guard + heavy), Cistern (heal + guard), Gale
+  (strike + afflict), Noon Charge (heavy + draw), Thunder Bell (afflict + heavy), Nest (heal + draw), Dive (heavy + strike),
+  Rootbound (guard + afflict), Spore Storm (draw + afflict), Old Growth (heal + heavy), Bulwark (guard + strike), Echo (draw + strike),
+  Tempest (afflict + strike), Gearward (guard + draw), Paradox (draw + heavy), Mainspring (heavy + guard), Hollow (afflict + guard),
+  Last Second (heavy + heal). No two alike; each world's counters answer its bosses' first kinds.
+- Re-tuned so each boss without a counter sits near its old lab rate (`DUEL_DMG`: Tidewarden 0.78, Gale Sovereign 1.02, Stormbell
+  0.76, Tidebound 1.2, Resonant Phantom 0.8, Elaris Tyrant 0.76).
+- Sim: the bot plays a counter when the enemy uses its kind (`counterUseful`); the lab takes `opts.extraCards`.
+
+Lab (typical win %, 32 builds x 2 styles x 3 fights, gear on, duels on), no counter → one counter for its first kind in the deck:
+
+| Boss | old | now | with counter |
+|---|---|---|---|
+| Lunar Enforcer | 50 | 44 | 64 (Silver Mirror) |
+| Crown Sentinel | 9 | 13 | 50 (Crownbreaker) |
+| Thorn Warden | 42 | 43 | 44 (Thornproof Bark), 45 (Pruning Shears) |
+| Tidewarden | 40 | 43 | 55 |
+| Gale Sovereign | 43 | 51 | 75 |
+| Bloom Tyrant | 44 | 42 | 74 |
+| Stormbell Warden | 30 | 22 | 97 |
+| Feather Matriarch | 33 | 35 | 67 |
+| Zenith Roc | 26 | 22 | 46 |
+| Tidebound Warden | 18 | 36 | 60 |
+| Gale Sovereign (Elaris) | 24 | 30 | 51 |
+| Elaris Tyrant | 17 | 19 | 39 |
+| Arc Sentinel | 69 | 67 | 99 |
+| Resonant Phantom | 68 | 81 | 99 |
+| Storm Tyrant | 37 | 44 | 91 |
+| Clockwarden | 49 | 53 | 92 |
+| Mainspring Colossus | 90 | 91 | 100 |
+| Paradox Twin | 96 | 92 | 96 |
+
+The Chronospire's bosses were already far too easy in this lab before the change. Three bosses with a counter still read under
+50%: the Thorn Warden, the Zenith Roc and the Elaris Tyrant. Counters work on other bosses too, where the kind matches. Smoked Glass
+(Sky Isles, quick attacks) raises the Gale Sovereign from 51 to 65, and Ground Wire (Vespera, afflictions) raises the Stormbell
+Warden from 22 to 75. Against a boss that doesn't use the kind, it is just its plain card.
+
+Tests: `tests/counter-cards.test.cjs` rewritten (decks lean on their approach, pairs unique, each kind's effect on bosses other than
+the one it was made for, a regular enemy, the bot's choice); `duel-boss`, `duel-finisher`, `duel-minis` updated;
+`counter-card-face.cjs` (every counter's text fits at three widths).
+
 ## Round 851: painted top-bar icons (a trial)
 
 Owner: "Let's try to use Canva to improve the interface but I may roll it back if it looks worse, the current interface
