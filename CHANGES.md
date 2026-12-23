@@ -11953,6 +11953,68 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 854: Blind and Aether Seal
+
+Owner: "lets add cool effects such as blind, which hides the enemy cards from being visible for 1 or 2 turns, maybe a card
+that disables the side deck from 1 or 2 turns, debuffs that cut your damage in half for a turn"; then "dont overlap, if it
+already exists no need to mess with it". A debuff that cuts your damage already exists (Enfeeble: Frail, 25% less for 2 turns),
+so that one was left alone.
+
+- **🕶 Blind** (`assets/blind-seal.js`): for your next 2 turns his hand is face down. You see how many cards he holds and his deck
+  and discard counts, not what the cards are; the forecast reads "🕶 Blind: you can't see his hand".
+- **⊘ Aether Seal**: for your next 2 turns you can't draw or play side-deck cards. Pitch still turns cards into Aether.
+- Both are afflictions. ⚓ Anchor prevents them, Cleanse clears them (`cleanseOne`), and a counter that answers afflictions stops
+  his cards inflicting them. They count down at the end of your turn, as Frail does, and show as chips under your health
+  (`Blind 2`, `Sealed 2`).
+- **Carried by**, each swapped for an affliction the card already had, so every deck keeps its approach (Round 852):
+  - Blind: the Hollow Hour's Wardbreaker Step (was Mind Fog), the Resonant Phantom's Phantom Resonance (was Siphon), the
+    Elaris Gale Sovereign's Spore Cloud (was Mind Fog).
+  - Aether Seal: the Stormbell Warden's Chain Lightning (was Shackle), the Arc Sentinel's Capacitor Spark (was Static Flood).
+- The lab's bot doesn't aim Veto or Disrupt at his cards while it is blind.
+- Test: `tests/blind-seal.test.cjs` checks:
+  - Blind hides his hand for exactly two turns, and the forecast says so.
+  - The Seal blocks a side card, costs no Aether and ends after two turns.
+  - Anchor prevents both, Cleanse clears both, and the afflictions counter stops both.
+  The battle suites pass (21 files).
+
+## Round 853: three bosses fit their counters; the Chronospire's bosses re-tuned
+
+Owner: "yes, tune the three bosses and the Chronospire" (after Round 852 left the Thorn Warden, the Zenith Roc and the Elaris
+Tyrant under 50% with a counter, and the lab read the Chronospire's bosses at 90-100%).
+
+**The three**: each leans harder on the kind its counter answers, at about the same strength without one.
+- Thorn Warden: no Cleave; three Warden's Crush (x1.15) carrying Rend, an affliction, instead of Crushing Blow.
+- Zenith Roc: Skydive x1.1, three Tempest Surge x1.05, two Gust Chain x0.7.
+- Elaris Tyrant: heals more (Bloom Mend 8%, Briar Wall 5%, Ancient Oak 4%) and hits less (`DUEL_DMG` 0.72).
+- Tidebound Warden: `DUEL_DMG` 1.2 → 1.05 (real play lost all four tries at 1.2).
+
+Lab (typical win %, no counter → one counter for its first kind):
+
+| Boss | Round 852 | now |
+|---|---|---|
+| Thorn Warden | 43 → 44 | 35 → 63 (Thornproof Bark) |
+| Zenith Roc | 22 → 46 | 23 → 58 (Roc Snare) |
+| Elaris Tyrant | 19 → 39 | 29 → 57 (Root Cutter) |
+| Tidebound Warden | 36 → 60 | 43 → 78 (Mooring Spike) |
+
+**The Chronospire's five**, tuned in real play from the world's gate (`START=chronospire node tests/full-campaign.cjs`, seeds 77,
+1, 9, as Round 849 did; the bot arrives at level 47 and fights each boss at 53-55):
+- `DUEL_HP`: .663/.429/.624/.429/.64 → .95/.89/1.08/.95/1.23 (Clockwarden, Mainspring Colossus,
+  Paradox Twin, Hollow Hour, Chronarch).
+- `DUEL_DMG`: .955/.85/.85/.85/.82 → 1.21/1.32/1.2/1.39/1.14.
+- Their Round 852 decks (more Block and draw) had made them much softer than Round 849 measured.
+
+| Version | Boss tries won |
+|---|---|
+| Round 852 | 15 of 20 (75%); with the old decks, 7 of 7 |
+| health x1.3 | 15 of 16 (closer fights) |
+| and damage x1.15 | 15 of 25 (60%) |
+| **this round** (another x1.1 each) | **13 of 33 (39%)**; seed 77 gave up on the Clockwarden and the Hollow Hour, the others cleared all five |
+
+**Found on the way, not changed:** whole-game playthroughs that carry health between fights collapse in the Sky Isles: half
+or more of the fights there are lost, and each defeat costs cards. The same happens on Rounds 852, 849 and 840 (840 earlier and
+worse), so it is older than these rounds. Playthroughs that refill health before the Chronospire (`START=`) are unaffected.
+
 ## Round 852: counter cards answer a kind of card; every boss deck has its own approach
 
 Owner: "I noticed you made the boss counter cards specific to the boss they counter, that was not the intention, the card
