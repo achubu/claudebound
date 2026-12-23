@@ -11953,6 +11953,25 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 848: ChatGPT's pants over the boots and the belt's front; the gloves sent back
+
+Owner: "Have you checked on gpt", then on the gloves: "the hand is inverted", "Some have the aether link on the wrong arm".
+ChatGPT's PRs #635, #691 and #692 (sheets as generated, Round 786), reviewed and brought in with `tools/build_sheet_look.py`:
+- **Cyber Pants sheet 5 redone** (back, standing and walk 1-5): plain graphite behind the knees, no knee plates or lights from
+  behind. All 36 frames of the pants are now his.
+- **Cyber Pants over the Cyber Boots** (`cyber-pants-booted`, all six sheets, look.json `for: cyber-pants`, `with: cyber-boots`):
+  worn together, the boots are drawn and then these pants over their tops, so the khaki strip at the ankles is gone and the pants
+  no longer wait out the boots (Round 784's `clash`). `tests/look-pairs.test.cjs` sets the real pair aside to test the made-up one,
+  then checks the real one.
+- **Cyber Belt, front row** (sheets 1-2; the side row waits for sheet 4, the back for sheets 5-6; look.json `rows: [0]`). It was
+  drawn over the khaki trousers, so over the Cyber Pants a khaki band shows round it: the belt `clash`es with `cyber-pants` and
+  `cyber-pants-booted` and is left off while they are worn, until a pair is drawn.
+- **Cyber Gloves: not in.** From behind and on the far hand from the side the gloves show the front of the fist (owner: inverted),
+  the cyan wrist module moves between wrists, and the game mirrors the left-facing walk into the right-facing one, so a one-sided
+  piece lands on the wrong arm. Sheet 4's first frame also changed pose (registration error 12.7, the builder's limit is 12). His
+  pictures are kept in `tools/gear-sheets/cyber-gloves/sent-back/`; CHATGPT-TASK.md asks for all six again as two identical gloves
+  with no wrist module, each hand in the input's exact pose, then belt sheets 4-6; CHATGPT-NOTES.md Round 848 says why.
+
 ## Round 847: moss trails winding through Elaris
 
 Owner ("can these be of use?"): a 4x4 sheet of moss strands that join their neighbours through the middle of each side, every

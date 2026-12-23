@@ -13,6 +13,20 @@ const HERO_WEAR_DATA = {
   "v": 15,
   "erase": "assets/characters/looks/chronoguard-helm/erase.png"
  },
+ "cyber-belt": {
+  "slot": "belt",
+  "items": [
+   "scarabBelt",
+   "hourglassBelt"
+  ],
+  "overlay": "assets/characters/looks/cyber-belt/overlay.png",
+  "v": 5,
+  "clash": [
+   "cyber-pants",
+   "cyber-pants-booted"
+  ],
+  "erase": "assets/characters/looks/cyber-belt/erase.png"
+ },
  "cyber-boots": {
   "slot": "boots",
   "items": [
@@ -40,11 +54,23 @@ const HERO_WEAR_DATA = {
    "mossweavePants"
   ],
   "overlay": "assets/characters/looks/cyber-pants/overlay.png",
-  "v": 6,
+  "v": 7,
   "clash": [
    "cyber-boots"
   ],
   "erase": "assets/characters/looks/cyber-pants/erase.png"
+ },
+ "cyber-pants-booted": {
+  "slot": "pants",
+  "items": [
+   "galeweavePants",
+   "mossweavePants"
+  ],
+  "overlay": "assets/characters/looks/cyber-pants-booted/overlay.png",
+  "v": 2,
+  "for": "cyber-pants",
+  "with": "cyber-boots",
+  "erase": "assets/characters/looks/cyber-pants-booted/erase.png"
  },
  "galecrest-helm": {
   "slot": "helmet",
