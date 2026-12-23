@@ -2637,9 +2637,9 @@ function chronoEnsure() { const s = chronoSeed(); if (s + '|' + (typeof FIRST_WA
 
 // --- Painting ---
 const chronoImages = {};
-function chronoArtImage(name) {
+function chronoArtImage(name, low) { // low (Round 850): a fetch ahead of time, after what is on screen
   const src = GEN.art + ((GEN.tex && GEN.tex[name]) || (GEN.legacy && name.indexOf('/') < 0 ? GEN.legacy + name : name)) + '.webp?v=' + GEN.version();
-  let img = chronoImages[src]; if (!img) { img = new Image(); chronoImages[src] = img;
+  let img = chronoImages[src]; if (!img) { img = new Image(); chronoImages[src] = img; if (low) img.fetchPriority = 'low';
     // Round 536: a picture that fails to load is marked, so a room's paint doesn't wait for it for ever (it is drawn
     // without it), and forgotten after a while, so a later room asks for it again
     if (img.addEventListener) img.addEventListener('error', () => { img.chronoFailed = true; setTimeout(() => { if (chronoImages[src] === img) delete chronoImages[src]; }, 20000); }, { once: true });
@@ -2858,17 +2858,23 @@ function genPaintGrowth(ctx, key, K, imgs, fill) { const O = GEN.overgrowth; if 
     if ((h >>> 20) % 3 === 0) { const s = (h >>> 23) & 1 ? 1 : -1; put(h, cx - 24, cy - 24 * s, small); put(chronoHash(h + ':2'), cx + 24, cy + 24 * s, small); }
     else put(h, cx + ((h >>> 4) % 21 - 10), cy + ((h >>> 7) % 21 - 10), 999); }
 }
+// Round 850: the pictures a room's paint waits for (the theme in use; plan and props add the old generator's own scenery).
+// room-preload.js fetches a world's set ahead of time with it (plan null).
+function chronoPaintNames(plan, props) {
+  return ['ground', 'floor', 'pipes', 'chasm', 'yard', ...(GEN.tex && GEN.tex['yard-cargo'] ? ['yard-cargo', 'yard-rubble'] : []), ...(GEN.tex && GEN.tex['yard-market'] ? ['yard-market'] : []), ...(GEN.plazaTex ? [GEN.plazaTex] : []), ...(GEN.beach ? ['sand'] : []), ...(GEN.topdown ? ['pavement-old', ...cityTdArtNames()] : []), ...(GEN.mix || []).map(m => m.tex), ...new Set((GEN.topdown ? [] : (props || []).map(p => p.name)).concat(plan ? plan.inlays.map(i => i.name) : []))];
+}
 function paintChronoRoom(canvas, key) {
   const theme = GEN.id, seed = chronoSeed(), plan = genPlan(theme, key, seed); if (!plan || typeof document === 'undefined') return false;
   const paintKey = theme + ':' + seed + '#' + key;
   const done = chronoPainted.get(paintKey);
   if (done) {
+    chronoPainted.delete(paintKey); chronoPainted.set(paintKey, done); // (Round 850: kept longest when used last)
     canvas.width = done.width; canvas.height = done.height; if (canvas.style) { canvas.style.imageRendering = 'auto'; canvas.style.filter = 'none'; }
     const c2 = canvas.getContext('2d'); if (c2) c2.drawImage(done, 0, 0);
     if (canvas.dataset) delete canvas.dataset.pending; canvas.pendingImage = null; canvas.chronoShown = paintKey; return true;
   }
   const props = chronoRoomProps(seed, plan);
-  const names = ['ground', 'floor', 'pipes', 'chasm', 'yard', ...(GEN.tex && GEN.tex['yard-cargo'] ? ['yard-cargo', 'yard-rubble'] : []), ...(GEN.tex && GEN.tex['yard-market'] ? ['yard-market'] : []), ...(GEN.plazaTex ? [GEN.plazaTex] : []), ...(GEN.beach ? ['sand'] : []), ...(GEN.topdown ? ['pavement-old', ...cityTdArtNames()] : []), ...(GEN.mix || []).map(m => m.tex), ...new Set((GEN.topdown ? [] : props.map(p => p.name)).concat(plan.inlays.map(i => i.name)))], imgs = {};
+  const names = chronoPaintNames(plan, props), imgs = {};
   for (const n of names) imgs[n] = chronoArtImage(n);
   const waiting = names.map(n => imgs[n]).find(i => !(i.complete && i.naturalWidth) && !i.chronoFailed);
   if (waiting) {
@@ -3025,7 +3031,7 @@ function paintChronoRoom(canvas, key) {
   // street all the same (no sand there), leaving a square of bare paving framed by the beach's lip. Every part that needs to
   // know where the road is (the coast's sand, the cut under the road) asks this, the one answer.
   let roadDrawnMemo = null;
-  const roadDrawnCell = (X, Y) => { const [qx, qy] = GEN.world(key), cx = X - qx * FG_COLS, cy = Y - qy * FG_ROWS; if (cx < 0 || cy < 0 || cx >= FG_COLS || cy >= FG_ROWS) return true;
+  const [rdQx, rdQy] = GEN.world(key); /* (Round 850: once, not per pixel: the coast asks for every pixel) */ const roadDrawnCell = (X, Y) => { const qx = rdQx, qy = rdQy, cx = X - qx * FG_COLS, cy = Y - qy * FG_ROWS; if (cx < 0 || cy < 0 || cx >= FG_COLS || cy >= FG_ROWS) return true;
     if (!plan.floor[cy * FG_COLS + cx]) return false;
     if (!roadDrawnMemo) { const fs = drawFloor(0), vec = GEN.square ? closed(fs, GEN.cornerR || GEN.pavement + 30) : fs; roadDrawnMemo = vec.getContext('2d').getImageData(0, 0, W, H).data; }
     return roadDrawnMemo[(Math.round((cy + 0.5) * FG_CELL * K) * W + Math.round((cx + 0.5) * FG_CELL * K)) * 4 + 3] > 127; };
@@ -3139,7 +3145,7 @@ function paintChronoRoom(canvas, key) {
           const reach = Math.max(BMn, BW + WB * 2 * lerp(n1, Math.min(x, 799), Math.min(y, 499)) + WB * 0.6 * lerp(n2, Math.min(x, 799), Math.min(y, 499)));
           VF[i] = Math.min(VF[i], 0.5 + (d - reach) / 30); } }
       const bil = (F, x, y) => { const x0 = Math.floor(x), y0 = Math.floor(y), tx = x - x0, ty = y - y0, i = y0 * 801 + x0; return (F[i] * (1 - tx) + F[i + 1] * tx) * (1 - ty) + (F[i + 801] * (1 - tx) + F[i + 802] * tx) * ty; };
-      const cellAt = (x, y) => { if (sandReach) { const [q, r] = GEN.world(key); return sandReach(q * FG_COLS + Math.floor(x / FG_CELL), r * FG_ROWS + Math.floor(y / FG_CELL)) ? 1 : 0; } const cy = Math.floor(y / T), cx = Math.floor(x / T); return cellS[(cy - c0 + Math.floor(P / T) * 0 + 0) * cw + cx - c0] ; };
+      const [caQ, caR] = GEN.world(key); /* (Round 850: once, not per pixel) */ const cellAt = (x, y) => { if (sandReach) { const q = caQ, r = caR; return sandReach(q * FG_COLS + Math.floor(x / FG_CELL), r * FG_ROWS + Math.floor(y / FG_CELL)) ? 1 : 0; } const cy = Math.floor(y / T), cx = Math.floor(x / T); return cellS[(cy - c0 + Math.floor(P / T) * 0 + 0) * cw + cx - c0] ; };
       const sea = mk(), beach = mk(), shallow = mk(), deep = mk(), wet = mk(), foam = mk(), cl = x => x < 0 ? 0 : x > 1 ? 1 : x;
       const straight = !!(GEN.coastStraight || GEN.coastWall) /* Round 507: the sea wall stands on the cells' straight edges */, sharp = 50 * sK;
       for (let Y = 0; Y < MH; Y++) for (let X = 0; X < MW; X++) { const x = sK > 1 ? Math.min(799.999, Math.max(0, (X + 0.5) / sK - 0.5)) : X, y = sK > 1 ? Math.min(499.999, Math.max(0, (Y + 0.5) / sK - 0.5)) : Y /* (off: the same room px as before) */, v = bil(VF, Math.max(0, x), Math.max(0, y)), sv = bil(SF, Math.max(0, x), Math.max(0, y)), i = (Y * MW + X) * 4;
@@ -3416,7 +3422,7 @@ function paintChronoRoom(canvas, key) {
   const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, W * 0.62); v.addColorStop(0, 'rgba(' + GEN.vignette + ',0)'); v.addColorStop(1, 'rgba(' + GEN.vignette + ',.42)');
   ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
   const keep = document.createElement('canvas'); keep.width = W; keep.height = H; keep.getContext('2d').drawImage(canvas, 0, 0);
-  if (!missing) chronoPainted.set(paintKey, keep); while (chronoPainted.size > 6) chronoPainted.delete(chronoPainted.keys().next().value);
+  if (!missing) chronoPainted.set(paintKey, keep); while (chronoPainted.size > 9) /* (Round 850: 9, room the current room's neighbours painted ahead) */ chronoPainted.delete(chronoPainted.keys().next().value);
   if (canvas.dataset) delete canvas.dataset.pending; canvas.pendingImage = null; canvas.chronoShown = paintKey;
   return true;
 }
