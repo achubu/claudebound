@@ -11953,6 +11953,34 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 849: the Chronospire's balance
+
+Owner: "Fix chrono spire balance". In whole-game playthroughs (`tests/full-campaign.cjs`, Round 845) the Chronospire was the one
+world far off the targets (about 58% of regular fights won, 33% of bosses): the bot lost 62% of its fights there, won 28% of pair
+fights and 3 of 21 tries at its five bosses and mini-bosses, and the Chronarch, Clockwarden and Mainspring Colossus were never
+beaten. On some maps it lost its first fights at full health (a level-46 elite beat a level-47 player four times), each defeat
+cost cards, and it never recovered.
+
+Changes (Chronospire only):
+- Pairs: `PAIR.world.chronospire` [0.72, 0.8] → [0.64, 0.72] (share of a lone enemy's health and attack).
+- Regular enemies: `targetHp.regular.chronospire` 1.13 → 1.02 (10% less health); elites: `eliteHp.chronospire` 1.25 → 1.12.
+- The five duel bosses: health x0.78 (`DUEL_HP`: Clockwarden .85 → .663, Mainspring Colossus and Hollow Hour .55 → .429,
+  now listed, Paradox Twin .8 → .624, Chronarch .82 → .64).
+
+Measured in real play from the Chronospire's gate (`START=chronospire`, the same arrival kit for each version), seeds 77 / 1 / 9;
+fights won (all tries):
+
+| | All fights | Pairs | Elites | Bosses and mini-bosses |
+|---|---|---|---|---|
+| before (77, 1, 9) | 32%, 5%, 30% | 35/243 (14%) | 40/157 (25%) | 0/36 |
+| first try: pairs 0.62/0.7, bosses x0.75 (77, 1) | 60%, 15% | 33/120 | 24/104 | 3/15 |
+| second try: also regulars and elites -10%, pairs 0.6/0.68, bosses x0.7 | 63%, 77%, 88% | 79/114 (69%) | 62/77 (81%) | 9/15 |
+| **this round** (pairs 0.64/0.72, bosses x0.78) | 55%, 82%, 61% (65%) | 75/136 (55%) | 60/79 (76%) | 7/21 (33%) |
+
+The first try still spiralled on seed 1; the second overshot. Every run of this round's version reached the end of the world
+(levels 55-56 against enemies of 46-54) and none gave up more than 5 fights. `tests/duel-minis.test.cjs` fails as before
+(the Lunar Enforcer's discard counter, not this change).
+
 ## Round 848: ChatGPT's pants over the boots and the belt's front; the gloves sent back
 
 Owner: "Have you checked on gpt", then on the gloves: "the hand is inverted", "Some have the aether link on the wrong arm".
