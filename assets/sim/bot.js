@@ -84,6 +84,7 @@ function botAbilities(){
  const b=state.battle;if(typeof slottedAbilities!=='function'||!b||b.phase!=='fight')return;
  const ready=slottedAbilities().filter(c=>abilityReady(b,c));if(!ready.length)return;
  const D=typeof duelOf==='function'?duelOf(b):null;
+ if(D&&b.blind>0)return; // Round 854: Blind, his hand is face down
  if(D){
   const hit=c=>{try{const p=duelPlanFor(b,c,b.turn);return (p.damage||0)*(p.hits||1)}catch(e){return 0}};
   for(const t of ['veto','disrupt']){const cr=ready.find(c=>c.type===t);if(!cr||!D.hand.length)continue;

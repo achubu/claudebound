@@ -58,7 +58,9 @@ renderBattle = function () {
     b.shackledNow && ['⛓', 'Shackled', '1 less energy this turn.'],
     b.drained && ['💧', 'Drained', '1 less energy next turn.'],
     b.exposed && ['◎', 'Exposed +' + b.exposed, 'The next enemy hit deals ' + b.exposed + ' more damage.'],
-    b.foggedNow && ['☁', 'Fogged', 'You drew 1 fewer card this turn.']
+    b.foggedNow && ['☁', 'Fogged', 'You drew 1 fewer card this turn.'],
+    b.blind > 0 && ['🕶', 'Blind ' + b.blind, 'His hand is hidden from you for ' + t(b.blind) + '.'], // Round 854
+    b.sideSealed > 0 && ['⊘', 'Sealed ' + b.sideSealed, 'You can\'t draw or play side-deck cards for ' + t(b.sideSealed) + '.']
   ].filter(Boolean);
   const foeDebuffs = [
     b.poison && ['☣', 'Poison ' + b.poison, 'Takes ' + b.poison + ' damage at the end of each turn.'],

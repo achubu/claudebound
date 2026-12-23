@@ -52,12 +52,11 @@ const DUEL_BOSSES = {
   thornWarden: { hp: 0.51, ramp: 0.25, gifts: ['briarLash', 'strangleRoots', 'thornCarapace', 'wardenCrush', 'wardenBloom', 'witherThorn'],
     finisher: { id: 'thicketsWrath', kind: 'heavy', mult: 1.5, rider: 'bleed' }, deck: [
     { id: 'thornJab', n: 2, kind: 'attack', mult: 0.9, basic: true },
-    { id: 'cleave', n: 1, kind: 'heavy', mult: 0.9 },
     { id: 'barkWall', n: 2, kind: 'guard', guard: 0.45, basic: true },
     { id: 'briarLash', n: 2, kind: 'attack', mult: 0.85, rider: 'bleed' },
     { id: 'strangleRoots', n: 2, kind: 'guard', guard: 0.5, rider: 'frail', heal: 0.03 },
     { id: 'thornCarapace', n: 1, kind: 'guard', guard: 0.9, rider: 'barrier', heal: 0.03 },
-    { id: 'wardenCrush', n: 2, kind: 'heavy', mult: 1, rider: 'crush', split: 0.5 },
+    { id: 'wardenCrush', n: 3, kind: 'heavy', mult: 1.15, rider: 'rend', split: 0.5 }, // (Round 853: Rend, an affliction, instead of Crushing Blow)
     { id: 'witherThorn', n: 2, kind: 'attack', mult: 0.9, blight: 2 },
     { id: 'wardenBloom', n: 2, kind: 'charge', heal: 0.06 } // (Round 852: Rot, afflictions backed by healing)
   ] },
@@ -138,30 +137,30 @@ const DUEL_DECKS = {
   galeSovereign: ['elaris', [['gale', 3, 'attack', 0.8, { rider: 'shackle' }], ['noonPeal', 2, 'attack', 0.8, { rider: 'scorch' }], ['sunflare', 2, 'attack', 0.85], ['scarabSwarm', 2, 'attack', 0.75, { rider: 'bleed' }], ['heatwave', 1, 'charge', 0, { heal: 0.03 }]]],
   bloomTyrant: ['elaris', [['solarLance', 3, 'heavy', 1, { rider: 'crush' }], ['noonBlaze', 2, 'heavy', 0.95], ['oasisDraught', 2, 'charge', 0, { draw: 2 }], ['scorchingSands', 1, 'attack', 0.9, { draw: 1 }], ['sandVeil', 1, 'guard', 0.5, { draw: 1 }]]],
   // Sky Isles
-  stormbellWarden: ['sky', [['thunderclap', 3, 'attack', 0.8, { rider: 'static' }], ['chainLightning', 2, 'heavy', 0.95, { rider: 'shackle' }], ['stormbellToll', 2, 'heavy', 1, { rider: 'frail' }], ['featherguard', 1, 'guard', 0.5], ['stormBattery', 1, 'charge', 0, { draw: 1 }]]],
+  stormbellWarden: ['sky', [['thunderclap', 3, 'attack', 0.8, { rider: 'static' }], ['chainLightning', 2, 'heavy', 0.95, { rider: 'seal' }], ['stormbellToll', 2, 'heavy', 1, { rider: 'frail' }], ['featherguard', 1, 'guard', 0.5], ['stormBattery', 1, 'charge', 0, { draw: 1 }]]],
   featherMatriarch: ['sky', [['featherfallGrace', 3, 'guard', 0.6, { heal: 0.04 }], ['updraft', 2, 'charge', 0, { draw: 1, heal: 0.05 }], ['cloudburst', 2, 'attack', 0.85, { draw: 1 }], ['skyfall', 1, 'heavy', 1], ['windWall', 1, 'guard', 0.45, { draw: 1 }]]],
-  zenithRoc: ['sky', [['skydive', 3, 'heavy', 1, { rider: 'crush' }], ['tempestSurge', 3, 'heavy', 0.95], ['gustChain', 2, 'attack', 0.85, { rider: 'barrage' }], ['slipstream', 1, 'charge', 0, { heal: 0.04 }]]],
+  zenithRoc: ['sky', [['skydive', 3, 'heavy', 1.1, { rider: 'crush' }], ['tempestSurge', 3, 'heavy', 1.05], ['gustChain', 2, 'attack', 0.7, { rider: 'barrage' }], ['slipstream', 1, 'charge', 0, { heal: 0.04 }]]],
   // Elaris (the forest)
   tideboundWarden: ['wilds', [['tidebound', 3, 'guard', 0.65], ['rootbind', 3, 'guard', 0.55, { rider: 'shackle' }], ['thornlash', 2, 'attack', 0.85, { rider: 'bleed' }], ['elderRoot', 1, 'heavy', 0.95, { rider: 'venom' }], ['tidecall', 1, 'charge', 0, { heal: 0.03 }]]],
-  galeSovereignElaris: ['wilds', [['verdantPact', 2, 'charge', 0, { draw: 2 }], ['sporeCloud', 3, 'attack', 0.75, { rider: 'fog', draw: 1 }], ['sovereignGale', 2, 'attack', 0.9, { draw: 1, rider: 'frail' }], ['wildfire', 1, 'heavy', 1, { rider: 'crush' }], ['barkskin', 1, 'guard', 0.45, { rider: 'frail' }]]],
-  elarisTyrant: ['wilds', [['bloomMend', 2, 'charge', 0, { heal: 0.05 }], ['briarWall', 2, 'guard', 0.6, { heal: 0.03 }], ['ancientOak', 3, 'heavy', 1, { heal: 0.03 }], ['thornbreaker', 1, 'attack', 0.85], ['saplingStrike', 1, 'attack', 0.85, { rider: 'bleed' }]]],
+  galeSovereignElaris: ['wilds', [['verdantPact', 2, 'charge', 0, { draw: 2 }], ['sporeCloud', 3, 'attack', 0.75, { rider: 'blind', draw: 1 }], ['sovereignGale', 2, 'attack', 0.9, { draw: 1, rider: 'frail' }], ['wildfire', 1, 'heavy', 1, { rider: 'crush' }], ['barkskin', 1, 'guard', 0.45, { rider: 'frail' }]]],
+  elarisTyrant: ['wilds', [['bloomMend', 2, 'charge', 0, { heal: 0.08 }], ['briarWall', 2, 'guard', 0.6, { heal: 0.05 }], ['ancientOak', 3, 'heavy', 1, { heal: 0.04 }], ['thornbreaker', 1, 'attack', 0.85], ['saplingStrike', 1, 'attack', 0.85, { rider: 'bleed' }]]],
   // Vespera
-  arcSentinel: ['vespera', [['arcBulwark', 3, 'guard', 0.75, { rider: 'barrier' }], ['crystalWard', 2, 'guard', 0.55], ['crystalShard', 3, 'attack', 0.85], ['capacitorSpark', 2, 'attack', 0.85, { rider: 'static' }]]],
-  resonantPhantom: ['vespera', [['squallStep', 2, 'charge', 0, { draw: 2 }], ['phantomResonance', 2, 'attack', 0.95, { draw: 1, rider: 'siphon' }], ['riptide', 3, 'attack', 0.8, { draw: 1 }], ['mirrorguard', 1, 'guard', 0.5, { draw: 1 }], ['lightningRod', 1, 'heavy', 0.95]]],
+  arcSentinel: ['vespera', [['arcBulwark', 3, 'guard', 0.75, { rider: 'barrier' }], ['crystalWard', 2, 'guard', 0.55], ['crystalShard', 3, 'attack', 0.85], ['capacitorSpark', 2, 'attack', 0.85, { rider: 'seal' }]]],
+  resonantPhantom: ['vespera', [['squallStep', 2, 'charge', 0, { draw: 2 }], ['phantomResonance', 2, 'attack', 0.95, { draw: 1, rider: 'blind' }], ['riptide', 3, 'attack', 0.8, { draw: 1 }], ['mirrorguard', 1, 'guard', 0.5, { draw: 1 }], ['lightningRod', 1, 'heavy', 0.95]]],
   stormTyrant: ['vespera', [['riptide', 3, 'attack', 0.85, { rider: 'static' }], ['thunderhead', 2, 'attack', 0.95, { rider: 'shackle' }], ['prismLance', 2, 'heavy', 1, { rider: 'rend' }], ['staticCoil', 2, 'attack', 0.8, { rider: 'dampen' }], ['crystalAegis', 1, 'guard', 0.5]]],
   // Chronospire
   clockwarden: ['chronospire', [['gearwardBulwark', 3, 'guard', 0.8, { draw: 1 }], ['delayedBulwark', 2, 'guard', 0.6], ['chronoSpike', 2, 'attack', 0.9], ['clockworkVolley', 1, 'attack', 0.9], ['rewindMend', 1, 'charge', 0, { heal: 0.04, draw: 1 }]]],
   paradoxTwin: ['chronospire', [['futureSight', 2, 'charge', 0, { draw: 2 }], ['paradoxEdge', 3, 'heavy', 1, { rider: 'rend', draw: 1 }], ['temporalBarrage', 2, 'heavy', 0.95], ['wardbreakerStep', 2, 'attack', 0.85, { draw: 1 }], ['afterimageWard', 1, 'guard', 0.5]]],
   mainspringColossus: ['chronospire', [['temporalBarrage', 3, 'heavy', 1, { rider: 'crush' }], ['chronoSpike', 1, 'heavy', 0.95], ['delayedBulwark', 3, 'guard', 0.65], ['clockworkVolley', 2, 'attack', 0.85], ['accelerate', 1, 'charge', 0, { heal: 0.04 }]]],
-  hollowHour: ['chronospire', [['wardbreakerStep', 2, 'attack', 0.9, { rider: 'fog' }], ['chronoSpike', 1, 'attack', 0.95, { rider: 'siphon' }], ['afterimageWard', 4, 'guard', 0.55, { rider: 'entomb' }], ['temporalBarrage', 1, 'heavy', 1, { rider: 'frail' }], ['rewindMend', 1, 'charge', 0, { heal: 0.05 }]]],
+  hollowHour: ['chronospire', [['wardbreakerStep', 2, 'attack', 0.9, { rider: 'blind' }], ['chronoSpike', 1, 'attack', 0.95, { rider: 'siphon' }], ['afterimageWard', 4, 'guard', 0.55, { rider: 'entomb' }], ['temporalBarrage', 1, 'heavy', 1, { rider: 'frail' }], ['rewindMend', 1, 'charge', 0, { heal: 0.05 }]]],
   chronarch: ['chronospire', [['temporalBarrage', 3, 'heavy', 1.05, { rider: 'rend' }], ['chronoSpike', 2, 'heavy', 0.95, { heal: 0.03 }], ['rewindMend', 2, 'charge', 0, { heal: 0.07 }], ['delayedBulwark', 1, 'guard', 0.6, { heal: 0.03 }], ['clockworkVolley', 2, 'attack', 0.85]]]
 };
 function duelBossWorld(id) { return DUEL_DECKS[id] ? DUEL_DECKS[id][0] : 'city'; }
 // Health factors from the lab (Round 699): typical builds about 25-30%, as the first three.
 // Round 699: tuned in the Difficulty lab toward the owner's duel target (typical about 25-30%). hp scales his health, dmg every
 // card's damage (a boss's cards needn't match the player's versions, owner).
-const DUEL_HP = { tidewardenElaris: 0.41, galeSovereign: 0.655, bloomTyrant: 0.595, stormbellWarden: 0.453, featherMatriarch: 0.62, zenithRoc: 0.5625, tideboundWarden: 0.59, galeSovereignElaris: 0.655, elarisTyrant: 0.66, arcSentinel: 0.625, resonantPhantom: 0.39, clockwarden: 0.663, mainspringColossus: 0.429, paradoxTwin: 0.624, hollowHour: 0.429, chronarch: 0.64 }, // Round 827: the Chronospire's three re-tuned once the lab spent every talent point (0.655 / 0.55 / 0.52 gave 68% / 76% / 80%); Round 849: all five x0.78 after real play won 3 of 21 tries
-  DUEL_DMG = { tidewardenElaris: 0.78, galeSovereign: 1.02, bloomTyrant: 0.895, stormbellWarden: 0.76, featherMatriarch: 0.92, zenithRoc: 0.925, tideboundWarden: 1.2, galeSovereignElaris: 0.955, elarisTyrant: 0.76, arcSentinel: 0.925, resonantPhantom: 0.8, clockwarden: 0.955, chronarch: 0.82 };
+const DUEL_HP = { tidewardenElaris: 0.41, galeSovereign: 0.655, bloomTyrant: 0.595, stormbellWarden: 0.453, featherMatriarch: 0.62, zenithRoc: 0.5625, tideboundWarden: 0.59, galeSovereignElaris: 0.655, elarisTyrant: 0.66, arcSentinel: 0.625, resonantPhantom: 0.39, clockwarden: 0.95, mainspringColossus: 0.89, paradoxTwin: 1.08, hollowHour: 0.95, chronarch: 1.23 }, // Round 827: the Chronospire's three re-tuned once the lab spent every talent point (0.655 / 0.55 / 0.52 gave 68% / 76% / 80%); Round 849: all five x0.78 after real play won 3 of 21 tries; Round 853: raised again (with damage) for the Round 852 decks, to 13 of 33 tries
+  DUEL_DMG = { tidewardenElaris: 0.78, galeSovereign: 1.02, bloomTyrant: 0.895, stormbellWarden: 0.76, featherMatriarch: 0.92, zenithRoc: 0.925, tideboundWarden: 1.05, galeSovereignElaris: 0.955, elarisTyrant: 0.72, arcSentinel: 0.925, resonantPhantom: 0.8, clockwarden: 1.21, chronarch: 1.14, mainspringColossus: 1.32, paradoxTwin: 1.2, hollowHour: 1.39 }; // Round 853: the Chronospire's five raised until real play from its gate won about 4 tries in 10
 for (const [boss, [world, rows]] of Object.entries(DUEL_DECKS)) {
   if (!enemies[boss] || DUEL_BOSSES[boss]) continue;
   const [atk, def] = DUEL_WORLD_BASICS[world], [fid, , , fkind, fmult, frider] = DUEL_FINISHERS[boss];
