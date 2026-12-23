@@ -12,75 +12,44 @@ waistband) completely, round and with the dark outline all along it, as it would
 face, hair and clothes looking the same, but you may redraw any part of the body to make a frame whole. Never erase, cut or paste
 parts. Before sending, look at every place an arm swings past the body, at full size.
 
-**Round 781: the boots are finished and in the game, all 36 frames, as you drew them. Thank you.** (PRs #620 and #623 closed:
-#623's back boots and frame list are in; #620's side reference and redrawn side sheets were for the withdrawn Round 778 task and
-are not used: the owner kept your first side boots.)
+**Round 848: thank you. In the game now, as you drew them:** the Cyber Pants back sheet (plain fabric behind the knees), the
+Cyber Pants over your Cyber Boots (all six sheets) and the Cyber Belt's front row (sheets 1-2). (PRs #635 and #692 closed.)
 
-**Round 787: the Cyber Pants front and both sides, and the Cyber Chest in all 36 frames, are in the game as you drew them. Thank
-you.** (PRs #632 and #633 closed: their pictures are in, uploaded as generated, which worked.)
+**First: the Cyber Gloves again, all six sheets (PR #691 closed; nothing from it is in the game).** The owner found two faults:
+1. **Hands inverted.** In the back views (sheets 5 and 6) and on the far hand in the side views (sheets 3 and 4) the gloves show
+   the front of the fist (curled fingers and knuckle plates) facing us. Seen from behind, a hanging hand shows the back of the
+   glove; on the far side of the body only the edge of the far hand shows, in the same pose as the bare hand in the input.
+   Each glove covers the hand exactly where the input's bare hand is, in the same pose; never turn a hand round.
+2. **The cyan module on the wrong arm.** It moved between wrists from view to view. The game also makes his right-facing walk by
+   mirroring the left-facing one, so anything on one arm lands on the wrong arm there. So: **both gloves are identical, with no
+   wrist module and no glowing panel on either wrist**; the only cyan is the thin accents along the knuckle plates, the same on
+   both hands.
+Also, sheet 4 (left side, walk 6-8): its first frame was a different pose from the input (the arms were raised). Keep every pose
+exactly as in the input.
 
-**One sheet to redo: Cyber Pants sheet 5 (back: standing, walk 1-5).** You flagged it yourself and the owner agrees it needs
-fixing: in the top row (standing, walk 1 and walk 2) the knee plates and their cyan lights show from behind; in the bottom row
-(walk 3-5) and in sheet 6 they don't. Seen from behind, the knee plates are hidden by the legs: draw the backs of the knees as
-plain graphite fabric, as in your bottom row, in all six frames. Everything else on the sheet is right; keep it.
-
-Input: https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-pants/in-5.png (attach first), your own
-sheet as it was for reference: https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-pants/sent-back/gen-5.png
-(attach second). Hand it back as `tools/gear-sheets/cyber-pants/gen-5.png`, the generated picture as it is (Round 786).
-
-Prompt (complete on its own):
-
-> Edit the first attached image. It is a game sprite sheet of one young man seen from behind, on a flat magenta (#FF00FF)
-> background. Keep the same poses, head, hair, arms, T-shirt and shoes, the same painted style with the same bold dark outline,
-> the same light and shading, and the same flat magenta background. The only change: in every frame he wears the dark graphite
-> armoured cargo trousers from the second attached image, seen from behind, from the waistband down to the shoes, fitted to each
-> leg's pose (bent where the knee bends), so no khaki shows. Seen from behind there are NO knee plates and NO cyan lights on the
-> knees: the backs of the knees are plain graphite fabric, as in the bottom row of the second image. Conservative, practical look
-> in muted colours. Draw nothing else: no shadows, text, numbers, frame lines or stray pixels.
-
-Before sending: compare each frame with its input side by side (never merged) and check, at full size, that no frame shows a
-knee plate or cyan light from behind and that the trouser side is whole where an arm swings past the hip.
-
-**Round 784, right after pants sheet 5: the Cyber Pants once more, on the hero wearing your Cyber Boots.** Your boots were
-drawn under the old khaki trouser hem, so worn with the Cyber Pants a strip of khaki shows between them (nothing wrong with your
-boots). The fix is the pants drawn over the boots. The input sheets are your own boot frames, put in the same order as the pants
-sheets: `https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-pants-booted/in-1.png` to `in-6.png` (1 front standing + walk 1-5, 2 front walk 6-8, 3-4 left
-side, 5-6 back); hand each back as `tools/gear-sheets/cyber-pants-booted/gen-<n>.png`, the generated picture as it is (Round 786). You can reuse your
-own pants drawings from the cyber-pants sheets for the legs; what matters is the hem.
+Input sheets `https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-gloves/in-1.png` to `in-6.png`
+(1 front standing + walk 1-5, 2 front walk 6-8, 3-4 left side, 5-6 back); your earlier pictures, for the glove's look only, are
+in `tools/gear-sheets/cyber-gloves/sent-back/`. Hand each back as `tools/gear-sheets/cyber-gloves/gen-<n>.png`, the generated
+picture as it is.
 
 Prompt (complete on its own; attach the input sheet first and the loot picture second,
-https://raw.githubusercontent.com/achubu/claudebound/main/assets/items/gear-loot/cyber-pants.png):
+https://raw.githubusercontent.com/achubu/claudebound/main/assets/items/gear-loot/cyber-gloves.png):
 
-> Edit the first attached image. It is a game sprite sheet of one young man on a flat magenta (#FF00FF) background, wearing dark
-> armoured boots. Keep everything exactly as it is: the same poses, the same frame layout, the same head, face, hair,
-> arms, T-shirt and boots, the same painted style with the same bold dark outline, the same light and shading, and the same flat
-> magenta background. The only change: in every frame he now wears the armoured trousers from the second attached image in place
-> of his khaki trousers: the same dark graphite fabric, the same armour plates on the thighs and knees, the same small cyan
-> accents, from the waistband down to the top of the boots, fitted to each leg's pose in that frame, so no khaki shows anywhere,
-> including the strip of khaki trouser hem lying over the top of each boot, which becomes the graphite trouser hem. The boots
-> below the hem stay exactly as they are. Conservative, practical look in muted colours with glow only as small accents. Draw
-> nothing else: no shadows, text, numbers, frame lines or stray pixels, and do not move, resize or redraw anything but the trousers.
-
-Before sending: compare each result with its input side by side, without merging them (only the trousers and their hem over the boot top may change; never lay your picture over the input or save a merged picture) and check there is
-no khaki left at the ankles.
-
-**Round 783, queued after the pants: the Cyber Gloves, the same six sheets, the same way.** Match your own loot picture:
-https://raw.githubusercontent.com/achubu/claudebound/main/assets/items/gear-loot/cyber-gloves.png
-Input sheets `https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-gloves/in-1.png` to `in-6.png` (the same frames as the pants: 1 front standing + walk 1-5, 2 front walk 6-8, 3-4 left side, 5-6 back); hand each back as `tools/gear-sheets/cyber-gloves/gen-<n>.png`, the generated picture as it is (Round 786).
-Prompt (complete on its own; attach the input sheet first and the loot picture second):
 > Edit the first attached image. It is a game sprite sheet of one young man on a flat magenta (#FF00FF) background. Keep
-> everything exactly as it is: the same poses, the same frame positions and sizes, the same head, face, hair, T-shirt, trousers and shoes,
-> the same painted style with the same bold dark outline, the same light and shading, and the same flat magenta background.
-> The only change: in every frame he now wears the armoured gloves from the second attached image on both hands: the same dark graphite, the
-> same knuckle plates, the same small cyan accents, covering each hand and wrist, in the same pose as the hand in that frame (a
-> hand behind the body stays behind it).
-> Conservative, practical look in muted colours with glow only as small accents. Draw nothing else: no shadows, text, numbers,
-> frame lines or stray pixels, and do not move, resize or redraw anything but the gloves.
-Before sending: compare each result with its input side by side, without merging them (only the hands may change; never lay your picture over the input or save a merged picture) and check each glove at full size; a hand hidden behind the body stays hidden.
+> everything exactly as it is: the same poses, the same frame positions and sizes, the same head, face, hair, arms, T-shirt,
+> trousers and shoes, the same painted style with the same bold dark outline, the same light and shading, and the same flat
+> magenta background. The only change: in every frame both hands wear a pair of identical dark graphite armoured gloves like the
+> second attached image, with small knuckle plates and thin cyan accents along them, but with NO wrist module, screen or glowing
+> panel on either wrist; the two gloves are exactly alike. Each glove covers the hand exactly where and how the bare hand is in
+> that frame, in the same pose: never turn a hand round. Seen from behind, a hand shows the back of the glove, not curled
+> fingers or knuckles; seen from the side, the far hand shows only its edge, as in the first image; a hand hidden behind the
+> body stays hidden. Conservative, practical look in muted colours with glow only as small accents. Draw nothing else: no
+> shadows, text, numbers, frame lines or stray pixels, and do not move, resize or redraw anything but the hands.
 
-One PR per piece (or per sheet) is fine. Claude reviews each sheet and puts it in with `tools/build_sheet_look.py`.
+Before sending: compare each result with its input side by side, without merging them, and check at full size that every hand
+faces the same way as in the input and that neither wrist has a module.
 
-**Round 784, queued after the gloves: the Cyber Belt, the same six sheets, the same way.** Match your own loot picture:
+**Then: the Cyber Belt sheets 4, 5 and 6** (left side walk 6-8, back, back walk 6-8); sheets 1-3 are done. Sheet 3 (left side) goes in once sheet 4 matches it. The same way as before: Match your own loot picture:
 https://raw.githubusercontent.com/achubu/claudebound/main/assets/items/gear-loot/cyber-belt.png
 Input sheets `https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-belt/in-1.png` to `in-6.png` (the same frames as the pants); hand each back as `tools/gear-sheets/cyber-belt/gen-<n>.png`, the generated picture as it is (Round 786).
 
@@ -99,7 +68,7 @@ Before sending: compare each result with its input side by side, without merging
 stays whole in front of the belt.
 
 
-**Round 791: after pants sheet 5, one Neon Helm fix.** The owner saw helmets change size while the hero walks. The older
+**Round 791, after the belt: one Neon Helm fix.** The owner saw helmets change size while the hero walks. The older
 helmets were Claude's fault (fixed). Your Neon Helm also jumps, seen from the side: in the bottom row of your
 `tools/gear-sheets/neon-helm/out-2.png` (facing left: standing, walk 1, walk 2) the helmet is about 8% narrower (50px against
 54-55px in the game) than in `out-3.png` (facing left, walk 3-8), while the hero's head is the same width in all nine. Redraw

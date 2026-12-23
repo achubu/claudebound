@@ -6,7 +6,11 @@
 process.env.HARNESS_ONLY = '1';
 const assert = require('assert');
 const { run } = require('./expansion.test.cjs');
+// Round 848: the real pair (ChatGPT's cyber-pants-booted) is set aside while the made-up one is tested, then checked itself.
 const r = JSON.parse(run(`(() => { newGame(); ensureGear(); const out = {};
+  const real = HERO_WEAR_LOOKS['cyber-pants-booted'], realR = Object.getOwnPropertyDescriptor(HERO_WEAR_LOOKS, 'cyber-pants-booted~radiant');
+  out.realPair = !!real && real.for === 'cyber-pants' && real.with === 'cyber-boots';
+  delete HERO_WEAR_LOOKS['cyber-pants-booted']; delete HERO_WEAR_LOOKS['cyber-pants-booted~radiant'];
   state.relics.push('mossweavePants', 'boots', 'neonVisor', 'mossweavePantsRadiant');
   equipGear('pants', 'mossweavePants'); out.pantsAlone = heroWearLooks().join('+');
   equipGear('boots', 'boots'); out.clash = heroWearLooks().join('+');
@@ -17,8 +21,12 @@ const r = JSON.parse(run(`(() => { newGame(); ensureGear(); const out = {};
   if (GEAR.mossweavePantsRadiant) { equipGear('pants', 'mossweavePantsRadiant'); out.radiant = heroWearLooks().join('+'); }
   equipGear('boots', null); out.noBoots = heroWearLooks().join('+');
   delete HERO_WEAR_LOOKS['test-pants-booted']; delete HERO_WEAR_LOOKS['test-pants-booted~radiant'];
+  HERO_WEAR_LOOKS['cyber-pants-booted'] = real; if (realR) Object.defineProperty(HERO_WEAR_LOOKS, 'cyber-pants-booted~radiant', realR);
+  equipGear('pants', 'mossweavePants'); equipGear('boots', 'boots'); out.real = heroWearLooks().join('+');
   out.artOk = !Object.values(HERO_WEAR_ART).some(m => Object.values(m).includes('test-pants-booted'));
   return JSON.stringify(out); })()`));
+assert.ok(r.realPair, 'cyber-pants-booted pairs the Cyber Pants with the Cyber Boots');
+assert.strictEqual(r.real, 'cyber-boots+cyber-pants-booted+neon-helm', 'worn together, ChatGPT\'s booted pants are drawn over the boots');
 assert.strictEqual(r.pantsAlone, 'cyber-pants', 'the pants alone');
 assert.strictEqual(r.clash, 'cyber-boots', 'pants and boots with no pair drawn: the boots only (no khaki strip)');
 assert.strictEqual(r.clashHelm, 'cyber-boots+neon-helm');

@@ -10,6 +10,15 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 
 
 
+## Round 848: gloves turned round; the module on the wrong wrist
+
+The owner found the Cyber Gloves inverted: seen from behind (and on the far hand seen from the side) they showed the curled
+fingers and knuckles, which only face us from the front. A glove takes the bare hand's exact pose in the input; never turn a hand
+round. The cyan wrist module also changed wrists between views, and the game mirrors the left-facing walk into the right-facing
+one, so a piece worn on one side only ends up on the wrong arm. Draw pieces that are the same on both sides (two identical
+gloves, no wrist module) unless Claude asks for each side separately. And keep every pose: gloves sheet 4's first frame came
+back with the arms in a new pose, which the builder refuses.
+
 ## Round 791: one size per facing
 
 The Neon Helm's side frames came from two sheets (out-2's bottom row, out-3) drawn at two sizes, 50px and 54-55px wide over the
