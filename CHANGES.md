@@ -11953,6 +11953,14 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 861: ChatGPT redraws the two toe-down walk frames one at a time
+
+ChatGPT's PR #711 raised the front toe in the left-facing walk's frames 4 and 8 (owner, Round 856: only those two land on the toe),
+but the whole-sheet edit also repainted the six frames meant to stay (a few hundred pixels each in head, shirt and legs) and about
+700 pixels above the legs of frames 4 and 8. Owner: "Have gpt get it right". PR #711 closed unused; `CHATGPT-TASK.md` now asks for
+each frame as its own edit, from the cells `tools/hero-sheets/walk753/in-left-4.png` and `in-left-8.png`, handed back as
+`gen-left-<n>.png` for Claude to line up and put in. `CHATGPT-NOTES.md` Round 861 says why.
+
 ## Round 860: objects stand along the route (pathing, part 2)
 
 Owner: "quests become available for objectives up ahead ... avoid backtracking ... limit his pathing options to the first quest".
