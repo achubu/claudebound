@@ -5,7 +5,7 @@ const assert = require('assert');
 const { run } = require('./expansion.test.cjs');
 const r = JSON.parse(run(`JSON.stringify((() => {
   GEN_SOLARIS_LIVE = false; /* Round 486: this checks the tile-built Solaris's diagonal roads (the generated one has none) */ newGame(); state.region = 'elaris'; configureRegion('elaris'); startBattle = function(){};
-  const out = { rooms: Object.keys(rooms).length, cut: SOLARIS_CUT.filter(k => rooms[k]), links: [], trips: [], strayExits: [] };
+  const out = { routed: typeof ROUTES !== 'undefined' && !!ROUTES.elaris, diagExits: Object.keys(rooms).filter(k => Object.keys(rooms[k].exits).some(d => d.length > 1)), rooms: Object.keys(rooms).length, cut: SOLARIS_CUT.filter(k => rooms[k]), links: [], trips: [], strayExits: [] };
   for (const k of Object.keys(rooms)) for (const t of Object.values(rooms[k].exits)) { const to = typeof t === 'string' ? t : t.to; if (!rooms[to]) out.strayExits.push(k + '->' + to); }
   for (const [k, doors] of Object.entries(SOLARIS_DIAG)) for (const [dir, d] of Object.entries(doors)) {
     out.links.push([k, dir, d.to, rooms[k].exits[dir] === d.to, !!(SOLARIS_DIAG[d.to] && Object.values(SOLARIS_DIAG[d.to]).some(e => e.to === k))]);
@@ -25,6 +25,8 @@ const r = JSON.parse(run(`JSON.stringify((() => {
 assert.equal(r.rooms, 51, 'Solaris has 51 rooms after the cut');
 assert.deepEqual(r.cut, [], 'the cut rooms are gone');
 assert.deepEqual(r.strayExits, [], 'no exit leads to a removed room');
+if (r.routed) { // Round 857: Solaris's doors come from its route (assets/world-routes.js), which has no diagonal doors
+  assert.deepEqual(r.diagExits, [], 'the routed Solaris has no diagonal doors'); console.log('PASS: Solaris has 51 rooms; routed, so no diagonal doors.'); process.exit(0); }
 assert.equal(r.links.length, 6, 'six diagonal doors (three links)');
 for (const [k, dir, to, exit, back] of r.links) { assert(exit, k + ' ' + dir + ' is a real exit'); assert(back, to + ' links back to ' + k); }
 for (const t of r.trips) {

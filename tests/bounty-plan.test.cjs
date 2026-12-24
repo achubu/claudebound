@@ -3,9 +3,9 @@
 process.env.HARNESS_ONLY = '1';
 const assert = require('assert');
 const { run } = require('./expansion.test.cjs');
-const r = JSON.parse(run(`(() => { const o = {};
-  newGame(); configureRegion('city'); state.room = '1,5';
-  const s = roomSpawns('1,5').find(x => !x.boss); o.planned = spawnBounty(s); o.same = spawnBounty(s) === o.planned;
+const r = JSON.parse(run(`const FIRST = (newGame(), configureRegion('city'), Object.keys(rooms).filter(k => rooms[k].zone === 1 && roomSpawns(k).some(s => !s.boss)).sort()[0]); /* Round 857: a level-1 patrol room (the route moved 1,5) */ (() => { const o = {};
+  newGame(); configureRegion('city'); state.room = FIRST;
+  const s = roomSpawns(FIRST).find(x => !x.boss); o.planned = spawnBounty(s); o.same = spawnBounty(s) === o.planned;
   renderWorld(); const l = bountyLabel(s); o.label = l.name; o.tip = l.tip;
   startBattle(s.uid); o.fight = state.battle.bounty;
   // Bare-knuckle: Block from a card fails it

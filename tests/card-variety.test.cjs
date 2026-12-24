@@ -55,9 +55,9 @@ assert(VARIETY_POOLS.city.includes(b.reward.id), 'from the current world');
     for (const e of sp) { const c = enemyDropFor(e); n++; assert(c, enemies[e].name + ' carries a card'); assert(!seen[c], defs[c].name + ' is on two enemies'); seen[c] = e;
       assert(VARIETY_POOLS[w].includes(c), defs[c].name + ' belongs to the world of ' + enemies[e].name); }
     const loot = worldLootPool(w); assert(loot.length >= 3 && loot.every(c => !carried.has(c) && VARIETY_POOLS[w].includes(c)), w + ' loot: its own cards that no enemy carries (' + loot.length + ')');
-    for (const c of VARIETY_POOLS[w]) assert(carried.has(c) || loot.includes(c), defs[c].name + ' (' + w + ') is on an enemy or in the loot');
+    for (const c of VARIETY_POOLS[w]) assert(carried.has(c) || loot.includes(c) || (defs[c].counterVs && (COUNTER_CARDS[w] || []).includes(c)), defs[c].name + ' (' + w + ') is on an enemy, in the loot or (Round 857: a counter) given by a quest');
     // Quests (slots 0, 1), the vault (2) and the first hidden chests (3, 4) hand out different cards.
-    assert.equal(new Set([0, 1, 2, 3, 4].map(i => worldLootCard(w, i))).size, Math.min(5, loot.length), w + ' loot is handed out in turn'); }
+    { const got = [0, 1, 2, 3, 4].map(i => worldLootCard(w, i)); assert.equal(new Set(got).size, 5, w + ' loot is handed out in turn (Round 857: quests may pay counters): ' + got.join(' ')); } }
   assert.equal(n, 37, 'all 37 regular enemies'); assert.equal(Object.keys(ENEMY_CARD).length, 37);
   // A hidden loot chest also holds one of its world's loot cards.
   { const before = { room: state.room, pos: state.pos, battle: state.battle }; state.battle = null; configureRegion('city'); state.region = 'city';

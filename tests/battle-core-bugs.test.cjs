@@ -6,8 +6,8 @@
 process.env.HARNESS_ONLY = '1';
 const assert = require('assert');
 const { run } = require('./expansion.test.cjs');
-const r = JSON.parse(run(`(()=>{ const o = {};
-const setup = (hand, enemy = {}) => { newGame(); state.room = '1,5'; startBattle(roomSpawns('1,5').find(s => !s.boss).uid); const b = state.battle;
+const r = JSON.parse(run(`const FIRST = (newGame(), configureRegion('city'), Object.keys(rooms).filter(k => rooms[k].zone === 1 && roomSpawns(k).some(s => !s.boss)).sort()[0]); /* Round 857: a level-1 patrol room (the route moved 1,5) */ (()=>{ const o = {};
+const setup = (hand, enemy = {}) => { newGame(); state.room = FIRST; startBattle(roomSpawns(FIRST).find(s => !s.boss).uid); const b = state.battle;
   b.enemy = { ...b.enemy, hp: 300, maxHp: 300, armor: 0, guard: 0, attack: 20, baseAttack: 20, ...enemy }; b.hand = hand.map(id => make(id)); b.energy = 9; state.hp = state.maxHp = 200; return b; };
 const turnOf = (b, kind) => { for (let t = 1; t < 30; t++) { b.turn = t; const p = enemyPlan(b); if (p && p.kind === kind && !p.rider) return p; } return null; };
 const findRider = (b, r) => { for (let t = 1; t < 40; t++) { b.turn = t; const p = enemyPlan(b); if (p.rider === r) return p; } return null; };

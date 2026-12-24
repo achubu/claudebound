@@ -26,7 +26,7 @@ for (const [k, net] of Object.entries(r.rooms)) for (const p of net.paths) for (
   assert(dx === 0 || dy === 0 || Math.abs(dx - dy) < 0.01, k + ': roads are straight or 45° (' + JSON.stringify(p) + ')');
 }
 assert(checked > 60, world + ': all ' + checked + ' crossings checked');
-assert(/^M\d/.test(r.svg) && !/[CAS]/.test(r.svg), 'roads are SVG path data of lines and rounded turns');
+assert(/^M-?\d/.test(r.svg) && !/[CAS]/.test(r.svg), 'roads are SVG path data of lines and rounded turns');
 assert(r.objs >= 0);
 assert(r.style.kerb && r.style.asphalt && r.style.dash, 'owner-example road style: asphalt, kerb, dashed centre line');
 console.log('map-roads ' + world + ': ' + checked + ' crossings line up');

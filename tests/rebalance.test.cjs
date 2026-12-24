@@ -114,10 +114,11 @@ for(let z=1;z<=8;z++)assert(zoneTypes[z]&&zoneTypes[z].size===1&&zoneTypes[z].ha
 // Round 29: rebuilt again to match the user's hand-designed maze (42
 // rooms) — room keys and the exact level distribution shifted again, so
 // these reference the real zone 1 / zone 8 / boss rooms in that layout.
-assert.equal(enemyLevel('1,5'),1,'zone 1 rooms report level 1');
-assert.equal(enemyLevel('8,7'),8,'zone 8 rooms report level 8');
+const L1=ROUTES.city.corridor[1],L8=Object.keys(rooms).filter(k=>enemyLevel(k)===8).sort()[0]; // Round 857: the corridor holds level 1; a level-8 room on the boss road
+assert.equal(enemyLevel(L1),1,'zone 1 rooms report level 1');
+assert(L8,'zone 8 rooms report level 8');
 assert.equal(enemyLevel('8,4'),9,'the Thorn Warden\\'s room reports level 9, above every regular zone');
-assert(enemyLevel('8,7')>enemyLevel('1,5'),'enemy level genuinely rises as you progress across the map');
+assert(enemyLevel(L8)>enemyLevel(L1),'enemy level genuinely rises as you progress across the map');
 
 // --- Talent tree balance: no dead ranks (every point spent does something) ---
 newGame();
@@ -149,7 +150,7 @@ assert(Math.max(...Object.values(totals))-Math.min(...Object.values(totals))<=4,
 
 // --- Elite spawn chance now scales with distance instead of a flat 22% everywhere ---
 newGame();configureRegion('city');
-assert(regionDistanceFrac('1,5')<regionDistanceFrac('8,4'),'distance fraction is higher near the map edge than near the start');
+assert(regionDistanceFrac(ROUTES.city.corridor[1])<regionDistanceFrac('8,4'),'distance fraction is higher near the map edge than near the start (Round 857: on the corridor)');
 // deterministic large-sample check of the actual elite rate by distance band
 // Round 488: the expected rate, from each room's elite chance (roomSpawns: .04 + distance fraction x .32) weighted by its
 // patrols, instead of 600 fresh journeys (each one generates a whole city: this alone ran past 25 minutes).
@@ -157,7 +158,7 @@ function eliteRateAt(minD,maxD){
  let elite=0,total=0;
  newGame();configureRegion('city');
  for(const key of Object.keys(rooms)){
-  const d=regionDistance(key);
+  const d=regionDistanceFrac(key); // Round 857: by how far along its route a room is (its level), not how far round the roads
   if(d<minD||d>maxD)continue;
   for(const s of roomSpawns(key)){if(s.boss)continue;total++;elite+=.04+regionDistanceFrac(key)*.32}
  }
@@ -166,7 +167,7 @@ function eliteRateAt(minD,maxD){
 // Far range shifted from 4-5 to 6-7: the Round 26 city's max distance is
 // now 7 (was 6), so the proportionally-far band moved with it.
 // Far range shifted again: Round 29's maze has max distance 12 (was 7).
-const eliteNear=eliteRateAt(0,1),eliteFar=eliteRateAt(10,12);
+const eliteNear=eliteRateAt(0,0.1),eliteFar=eliteRateAt(0.8,1);
 assert(eliteNear<0.15,'elites should be rare near the start (got '+(eliteNear*100).toFixed(1)+'%)');
 assert(eliteFar>0.25,'elites should be common near the map edge (got '+(eliteFar*100).toFixed(1)+'%)');
 assert(eliteFar>eliteNear*2,'elite rate should be meaningfully higher far from the start than near it');
@@ -186,9 +187,12 @@ newGame();configureRegion('city');
 // than assumed to still hold.
 // Round 29: recalculated against the user's hand-designed 42-room maze
 // (max distance 12, not 7) — verified from the live graph, not assumed.
-assert.equal(areaPatrolCount('1,5'),1,'distance-1 single room (frac 0.083): base density');
-assert.equal(areaPatrolCount('3,6'),2,'distance-5 single room (frac 0.417): above the 0.35 two-patrol threshold');
-assert.equal(areaPatrolCount('8,7'),3,'the farthest single room (frac 1.0) sits at the 3-patrol ceiling');
+// Round 857: picked by the route's fraction (a room's level along its route), single rooms only
+{const single=Object.keys(rooms).filter(k=>joinedArea(k).cells.length===1&&k!==regionStartRoom('city')).sort(),fr=k=>regionDistanceFrac(k);
+const lo=single.find(k=>fr(k)<.35),mid=single.find(k=>fr(k)>=.35&&fr(k)<.7),hi=single.find(k=>fr(k)>=.7);
+assert.equal(areaPatrolCount(lo),1,'an early single room (frac '+fr(lo).toFixed(3)+'): base density');
+assert.equal(areaPatrolCount(mid),2,'a middle single room (frac '+fr(mid).toFixed(3)+'): above the 0.35 two-patrol threshold');
+assert.equal(areaPatrolCount(hi),3,'a late single room (frac '+fr(hi).toFixed(3)+') sits at the 3-patrol ceiling');}
 // joined-area math must be completely unaffected (still capped, still summing correctly)
 for(const group of JOINED_AREAS.city){
  let total=0;for(const key of group.cells)total+=roomSpawns(key).length;
@@ -826,7 +830,7 @@ run(`
 // both live code paths that build this label: renderWorld() (the
 // current room) and appendPatrols() (other cells of a joined area).
 newGame();configureRegion('city');
-state.room='1,5';
+state.room=ROUTES.city.corridor[1];
 // Specifically non-elite: elite status rolls randomly, and without this
 // filter the exact-match assertion below is flaky (fails whenever the
 // roll happens to produce an elite, which prepends "★ ELITE · "). Retried
@@ -835,13 +839,13 @@ state.room='1,5';
 // still leave a residual flake.
 let worldSpawn;
 for(let attempt=0;attempt<20&&!worldSpawn;attempt++){
- newGame();configureRegion('city');state.room='1,5';
+ newGame();configureRegion('city');state.room=ROUTES.city.corridor[1];
  worldSpawn=roomSpawns(state.room).find(spn=>!spn.boss&&!spn.elite);
 }
 assert(worldSpawn,'found a non-elite patrol at 1,5 within 20 fresh-seed attempts');
 const worldLabel=(worldSpawn.elite?'★ ELITE · ':'')+(worldSpawn.element?ELEMENT_ICONS[worldSpawn.element]+' ':'')+enemies[worldSpawn.type].name+' · Lv.'+enemyLevel(state.room);
 assert(/Lv\.[0-9]+$/.test(worldLabel),'the world-map patrol label ends with a level number, same as the battle screen');
-assert.equal(worldLabel,'Ember Jackal · Lv.'+enemyLevel('1,5'),'matches the exact enemy and room from the reported screenshot');
+assert.equal(worldLabel,'Ember Jackal · Lv.'+enemyLevel(ROUTES.city.corridor[1]),'matches the exact enemy and room from the reported screenshot');
 console.log('PASS: the world-map patrol label (shown before engaging, not just the battle screen) now includes the enemy\\'s level.');
 `);
 run(`

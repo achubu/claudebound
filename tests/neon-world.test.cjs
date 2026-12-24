@@ -31,8 +31,8 @@ for(const k of allKeys){
  const c=chestFor(k);if(c)assert(organicBesideStreet(k,c),'chest beside the street in '+k);
 }
 // Walking off the edge along a street carries you into the next room at the matching spot.
-state.room='0,5';const door=organicDoor('0,5','e');state.pos={x:786,y:door.edge.y-22};keys={ArrowRight:true};move(.05);keys={};
-assert.equal(state.room,'1,5','walked east into Floodgate Plaza');assert(state.pos.x<60&&Math.abs(state.pos.y-(door.edge.y-22))<=90,'arrived at the matching spot');
+state.room='0,4';const door=organicDoor('0,4','e'); /* Round 857: the start's only door is north now; the corridor runs east from 0,4 */state.pos={x:786,y:door.edge.y-22};keys={ArrowRight:true};move(.05);keys={};
+assert.equal(state.room,'1,4','walked east along the corridor');assert(state.pos.x<60&&Math.abs(state.pos.y-(door.edge.y-22))<=90,'arrived at the matching spot');
 // Gates hold until the relic is found.
 state.room='7,4';state.relics=[];const g=organicDoor('7,4','e');state.pos={x:786,y:g.edge.y-22};keys={ArrowRight:true};move(.05);keys={};assert.equal(state.room,'7,4',"the Warden's Crown door is sealed");
 state.relics=['ember','boots'];state.pos={x:786,y:g.edge.y-22};keys={ArrowRight:true};move(.05);keys={};assert.equal(state.room,'7,4','Round 645: gear opens no door');

@@ -87,7 +87,9 @@ function questNpcRooms() {
   const bfs = (from, open) => { const d = {}; let q = from.filter(x => rooms[x]); for (const x of q) d[x] = 0; for (let h = 0; h < q.length; h++) for (const e of exitsOf(q[h])) if ((!open || !e.locked) && !(e.to in d)) { d[e.to] = d[q[h]] + 1; q.push(e.to); } return d; };
   const start = Object.keys(rooms).find(isStartRoom), reach = bfs([start], true);
   for (let i = 0; i < QUEST_ORDER.length; i++) { const T = place[QUEST_ORDER[i]]; if (!T || !T.length) continue; const d = bfs(T, false);
-    const pick = quiet.filter(r => !used.has(r) && r in reach && d[r] <= QUEST_NPC_REACH).sort((a, b) => d[a] - d[b] || quiet.indexOf(a) - quiet.indexOf(b))[0];
+    // (Round 857: with routed doors a boss's last rooms may all be taken; then the free quiet room nearest it, never one by the start)
+    const pick = quiet.filter(r => !used.has(r) && r in reach && d[r] <= QUEST_NPC_REACH).sort((a, b) => d[a] - d[b] || quiet.indexOf(a) - quiet.indexOf(b))[0]
+      || (typeof ROUTES !== 'undefined' && ROUTES[activeRegion] ? quiet.filter(r => !used.has(r) && r in reach && r in d).sort((a, b) => d[a] - d[b] || quiet.indexOf(a) - quiet.indexOf(b))[0] : null);
     if (pick) { out[i] = pick; used.add(pick); } }
   for (let i = 0; i < out.length; i++) if (!out[i]) { const r = quiet.find(x => !used.has(x)); out[i] = r; used.add(r); }
   return questNpcRoomCache[ck] = out;

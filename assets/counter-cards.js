@@ -164,3 +164,43 @@ endTurn = function () {
   if (b && state.battle === b && counterOn(b, 'guard') && b.enemy && b.enemy.guard > 0) b.enemy.guard = 0;
   return out;
 };
+
+// Round 857 (owner): "the boss counter cards should be available via quests". A quest pays its card when it is done, so each
+// counter comes from the quest finished just before it is needed, in the order the bosses are met (the world's route, or the
+// quests' own order): the hunt (taken at the hub) pays the counter for the first mini-boss's main kind, the first mini-boss's
+// quest the second's, the second's the final boss's; the elite, species and boss quests pay counters for the bosses' second kinds.
+// A counter none of those calls for goes to a quest still free. Counters are no longer chest or vault loot.
+const QUEST_COUNTER_SLOTS = [['hunt', 0, 1], ['mini', 1, 1], ['mini2', 2, 1], ['elite', 0, 2], ['species', 1, 2], ['boss', 2, 2]];
+function questBossOrder(world = activeRegion) {
+  if (world !== activeRegion) return [];
+  const R = typeof ROUTES !== 'undefined' && ROUTES[world];
+  if (R) { const ids = R.targets.map(k => rooms[k] && rooms[k].enemy && rooms[k].enemy[0]).filter(Boolean); if (ids.length) return ids; }
+  const B = typeof questBosses === 'function' ? questBosses() : { mini: [], boss: [] }, last = typeof WORLD_BOSS_ROOMS !== 'undefined' && WORLD_BOSS_ROOMS[world] && WORLD_BOSS_ROOMS[world][1];
+  return B.mini.slice(0, 2).concat(last && B.boss.includes(last) ? [last] : B.boss.slice(-1));
+}
+function isCounterCard(id) { return !!(defs[id] && defs[id].counterVs); }
+function questCounterPlan(world = activeRegion) {
+  const seq = questBossOrder(world), have = (COUNTER_CARDS[world] || []).filter(isCounterCard), used = new Set(), out = {};
+  for (const [kind, i, n] of QUEST_COUNTER_SLOTS) {
+    const ap = typeof DUEL_APPROACH !== 'undefined' && DUEL_APPROACH[seq[i]]; if (!ap) continue;
+    const pick = have.find(id => !used.has(id) && defs[id].counterVs === ap[n]) || (n === 1 ? have.find(id => !used.has(id) && defs[id].counterVs === ap[2]) : null);
+    if (pick) { used.add(pick); out[kind] = { card: pick, boss: seq[i] }; }
+  }
+  // a counter no boss above calls for (the Chronospire's other bosses) goes to a quest still free, so every counter has a giver
+  for (const [kind] of QUEST_COUNTER_SLOTS) if (!out[kind]) { const left = have.find(id => !used.has(id)); if (!left) break; used.add(left); out[kind] = { card: left, boss: null }; }
+  return out;
+}
+if (typeof worldLootPool === 'function') {
+  const worldLootPoolBeforeCounters = worldLootPool;
+  worldLootPool = function (world) { const p = worldLootPoolBeforeCounters.apply(this, arguments), q = p.filter(id => !isCounterCard(id)); return q.length ? q : p; };
+  const worldLootCardBeforeCounters = worldLootCard;
+  worldLootCard = function (world, slot) {
+    const kind = typeof QUEST_ORDER !== 'undefined' && slot >= 0 && slot < QUEST_ORDER.length ? QUEST_ORDER[slot] : null;
+    const c = kind && state && questCounterPlan(world)[kind];
+    return c ? c.card : worldLootCardBeforeCounters.apply(this, arguments);
+  };
+}
+if (typeof questReward === 'function') {
+  const questRewardBeforeCounters = questReward;
+  questReward = function (q) { const t = questRewardBeforeCounters.apply(this, arguments), d = q && q.card && defs[q.card], v = d && COUNTER_VS[d.counterVs]; return v && !q.rewardText ? t + ' (⚑ counters ' + v.name + ')' : t; };
+}
