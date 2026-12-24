@@ -11953,6 +11953,37 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 858: one hit-box rule: touch the picture
+
+Owner: "Interacting with enemies and objects can be difficult sometimes, the hit boxes are very inconsistent can we fix that".
+
+**Enemies.** A fight started when the hero's centre came within a fixed circle of the patrol point (43px, bosses 58px), whatever
+the creature looked like. Creatures are drawn mostly below that point and wider than tall, so the hero walked about 25px into a
+creature from above or below before the fight began, and barely touched it from the side. Now a fight starts when the hero's body
+box (the one objects measure from, `heroBodyBox`) touches the creature as drawn (`enemyDrawnBox`, `assets/hit-boxes.js`): the
+painted part of its sprite, for the way it faces, and for a pair both creatures. `tools/enemy-boxes.cjs` measures every creature in
+the page (with the server on :8123) into `assets/enemy-boxes.js` (`ENEMY_BOX[type] = { r, l, g }`); re-run it when creature sheets
+or their map CSS change (`tests/hit-boxes.test.cjs` fails when a map creature has no box).
+
+**Taps on objects.** On a tap route only the tapped object opens (Round 184), and "tapped" meant the route's end lay within 50px of
+the object's centre. The bigger pictures (merchant, Cardsmith, quest givers) are often reached further from their centre, so
+reaching them opened nothing. Now a tap on an object's picture, or within 8px of it (`TAP_PAD`), is aimed at that object
+(`tapAimAt`): the hero walks to it and it opens the moment he touches it, wherever the path ends; nothing else opens on the way. A
+tap with no object under it opens what the route's end stands beside (16px, `TAP_NEAR`, measured box to box).
+
+**Taps on enemies** follow the enemy while it walks (the route is re-planned every quarter second, `chaseUpdate`); before, the hero
+walked to where it had been.
+
+Found while measuring, not changed: since Round 678 the map loads creature sheets as WebP, and `assets/enemy-sizes.css` (Round 351's
+per-creature scale toward one painted size) names the PNG files, so it no longer applies: every creature is drawn at one scale
+whatever its painted size. The new hit boxes follow the pictures as drawn either way.
+
+Checked: `tests/hit-boxes.test.cjs` (new: a box for every map creature in every world, contact exactly at the drawn edge from all
+four sides, the old circle's miss from below, facing mirrored, pairs, a tap on the corner of the merchant aimed at it and opening
+only it, a tapped enemy followed); in the browser (seeds 1, 2, 77) a click on the top corner of the merchant's picture opens it and
+a click on a walking enemy starts its fight, with no page errors. `tests/duel-minis.test.cjs` allows the Moon Knight a fourth card
+after a draw card (his deck leans on draw since Round 852; it failed at random).
+
 ## Round 857: routed worlds (a corridor, boss roads that climb, shortcuts after mini-bosses); counters from quests
 
 Owner: "design each world so that as you progress toward a boss the enemies get harder and harder and quests become available

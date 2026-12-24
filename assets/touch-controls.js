@@ -103,12 +103,14 @@ $('world').onclick=e=>{
   if(local)setTouchDestination({x:offset.x+local.x,y:offset.y+local.y},{dir,key});return;
  }
  const enemy=e.target.closest('.enemy-node');
- if(enemy){for(const key of area.cells){const spawn=roomSpawns(key).find(s=>s.uid===enemy.dataset.spawn);if(spawn){const p=patrolFor(spawn),o=cellOffset(key,area);setTouchDestination({x:o.x+p.x,y:o.y+p.y});return}}}
+ if(enemy){for(const key of area.cells){const spawn=roomSpawns(key).find(s=>s.uid===enemy.dataset.spawn);if(spawn){const p=patrolFor(spawn),o=cellOffset(key,area);if(setTouchDestination({x:o.x+p.x,y:o.y+p.y})&&typeof tapChaseRoute==='function')tapChaseRoute(key,spawn);return}}} // Round 858: and follow it as it walks
  const bounds=$('world').getBoundingClientRect(),scale=bounds.width/area.width;
  const tap={x:(e.clientX-bounds.left)/scale,y:(e.clientY-bounds.top)/scale};
  const edge=edgeExitFor(tap,e.clientX,e.clientY,area,bounds,scale);
  if(edge){setTouchDestination(edge.point,{dir:edge.dir,key:edge.key});return}
- setTouchDestination({x:tap.x,y:tap.y-25});
+ // Round 858: a tap on an object's picture is aimed at it (assets/hit-boxes.js): reaching it opens it wherever the path ends
+ const aim=typeof tapAimAt==='function'?tapAimAt(area,tap):null;
+ if(setTouchDestination(aim?aim.at:{x:tap.x,y:tap.y-25})&&typeof tapAimRoute==='function')tapAimRoute(aim);
 };
 const keyboardMove=move;
 move=function(dt){
