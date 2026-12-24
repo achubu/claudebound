@@ -76,6 +76,7 @@ const poiCache = {};
 function isStartRoom(key) { return key === regionStartRoom(); }
 function poiEligible(key) {
   const r = rooms[key]; if (!r || isStartRoom(key) || r.relic || chestFor(key)) return false;
+  if (typeof routeReserved === 'function' && routeReserved(key)) return false; // Round 860: a routed world's corridor and hub hold only what world-routes.js puts there
   return !roomSpawns(key).some(s => s.boss);
 }
 const spotCache = {};

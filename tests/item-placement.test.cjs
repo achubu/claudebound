@@ -31,7 +31,7 @@ for (const region of ['city','elaris','vespera']) {
     const area=joinedArea(k),o=cellOffset(k,area),s=organicItemStand(k,p),pk=organicPocketNear(k,s);if(!organicReachableAt(k,s))bad.push(k+' '+t+' stand unreachable');const s2=[...organicPockets(k)[pk]].map(g=>g.split(',').map(Number)).sort((a,b)=>Math.hypot(b[0]-p.x,b[1]-p.y)-Math.hypot(a[0]-p.x,a[1]-p.y))[0];
     const path=findTouchPath(area,{x:o.x+s2[0],y:o.y+s2[1]},{x:o.x+p.x,y:o.y+p.y});
     if(!path) bad.push(k+' '+t+' no tap route');
-    else { const e=path.at(-1); const d=Math.hypot(e.x-o.x-p.x,e.y-o.y-p.y); if(d>rad-4) bad.push(k+' '+t+' tap ends '+d.toFixed(1)+' away'); }
+    else { const e=path.at(-1); const d=Math.hypot(e.x-o.x-p.x,e.y-o.y-p.y); if(d>rad-4){ /* Round 860: an object is solid at its base (Round 699), so a route may stop beside it; it counts when the hero opens it from there (nearObject, Round 640) */ const was=[state.room,state.pos]; state.room=k; state.pos={x:e.x-o.x,y:e.y-o.y}; const ok=typeof nearObject==='function'&&nearObject(p,t); state.room=was[0]; state.pos=was[1]; if(!ok) bad.push(k+' '+t+' tap ends '+d.toFixed(1)+' away'); } }
   }
   assert(items.length>=4,region+' has organic items');assert.deepEqual(bad,[],seed+' '+region+': '+bad.join(' | '));
 }}

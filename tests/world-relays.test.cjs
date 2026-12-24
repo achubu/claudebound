@@ -7,7 +7,7 @@ const { run } = require('./expansion.test.cjs');
 const r = JSON.parse(run(`(() => { const out = {}; newGame();
   for (const w of Object.keys(WORLD_RELAYS)) {
     configureRegion(w); const d = WORLD_RELAYS[w], start = Object.keys(rooms).find(isStartRoom), list = worldRelayRooms(), o = { rooms: list.length };
-    o.frac = list.map(k => regionDistanceFrac(k)); o.noStart = !list.includes(start); o.noPoi = list.every(k => !poiAt(k));
+    o.frac = list.map(k => regionDistanceFrac(k)); o.routed = typeof ROUTES !== "undefined" && !!ROUTES[w]; if (o.routed) o.bands = list.map(k => routeBandOf(k)).join() === ROUTES[w].targets.join(); /* Round 860: routed worlds, one on each boss road (tests/route-placement.test.cjs) */ o.noStart = !list.includes(start); o.noPoi = list.every(k => !poiAt(k));
     const reach = (k, it) => { for (let r = 0; r <= 36; r += 4) for (let a = 0; a < 16; a++) if (walkable(k, it.x + r * Math.cos(a * Math.PI / 8), it.y + r * Math.sin(a * Math.PI / 8), 0)) return true; return false; };
     const vroom = quietItemRooms(1)[0]; o.startEmpty = worldRelayItems(start).length === 0; o.vroomAlone = !poiAt(vroom) && !list.includes(vroom) && vroom !== start;
     o.walk = list.concat([vroom]).every(k => worldRelayItems(k).every(it => reach(k, it)));
@@ -32,7 +32,8 @@ for (const [w, o] of Object.entries(r)) {
   if (w === 'cityAlone') continue;
   assert.strictEqual(o.rooms, 3, w + ': three switches');
   if (w === 'chronospire') assert(o.gated, 'Round 379: the second breaker is dead until the Mainspring Colossus is beaten');
-  if (w !== 'chronospire') assert(o.frac[0] < .4 && o.frac[2] >= .7, w + ': one near the start and one far (' + o.frac.map(f => f.toFixed(2)) + ')');
+  if (w !== 'chronospire' && !o.routed) assert(o.frac[0] < .4 && o.frac[2] >= .7, w + ': one near the start and one far (' + o.frac.map(f => f.toFixed(2)) + ')');
+  if (o.routed) assert(o.bands, w + ': one switch on each boss road, in order');
   assert(o.noStart && o.noPoi, w + ': switch rooms hold nothing else');
   assert(o.walk, w + ': every switch and the vault stand within reach of walkable ground (items sit just off the path)');
   assert(o.vault && o.locked, w + ': the vault is locked at first');
