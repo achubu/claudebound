@@ -8,7 +8,7 @@ const r = JSON.parse(run(`(() => { const out = { worlds: {} }; newGame();
     const givers = questGivers(), pois = questGiverObjects() /* (Round 637: the quest NPCs since Round 613) */, giverOf = k => pois.find(p => givers[p.id] === k);
     W.kinds = Object.values(givers).sort().join(); const offers = {}; for (const k of QUEST_ORDER) offers[k] = questOffer(giverOf(k));
     W.offered = Object.values(offers).filter(Boolean).length; W.cards = Object.values(offers).map(q => q && q.card);
-    W.lootOnly = W.cards.every(c => c && worldLootPool(w).includes(c)); W.distinct = new Set(W.cards).size;
+    W.lootOnly = W.cards.every(c => c && (worldLootPool(w).includes(c) || isCounterCard(c))); /* Round 857: or one of its counters */ W.distinct = new Set(W.cards).size;
     W.minis = offers.mini && offers.mini2 && offers.mini.target !== offers.mini2.target && enemies[offers.mini.target].miniBoss && enemies[offers.mini2.target].miniBoss;
     W.boss = offers.boss && offers.boss.target === WORLD_BOSS_ROOMS[w][1]; W.species = offers.species && enemyDropSpecies(w).includes(offers.species.target) && offers.species.need === 5;
     W.loot = worldLootPool(w).length;
@@ -31,7 +31,7 @@ const r = JSON.parse(run(`(() => { const out = { worlds: {} }; newGame();
 for (const [w, W] of Object.entries(r.worlds)) {
   assert.strictEqual(W.kinds, 'boss,elite,hunt,mini,mini2,species', w + ': six quest givers');
   assert.strictEqual(W.offered, 6, w + ': all six quests are offered'); assert(W.lootOnly, w + ': each pays one of the world\'s loot cards: ' + W.cards);
-  assert.strictEqual(W.distinct, Math.min(6, W.loot), w + ': different cards while the loot lasts');
+  assert(W.distinct >= Math.min(6, W.loot), w + ': different cards while the loot lasts (Round 857: counters come on top of the loot)');
   assert(W.minis && W.boss && W.species, w + ': the two mini-boss quests name different mini-bosses, the boss quest the final boss, the target quest one of the world\'s enemies');
   assert(W.chests >= 4, w + ': at least four hidden chests (' + W.chests + ')'); assert(W.chestsAlone && W.chestsReach, w + ': each chest stands alone in a reachable room');
 }

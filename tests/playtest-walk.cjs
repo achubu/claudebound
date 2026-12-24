@@ -39,7 +39,7 @@ const only = process.argv[2];
       const P = (kind, room, what) => out.problems.push({ kind, room, what });
       // Quiet the screen while walking; restore afterwards.
       const quiet = {}; for (const f of ['renderWorld', 'toast', 'save']) { quiet[f] = window.eval(f); window.eval(f + '=function(){}'); }
-      newGame(); if (seed) state.seed = isNaN(+seed) ? seed : +seed; /* Round 449: this journey's seed (newGame draws a random one) */ state.region = world; configureRegion(world); state.relics = Object.keys(GEAR); ensureGear(); state.playerLevel = 60;
+      newGame(); if (seed) state.seed = isNaN(+seed) ? seed : +seed; /* Round 449: this journey's seed (newGame draws a random one) */ state.region = world; configureRegion(world); state.relics = Object.keys(GEAR).concat(typeof ROUTES !== 'undefined' && ROUTES[world] ? ROUTES[world].shortcuts.map(s => 'route:' + s.mini) : []); /* Round 857: and the shortcut doors */  ensureGear(); state.playerLevel = 60;
       state.bosses = Object.values(WORLD_BOSS_ROOMS).map(b => b[1]); // boss doors open, bosses gone
       if (world === 'chronospire') { state.bosses.push('mainspringColossus', 'hollowHour'); state.worldRelays = { chronospire: { on: [0, 1, 2], vault: false } }; } // Round 379: its breakers thrown and its two bosses down, so every door is open
       clear();

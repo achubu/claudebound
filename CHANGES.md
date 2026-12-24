@@ -11953,6 +11953,52 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 857: routed worlds (a corridor, boss roads that climb, shortcuts after mini-bosses); counters from quests
+
+Owner: "design each world so that as you progress toward a boss the enemies get harder and harder and quests become available
+for objectives up ahead ... limit his pathing options to the first quest ... if the world does branch into two or three paths,
+each path should increase in difficulty ... only minimal backtracking ... loop back onto a path to the next boss easily"; for
+the loops: "let's try requiring a mini boss defeat". And: "the boss counter cards should be available via quests".
+
+**`assets/world-routes.js`** (after `city-gen`) rebuilds the doors of Neon Aftermath, Solaris, the Sky Isles, Elaris and Vespera
+(`ROUTE_WORLDS`; the Chronospire keeps its own wings and sealed doors) once at load, in the source tables every system reads
+(`CITY_ROOMS`, `SOLARIS_LAYOUT`, the tile layouts and rooms), so the generator draws roads only where doors are:
+- **a corridor** of single doors from the start to a hub three rooms in (`ROUTE_HUB_AT`; the start has one door);
+- **a road to each boss in the order they are met** (nearer mini-boss, the other, the boss), each the shortest way from the
+  road already built, never through the corridor or another boss's room;
+- **bands**: every other room joins the nearest road; all doors inside a band stay (its loops), doors between bands close;
+- **levels follow the road** (`r.level`, and the city's `zone`, so its species too): a band's road rises from the level where it
+  leaves the road before it to its boss's level; side rooms take the level of the road room they hang from. Each world keeps its
+  range (city 1-9, Solaris 10-18, Sky Isles 19-27, Elaris 28-36, Vespera 37-45). `regionDistanceFrac` (patrols per room, elite
+  chance, heavy hits, armor) follows the same levels, not the length of the walk;
+- **shortcuts**: after each mini-boss the one door that saves the most walking to the next boss's road
+  (`requires: 'route:<mini-boss room>'`, `hasRelic` answers it from `state.bosses`; a locked one says who opens it). In all five
+  worlds the first mini-boss has one (two rooms saved); for the second no door saves anything, since its road already meets the
+  boss's.
+- Diagonal doors are gone in these worlds (the generator never drew them); a tile world's straight extra links count as doors.
+- The first Nexus Waypoint stands on the corridor, two rooms in (saves that found it keep it, `ROUTE_OLD_WAYPOINT`).
+- Quest givers: when no quiet room within 3 of a quest's target is free (a boss's last rooms are full), the giver takes the
+  free quiet room nearest the target, not one by the start.
+
+The five worlds share one map (the tile worlds were built from the city's), so they come out alike: e.g. the city is
+0,5 > 0,4 > 1,4 > hub 2,4, then the Moon Knight's band (levels 2-4, boss 5), the Crown Sentinel's (5-6, boss 7, entered beside
+the Moon Knight, with the shortcut from his room), then the Thorn Warden's (6-8, boss 9). Boss to boss the walk is as short as
+on the open map (one stretch in Vespera is 15 rooms against 13).
+
+**Counters come from quests** (`questCounterPlan` in `assets/counter-cards.js`). A quest pays its card when done, so each
+counter comes from the quest finished just before it is needed: the hunt (taken at the hub) pays the counter for the first
+mini-boss's main kind (`DUEL_APPROACH`), the first mini-boss's quest the second's, the second's the boss's; elite, species and
+boss quests pay counters for the bosses' second kinds, and any counter left over (the Chronospire's) a free quest. The reward
+says "(⚑ counters ...)". Counters are no longer chest or vault loot (`worldLootPool`).
+
+Checked: `tests/world-routes.test.cjs` (new: every room reached, one door at the start, levels never fall along a boss road, the
+shortcut locked until its mini-boss falls, the waypoint on the corridor, counters from quests); the browser walk (seed 1) in all
+five worlds crosses every door and reaches every object with no problems. Tests that named rooms of the old maps now read the
+route (expansion, bounty-plan, battle-core-bugs, neon-world, pacing, rebalance, solaris-diagonals); city-layout's neighbourhood
+share is 0.7 (seed 2026 reads 0.72 with the new blocks). **Interim, for the next round:** the corridor and hub are crowded with
+objects (Wanted Board, lore stone, breaker, waypoint), so Patch stands up to 8 rooms in and a quest giver may stand up to 6 rooms
+from its target; objects and givers are to be placed along the route, the first quest at the hub.
+
 ## Round 856: only steps 4 and 8 land on the toe
 
 Owner, on Round 855's picture of steps 1, 4, 5 and 8: "Only 4 and 8 are bad in that photo". CHATGPT-TASK.md now asks ChatGPT to

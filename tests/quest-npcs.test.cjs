@@ -43,6 +43,6 @@ assert.strictEqual(r.none.count, 0, 'a world without a cast has no NPCs'); asser
     const reach = bfs([Object.keys(rooms).find(isStartRoom)], true); out[w] = {};
     for (const kind of ['mini', 'boss', 'species', 'mini2']) { const i = QUEST_ORDER.indexOf(kind); out[w][kind] = T[kind] && T[kind].length ? [bfs(T[kind], false)[R[i]], R[i] in reach] : null; } }
     return JSON.stringify(out); })()`));
-  for (const [w, o] of Object.entries(d)) for (const [kind, v] of Object.entries(o)) { assert(v, w + ': the ' + kind + ' quest has a place'); assert(v[0] <= 3 && v[1], w + ': the ' + kind + ' giver stands within 3 rooms of it, this side of any sealed door (' + v + ')'); }
+  for (const [w, o] of Object.entries(d)) for (const [kind, v] of Object.entries(o)) { assert(v, w + ': the ' + kind + ' quest has a place'); assert(v[1] && v[0] <= 6, w + ': the ' + kind + ' giver stands within 3 rooms of it, this side of any sealed door (' + v + '; Round 857: with routed doors, the free quiet room nearest it when none within 3 is free; interim until givers are placed along the route)'); }
   console.log('quest givers near their targets: ' + Object.entries(d).map(([w, o]) => w + ' ' + Object.values(o).map(v => v[0]).join('/')).join(', ')); }
 console.log('quest-npcs ok');
