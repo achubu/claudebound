@@ -59,14 +59,14 @@ function routePlan(src, roles) {
   const sumT = k => { const d = bfs(k, all); return targets.reduce((s, t) => s + d[t], 0); };
   const H = keys.filter(k => d0[k] === hubD && d0[k] + dT[k] === d0[t1]).sort((a, b) => sumT(a) - sumT(b) || adj[b].length - adj[a].length || (a < b ? -1 : 1))[0];
   const corridor = [H]; while (corridor[0] !== S) { const c = corridor[0]; corridor.unshift(adj[c].filter(n => d0[n] === d0[c] - 1)[0]); }
-  const C = new Set(corridor.slice(0, -1)), band = { [H]: 'hub' }, entry = {}, tree = new Set([H]), edges = new Set();
+  const C = new Set(corridor.slice(0, -1)), band = { [H]: 'hub' }, entry = {}, roads = {}, tree = new Set([H]), edges = new Set();
   for (let i = 1; i < corridor.length; i++) edges.add(E(corridor[i - 1], corridor[i]));
   // the roads, boss by boss
   for (const t of targets) {
     const ok = k => !C.has(k) && (k === t || !T.has(k)), d = bfs([...tree].filter(k => !T.has(k)), ok), path = [t];
     if (!(t in d)) continue;
     while (!tree.has(path[0])) { const c = path[0]; path.unshift(adj[c].filter(n => n in d && d[n] === d[c] - 1 && (tree.has(n) ? !T.has(n) : ok(n)))[0]); }
-    entry[t] = path[0];
+    entry[t] = path[0]; roads[t] = path;
     for (let i = 1; i < path.length; i++) { edges.add(E(path[i - 1], path[i])); if (!tree.has(path[i])) { tree.add(path[i]); band[path[i]] = t; } }
   }
   // bands: every other room joins the nearest road (not through the hub or a boss's room)
@@ -109,7 +109,7 @@ function routePlan(src, roles) {
     }
     if (best) { shortcuts.push(best); edges.add(E(best.from, best.to)); nb = graph(); }
   }
-  return { start: S, hub: H, corridor, targets, band, level, edges: [...edges].sort(), shortcuts };
+  return { start: S, hub: H, corridor, targets, band, level, edges: [...edges].sort(), shortcuts, roads, origin, hop };
 }
 
 // Rewrites a world's source tables to its plan (once); returns the plan.
@@ -196,4 +196,40 @@ if (typeof regionDistanceFrac === 'function') {
     const lv = Object.values(P.level), lo = Math.min(...lv), hi = Math.max(...P.targets.map(t => P.level[t]));
     return hi > lo ? Math.max(0, Math.min(1, (P.level[key] - lo) / (hi - lo))) : 0;
   };
+}
+
+// --- Round 860: what stands along the route ---
+// Owner: "quests become available for objectives up ahead ... avoid backtracking ... limit his pathing options to the first quest".
+// In a routed world the corridor and hub hold only: the first Nexus Waypoint (corridor[2]), the city's Patch (corridor[1], her first
+// talk is the city's opening objective) and the hunt quest's giver (the hub: the first quest, on the one road in). Every other object
+// takes its room by the route's play order (routePlayOrder: the corridor, then each boss's road from where it leaves the road
+// before, each side room right after the road room it hangs from):
+//   - each quest's giver stands before its target, the earliest free room in the target's band (the quest is picked up on entering
+//     the band and its objective lies ahead); the elite quest's in the first band;
+//   - the switches (the city's breakers, the other worlds' relays) one per boss band, so each is passed on the way;
+//   - a vault those switches open stands in the first free room after the last switch (it is reached with all three thrown);
+//   - the Wanted Board in the first free room past the hub;
+//   - a sealed door's quest pieces (shown once the quest is taken at the door) in the boss's band, nearest the door.
+function routeOf(region = activeRegion) { return typeof ROUTES !== 'undefined' && ROUTES[region] || null; }
+function routeReserved(key, region = activeRegion) { const P = routeOf(region); return !!P && P.corridor.includes(key); }
+const routeOrderCache = {};
+function routePlayOrder(region = activeRegion) {
+  const P = routeOf(region); if (!P) return [];
+  if (routeOrderCache[region]) return routeOrderCache[region];
+  const out = [], seen = new Set(), add = k => { if (k && !seen.has(k)) { seen.add(k); out.push(k); } };
+  const keys = Object.keys(P.level).concat(P.start).sort();
+  const sides = o => keys.filter(k => P.origin[k] === o && k !== o).sort((a, b) => (P.hop[a] || 0) - (P.hop[b] || 0) || (a < b ? -1 : 1));
+  for (const k of P.corridor) { add(k); for (const s of keys.filter(k2 => P.band[k2] === 'nook' && P.origin[k2] === k)) add(s); }
+  for (const t of P.targets) for (const k of (P.roads[t] || []).slice(1)) { add(k); for (const s of sides(k)) add(s); }
+  for (const k of keys) add(k);
+  return routeOrderCache[region] = out;
+}
+function routeIndex(key, region = activeRegion) { const i = routePlayOrder(region).indexOf(key); return i < 0 ? 1e9 : i; }
+function routeBandOf(key, region = activeRegion) { const P = routeOf(region); return P ? (P.targets.includes(key) ? key : P.band[key]) : null; }
+// one room a boss band, in the order the bands are met (seeded within a band)
+function routeOnePerBand(keys, tag) {
+  const P = routeOf(), rand = seeded(hashSeed(state.seed + tag + activeRegion)), out = [];
+  for (const t of P.targets) { const c = keys.filter(k => P.band[k] === t && !P.targets.includes(k) && !routeReserved(k) && !out.includes(k)).sort(); if (c.length) out.push(c[Math.floor(rand() * c.length)]); }
+  for (const k of keys.filter(k => !routeReserved(k) && !P.targets.includes(k) && !out.includes(k)).sort((a, b) => routeIndex(a) - routeIndex(b))) { if (out.length >= 3) break; out.push(k); }
+  return out;
 }

@@ -89,7 +89,10 @@ function bossDoorRoomsAll() {
       const reach = bossDoorReach(l.before), cand = [...reach].filter(free).sort(), rand = seeded(hashSeed(state.seed + 'bossDoor' + l.token));
       if (l.kind === 'quest') {
         const picks = [];
-        for (const [lo, hi] of [[0, .4], [.4, .7], [.7, 1.01]]) { const band = cand.filter(k => !picks.includes(k) && regionDistanceFrac(k) >= lo && regionDistanceFrac(k) < hi); if (band.length) picks.push(band[Math.floor(rand() * band.length)]); }
+        if (typeof ROUTES !== 'undefined' && ROUTES[activeRegion]) { // Round 860: the quest is taken at the door, so its pieces lie in the rooms nearest it (on this side)
+          const front = bossDoorFront(l.token, reach), dist = {}; if (front) { dist[front] = 0; const q = [front]; while (q.length) { const k = q.shift(); for (const raw of Object.values(rooms[k].exits || {})) { const t = typeof raw === 'string' ? raw : raw && raw.to; if (reach.has(t) && !(t in dist)) { dist[t] = dist[k] + 1; q.push(t); } } } }
+          picks.push(...cand.filter(k => k in dist).sort((a, b) => dist[a] - dist[b] || (a < b ? -1 : 1)).slice(0, BOSS_DOOR_PIECES)); }
+        for (const [lo, hi] of [[0, .4], [.4, .7], [.7, 1.01]]) { if (picks.length >= BOSS_DOOR_PIECES) break; const band = cand.filter(k => !picks.includes(k) && regionDistanceFrac(k) >= lo && regionDistanceFrac(k) < hi); if (band.length) picks.push(band[Math.floor(rand() * band.length)]); }
         for (const k of cand) { if (picks.length >= BOSS_DOOR_PIECES) break; if (!picks.includes(k)) picks.push(k); }
         picks.forEach(k => used.add(k)); out[l.token] = picks;
       } else if (l.kind === 'puzzle') {

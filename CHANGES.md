@@ -11953,6 +11953,31 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 860: objects stand along the route (pathing, part 2)
+
+Owner: "quests become available for objectives up ahead ... avoid backtracking ... limit his pathing options to the first quest".
+Round 857 routed each world (a corridor to a hub, a road to each boss); its objects still took the rooms nearest the start, so the
+corridor was crowded (city: the Wanted Board, a lore stone and a breaker) and quest givers stood wherever a quiet room was left.
+New `assets/route-placement.js` (after `hack-guide.js`) places them by the route's play order (`routePlayOrder` in
+`world-routes.js`: the corridor, then each boss's road from where it leaves the one before, each side room right after the road room
+it hangs from):
+
+- **The corridor and hub** hold only the start's portal, the first Nexus Waypoint, the city's Patch (corridor[1]: her first talk is
+  the city's opening objective) and the **hunt quest's giver at the hub**: the first quest is on the one road in. Every other system
+  skips them (`routeReserved`, in the base `poiEligible`). Solaris's hub is one of its fixed event rooms, so its hunt giver stands
+  in the first free room past the hub.
+- **Quest givers** stand before their targets in play order: the earliest free room within 3 rooms of the target (Round 663's rule),
+  in its band when one is free; the elite quest's in the first band. Where no room within 3 lies before it, one just past it.
+- **Switches** (the city's breakers, the other worlds' relays): one on each boss road, so each is passed on the way. Their **vault**
+  stands in the first free room after the last switch, unless that is within 3 rooms of a boss (where its giver stands); then the
+  latest free room before it.
+- **The Wanted Board** in the first free room past the hub; **sealed-door pieces** in the free rooms nearest the door (the quest is
+  taken there).
+
+Tests: new `tests/route-placement.test.cjs` (the corridor holds nothing else; givers before their bosses; one switch per road, all
+this side of their gates; every object reachable); `tests/hack-guide.test.cjs` back to Patch within 3 rooms of the start and
+`tests/quest-npcs.test.cjs` back to givers within 3 rooms of their targets (both loosened in Round 857).
+
 ## Round 859: creatures scaled toward one size again
 
 Owner, on Round 858's finding: "Yes fix". Round 351 scales each creature on the map toward one painted size (`--enemy-fit` in
