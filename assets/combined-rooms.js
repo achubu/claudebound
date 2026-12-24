@@ -178,7 +178,7 @@ animateEnemy=function(dt){
   const nx=p.x+Math.cos(p.angle)*(spawn.boss?8:14)*dt,ny=p.y+Math.sin(p.angle)*(spawn.boss?8:14)*dt;
   if(walkable(key,nx,ny,26)&&Math.hypot(nx-spawn.x,ny-spawn.y)<55){p.x=nx;p.y=ny}else p.angle+=1.8;
   const node=document.querySelector('[data-spawn="'+spawn.uid+'"]');if(node){node.style.left=p.x+'px';node.style.top=p.y+'px';node.querySelector('.monster-sprite')?.style.setProperty('--enemy-facing',Math.cos(p.angle)<0?-1:1)}
-  if(key===state.room&&Math.hypot(state.pos.x-p.x,state.pos.y-p.y)<(spawn.boss?58:43)){startBattle(spawn.uid);if(state.battle)return}
+  if(key===state.room&&(typeof enemyTouches==='function'?enemyTouches(key,spawn,p):Math.hypot(state.pos.x-p.x,state.pos.y-p.y)<(spawn.boss?58:43))){ /* Round 858: touching the creature as drawn */ startBattle(spawn.uid);if(state.battle)return}
  }
 };
 // showMap() itself (assets/expansion.js) now natively draws each joined

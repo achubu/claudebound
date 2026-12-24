@@ -15,8 +15,8 @@ const r = JSON.parse(run(`(() => { const o = {};
     // every card in the deck makes its own kind of move, even one the boss's usual pattern lacks
     for (const e of B.deck) o[type].kinds[e.id] = duelPlanFor(b, { uid: 'k', id: e.id }).kind === e.kind;
     o[type].pattern = JSON.stringify(BOSS_PATTERNS[type]);
-    const before = b.duel.hand.length + b.duel.draw.length + b.duel.discard.length, hp0 = state.hp; endTurn();
-    o[type].turn = { played: b.duel.played, total: b.duel.hand.length + b.duel.draw.length + b.duel.discard.length === before, hand: b.duel.hand.length, log: b.logs.some(l => /🂠 .* plays /.test(l)) };
+    const before = b.duel.hand.length + b.duel.draw.length + b.duel.discard.length, hp0 = state.hp, kinds0 = b.duel.hand.map(c => duelPlanFor(b, c).kind); endTurn();
+    o[type].turn = { played: b.duel.played, total: b.duel.hand.length + b.duel.draw.length + b.duel.discard.length === before, hand: b.duel.hand.length, drawCard: kinds0.includes('draw') /* Round 852: a draw card gives him one more next turn */, log: b.logs.some(l => /🂠 .* plays /.test(l)) };
   }
   // Round 852: Silver Mirror (quick attacks) cuts the Lunar Enforcer's attack cards a quarter; Crownbreaker (Block) strips the Sentinel's
   let b = fight('moonKnight'); const atk = DUEL_BOSSES.moonKnight.deck.find(e => e.kind === 'attack').id, a0 = duelPlanFor(b, { uid: 'x', id: atk }).damage;
@@ -30,7 +30,7 @@ for (const type of ['moonKnight', 'crownSentinel']) {
   assert(x.gifts === 0 && x.nGifts >= 5, type + ' gives one of its own cards, never a Strike or Guard: ' + JSON.stringify(x));
   assert(Object.values(x.kinds).every(Boolean), type + ' every card makes its own move: ' + JSON.stringify(x.kinds));
   assert(x.pattern !== '["guard"]' && x.pattern !== '["heavy"]', type + ' the usual pattern is restored: ' + x.pattern);
-  assert(x.turn.played === 1 && x.turn.total && x.turn.hand === 3 && x.turn.log, type + ' plays one card a turn: ' + JSON.stringify(x.turn));
+  assert(x.turn.played === 1 && x.turn.total && (x.turn.hand === 3 || x.turn.hand === 4 && x.turn.drawCard) && x.turn.log, type + ' plays one card a turn: ' + JSON.stringify(x.turn));
 }
 assert(r.mirror.a1 < r.mirror.a0 && Math.abs(r.mirror.a1 - r.mirror.a0 * 0.75) <= 1.5 && /⚑ Counters quick attacks/.test(r.mirror.rules), 'Silver Mirror: ' + JSON.stringify(r.mirror));
 assert.strictEqual(r.breaker.guard, 0, 'Crownbreaker: his Block cards give none: ' + JSON.stringify(r.breaker));
