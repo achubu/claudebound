@@ -11953,6 +11953,18 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 859: creatures scaled toward one size again
+
+Owner, on Round 858's finding: "Yes fix". Round 351 scales each creature on the map toward one painted size (`--enemy-fit` in
+`assets/enemy-sizes.css`, written by `tools/enemy_sizes.py`). Its rules named the PNG sheets, and since Round 678 the map loads
+the WebP copies, so no rule matched and every creature was drawn at one scale whatever its painted size. The rules now name each
+sheet without its extension (`[style*="/city/ember-jackal-walk12."]`), so they match either file. Small creatures grow (the Ember
+Jackal, the Sunfeather Drake, the Static Fox; up to 1.45x) and bulky ones shrink a little (the Solar Scarab, the Data Wisp; down to
+0.85x).
+
+The hit boxes follow: `node tools/enemy-boxes.cjs` re-measured every creature at its new size (`assets/enemy-boxes.js`).
+`tests/enemy-sizes.test.cjs` now fails if a rule names a PNG, and checks that each sized sheet's WebP exists.
+
 ## Round 858: one hit-box rule: touch the picture
 
 Owner: "Interacting with enemies and objects can be difficult sometimes, the hit boxes are very inconsistent can we fix that".
@@ -11974,7 +11986,7 @@ tap with no object under it opens what the route's end stands beside (16px, `TAP
 **Taps on enemies** follow the enemy while it walks (the route is re-planned every quarter second, `chaseUpdate`); before, the hero
 walked to where it had been.
 
-Found while measuring, not changed: since Round 678 the map loads creature sheets as WebP, and `assets/enemy-sizes.css` (Round 351's
+Found while measuring (fixed in Round 859): since Round 678 the map loads creature sheets as WebP, and `assets/enemy-sizes.css` (Round 351's
 per-creature scale toward one painted size) names the PNG files, so it no longer applies: every creature is drawn at one scale
 whatever its painted size. The new hit boxes follow the pictures as drawn either way.
 
