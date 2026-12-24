@@ -10,6 +10,13 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 
 
 
+## Round 861: a whole-sheet edit repaints every frame
+
+PR #711 fixed the toe in walk frames 4 and 8 but changed a few hundred pixels in every other frame too (head, shirt, legs), though
+the prompt said to keep them. Image generators re-draw the whole picture they are given. To change one or two frames, edit each
+frame as its own picture (Claude cuts the cells and puts the results back), so nothing else can move. Your note in the PR that the
+generator had changed other pixels was right and helped.
+
 ## Round 848: gloves turned round; the module on the wrong wrist
 
 The owner found the Cyber Gloves inverted: seen from behind (and on the far hand seen from the side) they showed the curled

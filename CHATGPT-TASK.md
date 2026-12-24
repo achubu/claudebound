@@ -16,27 +16,32 @@ parts. Before sending, look at every place an arm swings past the body, at full 
 in every direction) and the Cyber Gloves' front (sheets 1-2: two identical gloves, no wrist module, every pose kept). (PRs #703
 and #704 closed.)
 
-**First (new, owner): two frames of the hero's left-facing walk land on the toe.** In
-https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/out-left.png (the left-facing walk, frames
-1-4 on the top row and 5-8 below, 384x512 cells on magenta), the forward foot points down at the toe in frames 4 and 8 (the last
-frame of each row). A walking foot reaches forward heel first, with
-the toe raised a little or the sole flat, never toe down. The game's right-facing walk is this sheet mirrored, so this fixes both
-directions. Redraw only the forward shoe and the lower trouser leg above it in those two frames, each frame as one whole drawing
-(standing rule above); keep the other six frames exactly as they are. Hand it back as `tools/hero-sheets/walk753/out-left.png`,
-the generated picture as it is.
+**First (owner: "get it right"): the two toe-down frames of the left-facing walk, one frame at a time.** Your PR #711 (closed)
+raised the front toe in frames 4 and 8, which is the right idea, but editing the whole sheet let the generator repaint all eight
+frames: a few hundred pixels changed in the head, shirt and legs of each of the six frames that were to stay as they are, and
+about 700 above the legs in frames 4 and 8 themselves. A whole-sheet edit always does that, so this time edit **one frame per
+picture**:
 
-> Edit the attached image. It is a game sprite sheet of one young man walking to the left, eight frames in a 4x2 grid on a flat
-> magenta (#FF00FF) background. Keep everything exactly as it is: the same frames, positions and sizes, the same head, face,
-> hair, arms, T-shirt, trousers and shoes, the same painted style with the same bold dark outline, the same light and shading,
-> and the same flat magenta background. The only change: in the last frame of each row (frames 4 and 8), the front foot (the one
-> reaching forward, to the left) now lands heel first, with the sole flat or the toe raised slightly, as a person's foot does
-> when stepping forward; the toe never points down. Redraw that shoe and the bottom of that trouser leg whole, with the dark
-> outline all round. The other six frames stay exactly as they are. Draw nothing else: no shadows, text, numbers,
-> frame lines or stray pixels.
+- Frame 4: https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/in-left-4.png
+- Frame 8: https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/in-left-8.png
 
-Before sending: compare each frame with the input side by side, without merging them; only those two front feet may change.
+(each one 384x512 cell cut from `tools/hero-sheets/walk753/out-left.png`, the hero walking to the left, on magenta). Hand each back
+as `tools/hero-sheets/walk753/gen-left-4.png` and `gen-left-8.png`, the generated picture as it is, any size: Claude lines it up
+and puts it into the sheet, so the other six frames cannot change. Prompt (complete on its own; one input picture per edit):
 
-**Then: the Cyber Gloves' side and back, sheets 3-6** (sheets 1-2 are done; send these once the walk above is in, since they are
+> Edit the attached image. It is one frame of a game sprite: a young man walking to the left, on a flat magenta (#FF00FF)
+> background. Keep everything exactly as it is: the same pose, position and size, the same head, face, hair, arms, T-shirt,
+> trousers and back shoe, the same painted style with the same bold dark outline, the same light and shading, and the same flat
+> magenta background. The only change: the front foot (the one reaching forward, to the left) lands heel first, as a person's
+> foot does when stepping forward: the heel is the lowest point of the shoe and the toe is raised a little above it; the toe
+> never points down. Redraw that shoe and the bottom of that trouser leg whole, with the dark outline all round, in the same
+> brown leather shoe with the same laces and sole. Draw nothing else: no shadows, text, numbers, frame lines or stray pixels,
+> and do not move, resize or redraw anything but that shoe and the hem of that trouser leg.
+
+Before sending: lay each result beside its input at full size, without merging them. Only the front shoe and the trouser hem
+above it may differ; the front heel is lower than its toe; the back foot is unchanged.
+
+**Then: the Cyber Gloves' side and back, sheets 3-6** (sheets 1-2 are done; send these once the two walk frames above are in, since they are
 drawn on the same frames). The same prompt and rules as below.
 
 **The Cyber Gloves (PR #691 closed): what was wrong before, for sheets 3-6.** The owner found two faults:
