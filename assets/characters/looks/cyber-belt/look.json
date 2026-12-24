@@ -4,11 +4,8 @@
   "scarabBelt",
   "hourglassBelt"
  ],
- "v": 5,
+ "v": 6,
  "drawn": true,
- "rows": [
-  0
- ],
  "hero": "306298ae6e7659eb",
  "clash": [
   "cyber-pants",
