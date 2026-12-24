@@ -11953,6 +11953,12 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 856: only steps 4 and 8 land on the toe
+
+Owner, on Round 855's picture of steps 1, 4, 5 and 8: "Only 4 and 8 are bad in that photo". CHATGPT-TASK.md now asks ChatGPT to
+redraw the forward foot in the left-facing walk's steps 4 and 8 only (the last frame of each row of `out-left.png`), keeping
+the other six as they are.
+
 ## Round 855: ChatGPT's belt sides and back, the gloves' front; toe-down steps sent back
 
 ChatGPT's PRs #703 and #704 (sheets as generated, Round 786), reviewed side by side with their inputs and brought in with

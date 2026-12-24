@@ -16,25 +16,25 @@ parts. Before sending, look at every place an arm swings past the body, at full 
 in every direction) and the Cyber Gloves' front (sheets 1-2: two identical gloves, no wrist module, every pose kept). (PRs #703
 and #704 closed.)
 
-**First (new, owner): four frames of the hero's left-facing walk land on the toe.** In
+**First (new, owner): two frames of the hero's left-facing walk land on the toe.** In
 https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/out-left.png (the left-facing walk, frames
-1-4 on the top row and 5-8 below, 384x512 cells on magenta), the forward foot points down at the toe in frames 1, 4, 5 and 8 (top
-row first and last, bottom row first and last); frames 5 and 8 are the worst. A walking foot reaches forward heel first, with
+1-4 on the top row and 5-8 below, 384x512 cells on magenta), the forward foot points down at the toe in frames 4 and 8 (the last
+frame of each row). A walking foot reaches forward heel first, with
 the toe raised a little or the sole flat, never toe down. The game's right-facing walk is this sheet mirrored, so this fixes both
-directions. Redraw only the forward shoe and the lower trouser leg above it in those four frames, each frame as one whole drawing
-(standing rule above); keep the other four frames exactly as they are. Hand it back as `tools/hero-sheets/walk753/out-left.png`,
+directions. Redraw only the forward shoe and the lower trouser leg above it in those two frames, each frame as one whole drawing
+(standing rule above); keep the other six frames exactly as they are. Hand it back as `tools/hero-sheets/walk753/out-left.png`,
 the generated picture as it is.
 
 > Edit the attached image. It is a game sprite sheet of one young man walking to the left, eight frames in a 4x2 grid on a flat
 > magenta (#FF00FF) background. Keep everything exactly as it is: the same frames, positions and sizes, the same head, face,
 > hair, arms, T-shirt, trousers and shoes, the same painted style with the same bold dark outline, the same light and shading,
-> and the same flat magenta background. The only change: in the first and last frame of each row, the front foot (the one
+> and the same flat magenta background. The only change: in the last frame of each row (frames 4 and 8), the front foot (the one
 > reaching forward, to the left) now lands heel first, with the sole flat or the toe raised slightly, as a person's foot does
 > when stepping forward; the toe never points down. Redraw that shoe and the bottom of that trouser leg whole, with the dark
-> outline all round. The middle two frames of each row stay exactly as they are. Draw nothing else: no shadows, text, numbers,
+> outline all round. The other six frames stay exactly as they are. Draw nothing else: no shadows, text, numbers,
 > frame lines or stray pixels.
 
-Before sending: compare each frame with the input side by side, without merging them; only those four front feet may change.
+Before sending: compare each frame with the input side by side, without merging them; only those two front feet may change.
 
 **Then: the Cyber Gloves' side and back, sheets 3-6** (sheets 1-2 are done; send these once the walk above is in, since they are
 drawn on the same frames). The same prompt and rules as below.
