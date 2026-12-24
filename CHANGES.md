@@ -11953,6 +11953,24 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 855: ChatGPT's belt sides and back, the gloves' front; toe-down steps sent back
+
+ChatGPT's PRs #703 and #704 (sheets as generated, Round 786), reviewed side by side with their inputs and brought in with
+`tools/build_sheet_look.py`:
+- **Cyber Belt, sheets 3-6**: the left side (3 matches 4 now) and the back. The pouch sits on his left hip in the front, side
+  and back views. The belt is worn in every direction (look.json `rows: [0, 1, 2, 3]`). The right-facing row is the left row
+  mirrored, as the hero's is, so there the pouch shows on the hip facing us.
+- **Cyber Gloves, sheets 1-2** (front, standing and all eight steps): two identical graphite gloves, no wrist module, cyan only
+  on the knuckle plates, every hand in the input's pose. The look folder is back (`assets/characters/looks/cyber-gloves/`,
+  items `ember`, `thornhideGloves`, `tempestGloves`; `rows: [0]`), so the gloves show from the front only until sheets 3-6 come.
+
+Owner (screenshot of the belt's side sheet): "the toe of the shoe is pointing down too far, can we fix this frame and any like it
+going the other direction?" It is the hero's own walk, not the belt: in the left-facing walk the forward foot lands toe down in
+steps 1, 4, 5 and 8 (5 and 8 worst). The right-facing walk is that row mirrored, so one fix covers both. Per Round 757 the
+frames go back to ChatGPT, not patched: CHATGPT-TASK.md now asks for those four forward feet heel first, before the gloves'
+side and back, which are drawn on the same frames. Once it is in, the looks with a side row (boots, pants, belt) are rebuilt or
+redrawn for those steps (Round 779).
+
 ## Round 854: Blind and Aether Seal
 
 Owner: "lets add cool effects such as blind, which hides the enemy cards from being visible for 1 or 2 turns, maybe a card

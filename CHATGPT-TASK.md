@@ -12,10 +12,34 @@ waistband) completely, round and with the dark outline all along it, as it would
 face, hair and clothes looking the same, but you may redraw any part of the body to make a frame whole. Never erase, cut or paste
 parts. Before sending, look at every place an arm swings past the body, at full size.
 
-**Round 848: thank you. In the game now, as you drew them:** the Cyber Pants back sheet (plain fabric behind the knees), the
-Cyber Pants over your Cyber Boots (all six sheets) and the Cyber Belt's front row (sheets 1-2). (PRs #635 and #692 closed.)
+**Round 855: thank you. In the game now, as you drew them:** the Cyber Belt's side and back (sheets 3-6, so the belt is worn
+in every direction) and the Cyber Gloves' front (sheets 1-2: two identical gloves, no wrist module, every pose kept). (PRs #703
+and #704 closed.)
 
-**First: the Cyber Gloves again, all six sheets (PR #691 closed; nothing from it is in the game).** The owner found two faults:
+**First (new, owner): four frames of the hero's left-facing walk land on the toe.** In
+https://raw.githubusercontent.com/achubu/claudebound/main/tools/hero-sheets/walk753/out-left.png (the left-facing walk, frames
+1-4 on the top row and 5-8 below, 384x512 cells on magenta), the forward foot points down at the toe in frames 1, 4, 5 and 8 (top
+row first and last, bottom row first and last); frames 5 and 8 are the worst. A walking foot reaches forward heel first, with
+the toe raised a little or the sole flat, never toe down. The game's right-facing walk is this sheet mirrored, so this fixes both
+directions. Redraw only the forward shoe and the lower trouser leg above it in those four frames, each frame as one whole drawing
+(standing rule above); keep the other four frames exactly as they are. Hand it back as `tools/hero-sheets/walk753/out-left.png`,
+the generated picture as it is.
+
+> Edit the attached image. It is a game sprite sheet of one young man walking to the left, eight frames in a 4x2 grid on a flat
+> magenta (#FF00FF) background. Keep everything exactly as it is: the same frames, positions and sizes, the same head, face,
+> hair, arms, T-shirt, trousers and shoes, the same painted style with the same bold dark outline, the same light and shading,
+> and the same flat magenta background. The only change: in the first and last frame of each row, the front foot (the one
+> reaching forward, to the left) now lands heel first, with the sole flat or the toe raised slightly, as a person's foot does
+> when stepping forward; the toe never points down. Redraw that shoe and the bottom of that trouser leg whole, with the dark
+> outline all round. The middle two frames of each row stay exactly as they are. Draw nothing else: no shadows, text, numbers,
+> frame lines or stray pixels.
+
+Before sending: compare each frame with the input side by side, without merging them; only those four front feet may change.
+
+**Then: the Cyber Gloves' side and back, sheets 3-6** (sheets 1-2 are done; send these once the walk above is in, since they are
+drawn on the same frames). The same prompt and rules as below.
+
+**The Cyber Gloves (PR #691 closed): what was wrong before, for sheets 3-6.** The owner found two faults:
 1. **Hands inverted.** In the back views (sheets 5 and 6) and on the far hand in the side views (sheets 3 and 4) the gloves show
    the front of the fist (curled fingers and knuckle plates) facing us. Seen from behind, a hanging hand shows the back of the
    glove; on the far side of the body only the edge of the far hand shows, in the same pose as the bare hand in the input.
@@ -49,26 +73,7 @@ https://raw.githubusercontent.com/achubu/claudebound/main/assets/items/gear-loot
 Before sending: compare each result with its input side by side, without merging them, and check at full size that every hand
 faces the same way as in the input and that neither wrist has a module.
 
-**Then: the Cyber Belt sheets 4, 5 and 6** (left side walk 6-8, back, back walk 6-8); sheets 1-3 are done. Sheet 3 (left side) goes in once sheet 4 matches it. The same way as before: Match your own loot picture:
-https://raw.githubusercontent.com/achubu/claudebound/main/assets/items/gear-loot/cyber-belt.png
-Input sheets `https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/cyber-belt/in-1.png` to `in-6.png` (the same frames as the pants); hand each back as `tools/gear-sheets/cyber-belt/gen-<n>.png`, the generated picture as it is (Round 786).
-
-Prompt (complete on its own; attach the input sheet first and the loot picture second):
-
-> Edit the first attached image. It is a game sprite sheet of one young man on a flat magenta (#FF00FF) background. Keep
-> everything exactly as it is: the same poses, the same frame positions and sizes, the same head, face, hair, arms, T-shirt,
-> trousers and shoes, the same painted style with the same bold dark outline, the same light and shading, and the same flat
-> magenta background. The only change: in every frame he now wears the belt from the second attached image round his waist, on
-> the trouser waistband: the same dark graphite strap, the same buckle, the same small cyan accents, following the waist's turn in
-> that frame (a part hidden behind an arm stays hidden). Conservative, practical look in muted colours with glow only as small
-> accents. Draw nothing else: no shadows, text, numbers, frame lines or stray pixels, and do not move, resize or redraw anything
-> but the belt.
-
-Before sending: compare each result with its input side by side, without merging them (only the belt may change; never lay your picture over the input or save a merged picture), and where an arm swings in front of the waist the arm
-stays whole in front of the belt.
-
-
-**Round 791, after the belt: one Neon Helm fix.** The owner saw helmets change size while the hero walks. The older
+**Round 791, after the gloves: one Neon Helm fix.** The owner saw helmets change size while the hero walks. The older
 helmets were Claude's fault (fixed). Your Neon Helm also jumps, seen from the side: in the bottom row of your
 `tools/gear-sheets/neon-helm/out-2.png` (facing left: standing, walk 1, walk 2) the helmet is about 8% narrower (50px against
 54-55px in the game) than in `out-3.png` (facing left, walk 3-8), while the hero's head is the same width in all nine. Redraw

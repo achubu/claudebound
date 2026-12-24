@@ -20,7 +20,7 @@ const HERO_WEAR_DATA = {
    "hourglassBelt"
   ],
   "overlay": "assets/characters/looks/cyber-belt/overlay.png",
-  "v": 5,
+  "v": 6,
   "clash": [
    "cyber-pants",
    "cyber-pants-booted"
@@ -46,6 +46,17 @@ const HERO_WEAR_DATA = {
   "overlay": "assets/characters/looks/cyber-chest/overlay.png",
   "v": 5,
   "erase": "assets/characters/looks/cyber-chest/erase.png"
+ },
+ "cyber-gloves": {
+  "slot": "gloves",
+  "items": [
+   "ember",
+   "thornhideGloves",
+   "tempestGloves"
+  ],
+  "overlay": "assets/characters/looks/cyber-gloves/overlay.png",
+  "v": 8,
+  "erase": "assets/characters/looks/cyber-gloves/erase.png"
  },
  "cyber-pants": {
   "slot": "pants",

@@ -1,0 +1,14 @@
+{
+ "slot": "gloves",
+ "items": [
+  "ember",
+  "thornhideGloves",
+  "tempestGloves"
+ ],
+ "v": 8,
+ "drawn": true,
+ "rows": [
+  0
+ ],
+ "hero": "306298ae6e7659eb"
+}
