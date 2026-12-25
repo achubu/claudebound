@@ -11953,6 +11953,17 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 870: the Solaris rover is a hover-rover
+
+The first fix from the Round 868 art audit is in the game: `assets/environment/solaris-gen/props/car/rover.webp`, the
+present-day khaki jeep, is now Canva's ivory hover-rover (teal canopy and light lines, gold trim, a solar panel, four glowing
+hover pads), keyed off green, cropped, and saved at the old width (256px, 256x214 against 256x230). Tests: scale, key-green,
+gen-theme-contract and sprites-page pass.
+
+Canva now lets one full-size export through per cooldown window, and generation also stops after a few pictures. The next
+pictures (the futuristic chest and the Neon Aftermath and Solaris booster packs) are generated and waiting for export. Their
+media ids are in the progress table at the end of `tools/art-refresh/art-audit-868.md`.
+
 ## Round 869: booster packs, and every card's power and rarity
 
 Owner: "Let's create card booster packs with booster pack art so it looks like you are opening a pack, these will be quest

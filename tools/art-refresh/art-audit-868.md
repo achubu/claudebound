@@ -42,3 +42,18 @@ A small cluster of glowing blue power crystals for a futuristic clockwork city i
 ## 5. Chronospire broken clock
 
 A broken futuristic clock lying on the ground in pieces, for a futuristic clockwork city in a top-down 2D game, seen from high above at a three-quarter angle. A cracked glass holographic dial with faint flickering amber numerals, split into a few shards, framed by a dented dark brass rim with thin glowing amber light lines, bent ornate brass hands, a small cracked energy cell and a few loose cogs and a spring beside it. Rich hand-painted game art style with crisp dark outlines and detailed shading, dark brass and weathered tones with the glow as small accents; not flat, not an icon. Only the one broken clock, centered, filling most of the picture, with nothing else: no shadow, no text, no logo, no border. Flat pure green (#00FF00) background everywhere around it.
+
+## Progress (Round 870)
+
+Canva lets one full-size export (create-design, then export) through per cooldown window, and generation also stops after a few
+images. Done and waiting:
+
+| Picture | State |
+| --- | --- |
+| Solaris rover | **in the game** (Round 870, from `MAHetNnBCME`) |
+| Chronospire chest (futuristic) | generated, `MAHeweCJuhM`; needs full-size export |
+| Neon Aftermath booster pack | generated, `MAHex1iT4_w` (portrait); needs full-size export (`Pinterest Pin`, `--expect=1024x1536`) |
+| Solaris booster pack | generated, `MAHex8P6i50` (portrait); needs full-size export |
+| Skiff, crystal cluster, broken clock | not generated yet |
+| Sky Isles, Elaris, Vespera, Chronospire packs | not generated yet (`booster-pack-prompts.md`) |
+
