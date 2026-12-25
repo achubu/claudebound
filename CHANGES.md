@@ -11953,6 +11953,22 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 863: a piece of gear is fingerprinted only where it sits on the hero
+
+Owner (on fixing two walk frames with minimal extra work): "If you think it's a good idea". Since Round 779 every worn look carried a
+fingerprint of the whole hero sheet, so redrawing two frames' feet would have dropped all 12 pieces from the game until each was
+checked and stamped again. Now `tools/hero_look_add.py` fingerprints only the hero's pixels a look sits on (`look_area`: its overlay,
+plus what its `erase.png` hides within `ERASE_NEAR` = 24px of it, grown by `AREA_PAD` = 12px so a limb redrawn larger also shows),
+stored as look.json `heroArea` (`area_stamp`). Redrawing the feet of the two left-walk frames now flags only the Cyber Boots, Cyber
+Pants and pants-over-boots; a hero redrawn all over still flags every piece. All 12 looks re-stamped (all were fitted to today's
+sheet first).
+
+Found on the way: the Cyber Belt's `erase.png` strips the outermost pixel of the hero's whole outline (keying fringe from
+`build_drawn_look.py`'s "what ChatGPT cleared"), not just near the belt; 1px in a 256px frame, about a quarter of a pixel on
+screen, so left as is. That is why erase pixels far from the piece don't count toward its area.
+
+`tests/look-stamp.test.cjs`: the two-frame feet redraw unfits exactly the three leg pieces; a hero moved 3px unfits all 12.
+
 ## Round 862: the leg gear on the two new walk frames, in the same ChatGPT hand-off
 
 Owner: "You told gpt what to do to make it so you don't need to do all that extra work?" Round 861 kept the other six frames safe,

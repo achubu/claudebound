@@ -18,6 +18,12 @@ not today's sheet is left out of the game's registry and fails --check, so redra
 him: rebuild the look on the new frames (or send them to ChatGPT) and stamp it again. A look may have only some rows drawn
 (look.json "rows"); the rest stay empty.
 
+Round 863 (owner: fixing two walk frames shouldn't unstamp every piece of gear): the fingerprint covers only the hero's pixels
+the look sits on (its overlay and erase.png, grown by AREA_PAD px), look.json "heroArea". Redrawing frames a look doesn't touch
+keeps it fitted; redrawing anything under it, or growing a limb out from under it, unfits it. (Looks stamped before Round 863
+carry "hero", the whole sheet's fingerprint, until stamped again.) Erase pixels more than ERASE_NEAR px from the piece are
+keying fringe along the hero's outline and don't count.
+
 Looks live in assets/characters/looks/<look>/ (overlay.png, look.json).
 """
 import hashlib, json, os, re, shutil, sys
@@ -39,18 +45,56 @@ def hero_stamp():
     return hashlib.sha1(im.tobytes()).hexdigest()[:16]
 
 
-def fitted(meta):
+AREA_PAD = 12  # px round a look's own pixels that its fingerprint also covers (a limb redrawn larger shows past the piece)
+
+
+def _grow(mask, r):
+    out = mask.copy()
+    for d in range(1, r + 1):
+        out[d:, :] |= mask[:-d, :]; out[:-d, :] |= mask[d:, :]
+    m2 = out.copy()
+    for d in range(1, r + 1):
+        out[:, d:] |= m2[:, :-d]; out[:, :-d] |= m2[:, d:]
+    return out
+
+
+ERASE_NEAR = 24  # px: erase pixels farther than this from the piece's own pixels are keying fringe along the hero's outline, not covered
+
+
+def look_area(look_dir):
+    """the part of the hero sheet a look sits on: its overlay and what it erases near it, grown by AREA_PAD"""
+    def alpha(f):
+        fp = os.path.join(look_dir, f)
+        if not os.path.isfile(fp): return None
+        a = np.asarray(Image.open(fp).convert('RGBA'))[:, :, 3]
+        return a > 0 if a.shape == (H, W) else None
+    m = alpha('overlay.png')
+    if m is None: m = np.zeros((H, W), bool)
+    e = alpha('erase.png')
+    if e is not None: m = m | (e & _grow(m, ERASE_NEAR))
+    return _grow(m, AREA_PAD)
+
+
+def area_stamp(look_dir):
+    """fingerprint of today's hero sheet within the look's area (Round 863)"""
+    hero = np.asarray(Image.open(HERO).convert('RGBA'))
+    if hero.shape[:2] != (H, W): return 'wrong-size'
+    m = look_area(look_dir)
+    return hashlib.sha1(np.where(m[:, :, None], hero, 0).tobytes() + np.packbits(m).tobytes()).hexdigest()[:16]
+
+
+def fitted(meta, name=None):
+    if name and 'heroArea' in meta: return meta['heroArea'] == area_stamp(os.path.join(LOOKS, name))
     return meta.get('hero') == hero_stamp()
 
 
 def stamp(names):
-    h = hero_stamp()
     for name in names:
         mp = os.path.join(LOOKS, name, 'look.json')
         if not os.path.isfile(mp): sys.exit(f'{name}: no such look')
-        meta = json.load(open(mp)); meta['hero'] = h
+        meta = json.load(open(mp)); meta.pop('hero', None); meta['heroArea'] = area_stamp(os.path.join(LOOKS, name))
         json.dump(meta, open(mp, 'w'), indent=1); open(mp, 'a').write('\n')
-        print(f'{name}: stamped as fitted to the hero sheet {h}')
+        print(f'{name}: stamped as fitted to the hero where it sits ({meta["heroArea"]})')
     rebuild()
 
 
@@ -94,7 +138,7 @@ def read_looks():
 def registry_text():
     data = {}
     for name, m in read_looks().items():
-        if not fitted(m): continue  # Round 779: built for another hero sheet; never drawn
+        if not fitted(m, name): continue  # Round 779: built for another hero sheet; never drawn
         data[name] = {'slot': m['slot'], 'items': m['items'], 'overlay': f'assets/characters/looks/{name}/overlay.png', 'v': m.get('v', 1)}
         for k in ('for', 'with', 'clash'):  # Round 784: a piece drawn over another piece, and pieces that can't be drawn together yet
             if k in m: data[name][k] = m[k]
@@ -116,7 +160,7 @@ def check():
     for name, m in looks.items():
         p = problems(os.path.join(LOOKS, name, 'overlay.png'), m, [o['items'] for n, o in looks.items() if n != name and 'for' not in o and 'for' not in m])
         if 'for' in m and (m['for'] not in looks or m.get('with') not in looks): p.append(f'"for" and "with" must name looks ({m.get("for")}, {m.get("with")})')
-        if not fitted(m): p.append('built for another hero sheet (look.json "hero"): rebuild it on today\'s frames and stamp it, or remove it')
+        if not fitted(m, name): p.append('built for another hero sheet (look.json "hero"): rebuild it on today\'s frames and stamp it, or remove it')
         print(f'{name}: ' + ('ok' if not p else '; '.join(p))); bad += bool(p)
     im = Image.open(HERO)
     if im.size != (W, H): print(f'{os.path.relpath(HERO, ROOT)}: {im.size}, must be {W} x {H}'); bad += 1
@@ -136,7 +180,7 @@ def add(folder, name=None):
     d = os.path.join(LOOKS, name); os.makedirs(d, exist_ok=True)
     shutil.copyfile(os.path.join(folder, 'overlay.png'), os.path.join(d, 'overlay.png'))
     meta['v'] = (old or {}).get('v', 0) + 1  # (the art version: browsers fetch the new picture)
-    meta['hero'] = hero_stamp()  # Round 779: a hand-off is fitted to the hero sheet it was checked on
+    meta['heroArea'] = area_stamp(d)  # Rounds 779, 863: a hand-off is fitted to the hero where it sits, as it was checked
     json.dump(meta, open(os.path.join(d, 'look.json'), 'w'), indent=1); open(os.path.join(d, 'look.json'), 'a').write('\n')
     print(f'{name}: added ({meta["slot"]}: {", ".join(meta["items"])}, v{meta["v"]})'); rebuild()
 
