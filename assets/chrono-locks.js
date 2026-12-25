@@ -4,10 +4,13 @@
 // that unlocks rooms with bosses. These should require backtracking"). The locks of the generated Chronospire
 // (assets/chrono-gen.js plans where everything stands; this file, loaded last of the world scripts, applies them):
 //   1. Breaker 1 (Gate wing) opens the sealed door to wing A.
-//   2. The Clockwarden, deep in wing A, guards the first gear piece; holding it opens Boss room 1, back in the Gate wing.
-//   3. The Mainspring Colossus there carries the mainspring Breaker 2 (wing A) needs; Breaker 2 opens wing B.
-//   4. The Paradox Twin, deep in wing B, guards the second gear piece; holding it opens Boss room 2, back in wing A.
-//   5. The Hollow Hour there frees Breaker 3 (wing B); Breaker 3 opens The Last Second, beside the gate.
+//   2. The Clockwarden, deep in wing A, guards the lock (Round 645: a puzzle) of Boss room 1, a dead end beside him.
+//   3. The Mainspring Colossus there carries the mainspring Breaker 2 (beside his room) needs; Breaker 2 opens wing B.
+//   4. The Paradox Twin, deep in wing B, guards the lock (a quest) of Boss room 2, a dead end beside him.
+//   5. The Hollow Hour there frees Breaker 3 (beside its room); Breaker 3 opens The Last Second, at the far end of wing B.
+// Round 865 (owner, the world pathing: "only minimal backtracking"): every step now lies ahead of the one before (the Round 379 map
+// sent you back across the world twice, about 120 rooms' walk for 54 rooms; now about 40), and a door near each mini-boss that saves
+// walking on is locked until he falls ('route:<his room>', answered by world-routes.js).
 // The breakers are this world's three relay switches (assets/world-relays.js), so all three still open the Chrono Vault.
 // Doors carry `requires: 'chrono:<token>'` (breaker1-3, loot1-2), answered by hasRelic().
 // =====================================================================
@@ -45,9 +48,10 @@ function chronoLockedDoors() {
   return [[g.doors.A[0], g.doors.A[1], 'breaker1'], [g.doors.B[0], g.doors.B[1], 'breaker2'], [R.boss1, only(R.boss1), 'loot1'], [R.boss2, only(R.boss2), 'loot2'], [R.boss, only(R.boss), 'breaker3']];
 }
 function chronoApplyLocks() {
-  for (const [a, b, token] of chronoLockedDoors()) for (const [x, y] of [[a, b], [b, a]]) {
+  const g = chronoMap, shortcuts = g && g.shortcuts ? g.shortcuts.map(s => [s.from, s.to, 'route:' + g.roles[s.mini]]) : [];
+  for (const [a, b, token] of chronoLockedDoors().map(([a, b, t]) => [a, b, 'chrono:' + t]).concat(shortcuts)) for (const [x, y] of [[a, b], [b, a]]) {
     const r = rooms[x]; if (!r) continue;
-    for (const [dir, raw] of Object.entries(r.exits)) if ((typeof raw === 'string' ? raw : raw && raw.to) === y) r.exits[dir] = { to: y, requires: 'chrono:' + token };
+    for (const [dir, raw] of Object.entries(r.exits)) if ((typeof raw === 'string' ? raw : raw && raw.to) === y) r.exits[dir] = { to: y, requires: token };
   }
 }
 const configureRegionBeforeChronoLocks = configureRegion;

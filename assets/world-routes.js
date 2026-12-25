@@ -220,6 +220,7 @@ function routePlayOrder(region = activeRegion) {
   const keys = Object.keys(P.level).concat(P.start).sort();
   const sides = o => keys.filter(k => P.origin[k] === o && k !== o).sort((a, b) => (P.hop[a] || 0) - (P.hop[b] || 0) || (a < b ? -1 : 1));
   for (const k of P.corridor) { add(k); for (const s of keys.filter(k2 => P.band[k2] === 'nook' && P.origin[k2] === k)) add(s); }
+  for (const s of sides(P.hub)) add(s); // (Round 865: the Chronospire's rooms off its hub)
   for (const t of P.targets) for (const k of (P.roads[t] || []).slice(1)) { add(k); for (const s of sides(k)) add(s); }
   for (const k of keys) add(k);
   return routeOrderCache[region] = out;
@@ -232,4 +233,34 @@ function routeOnePerBand(keys, tag) {
   for (const t of P.targets) { const c = keys.filter(k => P.band[k] === t && !P.targets.includes(k) && !routeReserved(k) && !out.includes(k)).sort(); if (c.length) out.push(c[Math.floor(rand() * c.length)]); }
   for (const k of keys.filter(k => !routeReserved(k) && !P.targets.includes(k) && !out.includes(k)).sort((a, b) => routeIndex(a) - routeIndex(b))) { if (out.length >= 3) break; out.push(k); }
   return out;
+}
+
+// --- Round 865: the Chronospire's route ---
+// Its room map is generated (chrono-gen.js, chronoGraph: a corridor from the gate, wings behind breaker-sealed doors, every step of
+// the chain ahead of the one before), so its doors are never rewritten here; the route plan is read off the map, so the objects
+// placed by route-placement.js follow it as in the other worlds: the corridor and hub hold only the first waypoint, the vault
+// stands after the last breaker, quest givers along the way. Its targets are its five fights in the order of play.
+function chronoRoutePlan(g) {
+  const L = g.layout, R = g.roles, keys = Object.keys(L).sort(), adj = {};
+  for (const k of keys) adj[k] = Object.values(L[k].exits).map(routeTo).filter(t => L[t]).sort();
+  const path = (from, to) => { const p = { [from]: null }, q = [from]; for (let h = 0; h < q.length && !(to in p); h++) for (const t of adj[q[h]]) if (!(t in p)) { p[t] = q[h]; q.push(t); } const out = []; for (let c = to; c !== undefined && c !== null; c = p[c]) out.unshift(c); return out; };
+  const hub = L[g.waypoint] && g.corridor.length && adj[g.corridor[g.corridor.length - 1]].includes(g.waypoint) ? g.waypoint : path(R.start, R.mini1)[g.corridor.length];
+  const corridor = g.corridor.concat(hub), targets = [R.mini1, R.boss1, R.mini2, R.boss2, R.boss], roads = {}, band = { [hub]: 'hub' }, onRoad = new Set(corridor);
+  let at = hub;
+  for (const t of targets) {
+    const p = path(at, t); let i = 0; while (i < p.length - 1 && onRoad.has(p[i + 1])) i++;
+    roads[t] = p.slice(i); for (const k of roads[t]) if (!onRoad.has(k)) { onRoad.add(k); if (k !== t) band[k] = t; }
+    at = t;
+  }
+  // (rooms off the hub hang from it, in the first fight's band; the corridor has no side rooms)
+  const origin = {}, hop = {}, q = [...onRoad].filter(k => k === hub || !corridor.includes(k) && !targets.includes(k));
+  for (const k of q) { origin[k] = k; hop[k] = 0; }
+  for (let h = 0; h < q.length; h++) for (const t of adj[q[h]]) if (!(t in origin) && !onRoad.has(t)) { origin[t] = origin[q[h]]; hop[t] = hop[q[h]] + 1; band[t] = band[q[h]] === 'hub' ? targets[0] : band[q[h]]; q.push(t); }
+  const level = {}; for (const k of keys) level[k] = k === R.start ? (L[hub].level || 0) : L[k].level;
+  return { start: R.start, hub, corridor, targets, band, level, roads, origin, hop, edges: [], links: [], shortcuts: (g.shortcuts || []).map(s => ({ from: s.from, to: s.to, mini: R[s.mini], gain: s.gain })), chrono: true };
+}
+if (typeof chronoApplyGraph === 'function') {
+  const chronoApplyGraphBeforeRoutes = chronoApplyGraph;
+  chronoApplyGraph = function (g) { const out = chronoApplyGraphBeforeRoutes.apply(this, arguments); ROUTES.chronospire = chronoRoutePlan(g); delete routeOrderCache.chronospire; return out; };
+  if (typeof chronoMap !== 'undefined' && chronoMap) ROUTES.chronospire = chronoRoutePlan(chronoMap);
 }

@@ -10,7 +10,7 @@
 // A change of seed (a new journey, a loaded or imported save) rebuilds everything and drops the Chronospire entries of
 // the caches that do not carry the seed (chronoFlushCaches).
 // =====================================================================
-const CHRONO_GEN_VERSION = 3; // (Round 679: the old Chronospire generator's own scenery and art, CHRONO_ART_VERSION, are retired)
+const CHRONO_GEN_VERSION = 4; // (Round 865: the routed map)
 const CG_COLS = 16, CG_ROWS = 10, CG_CELL = 50;
 // Round 378: two more grounds, laid by smooth noise over the whole world's cells so they run on from room to room:
 // beds of steam pipes, and chasms the roads cross like bridges (nothing stands on a chasm).
@@ -37,15 +37,17 @@ function chronoSeed() { return typeof state !== 'undefined' && state && state.se
 // acquiring loot ... backtracking ... planned for in the initial generation"). The room map itself comes from the seed:
 //   - a spanning tree over the 6x9 grid, cut at two edges into three wings: the Gate wing, wing A behind it and wing B
 //     behind A. Those two edges are the sealed wing doors. A few extra doors make loops inside a wing.
-//   - roles are placed for the order of play: Breaker 1 (Gate wing) opens wing A; the Clockwarden deep in A carries the
-//     gear that opens Boss room 1, a dead end back in the Gate wing; that boss frees Breaker 2 (in A), which opens wing B;
-//     the Paradox Twin deep in B carries the gear for Boss room 2, a dead end back in A; that boss frees Breaker 3 (in B),
-//     which opens The Last Second, a dead end by the gate. Every lock's key lies in rooms open before it (checked).
+//   - roles are placed for the order of play: Breaker 1 (Gate wing) opens wing A; the Clockwarden deep in A guards the lock of
+//     Boss room 1, a dead end beside him; that boss frees Breaker 2 (beside it), which opens wing B; the Paradox Twin deep in B
+//     guards Boss room 2, a dead end beside him; that boss frees Breaker 3 (beside it), which opens The Last Second, the far end
+//     of B. Every lock's key lies in rooms open before it (checked). Round 865 (owner, the world pathing): three rooms of corridor
+//     from the gate, steps placed ahead of each other, levels rising along the route, a shortcut after each mini-boss.
 // The locks themselves are applied by assets/chrono-locks.js.
 // =====================================================================
 // Round 383 (owner: "the map is what's most stale, it's just a rectangle full of rectangular rooms"): 54 rooms on an
 // 8x11 grid, so the world is an irregular shape with arms and gaps, not a full block.
 const CHRONO_W = 8, CHRONO_H = 11, CHRONO_ROOMS = 54, CHRONO_LEVELS = [46, 54];
+const CHRONO_CORRIDOR = 3; // Round 865: rooms of corridor from the gate before the first branch (the hub, the first waypoint, is the next)
 const CHRONO_NAME_A = ['Brass', 'Hourglass', 'Pendulum', 'Gear', 'Cog', 'Tick', 'Escapement', 'Sundial', 'Clockwork', 'Mainspring', 'Chime', 'Copper', 'Second', 'Minute', 'Ratchet', 'Balance', 'Bronze', 'Orrery'];
 const CHRONO_NAME_B = ['Stair', 'Gallery', 'Landing', 'Walk', 'Hall', 'Works', 'Loft', 'Bridge', 'Vault', 'Ring', 'Shaft', 'Spiral', 'Arcade', 'Court', 'Lift', 'Ledge', 'Chamber', 'Steps'];
 const CHRONO_ROLE_NAMES = { start: 'Chronospire Gate', boss: 'The Last Second', mini1: 'Clockwarden\'s Loft', mini2: 'Paradox Stair', boss1: 'Mainspring Foundry', boss2: 'The Hollow Hour',
@@ -64,10 +66,13 @@ function chronoGraphTry(seed) {
   const near = k => around(k).filter(([t]) => cells.has(t)), all = [...cells].sort();
   const start = all[Math.floor(rnd() * all.length)], parent = { [start]: null }, order = [start], active = [start];
   while (active.length) { // a growing tree: mostly the newest room (corridors), sometimes any (branches)
+    // Round 865 (owner, the world pathing): the first CHRONO_CORRIDOR rooms are one corridor from the gate, no branches
+    if (order.length <= CHRONO_CORRIDOR) { const k = order[order.length - 1], open = near(k).filter(([t]) => !(t in parent)); if (!open.length) return null; const [t] = open[Math.floor(rnd() * open.length)]; parent[t] = k; order.push(t); if (order.length > CHRONO_CORRIDOR) { active.length = 0; active.push(t); } continue; }
     const i = rnd() < 0.62 ? active.length - 1 : Math.floor(rnd() * active.length), k = active[i], open = near(k).filter(([t]) => !(t in parent));
     if (!open.length) { active.splice(i, 1); continue; }
     const [t] = open[Math.floor(rnd() * open.length)]; parent[t] = k; order.push(t); active.push(t);
   }
+  if (order.length !== cells.size) return null; // (Round 865: rooms walled off behind the corridor: grow another)
   const kids = {}, size = {}, depth = { [start]: 0 }; for (const k of order) { kids[k] = []; size[k] = 1; }
   for (const k of order) if (parent[k]) { kids[parent[k]].push(k); depth[k] = depth[parent[k]] + 1; }
   for (let i = order.length - 1; i > 0; i--) size[parent[order[i]]] += size[order[i]];
@@ -76,25 +81,53 @@ function chronoGraphTry(seed) {
   const doorA = pick(order.filter(k => k !== start && size[k] >= 28 && size[k] <= 37)); if (!doorA) return null;
   const doorB = pick(order.filter(k => k !== doorA && under(k, doorA) && size[k] >= 12 && size[k] <= 18)); if (!doorB) return null;
   const wing = {}; for (const k of order) wing[k] = under(k, doorB) ? 'B' : under(k, doorA) ? 'A' : 'G';
-  const leaf = k => !kids[k].length, roles = { start }, taken = new Set([start, doorA, doorB, parent[doorA], parent[doorB]]);
+  const leaf = k => !kids[k].length, roles = { start }, corridor = order.slice(0, CHRONO_CORRIDOR), taken = new Set([...corridor, doorA, doorB, parent[doorA], parent[doorB]]);
   const best = (w, score, ok = () => true) => { const c = order.filter(k => wing[k] === w && !taken.has(k) && ok(k)).sort((a, b) => score(b) - score(a) || (a < b ? -1 : 1))[0]; if (c) taken.add(c); return c || null; };
-  roles.boss = best('G', k => -depth[k], k => leaf(k) && depth[k] >= 2);          // the last door stands near the gate
-  roles.boss1 = best('G', k => depth[k], leaf);                                    // a dead end far across the Gate wing
-  roles.breaker1 = best('G', k => depth[k] + (leaf(k) ? 3 : 0), k => depth[k] >= 2);
-  roles.boss2 = best('A', k => -depth[k], leaf);                                   // a dead end near wing A's door
-  roles.mini1 = best('A', k => depth[k]);
-  roles.breaker2 = best('A', k => depth[k] + (leaf(k) ? 3 : 0) - (parent[k] === roles.mini1 || parent[roles.mini1] === k ? 20 : 0));
-  roles.mini2 = best('B', k => depth[k]);
-  roles.breaker3 = best('B', k => depth[k] + (leaf(k) ? 3 : 0) - (parent[k] === roles.mini2 || parent[roles.mini2] === k ? 20 : 0));
+  // Round 865 (owner: "only minimal backtracking ... loop back onto a path to the next boss easily"): every step of the chain lies
+  // ahead of the one before (Round 379 sent you back across the world twice). Tree distances:
+  const anc = k => { const a = []; for (let c = k; c; c = parent[c]) a.push(c); return a; };
+  const dist = (a, b) => { const A = anc(a), B = new Set(anc(b)), m = A.find(x => B.has(x)); return depth[a] + depth[b] - 2 * depth[m]; };
+  const detour = (from, k, to) => dist(from, k) + dist(k, to) - dist(from, to);
+  const hub = order[CHRONO_CORRIDOR];
+  roles.breaker1 = best('G', k => -10 * detour(hub, k, doorA) + depth[k], k => k !== hub);   // passed on the way to wing A
+  // a mini-boss and the dead end beside it (the boss room his lock guards), chosen together: deep in the wing, the pair close
+  const pairUp = (w, lean) => { let top = null;
+    for (const m of order) if (wing[m] === w && !taken.has(m)) for (const b of order) if (b !== m && wing[b] === w && !taken.has(b) && leaf(b)) {
+      const sc = depth[m] + lean(m) - 3 * Math.max(0, dist(m, b) - 2); if (!top || sc > top[0] || sc === top[0] && m + b < top[1] + top[2]) top = [sc, m, b]; }
+    if (!top) return [null, null]; taken.add(top[1]); taken.add(top[2]); return [top[1], top[2]]; };
+  [roles.mini1, roles.boss1] = pairUp('A', k => -1.5 * dist(k, parent[doorB]));              // the Clockwarden deep in wing A, toward wing B's door
+  roles.breaker2 = best('A', k => -10 * detour(roles.boss1, k, doorB) - dist(roles.boss1, k)); // on the way from it to wing B
+  [roles.mini2, roles.boss2] = pairUp('B', () => 0);                                         // the Paradox Twin deep in wing B
+  roles.boss = best('B', k => dist(doorB, k) - dist(roles.boss2, k) / 2, leaf);             // The Last Second: the end of the line
+  roles.breaker3 = best('B', k => -10 * detour(roles.boss2, k, roles.boss) - dist(roles.boss2, k));
   if (Object.values(roles).some(v => !v)) return null;
   const edges = order.filter(k => parent[k]).map(k => [parent[k], k]), dead = new Set([roles.boss, roles.boss1, roles.boss2]), has = new Set(edges.map(e => e.slice().sort().join('|')));
-  const loops = []; for (const k of order) for (const [t] of near(k)) if (k < t && wing[k] === wing[t] && !dead.has(k) && !dead.has(t) && !has.has([k, t].sort().join('|'))) loops.push([k, t]);
+  const shut = new Set([...dead, ...corridor]); // (no loop into the corridor from the gate: one way in to the first quest)
+  const loops = []; for (const k of order) for (const [t] of near(k)) if (k < t && wing[k] === wing[t] && !shut.has(k) && !shut.has(t) && !has.has([k, t].sort().join('|'))) loops.push([k, t]);
   for (let n = 0; n < 7 && loops.length; n++) edges.push(loops.splice(Math.floor(rnd() * loops.length), 1)[0]);
+  // Round 865 (owner: loops "requiring a mini boss defeat"): after each mini-boss, one more door within its wing, near it, the one
+  // that saves the most walking from the boss room beside it on to what comes next (wing B's door, then the last door); locked ('route:<mini-boss room>') until that mini-boss falls (chrono-locks.js)
+  const shortcuts = [];
+  const goal = { mini1: parent[doorB], mini2: roles.boss };  // (after the boss room beside it: on to wing B's door, then the last door)
+  for (const [m, after] of [['mini1', 'boss1'], ['mini2', 'boss2']]) {
+    const nb = {}; for (const k of order) nb[k] = []; for (const [a, b] of edges) { nb[a].push(b); nb[b].push(a); }
+    const gd = from => { const d = { [from]: 0 }, q = [from]; for (let h = 0; h < q.length; h++) for (const t of nb[q[h]]) if (!(t in d)) { d[t] = d[q[h]] + 1; q.push(t); } return d; };
+    const dm = gd(roles[m]), da = gd(roles[after]), dx = gd(goal[m]), have = new Set(edges.map(e => e.slice().sort().join('|')));
+    let pick = null;
+    for (const u of order.filter(k => dm[k] <= 2 && wing[k] === wing[roles[m]] && !shut.has(k))) for (const [v] of near(u)) {
+      if (wing[v] !== wing[u] || shut.has(v) || have.has([u, v].sort().join('|'))) continue;
+      const gain = da[goal[m]] - (da[u] + 1 + dx[v]); if (gain >= 2 && (!pick || gain > pick.gain)) pick = { from: u, to: v, mini: m, gain };
+    }
+    if (pick) { edges.push([pick.from, pick.to]); shortcuts.push(pick); }
+  }
   const layout = {}, used = new Set(), roleOf = {}; for (const [r, k] of Object.entries(roles)) roleOf[k] = r;
-  // Levels climb in the order of play: the Gate wing, then A, then B; each boss room one above its wing's top.
-  const rank = order.slice().sort((a, b) => 'GAB'.indexOf(wing[a]) - 'GAB'.indexOf(wing[b]) || depth[a] - depth[b]), [lo, top] = CHRONO_LEVELS;
-  const level = {}; rank.forEach((k, i) => { level[k] = lo + Math.round((top - lo - 2) * i / (rank.length - 1)); });
-  level[roles.boss1] = Math.min(top - 1, level[roles.mini1] + 1); level[roles.boss2] = Math.min(top - 1, level[roles.mini2] + 1); level[roles.boss] = top;
+  // Levels climb in the order of play (Round 865: along the route, as in the routed worlds): in each wing a room's level rises with
+  // how far it lies from the wing's door toward the wing's mini-boss (the Gate wing: toward wing A's door), and no room in a wing
+  // tops its mini-boss; each boss room is one above its mini-boss, The Last Second the top.
+  const [lo, top] = CHRONO_LEVELS, level = {};
+  const band = { G: [start, parent[doorA], lo, lo + 1], A: [doorA, roles.mini1, lo + 2, lo + 4], B: [doorB, roles.mini2, lo + 5, lo + 6] };
+  for (const k of order) { const [e, goal, a, z] = band[wing[k]], span = Math.max(1, dist(e, goal)); level[k] = Math.min(z, a + Math.round((z - a) * Math.min(1, dist(e, k) / span))); }
+  level[roles.mini1] = lo + 4; level[roles.boss1] = lo + 5; level[roles.mini2] = lo + 6; level[roles.boss2] = top - 1; level[roles.boss] = top;
   for (const k of order) {
     const h = chronoHash(seed + ':name:' + k); let name = CHRONO_ROLE_NAMES[roleOf[k]], i = 0;
     while (!name || used.has(name)) { name = CHRONO_NAME_A[(h + i * 7) % CHRONO_NAME_A.length] + ' ' + CHRONO_NAME_B[(Math.floor(h / 31) + i * 11) % CHRONO_NAME_B.length]; i++; }
@@ -106,7 +139,7 @@ function chronoGraphTry(seed) {
   const walk = { [start]: 0 }, wq = [start]; while (wq.length) { const k = wq.shift(); for (const t of Object.values(layout[k].exits)) if (!(t in walk) && wing[t] === 'G') { walk[t] = walk[k] + 1; wq.push(t); } }
   const way = order.filter(k => wing[k] === 'G' && !taken.has(k) && walk[k] === 3).sort((a, b) => Object.keys(layout[b].exits).length - Object.keys(layout[a].exits).length || (a < b ? -1 : 1))[0];
   if (!way) return null;
-  return { layout, roles, wing, waypoint: way, doors: { A: [parent[doorA], doorA], B: [parent[doorB], doorB] } };
+  return { layout, roles, wing, waypoint: way, corridor, shortcuts, doors: { A: [parent[doorA], doorA], B: [parent[doorB], doorB] } };
 }
 function chronoGraph(seed) {
   for (let i = 0; i < 400; i++) { const g = chronoGraphTry(seed + ':graph:' + i); if (g && chronoGraphSolvable(g)) return g; }

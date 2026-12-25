@@ -12,7 +12,7 @@ if (typeof cityBreakerRooms === 'function') {
 if (typeof worldRelayRooms === 'function') {
   const worldRelayRoomsBeforeRoutes = worldRelayRooms, cache = {};
   worldRelayRooms = function () {
-    if (!state || !routeOf() || !WORLD_RELAYS[activeRegion]) return worldRelayRoomsBeforeRoutes.apply(this, arguments);
+    if (!state || !routeOf() || !WORLD_RELAYS[activeRegion] || activeRegion === 'chronospire') return worldRelayRoomsBeforeRoutes.apply(this, arguments); // (the Chronospire's breakers stand where its map planned them)
     const ck = activeRegion + ':' + state.seed; if (cache[ck]) return cache[ck];
     const smith = typeof cardsmithRoom === 'function' ? cardsmithRoom() : null;
     return cache[ck] = routeOnePerBand(Object.keys(rooms).filter(k => poiEligibleBeforeRelays(k) && k !== smith && !isStartRoom(k)), 'relays');
@@ -32,7 +32,7 @@ if (typeof quietItemRooms === 'function') {
       // (not within 3 rooms of a boss, where that boss's quest giver stands, when another free room after the last switch is left)
       const dT = {}, q = P.targets.filter(k => rooms[k]); for (const x of q) dT[x] = 0;
       for (let h = 0; h < q.length; h++) for (const raw of Object.values(rooms[q[h]].exits || {})) { const t = typeof raw === 'string' ? raw : raw && raw.to; if (rooms[t] && !(t in dT)) { dT[t] = dT[q[h]] + 1; q.push(t); } }
-      const vault = free.find(k => routeIndex(k) > lastSw && !(dT[k] <= 3)) || free.filter(k => !(dT[k] <= 3)).pop() || free.find(k => routeIndex(k) > lastSw) || free[free.length - 1];
+      const vault = P.chrono ? free.find(k => routeIndex(k) > lastSw) || free[free.length - 1] /* (its givers stand before the sealed wings) */ : free.find(k => routeIndex(k) > lastSw && !(dT[k] <= 3)) || free.filter(k => !(dT[k] <= 3)).pop() || free.find(k => routeIndex(k) > lastSw) || free[free.length - 1];
       const rest = free.filter(k => k !== vault);
       cache[ck] = activeRegion === 'city' ? [rest[0], vault, P.corridor[1], ...rest.slice(1)]
         : WORLD_RELAYS[activeRegion] ? [vault, ...rest] : free;

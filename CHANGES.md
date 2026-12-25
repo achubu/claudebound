@@ -11953,6 +11953,31 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 865: the Chronospire is routed
+
+Owner (the world pathing request, Round 857): a corridor to the first quest, enemies rising toward each boss, quests for what lies
+ahead, minimal backtracking, loops after mini-bosses. The other five worlds were routed in Rounds 857 and 860; the Chronospire's map
+is generated (`chronoGraph`, Round 379), so it is routed there. Round 379's map was built for backtracking (owner then: "these should
+require backtracking"): Boss room 1 was a dead end back across the Gate wing, Boss room 2 back in wing A and The Last Second by the
+gate, so playing its chain took about 120 rooms' walk in a 54-room world, legs of 13-25 rooms.
+
+- **Corridor:** the first `CHRONO_CORRIDOR` (3) rooms from the gate are one corridor with no side doors or loops; the hub after
+  it holds the first Nexus Waypoint. A grown map that walls rooms off behind the corridor is grown again (about 14ms a map).
+- **The chain lies ahead:** Breaker 1 on the way to wing A; the Clockwarden deep in wing A, leaning toward wing B's door, chosen
+  together with the dead end beside him (Boss room 1); Breaker 2 between that room and wing B; the Paradox Twin deep in B with
+  Boss room 2 beside him; Breaker 3 between it and The Last Second, now the far end of wing B. The chain takes about 35 rooms' walk
+  (24 test seeds, at most 70).
+- **Levels** rise along the route: in each wing with the distance from its door toward its mini-boss (the Gate wing 46-47, wing
+  A 48-49 to the Clockwarden's 50, Boss room 1 51, wing B 51-52 to the Twin's 52, Boss room 2 53, The Last Second 54).
+- **Shortcut after each mini-boss:** a door near him, locked until he falls (`route:<room>`), where one saves 2+ rooms on to wing
+  B's door or the last door. With the steps already ahead of each other one is rarely worth making (2 of 40 seeds).
+- **Objects follow the route:** `chronoRoutePlan` (world-routes.js) reads a route plan off the map (corridor, hub, the five fights
+  in play order, bands), so route-placement.js places its objects as in the other worlds: nothing in the corridor (the Chrono
+  Vault, a cache, a campfire and a quest giver stood there), the vault after the last breaker in wing B, quest givers spread toward
+  wing A's door; the breakers stay where the map plans them.
+- `CHRONO_GEN_VERSION` 4: a save inside the Chronospire restarts at its gate (character, deck, gear and boss kills stay).
+- `tests/chrono-route.test.cjs`. `SEED=1 node tests/playtest-walk.cjs chronospire`: all 54 rooms, no problems.
+
 ## Round 864: the two toe-down walk frames land heel first, with the leg gear redrawn on them
 
 Owner: frames 4 and 8 of the left-facing walk land on the toe ("have gpt get it right"). ChatGPT's PR #716 (closed, brought in
