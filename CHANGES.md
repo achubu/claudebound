@@ -11953,6 +11953,19 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 866: the Chronospire's quest givers stand in the wings
+
+Owner ("Sure", to: let quest givers stand inside the Chronospire's sealed wings for that wing's own fights). A quest giver stood only
+where the start reaches without a sealed door, so a giver never stands behind the gate its quest is about; in the Chronospire both
+wings are sealed, so all six stood in the Gate wing and the last wing's quests were picked up some 20 rooms before their fights.
+Now (route-placement.js, `questNpcRooms`) the Chronospire's wing doors and mini-boss shortcuts count as open when choosing a giver's
+room; its boss rooms stay closed to givers. Each giver still stands before its fight in play order, near it where a room is free:
+on the test seeds, wing B's quests are given in wing B.
+
+A species quest's creature can roam only the corridor and the room after the hub, where no giver may stand; its giver then stands
+within three rooms of it (Round 663's rule), the same as in the other routed worlds. `tests/chrono-route.test.cjs` checks both.
+`SEED=5 node tests/playtest-walk.cjs chronospire`: all 54 rooms, every object reached.
+
 ## Round 865: the Chronospire is routed
 
 Owner (the world pathing request, Round 857): a corridor to the first quest, enemies rising toward each boss, quests for what lies
