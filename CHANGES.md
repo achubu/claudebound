@@ -11953,6 +11953,21 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 867: a beaten boss comes back stronger
+
+Owner: "When a boss is defeated, the next time it spawns add a new card to its deck and boost its stats by 2 percent."
+
+- `assets/boss-return.js` (after `blind-seal`): every win over a boss or mini-boss is counted in `state.bossWins[id]`
+  (`bossWins(id)`). Each defeat makes the next fight 2% stronger (`BOSS_RETURN_GROWTH`): health, attack and Armor, compounded
+  (five defeats are +10.4%).
+- Each defeat also adds one card to its duel deck (`bossReturnCards(id, wins)`): a card it doesn't hold yet, taken with its
+  numbers from another boss or mini-boss of the same world, in an order fixed by the boss's id. When its world has none left,
+  it adds another copy of its own cards in turn. `duelSpec` finds the added cards, so they play with those numbers.
+- Nothing is announced, like the rest of a duel boss: the new card simply turns up in its hand. First-kill rewards are
+  unchanged. Defeats from before this round aren't known, so an old save's bosses start from nothing.
+- `tests/boss-return.test.cjs`. `tests/duel-minis.test.cjs` had a flaky check: a charge card that also draws counts as a
+  draw card now, so a hand of four after one is no longer a failure.
+
 ## Round 866: the Chronospire's quest givers stand in the wings
 
 Owner ("Sure", to: let quest givers stand inside the Chronospire's sealed wings for that wing's own fights). A quest giver stood only
