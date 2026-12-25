@@ -11953,6 +11953,20 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 868: an art audit of every world, and futuristic prompts
+
+Owner: "Check all worlds for inconsistent art and generate fixes with canva", then "Make all things futuristic when you
+design the prompts please, even if it's a rustic chest, add futuristic elements".
+
+- Every world checked by eye three ways: its scale sheet, eight rooms in the game, and all its object pictures side by
+  side, with a colour scan of each world's props to pick out the odd ones. Five pictures don't match their world: the
+  Solaris rover (a present-day jeep) and skiff (all copper-brown), the Chronospire chest (on a glowing white slab), and the
+  Chronospire's crystal cluster and broken clock (flat icons beside detailed brass art). The list, the method and a
+  complete futuristic prompt for each are in `tools/art-refresh/art-audit-868.md`.
+- Canva drew the rover (it meets the brief) and a chest (plain steampunk, so it is to be redrawn futuristic). Then Canva's
+  credit quota ran out ("Credit quota cooldown is active"), so no picture is in the game yet: the five go in once it resets.
+- CLAUDE.md: the owner's rule that every image prompt is futuristic, rustic things included.
+
 ## Round 867: a beaten boss comes back stronger
 
 Owner: "When a boss is defeated, the next time it spawns add a new card to its deck and boost its stats by 2 percent."
