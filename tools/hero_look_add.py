@@ -160,7 +160,7 @@ def check():
     for name, m in looks.items():
         p = problems(os.path.join(LOOKS, name, 'overlay.png'), m, [o['items'] for n, o in looks.items() if n != name and 'for' not in o and 'for' not in m])
         if 'for' in m and (m['for'] not in looks or m.get('with') not in looks): p.append(f'"for" and "with" must name looks ({m.get("for")}, {m.get("with")})')
-        if not fitted(m, name): p.append('built for another hero sheet (look.json "hero"): rebuild it on today\'s frames and stamp it, or remove it')
+        if not fitted(m, name): p.append('the hero was redrawn where it sits (look.json "heroArea"): check or rebuild it on today\'s frames and stamp it, or remove it')
         print(f'{name}: ' + ('ok' if not p else '; '.join(p))); bad += bool(p)
     im = Image.open(HERO)
     if im.size != (W, H): print(f'{os.path.relpath(HERO, ROOT)}: {im.size}, must be {W} x {H}'); bad += 1

@@ -34,7 +34,7 @@ const HERO_WEAR_DATA = {
    "cloudstepBoots"
   ],
   "overlay": "assets/characters/looks/cyber-boots/overlay.png",
-  "v": 11,
+  "v": 12,
   "erase": "assets/characters/looks/cyber-boots/erase.png"
  },
  "cyber-chest": {
@@ -65,7 +65,7 @@ const HERO_WEAR_DATA = {
    "mossweavePants"
   ],
   "overlay": "assets/characters/looks/cyber-pants/overlay.png",
-  "v": 7,
+  "v": 8,
   "clash": [
    "cyber-boots"
   ],
@@ -78,7 +78,7 @@ const HERO_WEAR_DATA = {
    "mossweavePants"
   ],
   "overlay": "assets/characters/looks/cyber-pants-booted/overlay.png",
-  "v": 2,
+  "v": 3,
   "for": "cyber-pants",
   "with": "cyber-boots",
   "erase": "assets/characters/looks/cyber-pants-booted/erase.png"
@@ -107,7 +107,7 @@ const HERO_WEAR_DATA = {
    "stormcallerHelm"
   ],
   "overlay": "assets/characters/looks/stormcaller-helm/overlay.png",
-  "v": 15,
+  "v": 16,
   "erase": "assets/characters/looks/stormcaller-helm/erase.png"
  },
  "sunforged-helm": {

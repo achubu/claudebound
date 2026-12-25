@@ -11953,6 +11953,26 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 864: the two toe-down walk frames land heel first, with the leg gear redrawn on them
+
+Owner: frames 4 and 8 of the left-facing walk land on the toe ("have gpt get it right"). ChatGPT's PR #716 (closed, brought in
+here) redrew each frame as its own picture, as Round 861 asked, plus the Cyber Boots, the Cyber Pants and the pants over the boots on
+his own two new frames (Round 862). Checked against the inputs before going in: the front shoe now lands heel first with the toe
+raised, and lined up with the frame he was given nothing above the feet was repainted (only faint outline pixels from resizing).
+
+- `tools/build_walk_redo.py --frames` lines up a single redrawn frame (`gen-<view>-<n>.png`, his picture as generated) with its input
+  (`in-<view>-<n>.png`) into `out-<view>-<n>.png`, which replaces walk column n (`redrawn()`); `out-left.png` itself is untouched.
+  The hero is rebuilt (`build_new_base_hero.py`); only cells [1,4], [1,8] and their mirrors [2,4], [2,8] changed.
+- `tools/build_sheet_look.py` takes single-frame sheets (`"out-left-4": [[1, 4]]` in sheets.json): a later sheet replaces an
+  earlier one's frame, whose cell is then neither checked nor used (`later`); `sheet_outs` lines up a generated picture for the look
+  itself and for an `"_on"` look's frames, so the pants over the boots are taken against his boots frame (`in-left-<n>.png`).
+  The boots have a band (`"_band": [360, 512]`) so only the feet are taken from a lined-up frame.
+- The other eight looks were checked by eye on the two new frames (the head moved at most a pixel) and stamped; the Stormcaller
+  Helm hid 2 more hair pixels (`helm_hair_erase.py`). `--check` now says the hero was redrawn where a look sits.
+- The Cyber Gloves' side input sheets (`in-3`, `in-4`, not drawn yet) carry the new frames. The chest's and belt's own input sheets
+  still show the old two frames (their looks are checked and in the game; a rebuild from those sheets would stop and name them).
+- `HERO_WEAR_VERSION` 864 and the hero sheet's `?v=` so browsers fetch the new frames.
+
 ## Round 863: a piece of gear is fingerprinted only where it sits on the hero
 
 Owner (on fixing two walk frames with minimal extra work): "If you think it's a good idea". Since Round 779 every worn look carried a

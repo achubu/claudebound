@@ -111,6 +111,25 @@ def piece_lined(out, base, band, near=0):
     return keep
 
 
+def sheet_outs(d, name, ins, n, band):
+    """a sheet's frames as drawn: the generated picture lined up with its input frames (gen-<n>.png, Round 786), else the out
+    sheet on the input grid; None if he hasn't drawn it yet. Returns (frames, lined_up)"""
+    gen = os.path.join(d, name.replace('out-', 'gen-') + '.png')
+    if os.path.exists(gen):
+        ga = np.asarray(Image.open(gen).convert('RGB'))
+        outs = []
+        for gcell, b in zip(split(ga, n) if n > 1 else [ga], ins):
+            o, err, sc, dy, dx = register(gcell, b, band=band)
+            if err > REG_MAX:
+                sys.exit(f'{os.path.basename(d)}/{os.path.basename(gen)}: frame {len(outs) + 1} does not line up with the game frame '
+                         f'(error {err:.1f} over the head and shirt): is it the same pose?')
+            outs.append(o)
+        return outs, True
+    if os.path.exists(os.path.join(d, name + '.png')):
+        return cells(os.path.join(d, name + '.png')), False
+    return None, False
+
+
 def build(look):
     d = os.path.join(ROOT, 'tools', 'gear-sheets', look)
     plan = json.load(open(os.path.join(d, 'sheets.json')))
@@ -119,38 +138,35 @@ def build(look):
     # after that one when both are worn (look.json "with")
     on = plan.pop('_on', None)
     near = plan.pop('_near', 0)
-    band = plan.pop('_band', [0, 512])  # (Round 786: rows of a 512px frame where the piece is; a lined-up frame's piece is taken only there)
+    band = plan.pop('_band', None)  # (Round 786: rows of a 512px frame where the piece is; a lined-up frame's piece is taken only there)
+    rband = band  # (no band: a lined-up frame is fitted on the head and shirt)
+    band = band or [0, 512]
     ref = {}
     if on:
         od = os.path.join(ROOT, 'tools', 'gear-sheets', on); omap = json.load(open(os.path.join(od, 'sheets.json')))
+        oband = omap.get('_band')
         for oname, owhere in omap.items():
             if oname.startswith('_'): continue
-            for (r, c), cell, base in zip(owhere, cells(os.path.join(od, oname + '.png')),
-                                          cells(os.path.join(od, oname.replace('out-', 'in-') + '.png'))):
+            obase = cells(os.path.join(od, oname.replace('out-', 'in-') + '.png'))
+            oouts, _ = sheet_outs(od, oname, obase, len(owhere), oband)
+            if oouts is None: continue
+            for (r, c), cell, base in zip(owhere, oouts, obase):
                 if np.abs(game_frame(r, c) - base).mean() <= 0.5: ref[(r, c)] = cell.astype(int)
     done, stale = {}, []
+    # Round 864: a later sheet replaces an earlier one's frame (a single frame redrawn, out-left-4 for walk column 4), so the
+    # earlier sheet's frame for that cell is neither checked against today's hero nor used
+    names = [k for k in plan if not k.startswith('_')]
+    later = {n: {tuple(x) for m in names[i + 1:] for x in plan[m]} for i, n in enumerate(names)}
     for name, where in plan.items():
-        gen = os.path.join(d, name.replace('out-', 'gen-') + '.png')
         ins = cells(os.path.join(d, name.replace('out-', 'in-') + '.png'))
-        if os.path.exists(gen):
-            # Round 786: the generated picture as ChatGPT made it (any size, shaded background); each frame is lined up with its
-            # input frame here (tools/sheet_register.py), never pasted onto the input sheet
-            ga = np.asarray(Image.open(gen).convert('RGB'))
-            outs = []
-            for gcell, b in zip(split(ga, len(where)), ins):
-                o, err, sc, dy, dx = register(gcell, b, band=band)
-                if err > REG_MAX:
-                    sys.exit(f'{look}/{os.path.basename(gen)}: frame {len(outs) + 1} does not line up with the game frame '
-                             f'(error {err:.1f} over the head and shirt): is it the same pose?')
-                outs.append(o)
-            regd = True
-        elif os.path.exists(os.path.join(d, name + '.png')):
-            outs, regd = cells(os.path.join(d, name + '.png')), False
-        else:
+        outs, regd = sheet_outs(d, name, ins, len(where), rband)
+        if outs is None:
             continue  # (Round 784: a sheet ChatGPT hasn't drawn yet; its rows wait)
         if len(outs) != len(ins) or len(where) > len(outs):
             sys.exit(f'{look}/{name}: {len(outs)} frames drawn, {len(ins)} given, {len(where)} listed')
         for (r, c), o, b in zip(where, outs, ins):
+            if (r, c) in later[name]:
+                continue
             want = ref.get((r, c)) if on else game_frame(r, c)
             if want is None or np.abs(want - b).mean() > 0.5:
                 stale.append(f'{name}: row {r} column {c}')
