@@ -11953,6 +11953,14 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 862: the leg gear on the two new walk frames, in the same ChatGPT hand-off
+
+Owner: "You told gpt what to do to make it so you don't need to do all that extra work?" Round 861 kept the other six frames safe,
+but the Cyber Boots, Cyber Pants and pants-over-boots cover the shoe and hem being redrawn, so each would need frames 4 and 8 again
+afterwards. `CHATGPT-TASK.md` now asks for them in the same hand-off: each piece edited onto ChatGPT's own new frame, one picture
+each (`tools/gear-sheets/<look>/gen-left-4.png`, `gen-left-8.png`). The other looks (helmets, chest, belt, gloves) don't touch
+those pixels; once the new frames are in they are checked and stamped again (`tools/hero_look_add.py --stamp`).
+
 ## Round 861: ChatGPT redraws the two toe-down walk frames one at a time
 
 ChatGPT's PR #711 raised the front toe in the left-facing walk's frames 4 and 8 (owner, Round 856: only those two land on the toe),
