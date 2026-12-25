@@ -41,6 +41,46 @@ and puts it into the sheet, so the other six frames cannot change. Prompt (compl
 Before sending: lay each result beside its input at full size, without merging them. Only the front shoe and the trouser hem
 above it may differ; the front heel is lower than its toe; the back foot is unchanged.
 
+**In the same hand-off: the three leg pieces on your two new frames.** The Cyber Boots, the Cyber Pants and the pants worn
+over the boots cover the shoe and trouser hem you are redrawing, so each needs those two frames again. Once your two bare frames
+are right, edit **your own new frame** (not the old input) three times each, one picture per edit, and hand them back with them:
+
+| Piece | Frame 4 | Frame 8 | How it looked before (same frame, old foot) |
+|---|---|---|---|
+| Cyber Boots | `tools/gear-sheets/cyber-boots/gen-left-4.png` | `.../cyber-boots/gen-left-8.png` | `cyber-boots/out-3.png`, frames 2 and 6 |
+| Cyber Pants | `tools/gear-sheets/cyber-pants/gen-left-4.png` | `.../cyber-pants/gen-left-8.png` | `cyber-pants/out-3.png` frame 5, `out-4.png` frame 3 |
+| Pants over boots | `tools/gear-sheets/cyber-pants-booted/gen-left-4.png` | `.../cyber-pants-booted/gen-left-8.png` | `cyber-pants-booted/out-3.png` frame 5, `out-4.png` frame 3 |
+
+Each "before" sheet is at https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/ followed by the path in the
+table. Attach your new bare frame first, then the piece's loot picture
+(https://raw.githubusercontent.com/achubu/claudebound/main/assets/items/gear-loot/cyber-boots.png or `cyber-pants.png`).
+
+Boots prompt (complete on its own):
+
+> Edit the first attached image. It is one frame of a game sprite: a young man walking to the left, on a flat magenta (#FF00FF)
+> background. Keep everything exactly as it is: the same pose, position and size, the same head, face, hair, arms, T-shirt and
+> trousers, the same painted style with the same bold dark outline, the same light and shading, and the same flat magenta
+> background. The only change: both feet wear dark graphite armoured boots like the second attached image, with thin cyan
+> accents, each boot exactly where and how the shoe is now, in the same pose (the front foot heel first, its toe raised a little),
+> ending at the trouser hem. Conservative, practical look in muted colours with glow only as small accents. Draw nothing else: no
+> shadows, text, numbers, frame lines or stray pixels, and do not move, resize or redraw anything but the two shoes.
+
+Pants prompt (complete on its own):
+
+> Edit the first attached image. It is one frame of a game sprite: a young man walking to the left, on a flat magenta (#FF00FF)
+> background. Keep everything exactly as it is: the same pose, position and size, the same head, face, hair, arms, T-shirt and
+> shoes, the same painted style with the same bold dark outline, the same light and shading, and the same flat magenta
+> background. The only change: his trousers become dark graphite armoured trousers like the second attached image, with thin cyan
+> accents, covering exactly the legs as they are now, from the waistline to the hem above each shoe, in the same pose.
+> Conservative, practical look in muted colours with glow only as small accents. Draw nothing else: no shadows, text, numbers,
+> frame lines or stray pixels, and do not move, resize or redraw anything but the trousers.
+
+Pants over boots: the pants prompt again, on your boots picture for that frame (attach it first), with "and shoes" replaced by
+"and boots" and the hem falling over the top of each boot.
+
+Before sending: lay each piece beside its "before" frame. It should look like the same piece, the same size, only on the new
+foot. Claude puts all eight pictures in together, so the gear stays in the game the whole time.
+
 **Then: the Cyber Gloves' side and back, sheets 3-6** (sheets 1-2 are done; send these once the two walk frames above are in, since they are
 drawn on the same frames). The same prompt and rules as below.
 
