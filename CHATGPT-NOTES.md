@@ -10,6 +10,11 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 
 
 
+## Round 864: one frame per picture worked
+
+PR #716 redrew walk frames 4 and 8 one picture each, and the leg gear on those new frames: only the feet changed, so it went in
+as drawn. Keep doing this whenever only a few frames need fixing.
+
 ## Round 861: a whole-sheet edit repaints every frame
 
 PR #711 fixed the toe in walk frames 4 and 8 but changed a few hundred pixels in every other frame too (head, shirt, legs), though

@@ -19,7 +19,7 @@ h.LOOKS = tmp; h.REGISTRY = os.path.join(tmp, 'reg.js'); h.rebuild()
 print('IN_REGISTRY', '"cyber-boots": {' in open(h.REGISTRY).read())
 buf = io.StringIO()
 with contextlib.redirect_stdout(buf): bad = h.check()
-print('CHECK', bad, 'another hero sheet' in buf.getvalue())
+print('CHECK', bad, 'the hero was redrawn where it sits' in buf.getvalue())
 # Round 863: the fingerprint covers only where a look sits. Redraw the feet of two left-facing walk frames (row 1, columns 4 and 8):
 # only the leg pieces need refitting; the helmets, chest, belt and gloves stay fitted. A hero redrawn all over unfits everything.
 from PIL import Image
