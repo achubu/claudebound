@@ -15,7 +15,7 @@ const r = JSON.parse(run(`(() => { const o = {};
     // every card in the deck makes its own kind of move, even one the boss's usual pattern lacks
     for (const e of B.deck) o[type].kinds[e.id] = duelPlanFor(b, { uid: 'k', id: e.id }).kind === e.kind;
     o[type].pattern = JSON.stringify(BOSS_PATTERNS[type]);
-    const before = b.duel.hand.length + b.duel.draw.length + b.duel.discard.length, hp0 = state.hp, kinds0 = b.duel.hand.map(c => duelPlanFor(b, c).kind); endTurn();
+    const before = b.duel.hand.length + b.duel.draw.length + b.duel.discard.length, hp0 = state.hp, kinds0 = b.duel.hand.map(c => (duelSpec(b, c.id) || {}).draw ? 'draw' : duelPlanFor(b, c).kind); endTurn();
     o[type].turn = { played: b.duel.played, total: b.duel.hand.length + b.duel.draw.length + b.duel.discard.length === before, hand: b.duel.hand.length, drawCard: kinds0.includes('draw') /* Round 852: a draw card gives him one more next turn */, log: b.logs.some(l => /🂠 .* plays /.test(l)) };
   }
   // Round 852: Silver Mirror (quick attacks) cuts the Lunar Enforcer's attack cards a quarter; Crownbreaker (Block) strips the Sentinel's
