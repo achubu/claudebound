@@ -54,9 +54,11 @@ if (typeof questNpcRooms === 'function') {
     const hubBusy = (typeof poiAt === 'function' && poiAt(P.hub)) || (typeof isQuietRoom === 'function' && isQuietRoom(P.hub)) || roomSpawns(P.hub).some(s => s.boss);
     const hunt = hubBusy ? quiet.slice().sort((a, b) => routeIndex(a) - routeIndex(b))[0] : P.hub;
     const T = questNpcTargets(), used = new Set([hunt]), out = QUEST_ORDER.map(q => q === 'hunt' ? hunt : null);
-    // reachable from the start without a sealed door (so a giver never stands behind the gate it is about)
+    // reachable from the start without a sealed door (so a giver never stands behind the gate it is about); Round 865 (owner: "Sure"):
+    // in the Chronospire, through its wing doors too, so each wing's quests are given in that wing (never inside a boss room)
+    const wingDoor = raw => P.chrono && raw && typeof raw === 'object' && /^chrono:breaker[12]$|^route:/.test(raw.requires || '');
     const reach = new Set([P.start]), q = [P.start];
-    for (let h = 0; h < q.length; h++) for (const raw of Object.values(rooms[q[h]].exits || {})) { const t = typeof raw === 'string' ? raw : raw && raw.to; if (rooms[t] && !reach.has(t) && !(raw && typeof raw === 'object' && raw.requires)) { reach.add(t); q.push(t); } }
+    for (let h = 0; h < q.length; h++) for (const raw of Object.values(rooms[q[h]].exits || {})) { const t = typeof raw === 'string' ? raw : raw && raw.to; if (rooms[t] && !reach.has(t) && (!(raw && typeof raw === 'object' && raw.requires) || wingDoor(raw))) { reach.add(t); q.push(t); } }
     const firstOf = list => (list || []).filter(k => rooms[k]).sort((a, b) => routeIndex(a) - routeIndex(b))[0];
     const jobs = QUEST_ORDER.map((kind, i) => ({ kind, i, at: kind === 'elite' ? P.targets[0] : firstOf(T[kind]) })).filter(j => j.kind !== 'hunt')
       .sort((a, b) => routeIndex(a.at) - routeIndex(b.at) || a.i - b.i);

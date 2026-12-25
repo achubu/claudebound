@@ -53,9 +53,15 @@ const o = run(`(() => {
     const kinds = k => roomObjects(k).map(x => x.kind || x.type);
     const reach = new Set([R.start]), q = [R.start];
     for (let h = 0; h < q.length; h++) for (const raw of Object.values(rooms[q[h]].exits)) { const t = typeof raw === 'string' ? raw : raw.to; if (!reach.has(t) && !(raw && raw.requires)) { reach.add(t); q.push(t); } }
-    const npcs = all.filter(k => kinds(k).includes('npc'));
+    const npcs = all.filter(k => kinds(k).includes('npc')), T = questNpcTargets(), givers = questNpcRooms(), bossRooms = [R.boss1, R.boss2, R.boss];
+    // the fight quests' givers stand before their fights; the species quest's (its creature may roam the corridor, where no giver
+    // stands) within QUEST_NPC_REACH rooms of a room it roams (Round 663)
+    const steps = from => { const d = { [from]: 0 }, q = [from]; for (let h = 0; h < q.length; h++) for (const raw of Object.values(rooms[q[h]].exits)) { const t = typeof raw === 'string' ? raw : raw.to; if (!(t in d)) { d[t] = d[q[h]] + 1; q.push(t); } } return d; };
+    const ahead = QUEST_ORDER.every((q, i) => !T[q] || !T[q].length
+      || (q === 'species' ? T[q].some(k => steps(givers[i])[k] <= QUEST_NPC_REACH) : routeIndex(givers[i]) < Math.min(...T[q].map(k => routeIndex(k)))));
+    const inWings = givers.filter(k => g.wing[k] !== 'G').length;
     out.push({ sd, corridor: g.corridor.slice(1).map(kinds), start: kinds(R.start), hub: kinds(P.hub), vault: all.filter(k => kinds(k).includes('chronoVault')).map(k => g.wing[k]),
-      breakers: worldRelayRooms().join() === [R.breaker1, R.breaker2, R.breaker3].join(), npcs: npcs.length, npcsReach: npcs.every(k => reach.has(k)),
+      breakers: worldRelayRooms().join() === [R.breaker1, R.breaker2, R.breaker3].join(), npcs: npcs.length, npcsReach: npcs.every(k => !bossRooms.includes(k)), ahead, inWings,
       plan: P.targets.join() === [R.mini1, R.boss1, R.mini2, R.boss2, R.boss].join() && P.corridor.length === 4 });
   }
   return out;
@@ -66,6 +72,9 @@ for (const x of o) {
   assert.deepEqual(x.hub, ['nexus'], 'seed ' + x.sd + ': the hub holds the first waypoint');
   assert.deepEqual(x.vault, ['B'], 'seed ' + x.sd + ': the Chrono Vault (all three breakers) stands in the last wing');
   assert(x.breakers, 'the breakers stand where the map planned them');
-  assert(x.npcs === 6 && x.npcsReach, 'seed ' + x.sd + ': six quest givers, all before the sealed wings');
+  assert(x.npcs === 6 && x.npcsReach, 'seed ' + x.sd + ': six quest givers, none in a boss room');
+  // (Round 865, owner: givers may stand in a sealed wing, so its quests are given there) each before the fight it is about
+  assert(x.ahead, 'seed ' + x.sd + ': every quest giver stands before its target in play order');
+  assert(x.inWings >= 1, 'seed ' + x.sd + ': some quests are given inside the wings');
 }
 console.log('chrono-route: ok (corridor of 3, levels rising by wing, chain walk ' + mean.toFixed(1) + ' rooms on average, objects along the route)');
