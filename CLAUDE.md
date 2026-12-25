@@ -7,7 +7,7 @@ gallery; `arena.html` is a standalone prototype and is left untouched.
 **`CODEX-NOTES.md`** records Codex's generation review and recommendations for Claude; check its pinned baseline before acting.
 
 **`NOTES.md`** holds the owner's ideas for later (not to build until asked); remind the owner of them when
-relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 867) is
+relevant. **Read `CHANGES.md` first.** Every round of work (Round 1 to Round 868) is
 logged there with its reasoning. Add a new `## Round N:` entry for each
 change set.
 
@@ -380,6 +380,7 @@ A playtest flagged these and the owner confirmed they are intended:
   `.DS_Store` files and duplicate top-level folders.
 - **Bridges (owner, Round 808): the technique for every bridge, past and future: the road continues over the water (lanes and kerbs drawn by the game), and bridge rail pieces are laid along both sides of it to make it look like a bridge.** Bridge art is side rails only (no deck, no landing plate over the road), straight inner edge flush with the road, posts on the outer side; prompt in `tools/art-refresh/solaris-future/texture-prompts.md` section 10. Round 809: Solaris is the first (`GEN.bridgeRails`, the rail scale; `cityBridgeRails`, `cityBridgeRailBox`; pieces `n-*`/`s-*`/`v-*` in `props/bridge/`, cut by `tools/cut_solaris_rails.py`; the span runs on over the sandy banks to the paving; Round 810 (owner): the road keeps its kerb over the water and the rails stand just outside it, `CITY_RAIL_GAP`, touching it; Round 811: the street kerb is drawn once over a rail bridge, and a span stops a cell short of a side road so a junction's kerb arc stays whole); the deck-picture bridges below (Rounds 517-807) are to be replaced world by world.
 - **Bridge prompts (owner, Round 585):** one prompt makes both bridges (east-west and north-south) in one picture; the two ends are mirror images ending in a flat landing with nothing past it; every pylon, post and lamp stands upright in every piece (generators mirror the north end into an upside-down south end): say so, and check before cutting. See `tools/art-refresh/sky-gen-prompts.md`, Round 585.
+- **Futuristic art (owner, Round 868): "Make all things futuristic when you design the prompts"**: every image prompt asks for a futuristic look, and even a rustic thing (a wooden chest, a fishing cart) gets futuristic elements (glowing light lines, holographic displays, energy cells, hover parts, smart locks). The art audit and its open fixes are in `tools/art-refresh/art-audit-868.md`.
 - **Image prompts (owner, Round 494): every prompt is complete on its own.** Never split prompts into a shared part and
   per-sheet parts: repeat the shared text inside each prompt, so the owner can copy one whole block per image.
 - Painted dead ends at room edges are intentional. A street that ends at an
