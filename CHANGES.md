@@ -11953,6 +11953,61 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 869: booster packs, and every card's power and rarity
+
+Owner: "Let's create card booster packs with booster pack art so it looks like you are opening a pack, these will be quest
+rewards for some quests, containing random cards from the world you're currently in and any previous ones", and "We also want
+to clarify cards by power and rarity, the most powerful cards will need higher rarity scores and lower chance to get from
+booster packs".
+
+New `assets/booster-packs.js` (after `boss-return`):
+
+**Power and rarity.**
+- `cardPower(id)` scores a card's level-0 numbers against its energy cost (`CARD_POWER_WEIGHTS`). It adds what its rules text
+  gives that the numbers don't (`CARD_POWER_TEXT`: Pierce, Grows, Tailwind, Suspend, Disrupt, mirror and so on; Exhaust
+  counts against). Because it reads the rules text, a new card with a known keyword is scored without a change here.
+- A card's home world is the first world in `WORLD_ORDER` whose pack pool holds it. Its rarity is its rank among that world's
+  cards: the weakest 45% Common, then 30% Uncommon, 18% Rare, and the strongest 7% Legendary (at least one per world). So
+  every world has its own commons and legendaries, and later worlds' cards still hit harder.
+- `CARD_RARITY_SET` holds hand-set rarities, which win over the score (empty for now; the owner's calls go there).
+- Counter cards and boss gifts are Rare.
+- Every card shows its rarity: a coloured border (green, blue, gold with a glow) and coloured corner rivets.
+- This round's legendaries:
+
+  | World | Legendary |
+  | --- | --- |
+  | Neon Aftermath | Overclock |
+  | Solaris | Cinder Lance |
+  | Sky Isles | Chain Lightning |
+  | Elaris | Rootward Anchor |
+  | Vespera | Prism Lance |
+  | Chronospire | Clockwork Volley |
+
+**Packs.**
+- The elite and species quests (`PACK_QUESTS`) now also pay a booster pack, and their reward line says so.
+- A pack holds `PACK_SIZE` (5) cards from the world it was earned in and every world before it. Each card rolls a rarity:
+  60% Common, 27% Uncommon, 10% Rare, 3% Legendary (`PACK_ODDS`). The last card is at least Uncommon. The earning world's
+  cards count twice. No counter cards.
+- An earned pack waits in `state.packs` and opens when the battle screen closes. A pack earned before a reload opens on the
+  next look at the world.
+- The opening: the foil pack shakes, its top tears off, the cards fly out face down and turn over one by one, each with its
+  rarity above it, and a Legendary bursts gold. The cards join the collection when the pack is torn, so a reload loses nothing.
+
+**Pack art.**
+- Until there is art, each world's pack is a drawn foil wrapper in its colours (`PACK_LOOK`), with a moving sheen, the
+  AETHERCEDE logo, the world's emblem and name.
+- `tools/art-refresh/booster-pack-prompts.md` has one complete, futuristic prompt per world. A picture goes in
+  `assets/items/packs/<world>.webp`, listed in `PACK_ART`. The game still draws the lettering over it, because the prompts ask
+  for no text.
+- Canva can generate again, but full-size exports are still on cooldown, so the art comes later.
+
+Tests: `tests/booster-packs.test.cjs`, which checks:
+- every world has a legendary, and no common outscores one;
+- packs hold five cards from the right worlds, with no counters, and the last card is never Common;
+- rarer cards come less often (about 3% Legendary);
+- elite quests pay a pack and the hunt doesn't;
+- a torn pack's cards are in the collection.
+
 ## Round 868: an art audit of every world, and futuristic prompts
 
 Owner: "Check all worlds for inconsistent art and generate fixes with canva", then "Make all things futuristic when you
