@@ -11953,6 +11953,25 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 875: five card rarities
+
+Owner: "rarity should be common, rare, super rare, ultimate rare, transcendent, we will need to classify our cards into these
+rarities by power level". `CARD_RARITIES` is now Common, Rare, Super Rare, Ultimate Rare and Transcendent. Each world's cards
+are still ranked by `cardPower`; from the top, 4% are Transcendent (at least one per world), 10% Ultimate Rare, 18% Super
+Rare, 28% Rare and the rest Common. Counter cards and boss gifts are Super Rare.
+
+Packs roll Common 55% / Rare 27% / Super Rare 12% / Ultimate Rare 5% / Transcendent 1% per card, and the third card is at least
+Rare. Borders and rivets: grey, blue, violet, gold, and white with a slowly shifting prism glow for Transcendent; an Ultimate
+Rare bursts gold when it turns over in a pack, a Transcendent bursts in prism colours.
+
+Today's split (Common/Rare/Super/Ultimate/Transcendent): Neon Aftermath 6/5/3/2/1 (Overclock on top), Solaris 5/4/3/1/1
+(Cinder Lance), Sky Isles 5/3/2/1/1 (Chain Lightning), Elaris 7/5/3/2/1 (Rootward Anchor), Vespera 5/3/2/1/1 (Prism Lance),
+Chronospire 2/3/2/1/1 (Clockwork Volley). With 9-18 cards a world the top tiers hold one or two cards; more cards are next.
+
+The test checks each rarity scores at least as high as the one below it in every world, the rarity order in packs, the
+third card never Common and Transcendent about 1% of pack cards. The Sky Isles pack art is generated (Canva
+`MAHe1wRgbCs`), waiting for a full-size export.
+
 ## Round 874: booster packs hold 3 cards; Solaris pack art
 
 Owner: "card packs will only have 3 cards". `PACK_SIZE` is 3: two open slots rolled on `PACK_ODDS` and a last slot that is

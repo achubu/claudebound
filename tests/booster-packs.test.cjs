@@ -9,10 +9,10 @@ const r = run(`(() => {
   for (const w of WORLD_ORDER) {
     const ids = Object.keys(t.home).filter(id => t.home[id] === w), by = {};
     for (const id of ids) (by[t.table[id]] = by[t.table[id]] || []).push(cardPower(id));
-    out.worlds[w] = { n: ids.length, legendary: (by.legendary || []).length, minLeg: Math.min(...(by.legendary || [99])), maxCommon: Math.max(...(by.common || [-99])) };
+    out.worlds[w] = { n: ids.length, top: (by.transcendent || []).length, minTop: Math.min(...(by.transcendent || [99])), maxCommon: Math.max(...(by.common || [-99])), tiers: CARD_RARITIES.map(k => (by[k] || []).length), ordered: CARD_RARITIES.every((k, i) => i === 0 || !by[k] || !by[CARD_RARITIES[i - 1]] || Math.min(...by[k]) >= Math.max(...by[CARD_RARITIES[i - 1]])) };
   }
-  // packs: size, worlds, no counters, the last card at least uncommon, rarer cards rarer
-  const cnt = { common: 0, uncommon: 0, rare: 0, legendary: 0 }, last = { ...cnt }, bad = [];
+  // packs: size, worlds, no counters, the last card at least rare, rarer cards rarer
+  const cnt = { common: 0, rare: 0, superRare: 0, ultimateRare: 0, transcendent: 0 }, last = { ...cnt }, bad = [];
   let seed = 1; const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < 3000; i++) {
     const p = packContents('sky', rand);
@@ -37,14 +37,15 @@ const r = run(`(() => {
 
 for (const [w, v] of Object.entries(r.worlds)) {
   assert.ok(v.n >= 8, w + ' has a pack pool');
-  assert.ok(v.legendary >= 1, w + ' has a legendary');
-  assert.ok(v.minLeg >= v.maxCommon, w + ': every legendary scores at least as high as every common');
+  assert.ok(v.top >= 1, w + ' has a transcendent');
+  assert.ok(v.minTop >= v.maxCommon, w + ': every transcendent scores at least as high as every common');
+  assert.ok(v.ordered, w + ': each rarity scores at least as high as the one below it ' + v.tiers);
 }
-assert.strictEqual(r.bad.length, 0, JSON.stringify(r.bad) + ': ' + 'packs hold PACK_SIZE (3) cards from this world and earlier, no counters, the last at least uncommon');
-assert.ok(r.cnt.common > r.cnt.uncommon && r.cnt.uncommon > r.cnt.rare && r.cnt.rare > r.cnt.legendary, 'rarer cards come less often (the open slots): ' + JSON.stringify(r.cnt));
-assert.ok(r.last.uncommon > r.last.rare && r.last.rare > r.last.legendary, 'and in the last, at-least-uncommon slot: ' + JSON.stringify(r.last));
-const legShare = (r.cnt.legendary + r.last.legendary) / (3000 * 3);
-assert.ok(legShare > 0.015 && legShare < 0.05, 'about 3% legendary: ' + legShare);
+assert.strictEqual(r.bad.length, 0, JSON.stringify(r.bad) + ': ' + 'packs hold PACK_SIZE (3) cards from this world and earlier, no counters, the last at least rare');
+assert.ok(r.cnt.common > r.cnt.rare && r.cnt.rare > r.cnt.superRare && r.cnt.superRare > r.cnt.ultimateRare && r.cnt.ultimateRare > r.cnt.transcendent, 'rarer cards come less often (the open slots): ' + JSON.stringify(r.cnt));
+assert.ok(r.last.common === 0 && r.last.rare > r.last.superRare && r.last.superRare > r.last.ultimateRare && r.last.ultimateRare > r.last.transcendent, 'and in the last, at-least-rare slot: ' + JSON.stringify(r.last));
+const topShare = (r.cnt.transcendent + r.last.transcendent) / (3000 * 3);
+assert.ok(topShare > 0.004 && topShare < 0.03, 'about 1-2% transcendent: ' + topShare);
 assert.strictEqual(r.cityOnly.join(), 'city', 'a pack from the first world holds only its cards');
 assert.strictEqual(r.packsEarned, 1, 'the elite quest pays a pack, the hunt does not');
 assert.ok(/booster pack/.test(r.rewardText), 'the species quest names its pack');
