@@ -5,14 +5,15 @@
 //
 // Power: cardPower(id) scores a card's level-0 numbers against its energy cost (CARD_POWER_WEIGHTS; Aether costs and
 // Suspend delays count against it). A card's home world is the first world in WORLD_ORDER whose pack pool holds it, and its
-// rarity is its power's rank among its home world's cards (CARD_RARITY_SHARE: the weakest 45% common, then 30% uncommon,
-// 18% rare, the strongest 7% legendary, at least one per world), so every world has its own commons and legendaries and
-// later worlds' cards still hit harder. Counter cards (quest-planned) and boss gifts are rare; any other card is common.
+// rarity is its power's rank among its home world's cards. Round 875 (owner): five rarities, "common, rare, super rare,
+// ultimate rare, transcendent" (CARD_RARITY_SHARE: the weakest 40% common, then 28% rare, 18% super rare, 10% ultimate rare,
+// the strongest 4% transcendent, at least one per world), so every world has its own commons and transcendents and later
+// worlds' cards still hit harder. Counter cards (quest-planned) and boss gifts are super rare; any other card is common.
 // The four rivets in each card's corners take its rarity's colour (.card.rarity-*).
 //
 // Packs: the hunt's partners, the elite and species quests (PACK_QUESTS), also pay one booster pack. A pack holds
 // PACK_SIZE cards drawn from the pack pools of the world it was earned in and every world before it: each card rolls a
-// rarity (PACK_ODDS), the last card at least uncommon, then a card of that rarity (the earning world's cards count twice).
+// rarity (PACK_ODDS), the last card at least rare, then a card of that rarity (the earning world's cards count twice).
 // Counter cards never come from packs. An earned pack waits in state.packs and opens when the battle screen closes
 // (packOpenNext): the pack shakes, its top tears off, the cards come out face down and turn over one by one. The cards
 // join the collection the moment the pack is torn, so nothing is lost to a reload. Pack art per world is listed in
@@ -25,13 +26,13 @@ const CARD_POWER_TEXT = [[/Exhaust\./, -2], [/Pierce/, 2], [/⛓ Chain/, 2], [/�
   [/⚡ Amplify/, 3], [/Choose one/, 2], [/Disrupt/, 4], [/mirrored|reflect/, 6], [/strips all/, 3], [/Prevent the enemy's next affliction/, 2],
   [/⏳ Suspend/, 3], [/Ignores Barrier/, 1], [/Cleanse all/, 2], [/daze the enemy/, 2], [/double it|double an existing/, 2], [/Counter a charged/, 3]];
 const CARD_POWER_FIXED = { bulwarkBash: 8 }; // (a card whose number is live in battle: its usual worth)
-// A hand-set rarity wins over the score (owner's calls go here: { cardId: 'legendary' }).
+// A hand-set rarity wins over the score (owner's calls go here: { cardId: 'transcendent' }).
 const CARD_RARITY_SET = {};
-const CARD_RARITIES = ['common', 'uncommon', 'rare', 'legendary'];
-const RARITY_NAMES = { common: 'Common', uncommon: 'Uncommon', rare: 'Rare', legendary: 'Legendary' };
-const CARD_RARITY_SHARE = { common: 0.45, uncommon: 0.30, rare: 0.18, legendary: 0.07 };
+const CARD_RARITIES = ['common', 'rare', 'superRare', 'ultimateRare', 'transcendent'];
+const RARITY_NAMES = { common: 'Common', rare: 'Rare', superRare: 'Super Rare', ultimateRare: 'Ultimate Rare', transcendent: 'Transcendent' };
+const CARD_RARITY_SHARE = { common: 0.40, rare: 0.28, superRare: 0.18, ultimateRare: 0.10, transcendent: 0.04 };
 const PACK_QUESTS = ['elite', 'species'], PACK_SIZE = 3;
-const PACK_ODDS = { common: 0.60, uncommon: 0.27, rare: 0.10, legendary: 0.03 };
+const PACK_ODDS = { common: 0.55, rare: 0.27, superRare: 0.12, ultimateRare: 0.05, transcendent: 0.01 };
 const PACK_ART = { city: 'assets/items/packs/city.webp', elaris: 'assets/items/packs/elaris.webp' };
 const PACK_LOOK = {
   city: { name: 'Neon Aftermath', icon: '⌁', a: '#ff3fb4', b: '#21e6ff', c: '#1a0f2e' },
@@ -64,9 +65,10 @@ function cardRarityTable() {
   for (const w of WORLD_ORDER) for (const id of packWorldPool(w)) if (!home[id]) home[id] = w;
   for (const w of WORLD_ORDER) {
     const ids = Object.keys(home).filter(id => home[id] === w).sort((a, b) => cardPower(a) - cardPower(b) || (defs[a].cost || 0) - (defs[b].cost || 0) || (a < b ? -1 : 1));
-    const n = ids.length, cut = { legendary: Math.max(1, Math.round(n * CARD_RARITY_SHARE.legendary)) };
-    cut.rare = Math.round(n * CARD_RARITY_SHARE.rare); cut.uncommon = Math.round(n * CARD_RARITY_SHARE.uncommon);
-    ids.forEach((id, i) => { const top = n - i; table[id] = top <= cut.legendary ? 'legendary' : top <= cut.legendary + cut.rare ? 'rare' : top <= cut.legendary + cut.rare + cut.uncommon ? 'uncommon' : 'common'; });
+    // from the top: each rarity takes its share of the strongest cards left (the top one at least one card)
+    const n = ids.length, bands = []; let acc = 0;
+    for (const k of CARD_RARITIES.slice(1).reverse()) { acc += k === 'transcendent' ? Math.max(1, Math.round(n * CARD_RARITY_SHARE[k])) : Math.round(n * CARD_RARITY_SHARE[k]); bands.push([acc, k]); }
+    ids.forEach((id, i) => { const top = n - i, b = bands.find(([upTo]) => top <= upTo); table[id] = b ? b[1] : 'common'; });
   }
   cardRarityCache = { home, table }; return cardRarityCache;
 }
@@ -74,15 +76,15 @@ function cardHomeWorld(id) { return cardRarityTable().home[id] || null; }
 function cardRarity(id) {
   if (Object.hasOwn(CARD_RARITY_SET, id)) return CARD_RARITY_SET[id];
   const t = cardRarityTable().table[id]; if (t) return t;
-  if (typeof isCounterCard === 'function' && isCounterCard(id)) return 'rare';
-  if (typeof DUEL_BOSSES !== 'undefined' && Object.values(DUEL_BOSSES).some(B => (B.gifts || []).includes(id))) return 'rare';
+  if (typeof isCounterCard === 'function' && isCounterCard(id)) return 'superRare';
+  if (typeof DUEL_BOSSES !== 'undefined' && Object.values(DUEL_BOSSES).some(B => (B.gifts || []).includes(id))) return 'superRare';
   return 'common';
 }
 
 // --- packs ---
 function packWorlds(world) { const i = WORLD_ORDER.indexOf(world); return i < 0 ? [WORLD_ORDER[0]] : WORLD_ORDER.slice(0, i + 1); }
 function packRollRarity(r, floor = 'common') {
-  let acc = 0, pick = 'legendary';
+  let acc = 0, pick = 'transcendent';
   for (const k of CARD_RARITIES) { acc += PACK_ODDS[k]; if (r < acc) { pick = k; break; } }
   return CARD_RARITIES.indexOf(pick) < CARD_RARITIES.indexOf(floor) ? floor : pick;
 }
@@ -92,7 +94,7 @@ function packContents(world, rand = Math.random) {
   for (const w of worlds) for (const id of packWorldPool(w)) { if (cardHomeWorld(id) !== w) continue; const r = cardRarity(id); byR[r].push(id); if (w === world) byR[r].push(id); }
   const out = [];
   for (let i = 0; i < PACK_SIZE; i++) {
-    let r = packRollRarity(rand(), i === PACK_SIZE - 1 ? 'uncommon' : 'common'), k = CARD_RARITIES.indexOf(r);
+    let r = packRollRarity(rand(), i === PACK_SIZE - 1 ? 'rare' : 'common'), k = CARD_RARITIES.indexOf(r);
     while (k > 0 && !byR[CARD_RARITIES[k]].length) k--; // (a rarity with no card here falls to the next one down)
     const list = byR[CARD_RARITIES[k]]; if (!list.length) continue;
     out.push(list[Math.floor(rand() * list.length)]);
@@ -191,10 +193,13 @@ if (typeof document !== 'undefined' && document.addEventListener) setTimeout(() 
 if (typeof document !== 'undefined' && document.createElement && document.head) {
   const st = document.createElement('style');
   const rivet = c => ['9px 9px', 'calc(100% - 9px) 9px', '9px calc(100% - 9px)', 'calc(100% - 9px) calc(100% - 9px)'].map(p => 'radial-gradient(circle 3px at ' + p + ',#fff,' + c + ' 60%,transparent 72%)').join(',');
-  st.textContent = '.card.rarity-common::after{background:' + rivet('#a9b3bf') + '}.card.rarity-uncommon::after{background:' + rivet('#3fd68a') + '}'
-    + '.card.rarity-rare::after{background:' + rivet('#4a9dff') + '}.card.rarity-legendary::after{background:' + rivet('#ffb02e') + '}'
-    + '.card.rarity-uncommon{border-color:#3fd68a}.card.rarity-rare{border-color:#4a9dff}'
-    + '.card.rarity-legendary{border-color:#ffb02e;box-shadow:0 0 0 1px #ffb02e88,0 0 14px #ffb02e55}'
+  // colours: common grey, rare blue, super rare violet, ultimate rare gold, transcendent white with a shifting prism glow
+  const RC = { common: '#a9b3bf', rare: '#4a9dff', superRare: '#b46bff', ultimateRare: '#ffb02e', transcendent: '#f4f8ff' };
+  st.textContent = Object.entries(RC).map(([k, c]) => '.card.rarity-' + k + '::after{background:' + rivet(c) + '}').join('')
+    + '.card.rarity-rare{border-color:#4a9dff}.card.rarity-superRare{border-color:#b46bff;box-shadow:0 0 0 1px #b46bff66}'
+    + '.card.rarity-ultimateRare{border-color:#ffb02e;box-shadow:0 0 0 1px #ffb02e88,0 0 14px #ffb02e55}'
+    + '.card.rarity-transcendent{border-color:#f4f8ff;animation:rarityPrism 4s linear infinite}'
+    + '@keyframes rarityPrism{0%{box-shadow:0 0 0 1px #fff,0 0 16px #5cf6ff99}33%{box-shadow:0 0 0 1px #fff,0 0 16px #ffe45c99}66%{box-shadow:0 0 0 1px #fff,0 0 16px #ff7ad999}100%{box-shadow:0 0 0 1px #fff,0 0 16px #5cf6ff99}}'
     + '.pack-overlay{position:fixed;inset:0;z-index:9000;background:radial-gradient(ellipse at center,#141a2bf2,#05070cf8);display:flex;align-items:center;justify-content:center;font-family:inherit}'
     + '.pack-stage{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(96vw,980px)}'
     + '.pack-title{color:#e8eefc;font-size:18px;letter-spacing:.06em}.pack-hint{color:#9fb0cc;font-size:14px;min-height:18px}'
@@ -220,9 +225,11 @@ if (typeof document !== 'undefined' && document.createElement && document.head) 
     + '.pack-face{transform:rotateY(180deg)}.pack-face .card{margin:0}'
     + '.pack-slot.flipped .pack-back{transform:rotateY(-180deg)}.pack-slot.flipped .pack-face{transform:rotateY(0)}'
     + '.pack-rarity{position:absolute;left:0;right:0;top:-22px;font-weight:700;text-align:center;font-size:12px;letter-spacing:.1em;opacity:0;transition:opacity .3s .3s}'
-    + '.pack-slot.flipped .pack-rarity{opacity:1}.pack-slot.rarity-common .pack-rarity{color:#c3ccd8}.pack-slot.rarity-uncommon .pack-rarity{color:#4be39a}'
-    + '.pack-slot.rarity-rare .pack-rarity{color:#6fb2ff}.pack-slot.rarity-legendary .pack-rarity{color:#ffc04d;text-shadow:0 0 8px #ffb02e}'
-    + '.pack-slot.rarity-legendary.flipped::before{content:"";position:absolute;inset:-18px;border-radius:20px;background:radial-gradient(circle,#ffb02e88,#0000 70%);animation:packBurst 1.2s ease-out both;pointer-events:none}'
+    + '.pack-slot.flipped .pack-rarity{opacity:1}.pack-slot.rarity-common .pack-rarity{color:#c3ccd8}.pack-slot.rarity-rare .pack-rarity{color:#6fb2ff}'
+    + '.pack-slot.rarity-superRare .pack-rarity{color:#c993ff}.pack-slot.rarity-ultimateRare .pack-rarity{color:#ffc04d;text-shadow:0 0 8px #ffb02e}'
+    + '.pack-slot.rarity-transcendent .pack-rarity{color:#fff;text-shadow:0 0 6px #5cf6ff,0 0 12px #ff7ad9}'
+    + '.pack-slot.rarity-ultimateRare.flipped::before,.pack-slot.rarity-transcendent.flipped::before{content:"";position:absolute;inset:-18px;border-radius:20px;background:radial-gradient(circle,#ffb02e88,#0000 70%);animation:packBurst 1.2s ease-out both;pointer-events:none}'
+    + '.pack-slot.rarity-transcendent.flipped::before{inset:-30px;background:conic-gradient(from 0deg,#5cf6ff99,#ffe45c99,#ff7ad999,#5cf6ff99);filter:blur(10px);animation:packBurst 1.6s ease-out both}'
     + '@keyframes packBurst{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}'
     + '.pack-actions{margin-top:8px;min-height:40px}@media (max-width:700px){.pack-slot{transform:scale(.62);margin:-40px -30px -50px}}';
   document.head.append(st);
