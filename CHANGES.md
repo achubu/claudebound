@@ -11953,6 +11953,16 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 874: booster packs hold 3 cards; Solaris pack art
+
+Owner: "card packs will only have 3 cards". `PACK_SIZE` is 3: two open slots rolled on `PACK_ODDS` and a last slot that is
+at least uncommon. With so few cards the guaranteed slot makes uncommons outnumber commons over a whole pack, so the test now
+checks the rarity order in the open slots and in the last slot separately (legendaries still about 3% of all cards).
+
+Solaris's pack art (Canva `MAHex8P6i50`, exported at full size) is in as `assets/items/packs/elaris.webp` (420x636) and listed
+in `PACK_ART`. The pack prompts no longer ask for plain bands at the ends for a game-drawn crimp (gone since Round 872): each
+pack draws its own crimped seals and is shown as drawn.
+
 ## Round 873: ChatGPT's Cyber Gloves sheet 6 is in
 
 ChatGPT's PR #726, sheet 6 of the Cyber Gloves (the back view's walk frames 6-8), passed review:

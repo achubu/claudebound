@@ -53,7 +53,7 @@ images. Done and waiting:
 | Solaris rover | **in the game** (Round 870, from `MAHetNnBCME`) |
 | Chronospire chest (futuristic) | generated, `MAHeweCJuhM`; needs full-size export |
 | Neon Aftermath booster pack | **in the game** (Round 871, from `MAHex1iT4_w`; full size via `Pinterest Pin`, `--expect=1024x1536`) |
-| Solaris booster pack | generated, `MAHex8P6i50` (portrait); needs full-size export |
+| Solaris booster pack | **in the game** (Round 874, from `MAHex8P6i50`) |
 | Skiff, crystal cluster, broken clock | not generated yet |
 | Sky Isles, Elaris, Vespera, Chronospire packs | not generated yet (`booster-pack-prompts.md`) |
 
