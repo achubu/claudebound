@@ -11953,6 +11953,18 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 873: ChatGPT's Cyber Gloves sheet 6 is in
+
+ChatGPT's PR #726, sheet 6 of the Cyber Gloves (the back view's walk frames 6-8), passed review:
+- The hanging gloves show their graphite back plates, never the front of the fist.
+- The cuffs are plain, with no wrist module.
+- On the bent arms the bare elbow stays in front and the glove peeks out just behind it, where the input's fist was.
+- `tools/sheet_register.py` lines each frame up with the game's frame at a mean colour error of about 2 (the limit is 12).
+
+The sheet is saved as `tools/gear-sheets/cyber-gloves/gen-6.png`, beside sheets 1 and 2. The gloves go into the game once
+sheets 3-5 are in too (Round 711, owner: only whole looks). `CHATGPT-TASK.md` thanks ChatGPT and asks for sheets 3, 4 and 5.
+PR #726 is closed with a note.
+
 ## Round 872: a pack with art is shown as drawn
 
 Owner: "I liked it better before you added the jagged edges and words". A world whose pack has a picture (`PACK_ART`; Neon
