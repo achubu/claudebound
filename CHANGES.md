@@ -11953,6 +11953,12 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 876: Sky Isles booster pack art
+
+The Sky Isles pack (Canva `MAHe1wRgbCs`: a white, silver and sapphire floating city in a silver foil wrapper, no pink or
+purple) exported at full size, cropped and saved as `assets/items/packs/sky.webp` (420x636), and listed in `PACK_ART`.
+Three of six worlds now have pack art (Neon Aftermath, Solaris, Sky Isles).
+
 ## Round 875: five card rarities
 
 Owner: "rarity should be common, rare, super rare, ultimate rare, transcendent, we will need to classify our cards into these
