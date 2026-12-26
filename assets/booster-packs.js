@@ -33,7 +33,7 @@ const RARITY_NAMES = { common: 'Common', rare: 'Rare', superRare: 'Super Rare', 
 const CARD_RARITY_SHARE = { common: 0.40, rare: 0.28, superRare: 0.18, ultimateRare: 0.10, transcendent: 0.04 };
 const PACK_QUESTS = ['elite', 'species'], PACK_SIZE = 3;
 const PACK_ODDS = { common: 0.55, rare: 0.27, superRare: 0.12, ultimateRare: 0.05, transcendent: 0.01 };
-const PACK_ART = { city: 'assets/items/packs/city.webp', elaris: 'assets/items/packs/elaris.webp' };
+const PACK_ART = { city: 'assets/items/packs/city.webp', elaris: 'assets/items/packs/elaris.webp', sky: 'assets/items/packs/sky.webp' };
 const PACK_LOOK = {
   city: { name: 'Neon Aftermath', icon: '⌁', a: '#ff3fb4', b: '#21e6ff', c: '#1a0f2e' },
   elaris: { name: 'Solaris', icon: '☀', a: '#f6e7c1', b: '#2bd4c4', c: '#b8862f' },

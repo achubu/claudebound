@@ -55,5 +55,6 @@ images. Done and waiting:
 | Neon Aftermath booster pack | **in the game** (Round 871, from `MAHex1iT4_w`; full size via `Pinterest Pin`, `--expect=1024x1536`) |
 | Solaris booster pack | **in the game** (Round 874, from `MAHex8P6i50`) |
 | Skiff, crystal cluster, broken clock | not generated yet |
-| Sky Isles, Elaris, Vespera, Chronospire packs | not generated yet (`booster-pack-prompts.md`) |
+| Sky Isles booster pack | **in the game** (Round 876, from `MAHe1wRgbCs`) |
+| Elaris, Vespera, Chronospire packs | not generated yet (`booster-pack-prompts.md`) |
 
