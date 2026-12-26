@@ -16,7 +16,12 @@ parts. Before sending, look at every place an arm swings past the body, at full 
 Cyber Pants and pants over the boots follow the new feet. Editing one frame per picture worked: nothing above the feet moved.
 (PR #716 closed.)
 
-**Next: the Cyber Gloves' side and back, sheets 3-6** (sheets 1-2 are done). Sheets 3 and 4 now carry the new walk frames 4 and 8,
+**Round 873: thank you, sheet 6 (PR #726) is accepted as you drew it.** The hanging gloves show their graphite back plates,
+the cuffs are plain, and on the bent arms the elbow stays bare in front with the glove just behind it. It lines up with the
+game's frames almost exactly. (PR #726 closed; the sheet is saved in `tools/gear-sheets/cyber-gloves/gen-6.png`.)
+
+**Next: the Cyber Gloves' sheets 3, 4 and 5** (sheets 1, 2 and 6 are done). Sheet 5 is the back view's first six frames: do
+it exactly as you did sheet 6. Sheets 3 and 4 now carry the new walk frames 4 and 8,
 so download them again before drawing. The same prompt and rules as below.
 
 **The Cyber Gloves (PR #691 closed): what was wrong before, for sheets 3-6.** The owner found two faults:
