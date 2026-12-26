@@ -11953,6 +11953,14 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 871: Neon Aftermath's booster pack has its art
+
+Canva's foil pack for Neon Aftermath (a rain-soaked neon city inside a glowing ring, on violet holographic foil) is in
+`assets/items/packs/city.webp` (420x636, trimmed of the thin pale strip Canva left at the sides) and listed in `PACK_ART`.
+With a picture, the game sets AETHERCEDE in the pack's plain top band and the world's name and card count in the bottom band,
+clear of the ring. The other worlds keep the drawn foil wrapper until their art is exported. Progress table:
+`tools/art-refresh/art-audit-868.md`. Tests: booster-packs; browser check of the opening, no errors.
+
 ## Round 870: the Solaris rover is a hover-rover
 
 The first fix from the Round 868 art audit is in the game: `assets/environment/solaris-gen/props/car/rover.webp`, the
