@@ -11953,6 +11953,15 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 872: a pack with art is shown as drawn
+
+Owner: "I liked it better before you added the jagged edges and words". A world whose pack has a picture (`PACK_ART`; Neon
+Aftermath so far) now shows the picture exactly as drawn: no crimped edges, no AETHERCEDE, world name or card count, no
+outline. The tear works as before: the top 32px of the picture itself flies off (`.pack-drawn`, the picture laid across the
+tear strip and the body as one image). The game's default button outline and focus ring are cleared on it. Worlds without a
+picture keep the drawn foil wrapper with its crimps and lettering until their art comes. Browser check of the opening, no errors;
+`tests/booster-packs.test.cjs` passes.
+
 ## Round 871: Neon Aftermath's booster pack has its art
 
 Canva's foil pack for Neon Aftermath (a rain-soaked neon city inside a glowing ring, on violet holographic foil) is in

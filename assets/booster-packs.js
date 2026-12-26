@@ -146,7 +146,7 @@ if (typeof cardElement === 'function') {
 function packArtHTML(world) {
   const L = PACK_LOOK[world] || PACK_LOOK.city;
   const pic = PACK_ART[world], words = '<span class="pack-world">' + L.name + '</span><span class="pack-count">BOOSTER · ' + PACK_SIZE + ' CARDS</span>';
-  if (pic) return '<img class="pack-pic" src="' + pic + '" alt=""><span class="pack-foil"></span><span class="pack-logo pack-logo-pic">AETHERCEDE</span><span class="pack-gap"></span>' + words;
+  if (pic) return ''; // (owner, Round 872: the picture as drawn, no crimps or lettering; it is set on the pack itself)
   return '<span class="pack-foil"></span><span class="pack-logo">AETHERCEDE</span><span class="pack-emblem">' + L.icon + '</span>' + words;
 }
 function packOpenNext() {
@@ -156,7 +156,8 @@ function packOpenNext() {
   o.id = 'packOverlay'; o.className = 'pack-overlay';
   o.style.setProperty('--pa', L.a); o.style.setProperty('--pb', L.b); o.style.setProperty('--pc', L.c);
   o.innerHTML = '<div class="pack-stage"><div class="pack-title">🎴 Booster pack · ' + L.name + '</div>'
-    + '<button class="pack" aria-label="Open the booster pack"><span class="pack-top"></span><span class="pack-body">' + packArtHTML(p.world) + '</span></button>'
+    + (PACK_ART[p.world] ? '<button class="pack pack-drawn" style="--pic:url(' + PACK_ART[p.world] + ')" aria-label="Open the booster pack"><span class="pack-top"></span><span class="pack-body"></span></button>'
+      : '<button class="pack" aria-label="Open the booster pack"><span class="pack-top"></span><span class="pack-body">' + packArtHTML(p.world) + '</span></button>')
     + '<div class="pack-hint">Tap the pack to tear it open</div><div class="pack-cards"></div><div class="pack-actions"></div></div>';
   document.body.append(o);
   const packEl = o.querySelector('.pack'), row = o.querySelector('.pack-cards'), act = o.querySelector('.pack-actions'), hint = o.querySelector('.pack-hint');
@@ -203,7 +204,9 @@ if (typeof document !== 'undefined' && document.createElement && document.head) 
     + '.pack-body{top:32px;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:0 0 6px 6px;clip-path:polygon(0 0,100% 0,100% 94%,95% 100%,90% 94%,85% 100%,80% 94%,75% 100%,70% 94%,65% 100%,60% 94%,55% 100%,50% 94%,45% 100%,40% 94%,35% 100%,30% 94%,25% 100%,20% 94%,15% 100%,10% 94%,5% 100%,0 94%)}'
     + '.pack-foil{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff55 45%,transparent 60%);background-size:250% 100%;animation:packSheen 2.6s linear infinite;mix-blend-mode:screen}'
     + '@keyframes packSheen{from{background-position:120% 0}to{background-position:-120% 0}}'
-    + '.pack-pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pack-gap{flex:1}.pack-body:has(.pack-pic){justify-content:space-between;padding:6px 0 16px}.pack-body:has(.pack-pic) .pack-world{font-size:16px}'
+    + '.pack.pack-drawn,.pack.pack-drawn:hover,.pack.pack-drawn:focus{background:transparent!important;border:0!important;box-shadow:none!important;outline:none}'
+    + '.pack-drawn .pack-top,.pack-drawn .pack-body{clip-path:none;background:var(--pic) no-repeat;background-size:210px 318px}'
+    + '.pack-drawn .pack-top{height:32px;background-position:0 0;border-radius:4px 4px 0 0}.pack-drawn .pack-body{top:32px;height:286px;bottom:auto;background-position:0 -32px;border-radius:0 0 4px 4px}'
     + '.pack-logo{position:relative;font-weight:800;letter-spacing:.18em;font-size:15px;color:#fff;text-shadow:0 0 8px var(--pb),0 2px 0 #0008}'
     + '.pack-emblem{position:relative;width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:52px;background:radial-gradient(circle,#ffffff40,#0000 70%);box-shadow:0 0 0 3px #ffffffaa,0 0 24px var(--pb) inset,0 0 18px var(--pb)}'
     + '.pack-world{position:relative;font-size:19px;font-weight:700;color:#fff;text-shadow:0 2px 4px #000a}.pack-count{position:relative;font-size:11px;letter-spacing:.14em;color:#ffffffd0;background:#0006;padding:3px 8px;border-radius:10px}'
