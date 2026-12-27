@@ -11953,6 +11953,22 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 884: three old test failures looked into; two were stale checks
+
+- `tests/world-objects.test.cjs` and `tests/world-relays.test.cjs` expected Solaris's objects to be named `elaris-*`. Since
+  Round 798 they are Gemini's redrawn `solf-*` pictures, and the old files are gone, so both tests now accept that prefix.
+- `tests/world-relays.test.cjs` asked the Chronospire for one switch on each boss road. It has had a route plan since Round 865,
+  but its three breakers stand where its own map puts them, one per wing. `tests/route-placement.test.cjs` already leaves it out
+  (`ROUTE_WORLDS`), and now this test does too.
+- `tests/sky-isles.test.cjs` expected Elaris not to be a sky-edge world. Round 843 put Elaris's lakes on that machinery on
+  purpose, so the check now expects it.
+- **Still failing, for the owner to decide:** `tests/sky-isles.test.cjs` wants more buildings than empty yards on the islands
+  (Round 581). The bigger Round 841 building pictures don't fit the islands' narrow 75-100px lots at their smallest allowed
+  size, 60% (`buildFit.min`), so those lots stay open paving: on seed 77, 36 buildings to 41 yards.
+  - Lowering the minimum to 45% passes the test (58 buildings to 33 yards on seed 77). The new buildings, though, look like
+    miniatures beside full-size ones, and one replaced a garden.
+  - So the generator is unchanged, and the before and after pictures went to the owner.
+
 ## Round 883: ChatGPT's next task, the Voidsteel armour set
 
 - The owner asked for a new set of gear: highly futuristic, menacing and dark, with gauntlets that cover the entire arm and

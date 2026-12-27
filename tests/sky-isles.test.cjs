@@ -35,8 +35,9 @@ for (const sd of [77, 1, 9]) {
   console.log('seed ' + sd + ': ' + Math.round(r.land * 100) + '% land, ' + r.bridges + ' bridges, ' + r.buildings + ' buildings, ' + r.yards + ' yards, rooms without a square: ' + (r.noSquare.join(' ') || 'none'));
 }
 // (Round 583, owner: "theres no beach in sky isles ... create a new rule for sky edges") the Sky Isles are a sky-edge world: an
-// island ends at its rail, never a beach; Elaris (which inherits the Sky Isles' settings) keeps its lake shores
-assert.strictEqual(JSON.parse(run(`JSON.stringify([GEN_THEMES.sky.skyEdge, GEN_THEMES.sky.plainSea, (GEN_THEMES.sky.isleEdge || []).length > 0, GEN_THEMES.wilds.skyEdge])`)).join(), 'true,true,true,false', 'sky edges: no beach, plain sky, a rail round every island; not in Elaris');
+// island ends at its rail, never a beach. (Round 843: Elaris's lakes use the same machinery, each lake exactly its cells with a
+// shore wall on the grid, so Elaris is a sky-edge world too.)
+assert.strictEqual(JSON.parse(run(`JSON.stringify([GEN_THEMES.sky.skyEdge, GEN_THEMES.sky.plainSea, (GEN_THEMES.sky.isleEdge || []).length > 0, GEN_THEMES.wilds.skyEdge])`)).join(), 'true,true,true,true', 'sky edges: no beach, plain sky, a rail round every island (and round every Elaris lake, Round 843)');
 // (Round 584, owner: "the bridge also extends too far onto the road ... only 100px over the edge") a bridge reaches at most 100px
 // past the open water or sky on each side: a short crossing drops the extra half section, then the whole bridge is scaled down
 { const f = JSON.parse(run(`JSON.stringify([genBridgeFit(400, 300, 100), genBridgeFit(150, 300, 100), genBridgeFit(50, 300, 100)])`));
