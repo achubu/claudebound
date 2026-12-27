@@ -11953,6 +11953,22 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 886: the Sky Isles have a little more land, with gaps exposing the sky
+
+- Owner: "Increase sky isles land slightly with more gaps exposing the sky."
+- More of the road-enclosed blocks are islands: `isleShare` goes from 0.06 to 0.24.
+- New `isleGaps`: a bigger island (130+ cells of 25px) gets one open-sky gap cut through it, or two if it has 300+ cells.
+  - Each gap is 150-250px wide and 150-200px deep, laid on the 50px grid so the outline smoothing keeps it.
+  - A ring of island at least 50px wide stays round each gap, so the streets and their kerbs stay on the island.
+  - The islands under the start and boss rooms never get a gap.
+  - Each gap is edged by the islands' usual marble rim.
+- Land on seeds 77, 1 and 9 is 47%, 48% and 50%, up from 42%, 39% and 43%. Buildings go from 36, 25 and 41 to 56, 47 and 58.
+  Picture: `tools/art-refresh/sky-v2/review/r886-land-gaps.png`.
+- Checks: the gen world and theme contracts pass on seeds 77 and 9, the bridges on seeds 77, 1 and 9, seams on seed 77, and
+  `tests/sky-art.test.cjs`. A walk through every door and object passed on seeds 77 and 1, with no problems.
+- `tests/sky-isles.test.cjs` still fails on buildings against empty yards (Round 884, waiting for the owner). Seed 77 passes it
+  now (56 to 38), and seed 1 doesn't (47 to 54).
+
 ## Round 885: the Voidsteel set as game items (off until its pictures exist)
 
 - `assets/voidsteel.js` (loads after `radiant-gear`) adds the Voidsteel set: six pieces, the Chronospire's endgame armour.
