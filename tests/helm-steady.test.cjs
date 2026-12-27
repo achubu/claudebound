@@ -24,10 +24,7 @@ for d in sorted(glob.glob('assets/characters/looks/*/look.json')):
 print(json.dumps(res))
 `], { cwd: ROOT }).toString();
 const res = JSON.parse(out);
-// Known, sent back to ChatGPT (CHATGPT-TASK.md, Round 791): the Neon Helm is his drawing, which goes in unedited; its side
-// frames 0-2 are drawn 4px narrower than 3-8 (the hero's head is one width in all of them). Remove this once he redraws them.
-const KNOWN = { 'neon-helm': [1, 2] };
 assert(Object.keys(res).length >= 6, 'helmet looks found: ' + Object.keys(res));
-for (const [name, rows] of Object.entries(res)) rows.forEach(([dw, dh], r) => (KNOWN[name] || []).includes(r) ||
+for (const [name, rows] of Object.entries(res)) rows.forEach(([dw, dh], r) => 
   assert(dw <= 2 && dh <= 2, `${name} row ${r}: size changes by ${dw}x${dh}px between frames (it pulses while walking)`));
 console.log('PASS: every helmet keeps one size through each walk (' + Object.keys(res).join(', ') + ')');

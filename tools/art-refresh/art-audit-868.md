@@ -57,5 +57,6 @@ images. Done and waiting:
 | Skiff, crystal cluster, broken clock | not generated yet |
 | Sky Isles booster pack | **in the game** (Round 876, from `MAHe1wRgbCs`) |
 | Elaris booster pack | **in the game** (Round 877, from `MAHe3fGMfMM`) |
-| Vespera, Chronospire packs | not generated yet (`booster-pack-prompts.md`) |
+| Vespera booster pack | **in the game** (Round 880, from `MAHe42yd8e4`) |
+| Chronospire booster pack | **in the game** (Round 881, from `MAHe8Mpbp-Q`) |
 

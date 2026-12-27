@@ -11953,6 +11953,23 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 881: Chronospire booster pack art, every world's pack drawn
+
+- The Chronospire booster pack now has its own art: a towering clockwork spire of brass gears and glowing amber clock
+  faces under a golden sky, seen through a round window on a holographic brass foil pack.
+  - It was generated in Canva (`MAHe8Mpbp-Q`) and saved as `assets/items/packs/chronospire.webp` (420x636).
+  - It is listed in `PACK_ART`. All six worlds now have their own pack art.
+- `tools/art-refresh/art-audit-868.md`: no booster pack art is left to make.
+
+## Round 880: Vespera booster pack art
+
+- The Vespera booster pack now has its own art: a storm-lit crystal city on the coast, with lightning in violet clouds
+  over glowing piers, seen through a round window on an indigo foil pack.
+  - It was generated in Canva (`MAHe42yd8e4`). The first full-size export, in Round 878, hit Canva's cooldown, so this
+    one was scheduled for later.
+  - It is saved as `assets/items/packs/vespera.webp` (420x636) and listed in `PACK_ART`.
+- `tools/art-refresh/art-audit-868.md`: the Vespera pack is done. Only the Chronospire pack is left.
+
 ## Round 879: the Cyber Gloves in every direction (ChatGPT's PR #732)
 
 ChatGPT's PR #732 brought the Cyber Gloves' sheets 3, 4 and 5 and a redone sheet 6. Sheet 6 had been accepted in
