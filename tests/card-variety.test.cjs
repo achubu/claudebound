@@ -14,7 +14,7 @@ function setup(hand, opts = {}) {
   return b;
 }
 const dealt = (b, i = 0) => { const e = b.enemy.hp; playCard(i); return e - b.enemy.hp; };
-const ids = Object.keys(NEW_CARD_WORLD);
+const ids = Object.keys(NEW_CARD_WORLD).filter(id => !expansionCardIds().includes(id)); // Round 878's 62 are in card-expansion.test.cjs
 assert.equal(ids.length, 65, '65 world reward cards beyond the basics (Round 178; Round 185 adds 20 mechanic cards, Round 206 six concept-lab cards, Round 236 Sift, Round 680 six Aetherbloom cards)');
 for (const id of ids) for (let l = 0; l < 4; l++) { assert(defs[id].tiers[l], id + ' has 4 levels'); assert(rules({ id, level: l }).length > 8, id + ' has rules text'); }
 for (const w of ['city', 'elaris', 'sky', 'wilds', 'vespera']) assert(ids.filter(id => NEW_CARD_WORLD[id] === w).every(id => VARIETY_POOLS[w].includes(id)), w + ' offers its own new cards');

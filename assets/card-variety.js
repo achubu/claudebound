@@ -67,7 +67,7 @@ rules = function (c) {
   if (d.blockStrike !== undefined || d.xDamage) base = base.replace(/Deal \d+ damage\.( Pierce: ignores enemy armor\.)?/, '');
   if (d.venomSurge) base = base.replace(/ Poison: \+2 stacking damage each turn\./, ' Poison ' + d.poison + '.');
   if (d.hits) base = base.replace(/Deal (\d+) damage\./, 'Deal $1 damage ' + d.hits + ' times.');
-  return [lead.join(' '), base.replace(/ Burn: 2 damage for 2 turns\./, ''), tail.join(' ')].join(' ').replace(/\s+/g, ' ').trim();
+  return [lead.join(' '), base.replace(/ Burn: 2 damage for 2 turns\./, d.burn ? ' Burn ' + d.burn + ' for 2 turns.' : ''), tail.join(' ')].join(' ').replace(/\s+/g, ' ').trim();
 };
 
 function cleanseOne(b) {
