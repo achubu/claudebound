@@ -17,6 +17,9 @@ for saying the sheet was replaced. (Round 882; the other helmets were refitted t
 
 ## New task (owner): the Voidsteel set, a new suit of armour
 
+**ON HOLD: don't start yet.** The owner is reviewing a reference picture of the set first. This task will say when to go, and
+will add that picture to match.
+
 The owner asked for a new set of gear: **highly futuristic, menacing and dark, with gauntlets that cover the entire arm, with
 the Aetherlink embedded inside them**. The pants are **armour, not trousers**: plated leg armour (owner: "the pants should look
 more like armor than regular pants").
