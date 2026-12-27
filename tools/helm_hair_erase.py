@@ -18,6 +18,8 @@ from PIL import Image
 from scipy import ndimage
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import hero_look_add as hla  # noqa: E402
 HERO = os.path.join(ROOT, 'assets/characters/protagonist-walk9.png')
 LOOKS = os.path.join(ROOT, 'assets/characters/looks')
 CELL, COLS, ROWS = 256, 9, 4
@@ -62,6 +64,7 @@ def shown(look_dir, hero):
 def main():
     hero = np.asarray(Image.open(HERO).convert('RGBA'))
     bad = []
+    restamp = []  # Round 882: helmets that were fitted before their erase grew, stamped again after it (see below)
     for d in sorted(glob.glob(os.path.join(LOOKS, '*'))):
         jp = os.path.join(d, 'look.json')
         if not os.path.isfile(jp) or json.load(open(jp)).get('slot') != 'helmet':
@@ -76,15 +79,21 @@ def main():
             continue
         if not show.any():
             continue  # (nothing new to hide: the look and its version stay as they are)
+        meta = json.load(open(jp))
+        # Round 882: the stamp covers what the look erases, so hiding more hair changes it. A helmet that was fitted before is
+        # stamped again here, or every tool that stamps and then runs this (build_drawn_look, helm_side_fit) leaves it out.
+        if 'heroArea' in meta and hla.fitted(meta, name):
+            restamp.append(name)
         e = np.zeros(hero.shape, np.uint8); e[old | show] = (0, 0, 0, 255)
         Image.fromarray(e).save(ep, optimize=True)
-        meta = json.load(open(jp)); meta['v'] = meta.get('v', 1) + 1
+        meta['v'] = meta.get('v', 1) + 1
         json.dump(meta, open(jp, 'w'), indent=1); open(jp, 'a').write('\n')
         print(f'{name}: {int(show.sum())} hair pixels hidden, v{meta["v"]}')
     if '--check' in sys.argv:
         print('\n'.join(bad) or 'no hair shows outside any helmet')
         sys.exit(1 if bad else 0)
-    subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'hero_look_add.py'), '--rebuild'], check=True)
+    subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'hero_look_add.py')] + (['--stamp'] + restamp if restamp else ['--rebuild']),
+                   check=True)
 
 
 if __name__ == '__main__':

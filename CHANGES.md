@@ -11953,6 +11953,29 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 882: the Neon Helm's first side frames match the rest (ChatGPT's PR #735)
+
+- ChatGPT redrew the Neon Helm in the first three side frames (left idle and walk 1-2, `tools/gear-sheets/neon-helm/out-2.png`).
+  - Those three helmets had been 97px wide in his drawing, while the rest of the side walk (`out-3.png`) is 106px. The
+    helmet grew and shrank as the hero turned and walked.
+  - He used the approved `out-3` art, and the front frames on the sheet are unchanged.
+  - The PR said it replaced an accepted sheet, as asked in Round 879.
+- Rebuilt with `tools/build_drawn_look.py neon-helm`. The helmet is now one size through the whole side walk.
+- The other five helmets are sized to cover what the Neon Helm covers in each frame (Round 772). The wider side helmet left
+  the Chronoguard's chin uncovered in frame 0, so `tools/helm_side_fit.py` refit them all. All six were checked by eye.
+- **Fix to the tools:** the hero-sheet fingerprint (Round 863) includes what a look erases.
+  - `build_drawn_look.py` and `helm_side_fit.py` stamped each helmet and then ran `tools/helm_hair_erase.py`. That step can
+    hide more hair, which changed the area the stamp covers.
+  - So the fresh stamp was already stale. The game then left the helmet out ("the hero was redrawn where it sits"), and the
+    helmet tests failed.
+  - `helm_hair_erase.py` now stamps again any helmet that was fitted before it changed that helmet's erase. A helmet that was
+    already stale still fails `--check`.
+- PR #735 was merged straight to `main` with ChatGPT's own rebuild of the Neon Helm. That rebuild skipped hiding the hair and
+  refitting the other helmets, so this round goes on top of it and replaces the helmet files.
+  - It keeps that merge's change to `tests/helm-steady.test.cjs`, which drops the Round 791 exception for the narrow frames.
+    Every helmet now has to keep one size through the walk.
+- Tests: drawn-look, helmets, helm-steady, look-stamp, look-pairs, hero-wear, hero-wear-renderer and gear-sheet all pass.
+
 ## Round 881: Chronospire booster pack art, every world's pack drawn
 
 - The Chronospire booster pack now has its own art: a towering clockwork spire of brass gears and glowing amber clock
