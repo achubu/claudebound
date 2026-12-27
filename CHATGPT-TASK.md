@@ -17,8 +17,10 @@ for saying the sheet was replaced. (Round 882; the other helmets were refitted t
 
 ## New task (owner): the Voidsteel set, a new suit of armour
 
-**ON HOLD: don't start yet.** The owner is reviewing a reference picture of the set first. This task will say when to go, and
-will add that picture to match.
+**The owner approved this reference picture of the whole set. Match it in every piece:**
+https://raw.githubusercontent.com/achubu/claudebound/main/tools/art-refresh/voidsteel/reference-preview.png (a small preview for now; once
+`tools/art-refresh/voidsteel/reference.png` is there, use that full-size copy instead). Attach it to every prompt below as the
+last image.
 
 The owner asked for a new set of gear: **highly futuristic, menacing and dark, with gauntlets that cover the entire arm, with
 the Aetherlink embedded inside them**. The pants are **armour, not trousers**: plated leg armour (owner: "the pants should look
@@ -56,13 +58,14 @@ pictures, for example https://raw.githubusercontent.com/achubu/claudebound/main/
 
 Hand them back as `assets/items/gear-loot/<look name>.png`, for example `assets/items/gear-loot/voidsteel-gauntlets.png`.
 
-Prompt (complete on its own; use it once per piece, putting that piece's description where it says so):
+Prompt (complete on its own; use it once per piece, putting that piece's description where it says so; attach the reference picture):
 
 > A single piece of futuristic sci-fi armour for a game hero, shown alone, seen from the front, centred on a flat magenta
 > (#FF00FF) background with nothing else in the picture. Part of the Voidsteel set: highly futuristic, menacing and dark,
 > near-black gunmetal and obsidian plates with sharp angular edges and layered segments, and thin glowing deep-blue light
 > lines as small accents only. Painted game art with a bold dark outline and soft shading, lit from the upper left. No skulls,
-> horns, long spikes, insignia, text, logos, shadows or background. The piece: <PIECE>.
+> horns, long spikes, insignia, text, logos, shadows or background. Match the armour in the attached reference picture exactly
+> (its shapes, colours and light lines). The piece: <PIECE>.
 
 The six <PIECE> descriptions:
 - **Helmet:** "a closed helmet that covers the whole head and face, with a narrow glowing blue visor slit and an angular jaw guard".
@@ -81,7 +84,7 @@ The owner sees the gauntlets on the hero before the other views are drawn. Input
 Hand each back as `tools/gear-sheets/voidsteel-gauntlets/gen-<n>.png`, the generated picture exactly as it is (Round 786:
 never key, crop, resize, merge or lay it over the input).
 
-Prompt (complete on its own; attach the input sheet first and your gauntlets loot picture second):
+Prompt (complete on its own; attach the input sheet first, your gauntlets loot picture second and the reference picture third):
 
 > Edit the first attached image. It is a game sprite sheet of one young man on a flat magenta (#FF00FF) background. Keep
 > everything exactly as it is: the same poses, the same frame positions and sizes, the same head, face, hair, T-shirt, trousers

@@ -11969,6 +11969,7 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - Then the owner asked for a Canva reference first. It was generated (`MAHe9j9oX90`); its preview is in
   `tools/art-refresh/voidsteel/reference-preview.png`, and the full-size export waits for Canva's cooldown. ChatGPT's task is on
   hold until the owner approves the look.
+- The owner approved the reference; the task is live, with the reference attached to every prompt.
 - The game has no Voidsteel items yet. They get stats, a source and the Gear screen once the owner approves the look.
 
 ## Round 882: the Neon Helm's first side frames match the rest (ChatGPT's PR #735)
