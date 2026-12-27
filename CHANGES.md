@@ -11953,6 +11953,21 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 883: ChatGPT's next task, the Voidsteel armour set
+
+- The owner asked for a new set of gear: highly futuristic, menacing and dark, with gauntlets that cover the entire arm and
+  show the Aetherlink embedded inside them. The pants are to look like armour, not ordinary trousers.
+- `CHATGPT-TASK.md` now gives it to ChatGPT in two steps:
+  - Step 1: six loot pictures, one per slot: `voidsteel-helm`, `-chest`, `-gauntlets`, `-belt`, `-pants`, `-boots`.
+  - Step 2: the gauntlets drawn on the hero's front view (sheets 1-2), so the owner can see them on him before the other views
+    and pieces are drawn.
+- Both gauntlets carry the Aetherlink, and they are exactly alike. The game makes the right-facing walk by mirroring the
+  left-facing one, so anything on only one arm would jump to the other arm there (the Cyber Gloves' wrist module did this,
+  Round 848).
+- The input sheets are in `tools/gear-sheets/voidsteel-gauntlets/in-1.png` to `in-6.png`, the same hero frames the Cyber
+  Gloves were drawn on. `sheets.json` (its `_band` reaching the shoulders) is written when the sheets come in.
+- The game has no Voidsteel items yet. They get stats, a source and the Gear screen once the owner approves the look.
+
 ## Round 882: the Neon Helm's first side frames match the rest (ChatGPT's PR #735)
 
 - ChatGPT redrew the Neon Helm in the first three side frames (left idle and walk 1-2, `tools/gear-sheets/neon-helm/out-2.png`).
