@@ -11953,6 +11953,31 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 885: the Voidsteel set as game items (off until its pictures exist)
+
+- `assets/voidsteel.js` (loads after `radiant-gear`) adds the Voidsteel set: six pieces, the Chronospire's endgame armour.
+  - **Voidsteel Helm:** +16 max HP.
+  - **Voidsteel Chestplate:** +14 max HP.
+  - **Voidsteel Gauntlets:** +3 attack-card damage.
+  - **Voidsteel Belt:** Pierce 3.
+  - **Voidsteel Legplates:** +3 Armor.
+  - **Voidsteel Boots:** +2 Armor.
+  - Each piece is a step above the Chronospire's own pieces (Chronoguard Helm +14, Timeworn Shirt +12).
+- **Where it comes from:** once the Chronospire's final boss has fallen, every later win over a Chronospire boss or mini-boss
+  drops one Voidsteel piece you don't own yet, so six wins complete the set. The final boss's first win drops nothing. The pieces
+  are never a world's door pieces (`gearOf` leaves out `GEAR[id].set`).
+- **Set bonus**, by pieces worn:
+  - 2 pieces: +1 Armor.
+  - 4 pieces: +2 attack-card damage.
+  - 6 pieces: **Void Surge**. The first time each fight you start a turn below half health, you deal 12 damage and gain 12 Block.
+  - The bonus shows on the Gear screen with each piece's boost.
+- **Off for now** (`VOIDSTEEL_LIVE = false`): every gear piece needs a 128px icon and a worn look, and they come from ChatGPT's
+  pictures (`CHATGPT-TASK.md`, Round 883). When the pictures are in, switch it on, make the icons from the loot pictures as the
+  helms' were (Round 666), and add the looks.
+- `tests/voidsteel.test.cjs` installs the set and checks the slots, door pieces, set bonus, drops (one a win until the set is
+  complete) and Void Surge (once per fight). The gear, gear-rules, gear-icons, radiant-gear, god-mode, helmets and boss-doors
+  tests still pass.
+
 ## Round 884: three old test failures looked into; two were stale checks
 
 - `tests/world-objects.test.cjs` and `tests/world-relays.test.cjs` expected Solaris's objects to be named `elaris-*`. Since

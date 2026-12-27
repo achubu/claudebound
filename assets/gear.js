@@ -46,7 +46,7 @@ const GEAR = {
   stormcallerHelm: { name: 'Stormcaller Helm', slot: 'helmet', world: 'vespera', stat: 'health', value: 11, bossDrop: true },
   chronoguardHelm: { name: 'Chronoguard Helm', slot: 'helmet', world: 'chronospire', stat: 'health', value: 14, bossDrop: true }
 };
-const gearOf = world => Object.keys(GEAR).filter(id => GEAR[id].world === world && !GEAR[id].bossDrop && !GEAR[id].radiant); // (Round 663: never a radiant copy) // (the two door pieces; helmets drop from the boss)
+const gearOf = world => Object.keys(GEAR).filter(id => GEAR[id].world === world && !GEAR[id].bossDrop && !GEAR[id].radiant && !GEAR[id].set); /* (Round 885: never a set piece, assets/voidsteel.js) */ // (Round 663: never a radiant copy) // (the two door pieces; helmets drop from the boss)
 const GEAR_ICON_VERSION = '666';
 const gearArtPath = id => 'assets/items/gear/' + ((GEAR[id] && GEAR[id].base) || id) + '.png?v=' + GEAR_ICON_VERSION; // (Round 663: a radiant piece shows its own piece's picture, recoloured by CSS)
 function gearText(id) { const g = GEAR[id]; return GEAR_STATS[g.stat](g.value); }
