@@ -11953,6 +11953,47 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 878: 62 new cards, 24 pack cards in every world
+
+Owner: "we will also need to add more cards to the game" (the proposal to bring every world to 24 was approved).
+
+- **`assets/card-expansion.js`** (loads after `chain`) adds 62 cards: Neon Aftermath +7, Solaris +10, Sky Isles +12,
+  Elaris +6, Vespera +12, Chronospire +15. Every world's booster-pack pool now holds 24 cards of its own.
+- Each new card uses only effects the game already resolves, so there is no new battle code:
+  - the world mechanics: Hack, Heat and sear, Tailwind, Growth, Stormcharge and Discharge, Suspend and Accelerate;
+  - Follow-through, Amplify and Choose one;
+  - Breach, Poison, Burn, Bind, Shock, Pierce, multi-hit, Aether, draw-next and mirrored Block.
+- Each card's numbers sit beside the existing cards of its cost and world.
+- A card whose effect belongs to its world's mechanic joins that mechanic's list, so it shows the mechanic's tag and
+  the battle tray.
+- The new cards are loot in their world (quests, vault and chests through `worldLootPool`) and are in its packs.
+  Adding them changes which loot card a quest still to be finished will pay.
+- **Rarity comes from power, as for every card.** The owner's fixed shares (40/28/18/10/4) apply per world, so the
+  new cards spread across all five tiers:
+
+  | Rarity | New cards |
+  | --- | --- |
+  | Common | 12 |
+  | Rare | 24 |
+  | Super Rare | 15 |
+  | Ultimate Rare | 7 |
+  | Transcendent | 4 |
+
+  The new Transcendents are System Overload, Helios Lance, World Tree's Wrath and Thunder Release. The Sky Isles and
+  the Chronospire keep their old top cards.
+- **Stand-in art.** Owner, Round 782: archived card art may stand in. `tools/expansion_standins.py` gives each new card
+  a different archived painting, picked by theme from the 32 old painted cards and their four stages. Each is saved as a
+  512px WebP at `assets/cards/level0/<id>.webp` and shown at every level (`EXPANSION_ART_STANDIN`, a `cardArtPath`
+  wrapper) until the card's own art is drawn. The archive's `assets/cards/` folder holds pixel icons, not paintings, so
+  it is not used.
+- **Fixed: Burn was missing from cards' text.** Card Variety's rules wrapper removed the Burn sentence from every card,
+  so Sunflare and Cinder Lance never said they burn. It now reads "Burn N for 2 turns."
+- Tests:
+  - `tests/card-expansion.test.cjs`: 24 pack cards per world; every new card has four levels, rules text, a rarity,
+    loot placement and its stand-in art; it plays at every level; spot checks of what the text says.
+  - `tests/card-variety.test.cjs` counts only the older cards.
+  - The harness loads `card-expansion`.
+
 ## Round 877: Elaris booster pack art
 
 - The Elaris (forest) booster pack now has its own art: ruined towers overgrown with vines,

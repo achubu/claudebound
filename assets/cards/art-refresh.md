@@ -29,3 +29,19 @@ To add or replace a picture: package it as a 512px WebP at `assets/cards/level<N
 `refreshedCardArt` (`assets/cards.js`; a missing stage shows the one below) and in `tests/card-art.test.cjs`, and bump the
 `cards.js?v=` tag in `index.html` and `compendium.html`. Canva (connector) is the current generator for card art: give it the
 card's existing picture as the reference so the levels match.
+
+## Round 878: 62 new cards on stand-in art
+
+These show an archived painting (`tools/expansion_standins.py`) until their own art is drawn. When one gets real art, add it to `refreshedCardArt` and take it out of the tool's table.
+
+- **Neon Aftermath**: Firewall Breaker (`firewallBreaker`), Neon Rush (`neonRush`), Rootkit (`rootkit`), Holo Decoy (`holoDecoy`), Pulse Cannon (`pulseCannon`), System Overload (`systemOverload`), Data Siphon (`dataSiphon`)
+
+- **Solaris**: Ember Dash (`emberDash`), Mirage Ward (`mirageWard`), Solar Flare (`solarFlare`), Dune Strider (`duneStrider`), Sunforged Aegis (`sunforgedAegis`), Kiln Burst (`kilnBurst`), Helios Lance (`heliosLance`), Glass Storm (`glassStorm`), Caravan Cache (`caravanCache`), Scorch Mend (`scorchMend`)
+
+- **Sky Isles**: Feather Dart (`featherDart`), Cloud Piercer (`cloudPiercer`), Storm Veil (`stormVeil`), Sky Hook (`skyHook`), Jetstream (`jetstream`), Zenith Dive (`zenithDive`), Wind Rider (`windRider`), Arc Storm (`arcStorm`), Aero Barrier (`aeroBarrier`), Skyforge Hammer (`skyforgeHammer`), Thermal Lift (`thermalLift`), Crosswind (`crosswind`)
+
+- **Elaris**: Canopy Crash (`canopyCrash`), Spore Lance (`sporeLance`), Vine Snare (`vineSnare`), Photosynthesis (`photosynthesis`), Venom Bloom (`venomBloom`), World Tree's Wrath (`worldTreeWrath`)
+
+- **Vespera**: Ion Shell (`ionShell`), Volt Lash (`voltLash`), Surge Tide (`surgeTide`), Thunder Release (`thunderRelease`), Crystal Lattice (`crystalLattice`), Stormglass Blade (`stormglassBlade`), Undertow (`undertow`), Lighthouse Beam (`lighthouseBeam`), Squall Surge (`squallSurge`), Tide Turner (`tideTurner`), Galvanic Mend (`galvanicMend`), Thunder Siege (`thunderSiege`)
+
+- **Chronospire**: Tick Strike (`tickStrike`), Gear Guard (`gearGuard`), Pendulum Swing (`pendulumSwing`), Time Loop (`timeLoop`), Stasis Field (`stasisField`), Epoch Cleave (`epochCleave`), Second Hand (`secondHand`), Chrono Ward (`chronoWard`), Hourglass Bolt (`hourglassBolt`), Rewind Strike (`rewindStrike`), Gearstorm (`gearstorm`), Paradox Shield (`paradoxShield`), Overwind (`overwind`), Temporal Echo (`temporalEcho`), Causality Break (`causalityBreak`)
