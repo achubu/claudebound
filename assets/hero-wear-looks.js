@@ -55,7 +55,7 @@ const HERO_WEAR_DATA = {
    "tempestGloves"
   ],
   "overlay": "assets/characters/looks/cyber-gloves/overlay.png",
-  "v": 8,
+  "v": 11,
   "erase": "assets/characters/looks/cyber-gloves/erase.png"
  },
  "cyber-pants": {

@@ -82,12 +82,12 @@ def near_diff(out, base, r):
     return best
 
 
-def piece_lined(out, base, band, near=0):
+def piece_lined(out, base, band, near=0, part_warm=0.6):
     """the piece in a generated frame lined up with the game's: within the band, every part of his drawing that clearly differs
     from the game's frame (resampling softens every pixel a little, so the threshold is higher than for a frame drawn in place),
     holes filled: the far leg is taken whole, so nothing of the old clothes can show through. near > 0 (sheets.json "_near",
     Round 787): a warm pixel (skin, khaki, the brown belt) whose colour the game's frame has within that many px is his
-    redrawing of the hero, not the piece (a chest piece's frames carry the belt, the trousers' top and arm edges a pixel or two
+    redrawing of the hero, not the piece, and so is a loose part more than part_warm (sheets.json "_partWarm", default 0.6) warm (a chest piece's frames carry the belt, the trousers' top and arm edges a pixel or two
     off, which would cover other gear); the piece's own greys and blues are never judged this way"""
     ch = (np.abs(out - base).sum(2) > 80) & ~mag(out)
     if near:  # (only warm colours, skin, khaki and the brown belt: the piece's own greys and navy stay whole)
@@ -106,7 +106,7 @@ def piece_lined(out, base, band, near=0):
         lab, n = ndimage.label(keep)
         for i in range(1, n + 1):
             part = lab == i
-            if warm[part].mean() > 0.6:
+            if warm[part].mean() > part_warm:
                 keep[part] = False
     return keep
 
@@ -138,6 +138,7 @@ def build(look):
     # after that one when both are worn (look.json "with")
     on = plan.pop('_on', None)
     near = plan.pop('_near', 0)
+    part_warm = plan.pop('_partWarm', 0.6)  # Round 879: the share of warm pixels above which a loose part is his redrawn hero (the gloves: 0.3)
     band = plan.pop('_band', None)  # (Round 786: rows of a 512px frame where the piece is; a lined-up frame's piece is taken only there)
     rband = band  # (no band: a lined-up frame is fitted on the head and shirt)
     band = band or [0, 512]
@@ -171,7 +172,7 @@ def build(look):
             if want is None or np.abs(want - b).mean() > 0.5:
                 stale.append(f'{name}: row {r} column {c}')
                 continue
-            m = piece_lined(o, b, band, near) if regd else piece(o, b)
+            m = piece_lined(o, b, band, near, part_warm) if regd else piece(o, b)
             frame = np.full((512, 512, 3), (255, 0, 255), np.uint8); frame[:, X0:X0 + CW] = o
             rgba = np.asarray(key(Image.fromarray(frame))).copy()
             pm = np.zeros((512, 512), bool); pm[:, X0:X0 + CW] = ndimage.binary_dilation(m)
