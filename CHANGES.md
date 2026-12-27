@@ -11953,6 +11953,13 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 877: Elaris booster pack art
+
+- The Elaris (forest) booster pack now has its own art: ruined towers overgrown with vines,
+  seen through a round window on a dark foil pack. It was generated in Canva (`MAHe3fGMfMM`), exported
+  at full size and saved as `assets/items/packs/wilds.webp` (420x636). It is listed in `PACK_ART`.
+- `tools/art-refresh/art-audit-868.md`: the Elaris pack is done; Vespera and the Chronospire are still to do.
+
 ## Round 876: Sky Isles booster pack art
 
 The Sky Isles pack (Canva `MAHe1wRgbCs`: a white, silver and sapphire floating city in a silver foil wrapper, no pink or
