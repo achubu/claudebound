@@ -7,7 +7,7 @@ const { run } = require('./expansion.test.cjs');
 const r = JSON.parse(run(`(() => { const out = {}; newGame();
   for (const w of Object.keys(WORLD_RELAYS)) {
     configureRegion(w); const d = WORLD_RELAYS[w], start = Object.keys(rooms).find(isStartRoom), list = worldRelayRooms(), o = { rooms: list.length };
-    o.frac = list.map(k => regionDistanceFrac(k)); o.routed = typeof ROUTES !== "undefined" && !!ROUTES[w]; if (o.routed) o.bands = list.map(k => routeBandOf(k)).join() === ROUTES[w].targets.join(); /* Round 860: routed worlds, one on each boss road (tests/route-placement.test.cjs) */ o.noStart = !list.includes(start); o.noPoi = list.every(k => !poiAt(k));
+    o.frac = list.map(k => regionDistanceFrac(k)); o.routed = typeof ROUTE_WORLDS !== "undefined" && ROUTE_WORLDS.includes(w); /* Round 884: the Chronospire has a route plan (Round 865) but its breakers stand where its own map planned them, one per wing, as tests/route-placement.test.cjs expects */ if (o.routed) o.bands = list.map(k => routeBandOf(k)).join() === ROUTES[w].targets.join(); /* Round 860: routed worlds, one on each boss road (tests/route-placement.test.cjs) */ o.noStart = !list.includes(start); o.noPoi = list.every(k => !poiAt(k));
     const reach = (k, it) => { for (let r = 0; r <= 36; r += 4) for (let a = 0; a < 16; a++) if (walkable(k, it.x + r * Math.cos(a * Math.PI / 8), it.y + r * Math.sin(a * Math.PI / 8), 0)) return true; return false; };
     const vroom = quietItemRooms(1)[0]; o.startEmpty = worldRelayItems(start).length === 0; o.vroomAlone = !poiAt(vroom) && !list.includes(vroom) && vroom !== start;
     o.walk = list.concat([vroom]).every(k => worldRelayItems(k).every(it => reach(k, it)));
@@ -48,7 +48,7 @@ const fs = require('fs');
 const art = JSON.parse(run(`(() => { const o = {}; for (const w of Object.keys(WORLD_RELAYS)) { configureRegion(w); const d = WORLD_RELAYS[w]; o[w] = [poiArt({ type: d.sw.type }), poiArt({ type: d.vault.type })]; } configureRegion('city');
   o.stag = monsterArt('chronoStag'); o.heron = monsterArt('chronoHeron'); return JSON.stringify(o); })()`));
 for (const w of ['elaris', 'sky', 'wilds', 'vespera', 'chronospire']) for (const a of art[w]) {
-  assert(a && a.startsWith(w + '-'), w + ': switch and vault use their paintings (' + art[w] + ')');
+  assert(a && a.startsWith((w === 'elaris' ? 'solf' : w) + '-') /* Round 798: Solaris's objects are solf-* */, w + ': switch and vault use their paintings (' + art[w] + ')');
   assert.strictEqual(fs.readFileSync('assets/items/poi/' + a + '.webp').toString('ascii', 0, 4), 'RIFF', a);
 }
 assert(art.stag.includes('chronospire/pendulum-stag.webp') && art.heron.includes('chronospire/hourglass-heron.webp'), 'Chronospire\'s Pendulum Stag and Hourglass Heron have their own sheets');
