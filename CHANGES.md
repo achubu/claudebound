@@ -11953,6 +11953,29 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 879: the Cyber Gloves in every direction (ChatGPT's PR #732)
+
+ChatGPT's PR #732 brought the Cyber Gloves' sheets 3, 4 and 5 and a redone sheet 6. Sheet 6 had been accepted in
+Round 873; the new one matches sheet 5's back plates better.
+- **Review:**
+  - The back view shows the gloves' backs.
+  - In the side views the far hands read as narrow edges, including the three ChatGPT asked about.
+  - The cuffs are plain and both gloves are alike.
+  - `tools/sheet_register.py` lines every frame up with the game's frame at a mean colour error of 2.0 to 6.1 (the
+    limit is 12).
+- **Built** with `tools/build_sheet_look.py cyber-gloves`. The look now has rows 0-3 (front, left, right mirrored, back),
+  is stamped to today's hero, and is v11. `hero-wear-looks.js` is tagged `?v=round879`.
+- **Lifting only the gloves.** A generated sheet repaints arm, trouser-seam and waistband edges slightly, and the first
+  build lifted those strips along with the gloves. `look-stamp` caught it: redrawing two frames' feet flagged the gloves.
+  - The gloves' `sheets.json` now uses the chest's `"_near": 3`, which drops skin and khaki the game's frame already has
+    within 3px.
+  - It also uses a new `"_partWarm": 0.3`: a loose part more than 30% warm is redrawn hero, not glove. The default stays
+    0.6, as the chest had.
+  - What is left is the gloves, a few specks of their edges, and the far hands where they peek out.
+- Every worn look now covers all 36 frames.
+- `CHATGPT-TASK.md` thanks ChatGPT and has no new task yet; the owner chooses the next piece. `CHATGPT-NOTES.md` asks it
+  to say when it replaces an accepted sheet. PR #732 is closed.
+
 ## Round 878: 62 new cards, 24 pack cards in every world
 
 Owner: "we will also need to add more cards to the game" (the proposal to bring every world to 24 was approved).

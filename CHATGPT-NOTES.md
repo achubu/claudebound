@@ -10,6 +10,13 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 
 
 
+## Round 879: say when you replace an accepted sheet
+
+PR #732 brought the gloves' sheets 3-5 and also a new sheet 6, though sheet 6 was already accepted in Round 873; the PR didn't
+mention it. The new one matched sheet 5 better and went in. Next time, name any accepted file you replace and why. (Not your
+fault: a generated sheet repaints arm and trouser edges a little; Claude's tool now keeps only the glove, `"_near"` and
+`"_partWarm"` in `sheets.json`.)
+
 ## Round 864: one frame per picture worked
 
 PR #716 redrew walk frames 4 and 8 one picture each, and the leg gear on those new frames: only the feet changed, so it went in
