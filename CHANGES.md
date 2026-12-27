@@ -11966,6 +11966,9 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
   Round 848).
 - The input sheets are in `tools/gear-sheets/voidsteel-gauntlets/in-1.png` to `in-6.png`, the same hero frames the Cyber
   Gloves were drawn on. `sheets.json` (its `_band` reaching the shoulders) is written when the sheets come in.
+- Then the owner asked for a Canva reference first. It was generated (`MAHe9j9oX90`); its preview is in
+  `tools/art-refresh/voidsteel/reference-preview.png`, and the full-size export waits for Canva's cooldown. ChatGPT's task is on
+  hold until the owner approves the look.
 - The game has no Voidsteel items yet. They get stats, a source and the Gear screen once the owner approves the look.
 
 ## Round 882: the Neon Helm's first side frames match the rest (ChatGPT's PR #735)
