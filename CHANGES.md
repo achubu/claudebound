@@ -11953,6 +11953,13 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 888: the Voidsteel reference at full size
+
+- The owner-approved Voidsteel reference (Round 883) was exported from Canva at full size, 1024x1536, once Canva's cooldown ended.
+  It is saved as `tools/art-refresh/voidsteel/reference.png`.
+- The 133x200 preview it replaces is deleted.
+- `CHATGPT-TASK.md` now links the full-size copy for every Voidsteel prompt.
+
 ## Round 887: Sky Isles land raised until buildings outnumber yards
 
 - Owner: "Keep increasing land gradually until it fits", and "you can slowly increase the cap as well".

@@ -18,8 +18,7 @@ for saying the sheet was replaced. (Round 882; the other helmets were refitted t
 ## New task (owner): the Voidsteel set, a new suit of armour
 
 **The owner approved this reference picture of the whole set. Match it in every piece:**
-https://raw.githubusercontent.com/achubu/claudebound/main/tools/art-refresh/voidsteel/reference-preview.png (a small preview for now; once
-`tools/art-refresh/voidsteel/reference.png` is there, use that full-size copy instead). Attach it to every prompt below as the
+https://raw.githubusercontent.com/achubu/claudebound/main/tools/art-refresh/voidsteel/reference.png (full size, 1024x1536). Attach it to every prompt below as the
 last image.
 
 The owner asked for a new set of gear: **highly futuristic, menacing and dark, with gauntlets that cover the entire arm, with
