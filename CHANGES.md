@@ -11953,6 +11953,50 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 896: techno music and bass-heavy sound, with a music player
+
+- Owner: "add everything you can but make sure it fits the techno world vibe with bass if you can", and "add a music player
+  near the menu, minimalist to control the music".
+- New `assets/audio.js` (loads just before `god-mode.js`). All sound is made in the browser with Web Audio; no files are
+  needed.
+- **Music:** a techno track for each world, built live by a step sequencer: kick, sub and rolling bass, hats, claps, a pad
+  that ducks under the kick, and an arp through a delay. Each world has its own key, scale, tempo, chords and colour
+  (`WORLD_MUSIC`):
+  - Neon Aftermath: A minor, 124 BPM.
+  - Solaris: G phrygian dominant, 118 BPM, a nasal desert arp.
+  - Sky Isles: B lydian, 122 BPM, an airy pad.
+  - Elaris: F# dorian, 116 BPM, wood clicks.
+  - Vespera: E minor, 128 BPM, wind and rain sweeps.
+  - Chronospire: G# harmonic minor, 130 BPM, a clock tick.
+- **Three modes** (`MUSIC_MODES`):
+  - Explore builds and breaks down over a 32-bar cycle.
+  - Battle is faster, with a rolling 16th bass and claps.
+  - Boss is faster still, with distorted bass, extra kicks and snare rolls.
+  - Tracks crossfade when the world or the fight changes.
+  - Measured in the browser (`tests/audio-render.cjs`): bass is 60-80% of every track's energy.
+- **Effects:** every battle sound redone with a sub under it, and new sounds for playing a card, drawing, shuffling, ending a
+  turn, tearing and flipping a pack, picking up a world material, opening objects and the Cardsmith, Wanted contracts, quests,
+  travel, level-ups (the missing `level` sound), boss intros and menus (`AUDIO_SFX`, 24 sounds).
+- **Controls:**
+  - A minimalist music player beside the Menu button: play/pause, a little equaliser while music plays, the track's name,
+    skip (Auto follows the world you are in, then each world's track in turn) and a music volume slider. On phones it keeps
+    only play/pause and skip.
+  - Music and Effects sliders in the Menu.
+  - All of these are remembered (`aethercede-audio`). The battle 🔊 still mutes everything.
+- **Real tracks:** a path in `AUDIO_TRACKS[world][mode]` (a looping MP3/OGG) or `AUDIO_SFX_FILES[name]` plays instead of the
+  made-up one, through the same controls.
+  - The owner's Suno song "Event Horizon" is meant for Neon Aftermath, but Suno serves its file scrambled and decodes it only
+    in its own player, so it waits for the owner's download (Suno's Download, MP3).
+- Tests:
+  - New `tests/audio.test.cjs`: a stand-in AudioContext counts what the sequencer schedules (four on the floor, the
+    breakdown, rolling sub bass in battle and boss); every effect makes sound; volume settings clamp and are kept; the track
+    follows the world and the fight; the Menu sliders.
+  - New `tests/audio-render.cjs` (browser): renders all 18 tracks, checks level and bass share, and checks the live music
+    switches to the boss track and back.
+  - `tests/juice.test.cjs` now checks that the battle sounds are among more.
+  - Passing: battle, duel, boss-loss, booster-packs, quests, leaders, card-twists, exploration, tutorial, rebalance,
+    world-mechanics, world-materials, bounty-boards, ui-clarity, god-mode, save-roundtrip and expansion.
+
 ## Round 895: a material in every world, traded at the Cardsmith for booster packs
 
 - Owner: "each world also needs a special material that can be collected and traded in for booster packs at the card vendors in
