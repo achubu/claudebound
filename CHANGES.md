@@ -11953,6 +11953,14 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 898: "Where the Reeds Bend" for Vespera
+
+- The owner's fourth song, "Where the Reeds Bend" (about 3 minutes, MP3 at 192 kbps), is Vespera's exploring music
+  (`assets/audio/music/vespera-explore.mp3`, `AUDIO_SONGS`). No world was named; reeds bending in the wind by the water fit
+  the storm coast.
+- Battles and bosses in Vespera keep the made-up battle and boss techno.
+- `tests/audio.test.cjs` passes and checks the new file is there and wired.
+
 ## Round 897: the owner's songs for Neon Aftermath, Elaris and the Sky Isles
 
 - The owner sent three songs, each about 3 minutes, MP3 at 192 kbps, in `assets/audio/music/`. Each is listed in `AUDIO_SONGS`
