@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Round 878: stand-in art for the 62 new cards (assets/card-expansion.js). Owner, Round 782: archived card
+"""Round 878: stand-in art for the new cards (62 in Round 878, 72 more in Round 889) (assets/card-expansion.js). Owner, Round 782: archived card
 paintings may stand in while new art is made. Each new card borrows the archived painting below (closest in
 theme), saved as a 512px WebP at assets/cards/level0/<id>.webp and shown at every level until its own art
 exists. Re-run after changing the table; a card that gets real art is taken out of it and out of
@@ -26,6 +26,25 @@ STANDIN = {  # new card: archived painting, as name/stage (every stand-in a diff
     'stasisField': 'crystalAegis/0', 'epochCleave': 'cleave/1', 'secondHand': 'riposte/1', 'chronoWard': 'crystalAegis/1',
     'hourglassBolt': 'verdict/0', 'rewindStrike': 'counter/0', 'gearstorm': 'shatter/1', 'paradoxShield': 'bastion/1',
     'overwind': 'oath/0', 'temporalEcho': 'oath/1', 'causalityBreak': 'verdict/2',
+    # Round 889: the second wave
+    'bitFlip': 'logicBomb/3', 'proxyShield': 'afterimageWard/2', 'packetStorm': 'packetSniff/0', 'neonBaton': 'wardbreakerStep/0',
+    'kernelPanic': 'logicBomb/1', 'firmwarePatch': 'mend/3', 'spikeDriver': 'paradoxEdge/0', 'ghostRoute': 'ghostProtocol/0',
+    'chromeBreaker': 'logicBomb/2', 'signalJam': 'packetSniff/1', 'overchargedShot': 'spark/0', 'nullRoute': 'afterimageWard/1',
+    'sunspark': 'noonBlaze/0', 'sandshroud': 'scorchingSands/0', 'furnaceHeart': 'cinderCapacitor/0', 'obsidianEdge': 'cleave/2',
+    'pyreVolley': 'noonBlaze/1', 'dawnMend': 'noonPeal/0', 'sirocco': 'scorchingSands/1', 'searingBrand': 'cinder/2',
+    'sunwellBulwark': 'gearwardBulwark/2', 'meltdown': 'phoenix/2', 'mirageStep': 'heatwave/1', 'crucible': 'cinderCapacitor/1',
+    'gustKick': 'gale/0', 'cirrusStep': 'squallStep/1', 'stormLance': 'lightningRod/0', 'galeForce': 'gustChain/2',
+    'mistGuard': 'windWall/2', 'hawksEye': 'skydive/0', 'highAltitude': 'skydive/1', 'cycloneFury': 'gale/3',
+    'skyAnchor': 'windWall/1', 'breezeMend': 'featherfallGrace/2', 'sonicBoom': 'stormbellToll/0', 'feintSpiral': 'duskProtocol/1',
+    'mossDart': 'saplingStrike/3', 'taprootGuard': 'guard/2', 'thornVolley': 'saplingStrike/1', 'sapMend': 'barkskin/1',
+    'overgrowthCrush': 'ancientOak/2', 'toxinBurst': 'venom/2', 'bramblehide': 'barkskin/2', 'seedVault': 'saplingStrike/2',
+    'creeperLash': 'ancientOak/3', 'forkedPath': 'duskProtocol/2', 'rotFang': 'venom/3', 'groveColossus': 'barkskin/3',
+    'staticTap': 'capacitorSpark/2', 'brineWall': 'cisternAegis/2', 'maelstrom': 'riptide/0', 'conduit': 'staticCoil/2',
+    'overloadBurst': 'lightningRod/1', 'tidalHook': 'riptide/1', 'seaSpray': 'glacial/1', 'coralBastion': 'crystalWard/1',
+    'ripCurrent': 'riptide/2', 'stormDrum': 'stormbellToll/1', 'galeWatch': 'noonPeal/1', 'leviathansCall': 'glacial/2',
+    'clockTap': 'strike/2', 'escapement': 'crystalAegis/2', 'minuteVolley': 'shatter/2', 'skipAhead': 'focus/2',
+    'frozenSecond': 'crystalWard/2', 'woundSpring': 'paradoxEdge/1', 'hourHand': 'verdict/3', 'recoilSpring': 'counter/1',
+    'tempoShift': 'paradoxEdge/2', 'entropyRay': 'crystalShard/2', 'mainspringGuard': 'gearwardBulwark/3', 'zeroHour': 'cleave/3',
 }
 def find(src):
     name, stage = src.split('/')

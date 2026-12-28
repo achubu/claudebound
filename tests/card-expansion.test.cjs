@@ -1,4 +1,4 @@
-// Round 878: 62 new cards, so every world's booster-pack pool holds 24 cards of its own; each plays and does what its text says.
+// Round 878: 62 new cards, and Round 889: 72 more, so every world's booster-pack pool holds 36 cards of its own; each plays and does what its text says.
 const fs = require('node:fs'), path = require('node:path');
 const { run } = require('./expansion.test.cjs');
 const out = run(`(() => {
@@ -15,10 +15,11 @@ function setup(hand, opts = {}) {
   return b;
 }
 const ids = expansionCardIds(), home = {};
-assert.equal(ids.length, 62, '62 new cards');
-assert.equal(new Set(ids).size, 62, 'no id twice');
+assert.equal(ids.length, 134, '134 new cards (62 + 72)');
+assert.equal(new Set(ids).size, 134, 'no id twice');
+for (const id of Object.values(EXPANSION_WAVE_2).flat().map(c => c[0])) assert.equal(Object.values(defs).filter(d => d.name === defs[id].name).length, 1, defs[id].name + ' is the only card with its name (Round 889 wave)');
 for (const w of WORLD_ORDER) for (const id of packWorldPool(w)) home[id] ||= w;
-for (const w of WORLD_ORDER) assert.equal(Object.keys(home).filter(id => home[id] === w).length, 24, w + ' has 24 pack cards of its own');
+for (const w of WORLD_ORDER) assert.equal(Object.keys(home).filter(id => home[id] === w).length, 36, w + ' has 36 pack cards of its own');
 for (const id of ids) {
   const w = NEW_CARD_WORLD[id];
   assert(VARIETY_POOLS[w].includes(id) && worldLootPool(w).includes(id), id + ' is loot in ' + w);
@@ -45,6 +46,12 @@ b = setup(['voltLash']); playCard(0); assert.equal(b.stormcharge, 2, 'Volt Lash 
 b = setup(['thunderRelease']); b.stormcharge = 6; hp = b.enemy.hp; playCard(0); assert.equal(hp - b.enemy.hp, 6 + 4, 'Thunder Release discharges Stormcharge + 4'); assert.equal(b.block, 4);
 b = setup(['gearstorm']); hp = b.enemy.hp; playCard(0); assert.equal(hp - b.enemy.hp, 12, 'Gearstorm: 3 x 4');
 b = setup(['overwind']); playCard(0); assert.equal(b.energy, 6, 'Overwind: +1 energy'); assert(b.exhaust.some(c => c.id === 'overwind'), 'and exhausts');
+b = setup(['packetStorm']); hp = b.enemy.hp; playCard(0); assert.equal(hp - b.enemy.hp, 9, 'Packet Storm: 3 x 3'); assert.equal(b.glitch, 1, 'and Hack 1');
+b = setup(['sunspark']); playCard(0); assert.equal(b.burn, 2, 'Sunspark: Burn 2');
+b = setup(['stormLance']); hp = b.enemy.hp; playCard(0); assert.equal(hp - b.enemy.hp, 11, 'Storm Lance: 11 damage');
+b = setup(['toxinBurst']); playCard(0); assert.equal(b.poison, 4, 'Toxin Burst: Poison 4');
+b = setup(['overloadBurst']); b.stormcharge = 5; hp = b.enemy.hp; playCard(0); assert.equal(hp - b.enemy.hp, 5 + 8, 'Overload Burst discharges Stormcharge + 8');
+b = setup(['recoilSpring']); hp = b.enemy.hp; playCard(0); assert.equal(hp - b.enemy.hp, 5, 'Recoil Spring: 5 damage'); assert.equal(b.block, 4, 'and 4 Block');
 // the strongest card of each world is its Transcendent one and appears in packs
 for (const w of WORLD_ORDER) assert(packWorldPool(w).some(id => cardRarity(id) === 'transcendent'), w + ' has a Transcendent card');
 Math.random = realRandom;
@@ -53,4 +60,4 @@ return JSON.stringify(r);
 })()`);
 const ids = JSON.parse(run('JSON.stringify(expansionCardIds())'));
 for (const id of ids) { const p = path.join(__dirname, '..', 'assets/cards/level0', id + '.webp'); if (!fs.existsSync(p) || fs.statSync(p).size < 5000) throw new Error('missing stand-in art for ' + id); }
-console.log('PASS: 62 new cards, 24 pack cards per world; rarities of the new cards', out);
+console.log('PASS: 134 new cards, 36 pack cards per world; rarities of the new cards', out);

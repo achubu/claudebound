@@ -11953,6 +11953,24 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 889: 72 more cards, 36 pack cards per world
+
+- Owner: "we do need more cards though".
+- A second wave of twelve cards a world, in `assets/card-expansion.js` (`EXPANSION_WAVE_2`, added to `EXPANSION_CARDS`).
+  Every world's booster-pack and loot pool now holds 36 cards of its own, up from 24.
+- Each card is built only from effects the game already resolves, so there is no new battle code. Each world's cards lean on
+  its own mechanic: Hack, Heat and Burn, Tailwind, Growth and Poison, Stormcharge, and Charge and Follow-through.
+- Each world gets a 0-cost opener, a 3-cost finisher, a Choose-one card, a heal and two defences.
+- Rarities come from power, as for every card. Of the 134 expansion cards, 40 are Common, 46 Rare, 26 Super Rare,
+  17 Ultimate Rare and 5 Transcendent.
+- Art: archived paintings stand in, one each and none shared (`tools/expansion_standins.py`), until their own art is drawn.
+- `tests/card-expansion.test.cjs`:
+  - checks 134 cards and 36 per world;
+  - checks that no card of the new wave shares a name with another card;
+  - plays every card at every level, with six spot checks of the new ones.
+  - Found while writing it: the first wave's Venom Bloom shares its name with an older card.
+- 23 card, pack, loot, quest, duel and counter tests pass.
+
 ## Round 888: the Voidsteel reference at full size
 
 - The owner-approved Voidsteel reference (Round 883) was exported from Canva at full size, 1024x1536, once Canva's cooldown ended.
