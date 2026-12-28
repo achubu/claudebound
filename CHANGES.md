@@ -11953,6 +11953,26 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 892: the same number of cards in each world
+
+- Owner: "make sure we have the same number of cards in each world".
+- Counted every card a world gives: its booster-pack and loot cards, its counter cards and its bosses' cards, each counted in
+  the first world that gives it. Before: Neon Aftermath 56, the Chronospire 44, the other four worlds 42.
+  - The city is ahead because its three bosses play 16 cards of their own; the other worlds' bosses play their world's pack cards.
+- 68 new cards, a third wave in `assets/card-expansion.js` (`EXPANSION_WAVE_3`): 14 each for Solaris, the Sky Isles, Elaris and
+  Vespera, 12 for the Chronospire. Every world now holds 56 cards.
+  - Each world's pack pool: Neon Aftermath 34 of its own plus its 16 boss cards; Solaris, the Sky Isles, Elaris and Vespera 50; the
+    Chronospire 48 (it has two more counters).
+- No new card plays like any other card in the game at its cost (same effects, same cost). Each leans on its world's mechanic and
+  mixes in the Round 891 mechanics (Execute, Mark, Last Stand, Salvage, Leech, Recall, Recoil, Thorns, Delayed, Brace, Surge).
+- Levels 1-3 come from level 0 by one rule (`wave3Tiers`): damage, Block, healing and effect amounts grow by 20%, 45% and 70%;
+  draw, hits, Aether, Surge and the like stay.
+- Art: archived paintings stand in (`tools/expansion_standins.py`, which now also reads the second archive,
+  `unused assets/assets/cards`, written `x:name/stage`). Their Canva subjects and prompts are queued in
+  `tools/art-refresh/new-cards-889/` (sheets 34-51).
+- `tests/card-expansion.test.cjs`: 202 new cards, 56 cards in every world, each world's pack count, and every third-wave card
+  unique in effects and name; every card plays at all four levels.
+
 ## Round 891: new mechanics for look-alike cards, Voidsteel gauntlets and leg armour, the first new-card art
 
 **New mechanics** (owner: "i know you made more cards but a lot are the same, try to add new mechanics to duplicates").

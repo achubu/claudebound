@@ -174,6 +174,99 @@ const EXPANSION_WAVE_2 = {
   ]
 };
 for (const [w, list] of Object.entries(EXPANSION_WAVE_2)) EXPANSION_CARDS[w].push(...list);
+// Round 892 (owner: "make sure we have the same number of cards in each world"): a third wave, so every world holds
+// 56 cards you can find there. Neon Aftermath has 34 pack cards, 6 counters and its three bosses' 16 cards of their own; the
+// other worlds' bosses play their world's pack cards, so the wave fills their packs instead: Solaris, the Sky Isles, Elaris and
+// Vespera +14 (50 pack cards, 4 counters, 2 boss cards), the Chronospire +12 (48, 6 counters, 2 boss cards). No card here plays
+// like any other card at its cost (tests/card-expansion.test.cjs). Levels 1-3 come from level 0 by one rule (wave3Tiers).
+const WAVE3_GROW = [1, 1.2, 1.45, 1.7];
+const WAVE3_FIXED = new Set(['draw', 'hits', 'aether', 'drawNext', 'surgeNext', 'recall', 'leech', 'salvage', 'recoil', 'energy', 'accelerate', 'shock', 'after']);
+function wave3Tiers(t0) {
+  const lv = (v, k, i) => typeof v === 'object' && v ? Object.fromEntries(Object.entries(v).map(([kk, vv]) => [kk, lv(vv, kk, i)]))
+    : typeof v !== 'number' || WAVE3_FIXED.has(k) ? v : k === 'mark' ? v + (i >= 2 ? 1 : 0) : Math.max(v, Math.round(v * WAVE3_GROW[i]));
+  return WAVE3_GROW.map((_, i) => Object.fromEntries(Object.entries(t0).map(([k, v]) => [k, lv(v, k, i)])));
+}
+const EXPANSION_WAVE_3 = {
+  elaris: [ // Solaris: Heat, Burn and Sear
+    ['heatShimmer', 'Heat Shimmer', 0, 'Skill', '♨', { heat: 1, block: 2 }],
+    ['emberBrand', 'Ember Brand', 1, 'Fire Attack', '⌖', { damage: 4, burn: 2, mark: 2 }, { element: 'fire' }],
+    ['scorchLash', 'Scorch Lash', 1, 'Fire Attack', '✦', { damage: 5, heat: 1, execute: 3 }, { element: 'fire' }],
+    ['duneCollapse', 'Dune Collapse', 2, 'Attack', '⛰', { damage: 8, bind: 3 }],
+    ['mirageTwin', 'Mirage Twin', 1, 'Defense', '✳', { block: 5, heat: 1, thorns: 3 }],
+    ['furnaceWall', 'Furnace Wall', 2, 'Defense', '▥', { block: 9, burn: 3 }],
+    ['sunbakedMend', 'Sunbaked Mend', 1, 'Healing', '✚', { heal: 4, brace: 3 }],
+    ['solarSiphon', 'Solar Siphon', 2, 'Fire Attack', '⚕', { damage: 8, sear: 2, leech: 1 }, { element: 'fire' }],
+    ['kindlingSpark', 'Kindling Spark', 0, 'Skill', '✶', { burn: 3 }],
+    ['zenithInferno', 'Zenith Inferno', 3, 'Fire Attack', '☀', { damage: 12, burn: 3, sear: 3 }, { element: 'fire' }],
+    ['caravanWatch', 'Caravan Watch', 1, 'Defense', '⛉', { block: 6, heat: 1, drawNext: 1 }],
+    ['glassFurnace', 'Glass Furnace', 2, 'Skill', '⚡', { heat: 3, block: 4, surgeNext: 1 }],
+    ['ashenRecall', 'Ashen Recall', 1, 'Skill', '↩', { draw: 1, heat: 1, recall: 1 }],
+    ['sandstormLash', 'Sandstorm Lash', 2, 'Attack', '⏲', { damage: 3, hits: 3, delayed: 4 }]
+  ],
+  sky: [ // the Sky Isles: Tailwind, Shock and Aether
+    ['zephyrJab', 'Zephyr Jab', 0, 'Air Attack', '🪶', { damage: 2, draw: 1, tailwind: { damage: 1 } }, { element: 'air' }],
+    ['updraftGuard', 'Updraft Guard', 1, 'Defense', '⛨', { block: 5, brace: 2, tailwind: { block: 2 } }],
+    ['stormMark', 'Storm Mark', 1, 'Lightning Attack', '⌖', { damage: 4, shock: true, mark: 2 }, { element: 'lightning' }],
+    ['thunderSpiral', 'Thunder Spiral', 2, 'Lightning Attack', '✦', { damage: 7, shock: true, execute: 4 }, { element: 'lightning' }],
+    ['cloudSiphon', 'Cloud Siphon', 1, 'Water Attack', '⚕', { damage: 5, leech: 1, tailwind: { damage: 2 } }, { element: 'water' }],
+    ['downdraft', 'Downdraft', 2, 'Air Attack', '↩', { damage: 6, hits: 2, recall: 1 }, { element: 'air' }],
+    ['staticFeather', 'Static Feather', 0, 'Skill', '⌖', { aether: 1, mark: 1 }],
+    ['skywardMend', 'Skyward Mend', 1, 'Healing', '✚', { heal: 4, aether: 1, drawNext: 1 }],
+    ['squallBarrier', 'Squall Barrier', 2, 'Defense', '✳', { block: 9, shock: true, thorns: 4 }],
+    ['skyBreaker', 'Sky Breaker', 3, 'Air Attack', '✹', { damage: 14, breach: 2, tailwind: { damage: 3 } }, { element: 'air' }],
+    ['twinGust', 'Twin Gust', 1, 'Air Attack', '≋', { damage: 3, hits: 2, tailwind: { damage: 1 } }, { element: 'air' }],
+    ['ionFront', 'Ion Front', 2, 'Skill', '⚡', { aether: 2, draw: 1, surgeNext: 1 }],
+    ['plummet', 'Plummet', 1, 'Air Attack', '⇩', { damage: 8, recoil: 2, tailwind: { damage: 2 } }, { element: 'air' }],
+    ['glide', 'Glide', 0, 'Defense', '⌓', { block: 3, drawNext: 1 }]
+  ],
+  wilds: [ // Elaris: Growth, Poison and Bind
+    ['sporeKiss', 'Spore Kiss', 0, 'Poison Attack', '⚕', { damage: 1, poison: 2, leech: 1 }],
+    ['stranglerFig', 'Strangler Fig', 1, 'Earth Attack', '🌱', { damage: 4, bind: 2, grow: { damage: 2 } }, { element: 'earth' }],
+    ['rotBloom', 'Rot Bloom', 1, 'Skill', '↩', { poison: 3, recall: 1 }],
+    ['thicketWall', 'Thicket Wall', 2, 'Defense', '✳', { block: 8, thorns: 4, grow: { block: 2 } }],
+    ['myceliumNet', 'Mycelium Net', 1, 'Skill', '⁂', { poison: 2, draw: 1, drawNext: 1 }],
+    ['fernMend', 'Fern Mend', 2, 'Healing', '✚', { heal: 6, block: 3, grow: { heal: 3 } }],
+    ['venomMark', 'Venom Mark', 1, 'Poison Attack', '⌖', { damage: 3, poison: 2, mark: 2 }],
+    ['rootquake', 'Rootquake', 3, 'Earth Attack', '⛰', { damage: 6, hits: 3, bind: 2 }, { element: 'earth' }],
+    ['seedlingGuard', 'Seedling Guard', 0, 'Defense', '🌱', { block: 3, grow: { block: 2 } }],
+    ['bloodthorn', 'Bloodthorn', 2, 'Earth Attack', '❤', { damage: 9, poison: 1, lastStand: 5 }, { element: 'earth' }],
+    ['witheringTouch', 'Withering Touch', 1, 'Poison Attack', '✦', { damage: 4, poison: 2, execute: 3 }],
+    ['canopyShelter', 'Canopy Shelter', 2, 'Defense', '⛨', { block: 9, aether: 1, brace: 4 }],
+    ['slowRot', 'Slow Rot', 1, 'Skill', '⏲', { poison: 2, delayed: 5 }],
+    ['pollenBurst', 'Pollen Burst', 0, 'Skill', '✿', { poison: 2, aether: 1 }]
+  ],
+  vespera: [ // Vespera: Stormcharge, Discharge, Shock and the sea
+    ['sparkGap', 'Spark Gap', 0, 'Lightning Attack', '⚡', { damage: 2, shock: true, stormcharge: 1 }, { element: 'lightning' }],
+    ['tidalMark', 'Tidal Mark', 1, 'Water Attack', '⌖', { damage: 4, bind: 2, mark: 2 }, { element: 'water' }],
+    ['staticRecall', 'Static Recall', 1, 'Skill', '↩', { stormcharge: 3, recall: 1 }],
+    ['breakerWave', 'Breaker Wave', 2, 'Water Attack', '✦', { damage: 8, breach: 1, execute: 4 }, { element: 'water' }],
+    ['capacitorWall', 'Capacitor Wall', 1, 'Defense', '⛨', { block: 6, stormcharge: 2, brace: 3 }],
+    ['markedDischarge', 'Marked Discharge', 2, 'Lightning Attack', '⌖', { discharge: 3, mark: 3 }, { element: 'lightning' }],
+    ['brineMend', 'Brine Mend', 1, 'Healing', '✳', { heal: 4, thorns: 3 }],
+    ['stormSurge', 'Storm Surge', 2, 'Lightning Attack', '⚡', { damage: 7, shock: true, stormcharge: 3 }, { element: 'lightning' }],
+    ['abyssalTide', 'Abyssal Tide', 3, 'Water Attack', '⚕', { damage: 14, leech: 1 }, { element: 'water' }],
+    ['pressureFront', 'Pressure Front', 0, 'Defense', '⌓', { block: 3, stormcharge: 1 }],
+    ['arcLance', 'Arc Lance', 1, 'Lightning Attack', '⟟', { damage: 6, stormcharge: 2 }, { element: 'lightning', pierce: true }],
+    ['riptideWard', 'Riptide Ward', 2, 'Defense', '≋', { block: 8, draw: 1, stormcharge: 3 }],
+    ['undercurrentPull', 'Undercurrent', 1, 'Water Attack', '⏲', { damage: 4, bind: 2, delayed: 4 }, { element: 'water' }],
+    ['lightningHarvest', 'Lightning Harvest', 2, 'Skill', '⚡', { stormcharge: 6, aether: 1, surgeNext: 1 }]
+  ],
+  chronospire: [ // the Chronospire: Charge, Follow-through, Accelerate and time
+    ['tickGuard', 'Tick Guard', 0, 'Defense', '⤳', { block: 3, follow: { after: 'Attack', block: 2 } }],
+    ['rewindLash', 'Rewind Lash', 1, 'Attack', '↩', { damage: 5, recall: 1, charge: { damage: 3 } }],
+    ['pendulumGuard', 'Pendulum Guard', 2, 'Defense', '✳', { block: 8, thorns: 3, charge: { block: 4 } }],
+    ['stopwatch', 'Stopwatch', 1, 'Skill', '⏱', { accelerate: 1, brace: 3 }],
+    ['secondStrike', 'Second Strike', 2, 'Attack', '✦', { damage: 6, execute: 3, follow: { after: 'Attack', damage: 4 } }],
+    ['towerFall', 'Tower Fall', 3, 'Attack', '⏲', { damage: 12, delayed: 8 }],
+    ['borrowedMinute', 'Borrowed Minute', 1, 'Healing', '✚', { heal: 4, charge: { heal: 4 } }],
+    ['cogToss', 'Cog Toss', 0, 'Attack', '♻', { damage: 2, salvage: 3 }],
+    ['timeDebt', 'Time Debt', 2, 'Attack', '⚠', { damage: 12, recoil: 3, charge: { damage: 4 } }],
+    ['momentMark', 'Moment Mark', 1, 'Attack', '⌖', { damage: 4, mark: 2, follow: { after: 'Defense', damage: 2 } }],
+    ['gearworkMend', 'Gearwork Mend', 2, 'Healing', '⛨', { heal: 6, brace: 4 }],
+    ['leapSecond', 'Leap Second', 1, 'Skill', '⚡', { draw: 1, surgeNext: 1 }]
+  ]
+};
+for (const [w, list] of Object.entries(EXPANSION_WAVE_3)) EXPANSION_CARDS[w].push(...list.map(([id, name, cost, kind, icon, t0, extra]) => [id, name, cost, kind, icon, wave3Tiers(t0), extra]));
 // The world mechanic each new card belongs to, by the effect it uses (for the mechanic's tag and tray).
 const EXPANSION_MECH_KEY = { hack: 'city', heat: 'elaris', sear: 'elaris', tailwind: 'sky', grow: 'wilds', stormcharge: 'vespera', discharge: 'vespera' };
 for (const [world, list] of Object.entries(EXPANSION_CARDS)) for (const [id, name, cost, kind, icon, tiers, extra] of list) {

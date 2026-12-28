@@ -334,9 +334,179 @@
   "ids": [
    "mainspringGuard",
    "zeroHour",
+   "heatShimmer",
+   "emberBrand"
+  ],
+  "prompt": "A square image divided into a 2x2 grid of four separate square paintings, separated by thin straight black lines. Each painting is a game card illustration in rich detailed digital painting style, dramatic lighting, futuristic sci-fi world with glowing tech elements (light lines, holographic details, energy cells). No text, no letters, no words, no labels, no borders, no frames, no title anywhere. Each painting fills its whole quarter to the edges. Any people have a conservative look: natural hair colours, practical clothes. TOP-LEFT painting: A massive mainspring coiled into a protective spiral shield, glowing gold. TOP-RIGHT painting: A giant clock striking midnight, all hands pointing up, a burst of dark energy. BOTTOM-LEFT painting: A desert traveller in a sand-coloured coat half hidden by rippling heat haze, a faint orange holographic shield flickering around them under a blazing sun-city skyline. BOTTOM-RIGHT painting: A glowing ember-red targeting sigil burned into a sandstone wall, a gauntleted hand with orange light lines pressing the brand as sparks fly."
+ },
+ {
+  "n": 35,
+  "ids": [
+   "scorchLash",
+   "duneCollapse",
+   "mirageTwin",
+   "furnaceWall"
+  ],
+  "prompt": "A square image divided into a 2x2 grid of four separate square paintings, separated by thin straight black lines. Each painting is a game card illustration in rich detailed digital painting style, dramatic lighting, futuristic sci-fi world with glowing tech elements (light lines, holographic details, energy cells). No text, no letters, no words, no labels, no borders, no frames, no title anywhere. Each painting fills its whole quarter to the edges. Any people have a conservative look: natural hair colours, practical clothes. TOP-LEFT painting: A whip of white-hot plasma cracking across golden dunes, scorching a glowing line into the sand beside a futuristic desert ruin. TOP-RIGHT painting: A towering dune collapsing like a wave onto an armoured desert beast, sand pinning it down while blue tech pylons glow in the dust. BOTTOM-LEFT painting: Two identical desert wanderers standing side by side in shimmering heat, one solid and one a flickering orange mirage, sharp crystal spikes around them. BOTTOM-RIGHT painting: A wall of glowing orange metal plates with furnace vents roaring with fire, standing across a sandstone street in a sun-drenched future city."
+ },
+ {
+  "n": 36,
+  "ids": [
+   "sunbakedMend",
+   "solarSiphon",
+   "kindlingSpark",
+   "zenithInferno"
+  ],
+  "prompt": "A square image divided into a 2x2 grid of four separate square paintings, separated by thin straight black lines. Each painting is a game card illustration in rich detailed digital painting style, dramatic lighting, futuristic sci-fi world with glowing tech elements (light lines, holographic details, energy cells). No text, no letters, no words, no labels, no borders, no frames, no title anywhere. Each painting fills its whole quarter to the edges. Any people have a conservative look: natural hair colours, practical clothes. TOP-LEFT painting: Warm golden light pouring from a solar healing lantern onto a resting traveller, cracked desert ground and holographic medical runes around them. TOP-RIGHT painting: A beam of sunfire striking a sand creature while golden energy flows back along the beam into a glowing solar gauntlet. BOTTOM-LEFT painting: A single bright spark leaping from a sleek bronze flint-tech device onto dry desert brush that bursts into small flames at dusk. BOTTOM-RIGHT painting: A colossal pillar of fire descending from a blazing noon sun onto a desert city plaza, glowing glyph rings spinning in the sky."
+ },
+ {
+  "n": 37,
+  "ids": [
+   "caravanWatch",
+   "glassFurnace",
+   "ashenRecall",
+   "sandstormLash"
+  ],
+  "prompt": "A square image divided into a 2x2 grid of four separate square paintings, separated by thin straight black lines. Each painting is a game card illustration in rich detailed digital painting style, dramatic lighting, futuristic sci-fi world with glowing tech elements (light lines, holographic details, energy cells). No text, no letters, no words, no labels, no borders, no frames, no title anywhere. Each painting fills its whole quarter to the edges. Any people have a conservative look: natural hair colours, practical clothes. TOP-LEFT painting: A caravan guard in a hooded sand cloak standing watch beside hover-carts at night, a lantern and a holographic map glowing in their hand. TOP-RIGHT painting: A great furnace of glass and brass glowing white-hot inside, molten light pooling in floating crucibles in a desert workshop. BOTTOM-LEFT painting: Grey ash swirling upward and reforming into a glowing card in an outstretched hand, embers and orange light lines drifting in a ruined desert temple. BOTTOM-RIGHT painting: A sandstorm full of spinning glass shards lashing across a desert road, a slow-burning orange charge glowing inside the storm's heart."
+ },
+ {
+  "n": 38,
+  "ids": [
+   "zephyrJab",
+   "updraftGuard",
+   "stormMark",
+   "thunderSpiral"
+  ],
+  "prompt": "A square image divided into a 2x2 grid of four separate square paintings, separated by thin straight black lines. Each painting is a game card illustration in rich detailed digital painting style, dramatic lighting, futuristic sci-fi world with glowing tech elements (light lines, holographic details, energy cells). No text, no letters, no words, no labels, no borders, no frames, no title anywhere. Each painting fills its whole quarter to the edges. Any people have a conservative look: natural hair colours, practical clothes. TOP-LEFT painting: A quick strike of a glowing blue staff riding a gust of wind on a white floating island, feathers of light streaming behind it. TOP-RIGHT painting: A translucent sapphire wind shield rising from a glass deck at the edge of a floating island, clouds swirling up beneath it. BOTTOM-LEFT painting: A crackling blue lightning sigil locking onto a flying creature above silver sky towers, thin target lines glowing in the clouds. BOTTOM-RIGHT painting: A spiral of lightning corkscrewing down from storm clouds onto a wounded sky beast above white floating islands."
+ },
+ {
+  "n": 39,
+  "ids": [
+   "cloudSiphon",
+   "downdraft",
+   "staticFeather",
+   "skywardMend"
+  ],
+  "prompt": "A square image divided into a 2x2 grid of four separate square paintings, separated by thin straight black lines. Each painting is a game card illustration in rich detailed digital painting style, dramatic lighting, futuristic sci-fi world with glowing tech elements (light lines, holographic details, energy cells). No text, no letters, no words, no labels, no borders, no frames, no title anywhere. Each painting fills its whole quarter to the edges. Any people have a conservative look: natural hair colours, practical clothes. TOP-LEFT painting: A rain cloud wrapped around a sky creature while glowing blue droplets stream back into a crystal canister on a traveller's belt. TOP-RIGHT painting: A crushing column of wind slamming down twice onto a silver sky platform, clouds blasted outward in rings. BOTTOM-LEFT painting: A single silver feather crackling with blue static, floating above an open palm on a white and sapphire sky terrace. BOTTOM-RIGHT painting: A healer on a floating island lifting their arms as soft blue light rises around them like feathers, glowing aether motes in the air."
+ },
+ {
+  "n": 40,
+  "ids": [
+   "squallBarrier",
+   "skyBreaker",
+   "twinGust",
+   "ionFront"
+  ],
+  "prompt": "A square image divided into a 2x2 grid of four separate square paintings, separated by thin straight black lines. Each painting is a game card illustration in rich detailed digital painting style, dramatic lighting, futuristic sci-fi world with glowing tech elements (light lines, holographic details, energy cells). No text, no letters, no words, no labels, no borders, no frames, no title anywhere. Each painting fills its whole quarter to the edges. Any people have a conservative look: natural hair colours, practical clothes. TOP-LEFT painting: A barrier of driving rain and blue lightning curving around a glass sky bridge, sharp ice shards bristling from its surface. TOP-RIGHT painting: A huge winged lance of light piercing through a sky fortress's armour plating, shards of white metal blasted into the clouds. BOTTOM-LEFT painting: Two swirling gusts of wind twisting around each other above a sapphire sky deck, leaves of light caught in them. BOTTOM-RIGHT painting: A wall of glowing blue ions rolling across the sky toward silver floating towers, energy crackling along its leading edge."
+ },
+ {
+  "n": 41,
+  "ids": [
+   "plummet",
+   "glide",
+   "sporeKiss",
+   "stranglerFig"
+  ],
+  "prompt": "A square image divided into a 2x2 grid of four separate square paintings, separated by thin straight black lines. Each painting is a game card illustration in rich detailed digital painting style, dramatic lighting, futuristic sci-fi world with glowing tech elements (light lines, holographic details, energy cells). No text, no letters, no words, no labels, no borders, no frames, no title anywhere. Each painting fills its whole quarter to the edges. Any people have a conservative look: natural hair colours, practical clothes. TOP-LEFT painting: A figure in a sleek flight suit diving head-first from a floating island toward a target below, wind tearing at them, glowing thrusters on their boots. TOP-RIGHT painting: A traveller gliding between white floating islands on a slim glowing wing-board, calm clouds and a sapphire sky around them. BOTTOM-LEFT painting: A glowing green spore drifting from a luminous mushroom onto a creature's skin in a moss-covered techno ruin. BOTTOM-RIGHT painting: Thick fig roots wrapping around a rusted machine pillar and squeezing it, glowing green veins pulsing through the bark."
+ },
+ {
+  "n": 42,
+  "ids": [
+   "rotBloom",
+   "thicketWall",
+   "myceliumNet",
+   "fernMend"
+  ],
+  "prompt": "A square image divided into a 2x2 grid of four separate square paintings, separated by thin straight black lines. Each painting is a game card illustration in rich detailed digital painting style, dramatic lighting, futuristic sci-fi world with glowing tech elements (light lines, holographic details, energy cells). No text, no letters, no words, no labels, no borders, no frames, no title anywhere. Each painting fills its whole quarter to the edges. Any people have a conservative look: natural hair colours, practical clothes. TOP-LEFT painting: A dark violet flower opening on a fallen log, sickly spores drifting out while overgrown circuitry glows beneath the moss. TOP-RIGHT painting: A dense wall of thorny branches grown through old metal fencing, thorns tipped with faint green light, deep in an overgrown city. BOTTOM-LEFT painting: A glowing web of white and green mycelium threads spreading across a forest floor and through broken cables, pulsing with signals. BOTTOM-RIGHT painting: Giant ferns curling protectively around a resting traveller, soft green healing light dripping from their fronds in a misty techno forest."
+ },
+ {
+  "n": 43,
+  "ids": [
+   "venomMark",
+   "rootquake",
+   "seedlingGuard",
+   "bloodthorn"
+  ],
+  "prompt": "A square image divided into a 2x2 grid of four separate square paintings, separated by thin straight black lines. Each painting is a game card illustration in rich detailed digital painting style, dramatic lighting, futuristic sci-fi world with glowing tech elements (light lines, holographic details, energy cells). No text, no letters, no words, no labels, no borders, no frames, no title anywhere. Each painting fills its whole quarter to the edges. Any people have a conservative look: natural hair colours, practical clothes. TOP-LEFT painting: A bright green venom mark glowing on a beast's hide, a hunter with a sleek bow-launcher watching from the ferns. TOP-RIGHT painting: Massive roots bursting up through cracked pavement in three shockwaves, ensnaring an armoured creature among overgrown city ruins. BOTTOM-LEFT painting: A tiny glowing seedling sprouting a shield-shaped leaf in front of a traveller's boots on a mossy path. BOTTOM-RIGHT painting: A wounded warrior gripping a crimson thorned blade that glows brighter as their own blood drips onto the moss."
+ },
+ {
+  "n": 44,
+  "ids": [
+   "witheringTouch",
+   "canopyShelter",
+   "slowRot",
+   "pollenBurst"
+  ],
+  "prompt": "A square image divided into a 2x2 grid of four separate square paintings, separated by thin straight black lines. Each painting is a game card illustration in rich detailed digital painting style, dramatic lighting, futuristic sci-fi world with glowing tech elements (light lines, holographic details, energy cells). No text, no letters, no words, no labels, no borders, no frames, no title anywhere. Each painting fills its whole quarter to the edges. Any people have a conservative look: natural hair colours, practical clothes. TOP-LEFT painting: A gloved hand touching a great beast's flank as grey decay spreads outward from the palm through its glowing green markings. TOP-RIGHT painting: A broad canopy of leaves and solar-panel branches sheltering travellers from falling debris in an overgrown techno forest. BOTTOM-LEFT painting: A fallen tree slowly rotting from within, pale fungus and faint green glow creeping along it like a fuse in a quiet forest. BOTTOM-RIGHT painting: A burst of golden glowing pollen exploding from a huge flower in an overgrown plaza, motes of aether drifting in the light."
+ },
+ {
+  "n": 45,
+  "ids": [
+   "sparkGap",
+   "tidalMark",
+   "staticRecall",
+   "breakerWave"
+  ],
+  "prompt": "A square image divided into a 2x2 grid of four separate square paintings, separated by thin straight black lines. Each painting is a game card illustration in rich detailed digital painting style, dramatic lighting, futuristic sci-fi world with glowing tech elements (light lines, holographic details, energy cells). No text, no letters, no words, no labels, no borders, no frames, no title anywhere. Each painting fills its whole quarter to the edges. Any people have a conservative look: natural hair colours, practical clothes. TOP-LEFT painting: A bright blue spark arcing across the gap between two metal pylons on a stormy pier, rain falling. TOP-RIGHT painting: A glowing ring of seawater marking a target on a sea creature, chains of water wrapping its fins on a storm coast. BOTTOM-LEFT painting: A crackling blue static field pulling a glowing card back up from the wet planks of a pier into a traveller's hand. BOTTOM-RIGHT painting: A massive storm wave breaking over a sea wall and smashing into an armoured beast, white foam and blue lightning in the spray."
+ },
+ {
+  "n": 46,
+  "ids": [
+   "capacitorWall",
+   "markedDischarge",
+   "brineMend",
+   "stormSurge"
+  ],
+  "prompt": "A square image divided into a 2x2 grid of four separate square paintings, separated by thin straight black lines. Each painting is a game card illustration in rich detailed digital painting style, dramatic lighting, futuristic sci-fi world with glowing tech elements (light lines, holographic details, energy cells). No text, no letters, no words, no labels, no borders, no frames, no title anywhere. Each painting fills its whole quarter to the edges. Any people have a conservative look: natural hair colours, practical clothes. TOP-LEFT painting: A row of tall glowing capacitor cells forming a wall on a storm coast pier, humming with stored lightning. TOP-RIGHT painting: A target mark glowing on a sea monster as a storm of stored lightning is released at it from a coil-tipped staff. BOTTOM-LEFT painting: A healer kneeling at the tideline as glowing salt water rises around their wounds, sharp coral spikes growing around them. BOTTOM-RIGHT painting: A surge of lightning-charged seawater rushing up a pier, blue electric arcs dancing across the waves."
+ },
+ {
+  "n": 47,
+  "ids": [
+   "abyssalTide",
+   "pressureFront",
+   "arcLance",
+   "riptideWard"
+  ],
+  "prompt": "A square image divided into a 2x2 grid of four separate square paintings, separated by thin straight black lines. Each painting is a game card illustration in rich detailed digital painting style, dramatic lighting, futuristic sci-fi world with glowing tech elements (light lines, holographic details, energy cells). No text, no letters, no words, no labels, no borders, no frames, no title anywhere. Each painting fills its whole quarter to the edges. Any people have a conservative look: natural hair colours, practical clothes. TOP-LEFT painting: A colossal dark tide rising from the deep sea under a storm, a faint glowing abyss creature inside the wave, life light drawn from its foes. TOP-RIGHT painting: A dark wall of storm clouds and dropping pressure sweeping over the sea toward a lighthouse, a thin shield of light at the shore. BOTTOM-LEFT painting: A narrow lance of pure lightning piercing straight through a crystal shield on a stormy sea cliff. BOTTOM-RIGHT painting: A swirling ward of seawater and lightning circling a figure on a pier at night, cards of light caught in the whirl."
+ },
+ {
+  "n": 48,
+  "ids": [
+   "undercurrentPull",
+   "lightningHarvest",
+   "tickGuard",
+   "rewindLash"
+  ],
+  "prompt": "A square image divided into a 2x2 grid of four separate square paintings, separated by thin straight black lines. Each painting is a game card illustration in rich detailed digital painting style, dramatic lighting, futuristic sci-fi world with glowing tech elements (light lines, holographic details, energy cells). No text, no letters, no words, no labels, no borders, no frames, no title anywhere. Each painting fills its whole quarter to the edges. Any people have a conservative look: natural hair colours, practical clothes. TOP-LEFT painting: A hidden undercurrent dragging a creature down beneath the waves, chains of glowing water around its legs, a slow charge building. TOP-RIGHT painting: Tall lightning rods on a storm coast catching bolts and filling glowing glass batteries lined up along the pier. BOTTOM-LEFT painting: A small round brass shield shaped like a clock face ticking, its glowing hands raising a barrier, in a clockwork hall. BOTTOM-RIGHT painting: A chain whip of glowing clock gears lashing out and snapping back in reverse, ghostly afterimages showing its path."
+ },
+ {
+  "n": 49,
+  "ids": [
+   "pendulumGuard",
+   "stopwatch",
+   "secondStrike",
+   "towerFall"
+  ],
+  "prompt": "A square image divided into a 2x2 grid of four separate square paintings, separated by thin straight black lines. Each painting is a game card illustration in rich detailed digital painting style, dramatic lighting, futuristic sci-fi world with glowing tech elements (light lines, holographic details, energy cells). No text, no letters, no words, no labels, no borders, no frames, no title anywhere. Each painting fills its whole quarter to the edges. Any people have a conservative look: natural hair colours, practical clothes. TOP-LEFT painting: A huge spiked pendulum swinging as a shield in front of a defender in a clockwork tower, gears turning overhead. TOP-RIGHT painting: A glowing silver stopwatch frozen in mid-click in a gloved hand, the air around it full of halted dust motes. BOTTOM-LEFT painting: A warrior striking a wounded clockwork beast twice in one heartbeat, the second blow a glowing afterimage of the first. BOTTOM-RIGHT painting: A great clock tower slowly toppling toward a target far below, its glowing face cracked, gears spilling into the air."
+ },
+ {
+  "n": 50,
+  "ids": [
+   "borrowedMinute",
+   "cogToss",
+   "timeDebt",
+   "momentMark"
+  ],
+  "prompt": "A square image divided into a 2x2 grid of four separate square paintings, separated by thin straight black lines. Each painting is a game card illustration in rich detailed digital painting style, dramatic lighting, futuristic sci-fi world with glowing tech elements (light lines, holographic details, energy cells). No text, no letters, no words, no labels, no borders, no frames, no title anywhere. Each painting fills its whole quarter to the edges. Any people have a conservative look: natural hair colours, practical clothes. TOP-LEFT painting: A glowing hourglass pouring golden sand back upward into a traveller's chest, healing light spreading through them. TOP-RIGHT painting: A spinning brass cog thrown like a disc across a scrap-filled workshop, broken gears piled around the thrower. BOTTOM-LEFT painting: A warrior unleashing a huge time-warped blow while cracks of glowing temporal energy spread across their own armour. BOTTOM-RIGHT painting: A frozen instant in which a glowing mark appears on a clockwork sentinel, time ripples spreading out from it."
+ },
+ {
+  "n": 51,
+  "ids": [
+   "gearworkMend",
+   "leapSecond",
    "_spare0",
    "_spare1"
   ],
-  "prompt": "A square image divided into a 2x2 grid of four separate square paintings, separated by thin straight black lines. Each painting is a game card illustration in rich detailed digital painting style, dramatic lighting, futuristic sci-fi world with glowing tech elements (light lines, holographic details, energy cells). No text, no letters, no words, no labels, no borders, no frames, no title anywhere. Each painting fills its whole quarter to the edges. Any people have a conservative look: natural hair colours, practical clothes. TOP-LEFT painting: A massive mainspring coiled into a protective spiral shield, glowing gold. TOP-RIGHT painting: A giant clock striking midnight, all hands pointing up, a burst of dark energy. BOTTOM-LEFT painting: A glowing futuristic energy crystal floating above a dark sci-fi pedestal. BOTTOM-RIGHT painting: A glowing futuristic energy crystal floating above a dark sci-fi pedestal."
+  "prompt": "A square image divided into a 2x2 grid of four separate square paintings, separated by thin straight black lines. Each painting is a game card illustration in rich detailed digital painting style, dramatic lighting, futuristic sci-fi world with glowing tech elements (light lines, holographic details, energy cells). No text, no letters, no words, no labels, no borders, no frames, no title anywhere. Each painting fills its whole quarter to the edges. Any people have a conservative look: natural hair colours, practical clothes. TOP-LEFT painting: A medic repairing an armoured ally with a set of tiny floating gears and golden light, inside a clockwork infirmary. TOP-RIGHT painting: A traveller stepping through a glowing ring of clock numerals into the next moment, energy sparks trailing behind. BOTTOM-LEFT painting: An abstract glowing futuristic sigil of light on a dark background. BOTTOM-RIGHT painting: An abstract glowing futuristic sigil of light on a dark background."
  }
 ]
