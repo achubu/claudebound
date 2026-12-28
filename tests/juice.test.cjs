@@ -12,6 +12,6 @@ const r = JSON.parse(run(`(() => { const o = {};
   for (const k of o.sounds) juiceSound(k);
   return JSON.stringify(o); })()`));
 assert.strictEqual(r.phase, 'reward', 'a fight plays through with the effects on');
-assert.deepStrictEqual(r.sounds, ['bigHit', 'block', 'crash', 'heal', 'hit', 'hurt', 'lose', 'phase', 'win']);
+assert.deepStrictEqual(['bigHit', 'block', 'crash', 'heal', 'hit', 'hurt', 'lose', 'phase', 'win'].filter(k => !r.sounds.includes(k)), [], 'the battle sounds (Round 896: more sounds joined them, assets/audio.js)');
 assert(r.muted && r.unmuted, 'the sound switch is remembered');
 console.log('juice ok');
