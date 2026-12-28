@@ -11953,6 +11953,54 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 891: new mechanics for look-alike cards, Voidsteel gauntlets and leg armour, the first new-card art
+
+**New mechanics** (owner: "i know you made more cards but a lot are the same, try to add new mechanics to duplicates").
+35 of the new cards played exactly like another card at the same cost (six were all "damage + Follow-through", five
+"Block + Bind"). Each now has one of eleven new mechanics, in `assets/card-twists.js`:
+
+| Mechanic | What it does | Cards |
+|---|---|---|
+| ✦ Execute | +N damage while the enemy is below half health | Tidal Hook, Obsidian Edge, High Altitude |
+| ⌖ Mark | your other attacks this turn deal +N | Neon Baton, Pulse Cannon, Cirrus Step |
+| ❤ Last Stand | +N damage, or Block on a defence, below half health | Dune Strider, Sky Anchor |
+| ♻ Salvage | +1 damage per N cards in your discard pile | Spike Driver, Entropy Ray, Gearstorm |
+| ⚕ Leech | heal half the damage dealt | Creeper Lash, Surge Tide, Static Tap |
+| ↩ Recall | the newest other card in your discard pile comes back to your hand | Sky Hook, Rip Current, Temporal Echo, Gear Guard, Dawn Mend |
+| ⚠ Recoil | you lose N health (bigger hits) | Overcharged Shot, Recoil Spring, Overwind |
+| ✳ Thorns | if the enemy attacks this turn, it takes N | Coral Bastion, Brine Wall, Escapement |
+| ⏲ Delayed | N damage when your next turn begins | Sirocco, Pendulum Swing, Causality Break, Temporal Echo |
+| ⛨ Brace | start your next turn with N Block | Frozen Second, Sandshroud, Paradox Shield, Seed Vault |
+| ⚡ Surge | +N energy next turn | Aero Barrier, Overwind, Conduit, Jetstream |
+
+- Most cards swap the effect they shared for the new one; a few keep it and add the mechanic. Dawn Mend lost its Heat, so
+  it left Solaris's Heat cards.
+- Execute, Mark, Last Stand and Salvage change the card's numbers live (through `stat`, so the card shows them). Thorns,
+  Delayed, Brace and Surge settle when the turn ends. Thorns and Delayed hits lose the enemy's Armor like any hit.
+- Attack cards are rescaled per world from a snapshot of their printed numbers (`attack-boost.js`), so the twists are made in
+  that snapshot too; otherwise a world change put the old effects back.
+- Card power counts the new mechanics (`CARD_POWER_WEIGHTS`), so rarity still follows power. Balance is left to the owner's
+  playtest.
+- Tests: the new `tests/card-twists.test.cjs` checks every mechanic in a fight, every twisted card at every level, and fails
+  if any two new cards at one cost still share the same effects. `card-expansion` (Recoil Spring's new numbers) and
+  `world-mechanics` (Dawn Mend) are updated.
+
+**Voidsteel** (owner: "check on gpt, i reviewed the images and they are perfect"). ChatGPT's PRs #743 and #751 are in:
+- the six loot pictures (`assets/items/gear-loot/voidsteel-*.png`);
+- the gauntlets in all 36 frames: six sheets built with `tools/build_sheet_look.py`, band 100-370 so the shoulders are in;
+- the leg armour's front view (row 0 only, look.json `rows`).
+The set stays off (`VOIDSTEEL_LIVE`) until the helmet, chest, belt, boots and the leg armour's other views are drawn. The look
+check reads the Voidsteel pieces from `assets/voidsteel.js` (`tools/hero_look_add.py`). ChatGPT's next task is the leg
+armour's side and back views (`CHATGPT-TASK.md`).
+
+**Card art** (owner: "work on card art for all new cards"). The first eight of the 134 new cards have their own Canva
+paintings (private to the owner's account): Firewall Breaker, Neon Rush, Rootkit, Holo Decoy, Pulse Cannon, System Overload,
+Data Siphon and Bit Flip.
+- They are painted four to a sheet and cut with `tools/cut_card_sheet.py`. Subjects and prompts are in
+  `tools/art-refresh/new-cards-889/` (`subjects.tsv`, `sheets.json`), and the full-size sheets in `full/`.
+- One export came out stretched to 4:5 and was squeezed back to its square.
+- Canva's credit cooldown stopped the run after two sheets; the other 32 sheets follow when it resets.
+
 ## Round 890: Vanguards (cards like One Piece TCG's leaders), and Toxic Blossom
 
 - Owner: "Is there any way to add a card that works like the leader in one piece TCG?", then "Loose", then "Call it something
