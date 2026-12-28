@@ -15,7 +15,14 @@
 // Nothing here changes the rules. In the Node harness there is no AudioContext, so everything is a no-op.
 // =====================================================================
 const AUDIO_KEY = 'aethercede-audio';
-const AUDIO_TRACKS = { city: {}, elaris: {}, sky: {}, wilds: {}, vespera: {}, chronospire: {} }; // e.g. AUDIO_TRACKS.city.explore = 'assets/audio/city-explore.mp3'
+const AUDIO_TRACKS = { city: {}, elaris: {}, sky: {}, wilds: {}, vespera: {}, chronospire: {} }; // e.g. AUDIO_TRACKS.city.explore = 'assets/audio/music/city-explore.mp3'
+// Round 897: the owner's songs (files in assets/audio/music/), each with its title for the player and a level matched to the made-up music
+const AUDIO_SONGS = {
+  'city:explore': { file: 'assets/audio/music/city-explore.mp3', title: 'Before the Iron Gate', gain: .7 },
+  'wilds:explore': { file: 'assets/audio/music/wilds-explore.mp3', title: 'Where Towers Bloom', gain: .7 },
+  'sky:explore': { file: 'assets/audio/music/sky-explore.mp3', title: 'Beyond the Glass Spire', gain: .7 }
+};
+for (const [k, v] of Object.entries(AUDIO_SONGS)) { const [w, m] = k.split(':'); AUDIO_TRACKS[w][m] = v.file; }
 const AUDIO_SFX_FILES = {}; // e.g. AUDIO_SFX_FILES.card = 'assets/audio/sfx/card.ogg'
 function audioSettings() { try { const s = JSON.parse(localStorage.getItem(AUDIO_KEY) || '{}'); return { music: typeof s.music === 'number' ? s.music : .5, sfx: typeof s.sfx === 'number' ? s.sfx : .8, paused: !!s.paused, pick: typeof s.pick === 'string' && WORLD_MUSIC[s.pick] ? s.pick : null }; } catch (e) { return { music: .5, sfx: .8, paused: false, pick: null }; } }
 function audioSetSettings(p) { const s = Object.assign(audioSettings(), p); s.music = Math.max(0, Math.min(1, +s.music || 0)); s.sfx = Math.max(0, Math.min(1, +s.sfx || 0)); try { localStorage.setItem(AUDIO_KEY, JSON.stringify(s)); } catch (e) { /* private mode */ } audioApplyVolumes(); return s; }
@@ -170,7 +177,7 @@ function audioFade(node, ctx, to, secs) { const t = ctx.currentTime; node.gain.c
 function audioStopSong(fadeSecs = 1.5) {
   const s = audioMusic.song, el = audioMusic.el; audioMusic.song = null; audioMusic.el = null; audioMusic.want = '';
   if (s) { audioFade(s.out, s.ctx, 0, fadeSecs); setTimeout(() => { clearInterval(s.timer); try { s.out.disconnect(); } catch (e) { /* gone */ } }, fadeSecs * 1000 + 300); }
-  if (el) { const n = el._gain; if (n) audioFade(n, n.context, 0, fadeSecs); setTimeout(() => el.pause(), fadeSecs * 1000 + 100); }
+  if (el) { const n = el._gain; if (n) audioFade(n, n.context, 0, fadeSecs); el._pauseTimer = setTimeout(() => { el._pauseTimer = null; el.pause(); }, fadeSecs * 1000 + 100); }
 }
 function audioReconcile() {
   if (!audioMusic.started) { audioPlayerRefresh(); return; }
@@ -182,8 +189,12 @@ function audioReconcile() {
   const [world, mode] = want.split(':'), B = audioBuses(ctx), file = AUDIO_TRACKS[world] && AUDIO_TRACKS[world][mode];
   audioMusic.want = want;
   if (file && typeof Audio === 'function') {
-    const el = new Audio(file), g = ctx.createGain(); el.loop = true; el.crossOrigin = 'anonymous'; ctx.createMediaElementSource(el).connect(g); g.connect(B.music); g.gain.value = 0; el._gain = g;
-    el.play().then(() => audioFade(g, ctx, 1, 1.5)).catch(() => { AUDIO_TRACKS[world][mode] = null; audioMusic.want = ''; }); audioMusic.el = el; return;
+    // (one player per song, kept, so a song resumes where it stopped)
+    const lvl = (AUDIO_SONGS[want] && AUDIO_SONGS[want].gain) || 1, cache = audioMusic.files || (audioMusic.files = {});
+    let el = cache[file]; if (!el || el._ctx !== ctx) { el = cache[file] = new Audio(file); el.loop = true; el.crossOrigin = 'anonymous'; el._ctx = ctx; const g = ctx.createGain(); ctx.createMediaElementSource(el).connect(g); g.connect(B.music); el._gain = g; }
+    if (el._pauseTimer) { clearTimeout(el._pauseTimer); el._pauseTimer = null; }
+    const g = el._gain; g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setValueAtTime(0, ctx.currentTime);
+    el.play().then(() => audioFade(g, ctx, lvl, 1.5)).catch(() => { AUDIO_TRACKS[world][mode] = null; audioMusic.want = ''; }); audioMusic.el = el; return;
   }
   const s = musicSong(ctx, B.music, world, mode); s.out.gain.value = 0; audioFade(s.out, ctx, 1, fast ? .8 : 2.2);
   s.timer = setInterval(() => musicPump(s, ctx.currentTime + .2), 40); musicPump(s, ctx.currentTime + .2); audioMusic.song = s;
@@ -221,7 +232,7 @@ audioWrap('toggleWorldMap', () => audioSfx('click', 120));
 const MUSIC_MODE_NAMES = { explore: 'Explore', battle: 'Battle', boss: 'Boss' };
 function audioTogglePause() { const p = !audioSettings().paused; audioSetSettings({ paused: p }); audioStart(); audioReconcile(); return p; }
 function audioSkip() { const order = [null].concat(Object.keys(WORLD_MUSIC)), cur = audioSettings().pick, next = order[(order.indexOf(cur) + 1) % order.length]; audioSetSettings({ pick: next, paused: false }); audioStart(); audioReconcile(); return next; }
-function audioTrackLabel() { const s = audioSettings(), [w, m] = audioWant().split(':'); return (s.pick ? '' : 'Auto · ') + WORLD_MUSIC[w].name + (m === 'explore' ? '' : ' · ' + MUSIC_MODE_NAMES[m]); }
+function audioTrackLabel() { const s = audioSettings(), want = audioWant(), [w, m] = want.split(':'), song = AUDIO_SONGS[want] && AUDIO_TRACKS[w][m] ? AUDIO_SONGS[want] : null; return (s.pick ? '' : 'Auto · ') + (song ? song.title : WORLD_MUSIC[w].name + (m === 'explore' ? '' : ' · ' + MUSIC_MODE_NAMES[m])); }
 function audioPlayer() {
   if (typeof document === 'undefined' || !document.createElement || typeof $ !== 'function') return null;
   const existing = $('musicPlayer'); if (existing) return existing;

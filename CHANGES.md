@@ -11953,6 +11953,29 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 897: the owner's songs for Neon Aftermath, Elaris and the Sky Isles
+
+- The owner sent three songs, each about 3 minutes, MP3 at 192 kbps, in `assets/audio/music/`. Each is listed in `AUDIO_SONGS`
+  in `assets/audio.js` with its file, title and level (`gain` .7, to sit with the made-up music):
+  - "Before the Iron Gate": Neon Aftermath's exploring music, as asked.
+  - "Where Towers Bloom": Elaris's exploring music. The owner named no world; Elaris, the overgrown techno city, fits the title.
+  - "Beyond the Glass Spire": the Sky Isles' exploring music. No world named; the Sky Isles, the glass floating city, fit the
+    title.
+- Each song loops while you explore its world. Battles and bosses there keep the made-up battle and boss techno, crossfading
+  as before.
+- The music player shows the song's title ("Auto · Before the Iron Gate").
+- A song now resumes where it stopped (after a pause, a fight or a trip to another world) instead of starting over: one player
+  per song, kept.
+- Earlier in the round, the Suno link for the city ("Event Horizon") served only a scrambled file; the owner's uploads replace
+  it.
+- Canva: sheet 5 of the new-card art is painted (media MAHfDZXOJfk). Its design, export and cut wait for the quota cooldown
+  (`progress.txt`).
+- Tests:
+  - `tests/audio.test.cjs` now checks that every song's file exists and plays as its track, with a title.
+  - Checked in the browser: the city song plays with its title, pauses and resumes from the same moment, and gives way to the
+    battle track in a fight.
+  - `tests/audio-render.cjs` passes.
+
 ## Round 896: techno music and bass-heavy sound, with a music player
 
 - Owner: "add everything you can but make sure it fits the techno world vibe with bass if you can", and "add a music player
