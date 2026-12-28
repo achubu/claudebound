@@ -11953,6 +11953,14 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 900: "When the Pendulum Stops" for the Chronospire
+
+- The owner's sixth song, "When the Pendulum Stops" (MP3 at 192 kbps), is the Chronospire's exploring music
+  (`assets/audio/music/chronospire-explore.mp3`, `AUDIO_SONGS`). No world was named; a pendulum fits the clockwork world.
+- Every world now explores to one of the owner's songs; the player's skip button steps through all six. Battles and bosses
+  everywhere keep the made-up techno.
+- `tests/audio.test.cjs` now checks all six worlds have a song, each file there and wired.
+
 ## Round 899: "The Unmarked Mile" for Solaris
 
 - The owner's fifth song, "The Unmarked Mile" (MP3 at 192 kbps), is Solaris's exploring music
