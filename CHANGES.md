@@ -11953,6 +11953,31 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 894: one contract per Wanted Board, beside its rogue, in every world
+
+- Owner: "i dont like how the bounty board has multiple contracts, please only one per bounty board and have the board be near
+  the target, there should be bounties in each world".
+- Every world has three Wanted rogues now (`WANTED` in `assets/city-nights.js`): Neon Aftermath's three as before, and three each
+  for Solaris, the Sky Isles, Elaris, Vespera and the Chronospire, with their own names and stories. Rewards grow with the world
+  (`WANTED_SCALE`: 1x in the city up to 3.5x in the Chronospire); the third rogue of each world also pays an Upgrade Crystal.
+- Each rogue has its own Wanted Board holding only its contract (`assets/bounty-boards.js`). The old single board near the Refuge
+  is gone.
+- A rogue's room and its board's room are chosen together (`bountyPlan`). In each third of the world (near, middle, far), the
+  patrol room is taken whose nearest free room is closest, so the board stands next door, or in the rogue's own room. A crowded
+  band widens a step at a time. A board's room holds no other object and has a spot that fits (`roomFits`), and is never the
+  first room or a boss room.
+  - On test seed 77, all 18 boards stand next door to their rogues.
+- Taking a board's contract brings out that rogue only (☠ on the street, a tougher named patrol) and adds a ☠ Wanted quest.
+  Bringing it in pays once.
+- Boards outside the city use the city's board picture until each world has its own.
+- City rogues may stand in different rooms than before on an existing journey; a contract already taken keeps working.
+- Tests:
+  - New `tests/bounty-boards.test.cjs`: in all six worlds, three rogues and three boards, each board next to its rogue and alone
+    in its room, one contract per board, taking it brings out only that rogue; a Vespera rogue fight pays the scaled reward.
+  - `tests/city-nights.test.cjs` updated (the vault alone in its quiet room).
+  - Passing: Wanted, quest, placement and map tests, including `gen-world-contract`, `sprite-overlap`, `object-solid` and
+    `hit-boxes`.
+
 ## Round 893: eight more card paintings from Canva
 
 - The Canva art run for the new cards (sheets 3 and 4 of `tools/art-refresh/new-cards-889/sheets.json`): Proxy Shield, Packet
