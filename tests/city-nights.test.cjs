@@ -38,7 +38,7 @@ const r = JSON.parse(run(`(() => { const o = {};
   configureRegion('elaris'); o.elaris = cityNightsItems(Object.keys(rooms)[0]).length + cityBreakerRooms().length;
   return JSON.stringify(o); })()`));
 assert.strictEqual(r.breakers, 3, 'three breaker boxes'); assert.strictEqual(r.breakerClash, 0, 'each breaker has its room to itself');
-assert.strictEqual(r.refuge, 0, 'Round 350: nothing in the Refuge'); assert.deepStrictEqual(r.split, [['wantedBoard'], ['vault']], 'the board and the vault each in a room of their own'); assert(r.qrAlone, 'nothing else in those rooms');
+assert.strictEqual(r.refuge, 0, 'Round 350: nothing in the Refuge'); assert.deepStrictEqual(r.split, [[], ['vault']], 'the vault in a room of its own (Round 894: the Wanted Boards stand by their rogues, tests/bounty-boards.test.cjs)'); assert(r.qrAlone, 'nothing else in those rooms');
 assert(r.walkable, 'every new item stands where it can be reached');
 assert.strictEqual(r.wanted, 3, 'three rogues'); assert.deepStrictEqual(r.before, [0, 0, 0], 'no rogue is marked before its contract is taken');
 assert.deepStrictEqual(r.marked, [1, 1, 1], 'one marked patrol per rogue room'); assert.strictEqual(r.taken, 3, 'each contract becomes a quest');

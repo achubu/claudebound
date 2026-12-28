@@ -16,6 +16,35 @@ const CITY_WANTED = [
   { id: 'motherStatic', name: 'Mother Static', title: 'of the Scrap Gangs', blurb: 'Runs the scrap gangs from a dead radio tower.', tier: 1, shards: 40, xp: 50 },
   { id: 'chromeWidow', name: 'The Chrome Widow', title: '', blurb: 'Nobody who went looking for her came back with their gear.', tier: 2, shards: 60, xp: 60, crystal: true }
 ];
+// Round 894 (owner: "only one per bounty board and have the board be near the target, there should be bounties in each world"):
+// three rogues in every world, each with a board of its own in the free room nearest where it walks (assets/bounty-boards.js).
+// Rewards grow with the world (WANTED_SCALE); ids are unique across worlds, so cityNights().caught holds every world's.
+const WANTED_SCALE = { city: 1, elaris: 1.5, sky: 2, wilds: 2.5, vespera: 3, chronospire: 3.5 };
+const WANTED_BASE = [{ tier: 0, shards: 30, xp: 40 }, { tier: 1, shards: 40, xp: 50 }, { tier: 2, shards: 60, xp: 60, crystal: true }];
+const WANTED_ROGUES = {
+  elaris: [['keshDuneRat', 'Kesh', 'the Dune Rat', 'Robs the caravans at noon, when the guards squint into the sun.'],
+    ['emberMatron', 'The Ember Matron', '', 'Steals the villages\' water and sells it back to them at the oasis gate.'],
+    ['glassVulture', 'The Glass Vulture', '', 'Strips the solar mirrors bare and leaves whole towers dark.']],
+  sky: [['quillCutter', 'Quill', 'the Rail-Cutter', 'Cuts the safety rails off the glass decks for scrap.'],
+    ['captainDowndraft', 'Captain Downdraft', '', 'A pirate of the low clouds who raids the cargo lifts.'],
+    ['silverGale', 'The Silver Gale', '', 'Nobody has seen her face, only the empty decks she leaves behind.']],
+  wilds: [['mossbackJory', 'Mossback Jory', '', 'Poaches the glowing deer and sells their antlers in the ruins.'],
+    ['oldRot', 'Old Rot', '', 'Poisons the springs by the boardwalks to keep travellers away.'],
+    ['briarKing', 'The Briar King', '', 'Claims the whole canopy as his and taxes anyone who walks under it.']],
+  vespera: [['saltFinn', 'Salt Finn', '', 'Wrecks boats on the reef with false harbour lights.'],
+    ['maraStormglass', 'Mara Stormglass', '', 'Steals the lightning batteries from the pier towers.'],
+    ['drownedAdmiral', 'The Drowned Admiral', '', 'His fleet sank years ago. He still collects its taxes.']],
+  chronospire: [['tickPicker', 'Tick', 'the Lockpicker', 'Picks the clock vaults open, one second at a time.'],
+    ['sisterParadox', 'Sister Paradox', '', 'Was arrested yesterday. Is wanted again tomorrow.'],
+    ['hourthief', 'The Hourthief', '', 'Steals whole hours off the guards\' watches.']]
+};
+const WANTED = { city: CITY_WANTED };
+for (const [world, list] of Object.entries(WANTED_ROGUES)) WANTED[world] = list.map(([id, name, title, blurb], i) => {
+  const b = WANTED_BASE[i], k = WANTED_SCALE[world];
+  return { id, name, title, blurb, tier: b.tier, shards: Math.round(b.shards * k), xp: Math.round(b.xp * k), crystal: !!b.crystal };
+});
+function wantedList(world = activeRegion) { return WANTED[world] || []; }
+function wantedWorldOf(id) { return Object.keys(WANTED).find(w => WANTED[w].some(x => x.id === id)) || null; }
 const CITY_WANTED_HP = 1.5, CITY_WANTED_ATTACK = 1.15; // a named rogue is a tougher version of its patrol
 const CITY_VAULT_SHARDS = 50;
 POI_INFO.wantedBoard = { icon: '📋', name: 'Wanted Board' };
@@ -58,22 +87,24 @@ function cityBreakerRooms() {
 const poiEligibleBeforeNights = poiEligible;
 poiEligible = function (key) { return poiEligibleBeforeNights(key) && !(activeRegion === 'city' && state && cityBreakerRooms().includes(key)); };
 // The Wanted rogues: one patrol in a room near, middle and far, never in the Refuge, a boss room or a quiet room.
-let cnWantedCache = null;
-function cityWantedRooms() {
-  if (activeRegion !== 'city' || !state) return [];
-  const ck = state.seed; if (cnWantedCache && cnWantedCache.seed === ck) return cnWantedCache.rooms;
+// Round 894: in every world (the active one; rooms are the active world's).
+const cnWantedCache = {};
+function wantedRooms(world = activeRegion) {
+  if (world !== activeRegion || !state || !rooms || !WANTED[world]) return [];
+  const ck = world + ':' + state.seed; if (cnWantedCache[ck]) return cnWantedCache[ck];
   const keys = Object.keys(rooms).filter(k => !isStartRoom(k) && rooms[k] && !(rooms[k].enemy && enemies[rooms[k].enemy[0]] && enemies[rooms[k].enemy[0]].boss) && roomSpawnsBeforeNights(k).some(s => !s.boss));
-  cnWantedCache = { seed: ck, rooms: cnPickByThirds(keys, 'wanted') };
-  return cnWantedCache.rooms;
+  return cnWantedCache[ck] = cnPickByThirds(keys, world === 'city' ? 'wanted' : 'wanted:' + world);
 }
-function cityWantedFor(spawn) {
-  if (activeRegion !== 'city' || !state || !spawn || spawn.boss) return null;
-  const list = cityWantedRooms(), key = spawn.uid.replace(/^city:/, '').replace(/:\d+$/, ''), i = list.indexOf(key);
-  if (i < 0 || !CITY_WANTED[i]) return null;
+function cityWantedRooms() { return wantedRooms('city'); }
+function wantedFor(spawn) {
+  const list = wantedList(); if (!state || !spawn || spawn.boss || !list.length) return null;
+  const parts = String(spawn.uid).split(':'), key = parts[parts.length - 2], i = wantedRooms().indexOf(key);
+  if (i < 0 || !list[i]) return null;
   const first = roomSpawnsBeforeNights(key).find(s => !s.boss); if (!first || first.uid !== spawn.uid) return null;
-  if (cityNightsPeek().caught.includes(CITY_WANTED[i].id) || !wantedContract(CITY_WANTED[i].id)) return null; // Round 347: only once its contract is taken
-  return { ...CITY_WANTED[i], room: key };
+  if (cityNightsPeek().caught.includes(list[i].id) || !wantedContract(list[i].id)) return null; // Round 347: only once its contract is taken
+  return { ...list[i], room: key, world: activeRegion, index: i };
 }
+function cityWantedFor(spawn) { return activeRegion === 'city' ? wantedFor(spawn) : null; }
 const roomSpawnsBeforeNights = roomSpawns;
 // Interactables: the board and the vault in rooms of their own near the Refuge (Round 350), the breakers in their rooms.
 const cnSpotCache = {};
@@ -111,8 +142,7 @@ function quietItemRooms(n) {
 function cityNightsItems(key = state && state.room) {
   if (activeRegion !== 'city' || !state || !rooms[key]) return [];
   const out = [];
-  const [boardRoom, vaultRoom] = quietItemRooms(2); // Round 350: each alone in its own room, near the Refuge
-  if (key === boardRoom) { const board = cnSpot(key, 'board', []); out.push({ key, type: 'wantedBoard', id: 'city:wantedBoard', x: board.x, y: board.y }); }
+  const vaultRoom = quietItemRooms(2)[1]; // Round 350: alone in its own room, near the Refuge (Round 894: the Wanted Boards stand by their rogues, bounty-boards.js)
   if (key === vaultRoom) { const vault = cnSpot(key, 'vault', []); out.push({ key, type: 'vault', id: 'city:vault', x: vault.x, y: vault.y }); }
   const b = cityBreakerRooms().indexOf(key);
   if (b >= 0) { const s = cnSpot(key, 'breaker' + b, []); out.push({ key, type: 'breaker', id: 'city:breaker:' + b, index: b, x: s.x, y: s.y }); }
@@ -126,7 +156,7 @@ poiNode = function (p) {
   const n = cityNightsPeek();
   if (p.type === 'breaker' && n && n.breakers.includes(p.index)) { node.classList.add('used'); node.dataset.name = 'Breaker Box · on'; }
   if (p.type === 'vault') { const open = n && n.breakers.length >= 3; node.querySelector('.poi-glyph').textContent = n.vault ? '🔓' : open ? '🔓' : '🔒'; node.dataset.name = 'Afterlight Vault · ' + (n.vault ? 'emptied' : open ? 'powered' : n.breakers.length + '/3 power'); if (n.vault) node.classList.add('used'); }
-  if (p.type === 'wantedBoard') { const left = CITY_WANTED.filter(w => !n.caught.includes(w.id)).length, open = wantedAvailable().length; node.dataset.name = 'Wanted Board' + (open ? ' · ' + open + ' contract' + (open > 1 ? 's' : '') : left ? ' · ' + left + ' at large' : ' · all caught');
+  if (p.type === 'wantedBoard') { const w = wantedList(p.world)[p.index], caught = !w || n.caught.includes(w.id), open = !caught && !wantedContract(w.id); node.dataset.name = 'Wanted Board' + (w ? ' · ' + w.name : '') + (caught ? ' · brought in' : open ? ' · contract open' : ' · on the hunt'); if (caught) node.classList.add('used');
     if (open && node.append && document.createElement) { const m = document.createElement('span'); m.className = 'quest-mark'; m.innerHTML = typeof questMarkSVG === 'function' ? questMarkSVG() : '!'; node.append(m); } } // Round 347: ❗ while contracts are open
   node.classList.add('poi-nights');
   return node;
@@ -134,11 +164,11 @@ poiNode = function (p) {
 const renderWorldBeforeNights = renderWorld;
 renderWorld = function () {
   const out = renderWorldBeforeNights.apply(this, arguments);
-  if (!state || state.battle || activeRegion !== 'city' || typeof document === 'undefined' || !document.querySelectorAll) return out;
-  const world = $('world'); if (world && world.append) for (const it of cityNightsItems()) world.append(poiNode(it));
+  if (!state || state.battle || typeof document === 'undefined' || !document.querySelectorAll) return out;
+  const world = $('world'); if (world && world.append && activeRegion === 'city') for (const it of cityNightsItems()) world.append(poiNode(it));
   const spawns = roomSpawns(state.room);
   for (const node of document.querySelectorAll('#world .enemy-node[data-spawn]')) {
-    const w = cityWantedFor(spawns.find(s => s.uid === node.dataset.spawn)); if (!w || /WANTED/.test(node.dataset.name || '')) continue;
+    const w = wantedFor(spawns.find(s => s.uid === node.dataset.spawn)); if (!w || /WANTED/.test(node.dataset.name || '')) continue;
     node.classList.add('wanted-node'); node.dataset.name = '☠ WANTED · ' + w.name + ' · ' + (node.dataset.name || '').replace(/^.*?·\s*(?=Lv\.)/, '');
     node.title = w.name + (w.title ? ' ' + w.title : '') + ': a tougher, named rogue. Bring them in for ◇' + w.shards + ' and ' + w.xp + ' XP.';
   }
@@ -148,9 +178,9 @@ renderWorld = function () {
 const roomTagBeforeNights = roomTag;
 roomTag = function (key) {
   const tag = roomTagBeforeNights.apply(this, arguments);
-  if (tag || activeRegion !== 'city' || !state) return tag;
-  const i = cityWantedRooms().indexOf(key);
-  if (i >= 0 && !cityNightsPeek().caught.includes(CITY_WANTED[i].id) && (typeof areaSeen !== 'function' || areaSeen(key))) return { color: '#ff6b5a', label: '☠ ' + CITY_WANTED[i].name };
+  if (tag || !state) return tag;
+  const i = wantedRooms().indexOf(key), w = wantedList()[i];
+  if (w && !cityNightsPeek().caught.includes(w.id) && (typeof areaSeen !== 'function' || areaSeen(key))) return { color: '#ff6b5a', label: '☠ ' + w.name };
   return tag;
 };
 // --- Interaction ---
@@ -158,29 +188,29 @@ function cnMenu(title, body, buttons) { poiMenu(title, body, buttons.concat([{ i
 // Round 347 (owner: "the wanted board should have quests on it, not just a notice"): each rogue is a contract you take
 // from the board. A taken contract joins the Quests screen (☠ Wanted, with where the rogue was last seen), and only then
 // does the rogue walk the streets (☠, tougher). Bringing it in completes the contract and pays its reward.
-function wantedContractId(id) { return 'city:wanted:' + id; }
+function wantedContractId(id) { return (wantedWorldOf(id) || 'city') + ':wanted:' + id; }
 function wantedContract(id) { const q = state && state.quests; return q && q.taken && typeof q.taken === 'object' ? q.taken[wantedContractId(id)] || null : null; } // read-only (Round 354)
-function wantedWhere(i) { const key = cityWantedRooms()[i]; return key && rooms[key] ? rooms[key].name : 'somewhere in the city'; }
+function wantedWhere(i, world = activeRegion) { const key = wantedRooms(world)[i]; return key && rooms[key] ? rooms[key].name : 'somewhere nearby'; }
 function wantedRewardText(w) { return '◇' + w.shards + ' + ' + w.xp + ' XP' + (w.crystal ? ' + an Upgrade Crystal' : ''); }
-function wantedAvailable() { const n = cityNightsPeek(); return CITY_WANTED.filter(w => !n.caught.includes(w.id) && !wantedContract(w.id)); }
-function takeWantedContract(i) {
-  const w = CITY_WANTED[i], n = cityNightsPeek(); if (!w || n.caught.includes(w.id) || wantedContract(w.id)) return null;
-  const q = { id: wantedContractId(w.id), kind: 'wanted', world: 'city', target: 'wanted:' + w.id, need: 1, have: 0, xp: w.xp,
-    text: 'Bring in ' + w.name + ' (last seen: ' + wantedWhere(i) + ')', rewardText: wantedRewardText(w) };
-  ensureQuests().taken[q.id] = q; save(); toast('☠ Contract taken: ' + w.name + '. Look for the ☠ in ' + wantedWhere(i) + '.');
+function wantedAvailable(world = activeRegion) { const n = cityNightsPeek(); return wantedList(world).filter(w => !n.caught.includes(w.id) && !wantedContract(w.id)); }
+// (world, i) or, as before Round 894, (i) for the active world
+function takeWantedContract(world, i) {
+  if (typeof world === 'number') { i = world; world = activeRegion; }
+  const w = wantedList(world)[i], n = cityNightsPeek(); if (!w || n.caught.includes(w.id) || wantedContract(w.id)) return null;
+  const q = { id: wantedContractId(w.id), kind: 'wanted', world, target: 'wanted:' + w.id, need: 1, have: 0, xp: w.xp,
+    text: 'Bring in ' + w.name + ' (last seen: ' + wantedWhere(i, world) + ')', rewardText: wantedRewardText(w) };
+  ensureQuests().taken[q.id] = q; save(); toast('☠ Contract taken: ' + w.name + '. Look for the ☠ in ' + wantedWhere(i, world) + '.');
   return q;
 }
-function openWantedBoard() {
-  const n = cityNights(); n.board = true; save();
-  const rows = CITY_WANTED.map((w, i) => {
-    const caught = n.caught.includes(w.id), taken = !caught && wantedContract(w.id);
-    const status = caught ? '✔ Brought in' : taken ? '☠ On the hunt · last seen: <b>' + wantedWhere(i) + '</b>' : 'Contract open';
-    return '<li class="wanted-row' + (caught ? ' caught' : taken ? ' taken' : '') + '"><b>☠ ' + w.name + (w.title ? ' <small>' + w.title + '</small>' : '') + '</b><span>' + w.blurb + '</span>'
-      + '<span class="wanted-meta">' + status + ' · Reward ' + wantedRewardText(w) + '</span></li>';
-  }).join('');
-  const buttons = CITY_WANTED.map((w, i) => (!n.caught.includes(w.id) && !wantedContract(w.id))
-    ? { id: 'wantedTake' + i, label: '📜 Take contract: ' + w.name, primary: true, onclick: () => { takeWantedContract(i); renderWorld(); openWantedBoard(); } } : null).filter(Boolean);
-  cnMenu('📋 Wanted Board', '<p>Faded posters, fresh ink. The Refuge pays for anyone who brings these three in. Take a contract and the rogue turns up with an ordinary patrol (☠ on the street); it fights harder than the patrol. Your contracts are in the Quests screen.</p><ul class="wanted-list">' + rows + '</ul>', buttons);
+// Round 894: a board holds one contract, its own rogue's
+function openWantedBoard(world = activeRegion, i = 0) {
+  const n = cityNights(), w = wantedList(world)[i]; n.board = true; save(); if (!w) return;
+  const caught = n.caught.includes(w.id), taken = !caught && wantedContract(w.id);
+  const status = caught ? '✔ Brought in' : taken ? '☠ On the hunt · last seen: <b>' + wantedWhere(i, world) + '</b>' : 'Contract open · last seen: <b>' + wantedWhere(i, world) + '</b>';
+  const row = '<li class="wanted-row' + (caught ? ' caught' : taken ? ' taken' : '') + '"><b>☠ ' + w.name + (w.title ? ' <small>' + w.title + '</small>' : '') + '</b><span>' + w.blurb + '</span>'
+    + '<span class="wanted-meta">' + status + ' · Reward ' + wantedRewardText(w) + '</span></li>';
+  const buttons = !caught && !taken ? [{ id: 'wantedTake' + i, label: '📜 Take contract: ' + w.name, primary: true, onclick: () => { takeWantedContract(world, i); renderWorld(); openWantedBoard(world, i); } }] : [];
+  cnMenu('📋 Wanted Board', '<p>One poster, fresh ink. ' + w.name + ' was last seen close by. Take the contract and the rogue turns up with an ordinary patrol (☠ on the street); it fights harder than the patrol. Your contract is in the Quests screen.</p><ul class="wanted-list">' + row + '</ul>', buttons);
 }
 function openBreaker(p) {
   const n = cityNights(), on = n.breakers.includes(p.index);
@@ -216,7 +246,7 @@ function openVault() {
       save(); closeMenu(); renderWorld(); toast('Afterlight Vault: +' + CITY_VAULT_SHARDS + ' Shards, an Upgrade Crystal' + (crystal ? ', an ' + crystalLabel(crystal) + ' crystal for the Aetherlink' : '') + (cardId && defs[cardId] ? ' and ' + defs[cardId].name + ' (in your collection)' : '') + '.');
     } }]);
 }
-function openCityNightsItem(p) { if (p.type === 'wantedBoard') return openWantedBoard(); if (p.type === 'breaker') return openBreaker(p); if (p.type === 'vault') return openVault(); }
+function openCityNightsItem(p) { if (p.type === 'wantedBoard') return openWantedBoard(p.world, p.index); if (p.type === 'breaker') return openBreaker(p); if (p.type === 'vault') return openVault(); }
 const openPOIBeforeNights = openPOI;
 openPOI = function (p) { if (p && ['wantedBoard', 'breaker', 'vault'].includes(p.type)) return openCityNightsItem(p); return openPOIBeforeNights.apply(this, arguments); };
 let cnArmed = null;
@@ -242,7 +272,7 @@ if (typeof itemPadsFor === 'function') {
 // --- The Wanted fight ---
 const startBattleBeforeNights = startBattle;
 startBattle = function (spawnId) {
-  const spawn = activeRegion === 'city' && state ? roomSpawns(state.room).find(s => s.uid === spawnId) : null, w = cityWantedFor(spawn);
+  const spawn = state ? roomSpawns(state.room).find(s => s.uid === spawnId) : null, w = wantedFor(spawn);
   const r = startBattleBeforeNights.apply(this, arguments), b = state && state.battle;
   if (w && b && b.phase === 'fight' && !b.wanted) {
     const e = b.enemy; b.wanted = w.id;
@@ -255,12 +285,12 @@ startBattle = function (spawnId) {
 const winBattleBeforeNights = winBattle;
 winBattle = function () {
   const b = state && state.battle; if (!b || b.phase !== 'fight' || !b.wanted) return winBattleBeforeNights.apply(this, arguments);
-  const r = winBattleBeforeNights.apply(this, arguments), w = CITY_WANTED.find(x => x.id === b.wanted), n = cityNights();
+  const r = winBattleBeforeNights.apply(this, arguments), ww = wantedWorldOf(b.wanted), w = ww && WANTED[ww].find(x => x.id === b.wanted), n = cityNights();
   if (b.phase === 'reward' && w && !n.caught.includes(w.id)) {
     n.caught.push(w.id); state.shards += w.shards; const wxp = typeof xpScaled === 'function' && b.enemy && b.enemy.level ? xpScaled(w.xp, b.enemy.level) : w.xp; gainXP(wxp); /* Round 827: by level gap */ if (w.crystal && typeof setMaterials === 'function') setMaterials(materials() + 1);
     const cq = wantedContract(w.id); if (cq) { const qs = ensureQuests(); delete qs.taken[cq.id]; if (!qs.done.includes(cq.id)) qs.done.push(cq.id); } // Round 347: the contract is done
     if (Array.isArray(b.special)) b.special.push('☠ WANTED: ' + w.name + ' brought in! +◇' + w.shards + ', +' + wxp + ' XP' + (w.crystal ? ', an Upgrade Crystal' : '') + '.');
-    if (n.caught.length === CITY_WANTED.length) toast('All three rogues brought in. The Refuge sleeps easier tonight.');
+    if (WANTED[ww].every(x => n.caught.includes(x.id))) toast(ww === 'city' ? 'All three rogues brought in. The Refuge sleeps easier tonight.' : 'All three of this world\'s rogues brought in.');
     save();
   }
   return r;
