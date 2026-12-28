@@ -22,7 +22,8 @@ const AUDIO_SONGS = {
   'wilds:explore': { file: 'assets/audio/music/wilds-explore.mp3', title: 'Where Towers Bloom', gain: .7 },
   'sky:explore': { file: 'assets/audio/music/sky-explore.mp3', title: 'Beyond the Glass Spire', gain: .7 },
   'vespera:explore': { file: 'assets/audio/music/vespera-explore.mp3', title: 'Where the Reeds Bend', gain: .7 },
-  'elaris:explore': { file: 'assets/audio/music/elaris-explore.mp3', title: 'The Unmarked Mile', gain: .7 } // (elaris is Solaris)
+  'elaris:explore': { file: 'assets/audio/music/elaris-explore.mp3', title: 'The Unmarked Mile', gain: .7 }, // (elaris is Solaris)
+  'chronospire:explore': { file: 'assets/audio/music/chronospire-explore.mp3', title: 'When the Pendulum Stops', gain: .7 }
 };
 for (const [k, v] of Object.entries(AUDIO_SONGS)) { const [w, m] = k.split(':'); AUDIO_TRACKS[w][m] = v.file; }
 const AUDIO_SFX_FILES = {}; // e.g. AUDIO_SFX_FILES.card = 'assets/audio/sfx/card.ogg'

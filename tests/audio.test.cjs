@@ -46,6 +46,6 @@ assert.deepStrictEqual([r.set.music, r.set.sfx, r.get.music, r.get.sfx], [1, 0, 
 assert.deepStrictEqual(r.want, ['vespera:explore', 'vespera:battle', 'vespera:boss'], 'the track follows the world and the fight');
 assert(r.menu, 'the Menu has the volume sliders');
 const fs = require('fs');
-assert(r.songs.length >= 2, 'the owner\'s songs are listed');
+assert.strictEqual(r.songs.filter(x => x[0].endsWith(':explore')).length, 6, 'every world explores to one of the owner\'s songs');
 for (const [k, file, wired, titled] of r.songs) { assert(fs.existsSync(require('path').join(__dirname, '..', file)), k + ': ' + file + ' exists'); assert(wired && titled, k + ': plays as its track, with a title'); }
 console.log('audio ok');
