@@ -50,7 +50,7 @@ const EXPANSION_CARDS = {
     ['sporeLance', 'Spore Lance', 1, 'Poison Attack', '☘', [{ damage: 5, poison: 3 }, { damage: 6, poison: 3 }, { damage: 7, poison: 4 }, { damage: 9, poison: 5 }], { element: 'earth', pierce: true }],
     ['vineSnare', 'Vine Snare', 1, 'Defense', '❦', [{ block: 6, bind: 3, grow: { block: 2 } }, { block: 7, bind: 3, grow: { block: 2 } }, { block: 8, bind: 4, grow: { block: 3 } }, { block: 10, bind: 4, grow: { block: 3 } }]],
     ['photosynthesis', 'Photosynthesis', 0, 'Healing', '✿', [{ heal: 2, aether: 1, grow: { heal: 2 } }, { heal: 3, aether: 1, grow: { heal: 2 } }, { heal: 4, aether: 1, grow: { heal: 2 } }, { heal: 5, aether: 1, grow: { heal: 3 } }]],
-    ['venomBloom', 'Venom Bloom', 2, 'Skill', '✺', [{ poison: 8, venomSurge: true }, { poison: 10, venomSurge: true }, { poison: 12, venomSurge: true }, { poison: 15, venomSurge: true }]],
+    ['venomBloom', 'Toxic Blossom', 2, 'Skill', '✺', [{ poison: 8, venomSurge: true }, { poison: 10, venomSurge: true }, { poison: 12, venomSurge: true }, { poison: 15, venomSurge: true }]],
     ['worldTreeWrath', 'World Tree\'s Wrath', 3, 'Earth Attack', '🌳', [{ damage: 15, poison: 4, grow: { damage: 6 } }, { damage: 18, poison: 4, grow: { damage: 6 } }, { damage: 21, poison: 5, grow: { damage: 7 } }, { damage: 25, poison: 6, grow: { damage: 8 } }], { element: 'earth' }]
   ],
   vespera: [
