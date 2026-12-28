@@ -127,5 +127,23 @@ const HERO_WEAR_DATA = {
   "overlay": "assets/characters/looks/thornward-helm/overlay.png",
   "v": 18,
   "erase": "assets/characters/looks/thornward-helm/erase.png"
+ },
+ "voidsteel-gauntlets": {
+  "slot": "gloves",
+  "items": [
+   "voidsteelGauntlets"
+  ],
+  "overlay": "assets/characters/looks/voidsteel-gauntlets/overlay.png",
+  "v": 2,
+  "erase": "assets/characters/looks/voidsteel-gauntlets/erase.png"
+ },
+ "voidsteel-pants": {
+  "slot": "pants",
+  "items": [
+   "voidsteelPants"
+  ],
+  "overlay": "assets/characters/looks/voidsteel-pants/overlay.png",
+  "v": 2,
+  "erase": "assets/characters/looks/voidsteel-pants/erase.png"
  }
 };

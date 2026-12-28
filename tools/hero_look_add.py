@@ -100,6 +100,7 @@ def stamp(names):
 
 def gear_items():
     src = open(os.path.join(ROOT, 'assets/gear.js')).read()
+    src += open(os.path.join(ROOT, 'assets/voidsteel.js')).read()  # Round 891: the Voidsteel set's pieces (assets/voidsteel.js)
     return {m.group(1): m.group(2) for m in re.finditer(r"^\s*(\w+):\s*\{[^}]*slot:\s*'(\w+)'", src, re.M)}
 
 

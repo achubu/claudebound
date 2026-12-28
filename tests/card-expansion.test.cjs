@@ -51,7 +51,7 @@ b = setup(['sunspark']); playCard(0); assert.equal(b.burn, 2, 'Sunspark: Burn 2'
 b = setup(['stormLance']); hp = b.enemy.hp; playCard(0); assert.equal(hp - b.enemy.hp, 11, 'Storm Lance: 11 damage');
 b = setup(['toxinBurst']); playCard(0); assert.equal(b.poison, 4, 'Toxin Burst: Poison 4');
 b = setup(['overloadBurst']); b.stormcharge = 5; hp = b.enemy.hp; playCard(0); assert.equal(hp - b.enemy.hp, 5 + 8, 'Overload Burst discharges Stormcharge + 8');
-b = setup(['recoilSpring']); hp = b.enemy.hp; playCard(0); assert.equal(hp - b.enemy.hp, 5, 'Recoil Spring: 5 damage'); assert.equal(b.block, 4, 'and 4 Block');
+b = setup(['recoilSpring']); hp = b.enemy.hp; const hpBefore891 = state.hp; playCard(0); assert.equal(hp - b.enemy.hp, 9, 'Recoil Spring: 9 damage (Round 891)'); assert.equal(b.block, 4, 'and 4 Block'); assert.equal(state.hp, hpBefore891 - 2, 'and 2 Recoil');
 // the strongest card of each world is its Transcendent one and appears in packs
 for (const w of WORLD_ORDER) assert(packWorldPool(w).some(id => cardRarity(id) === 'transcendent'), w + ' has a Transcendent card');
 Math.random = realRandom;

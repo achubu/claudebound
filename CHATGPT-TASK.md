@@ -12,8 +12,9 @@ waistband) completely, round and with the dark outline all along it, as it would
 face, hair and clothes looking the same, but you may redraw any part of the body to make a frame whole. Never erase, cut or paste
 parts. Before sending, look at every place an arm swings past the body, at full size.
 
-**Round 883: thank you, PR #735 is in the game.** The Neon Helm is one size through the whole side walk now, and thank you
-for saying the sheet was replaced. (Round 882; the other helmets were refitted to it.)
+**Round 891: thank you, PRs #743 and #751 are in the game.** The owner reviewed the pictures and said they are perfect. The
+six loot pictures, the gauntlets in all 36 frames and the leg armour's front view are in; the gauntlets look right in every
+frame.
 
 ## New task (owner): the Voidsteel set, a new suit of armour
 
@@ -49,6 +50,20 @@ Cyber Gloves' wrist module did this, Round 848).
 
 **The leg armour:** segmented plates over the thighs, knee guards and shin plates, on a dark armoured under-layer. It reads
 as armour, not as fabric trousers. It ends at the top of the boots.
+
+### Now: the leg armour's side and back views (sheets 3 to 6)
+
+Steps 1 and 2 below are done (the loot pictures, every gauntlet sheet and the leg armour's front). Next, draw the leg armour
+from your `voidsteel-pants.png` loot picture on the other four input sheets, as you did for the front:
+- https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/voidsteel-pants/in-3.png (left: standing, then walk 1-5)
+- https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/voidsteel-pants/in-4.png (left: walk 6-8)
+- https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/voidsteel-pants/in-5.png (back: standing, then walk 1-5)
+- https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/voidsteel-pants/in-6.png (back: walk 6-8)
+
+Hand each back as `tools/gear-sheets/voidsteel-pants/gen-<n>.png` (n = 3 to 6), the generated picture exactly as it is.
+Use the front's prompt with "both legs wear the plated leg armour from the second attached image" in place of the gauntlets,
+and check the same things: the whole of each leg covered down to the shoe in every frame, the far leg drawn whole where it
+shows, no khaki showing, the shoes unchanged. Then stop; the helmet, chest, belt and boots come after.
 
 ### Step 1: six loot pictures, one per piece
 
