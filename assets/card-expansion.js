@@ -267,6 +267,18 @@ const EXPANSION_WAVE_3 = {
   ]
 };
 for (const [w, list] of Object.entries(EXPANSION_WAVE_3)) EXPANSION_CARDS[w].push(...list.map(([id, name, cost, kind, icon, t0, extra]) => [id, name, cost, kind, icon, wave3Tiers(t0), extra]));
+// Round 901 (owner: "add new ways that allow you to get to 4 energy on your next turn"): one card a world, each its own way to
+// start next turn with an extra energy; the effects resolve in assets/energy-next.js (Reserve, Momentum, Charged Guard, Dormant,
+// Wind-up) and assets/card-twists.js (Surge).
+const EXPANSION_WAVE_4 = {
+  city:        [['powerBank', 'Power Bank', 0, 'Skill', '🔋', [{ bank: 1 }, { bank: 1, block: 3 }, { bank: 1, draw: 1 }, { bank: 2, draw: 1 }]]],
+  elaris:      [['solarCell', 'Solar Cell', 1, 'Defense', '🔆', [{ block: 6, guardCharge: 10 }, { block: 7, guardCharge: 10 }, { block: 9, guardCharge: 10 }, { block: 11, guardCharge: 10 }]]],
+  sky:         [['updraftRhythm', 'Updraft Rhythm', 1, 'Attack', '🪶', [{ damage: 5, momentum: 1 }, { damage: 6, momentum: 1 }, { damage: 8, momentum: 1 }, { damage: 10, momentum: 1 }]]],
+  wilds:       [['dormantSeed', 'Dormant Seed', 1, 'Skill', '🌱', [{ block: 4, draw: 1, dormant: 1 }, { block: 5, draw: 1, dormant: 1 }, { block: 6, draw: 1, dormant: 1 }, { block: 7, draw: 2, dormant: 1 }]]],
+  vespera:     [['stormcellOverload', 'Stormcell Overload', 0, 'Skill', '⚡', [{ surgeNext: 2, recoil: 4 }, { surgeNext: 2, recoil: 3 }, { surgeNext: 2, recoil: 2 }, { surgeNext: 2, recoil: 2, draw: 1 }], { exhaust: true }]],
+  chronospire: [['mainspringCoil', 'Mainspring Coil', 2, 'Skill', '⏱', [{ block: 5, windUp: 2 }, { block: 6, windUp: 2 }, { block: 8, windUp: 2 }, { block: 10, windUp: 3 }]]]
+};
+for (const [w, list] of Object.entries(EXPANSION_WAVE_4)) EXPANSION_CARDS[w].push(...list);
 // The world mechanic each new card belongs to, by the effect it uses (for the mechanic's tag and tray).
 const EXPANSION_MECH_KEY = { hack: 'city', heat: 'elaris', sear: 'elaris', tailwind: 'sky', grow: 'wilds', stormcharge: 'vespera', discharge: 'vespera' };
 for (const [world, list] of Object.entries(EXPANSION_CARDS)) for (const [id, name, cost, kind, icon, tiers, extra] of list) {

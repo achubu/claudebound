@@ -18,7 +18,7 @@ server.listen(0, async () => {
     const start = async (page) => { const errs = []; page.on('pageerror', e => errs.push(e.message)); await page.goto(url); await page.waitForFunction(() => typeof startBattle === 'function'); await page.evaluate(() => { window.NO_SIDE_LOCK = 1; }); /* (Round 637: the Pitch checks need the side deck's systems, locked in world 1 until the Thorn Warden falls) */
       await page.evaluate(() => { newGame(); if (state.tutorialPending && typeof tutorialFinish === 'function') tutorialFinish(state.pool.slice(0, 6)); closeMenu(); document.getElementById('startOverlay').classList.add('hidden'); }); return errs; };
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } }); const errs = await start(page);
-    const nav = await page.evaluate(() => [...document.querySelectorAll('#nav button')].filter(b => b.offsetParent).map(b => b.textContent.trim()));
+    const nav = await page.evaluate(() => [...document.querySelectorAll('#nav button')].filter(b => b.offsetParent && !b.closest('#musicPlayer')) /* Round 896's music player sits beside them */.map(b => b.textContent.trim()));
     assert(JSON.stringify(nav) === JSON.stringify(['Map', 'Deck', 'Character', 'Gear', 'Quests', 'Menu']), 'six top-bar buttons: ' + nav.join(', '));
     const saved = await page.evaluate(() => { document.querySelector('#nav button:not(.nav-folded):last-of-type'); [...document.querySelectorAll('#nav button')].find(b => b.textContent.trim() === 'Menu').click();
       const btn = document.getElementById('saveNowBtn'); state.shards = 4242; btn.click(); const raw = Object.keys(localStorage).map(k => localStorage.getItem(k)).find(v => v && v.includes('"shards":4242')); closeMenu(); return !!btn && !!raw; });

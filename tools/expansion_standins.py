@@ -46,6 +46,9 @@ STANDIN = {  # new card: archived painting, as name/stage (every stand-in a diff
     'clockTap': 'strike/2', 'escapement': 'crystalAegis/2', 'minuteVolley': 'shatter/2', 'skipAhead': 'focus/2',
     'frozenSecond': 'crystalWard/2', 'woundSpring': 'paradoxEdge/1', 'hourHand': 'verdict/3', 'recoilSpring': 'counter/1',
     'tempoShift': 'paradoxEdge/2', 'entropyRay': 'crystalShard/2', 'mainspringGuard': 'gearwardBulwark/3', 'zeroHour': 'cleave/3',
+    # Round 901: the energy-next-turn cards
+    'powerBank': 'duskProtocol/3', 'solarCell': 'bastion/3', 'updraftRhythm': 'riposte/2', 'dormantSeed': 'guard/3',
+    'stormcellOverload': 'shatter/3', 'mainspringCoil': 'crystalAegis/3',
     # Round 892: the third wave (x: is the second archive, unused assets/assets/cards)
     'heatShimmer': 'heatwave/2', 'emberBrand': 'cinder/3', 'scorchLash': 'noonBlaze/2', 'duneCollapse': 'scorchingSands/2',
     'mirageTwin': 'heatwave/3', 'furnaceWall': 'cinderCapacitor/2', 'sunbakedMend': 'noonPeal/2', 'solarSiphon': 'phoenix/3',

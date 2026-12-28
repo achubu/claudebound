@@ -15,11 +15,11 @@ function setup(hand, opts = {}) {
   return b;
 }
 const ids = expansionCardIds(), home = {};
-assert.equal(ids.length, 202, '202 new cards (62 + 72 + 68)');
-assert.equal(new Set(ids).size, 202, 'no id twice');
+assert.equal(ids.length, 208, '208 new cards (62 + 72 + 68 + 6)');
+assert.equal(new Set(ids).size, 208, 'no id twice');
 for (const id of Object.values(EXPANSION_WAVE_2).flat().map(c => c[0])) assert.equal(Object.values(defs).filter(d => d.name === defs[id].name).length, 1, defs[id].name + ' is the only card with its name (Round 889 wave)');
 for (const w of WORLD_ORDER) for (const id of packWorldPool(w)) home[id] ||= w;
-const PACK = { city: 36, elaris: 50, sky: 50, wilds: 50, vespera: 50, chronospire: 48 }; // the city's 36 include Counter and Sift, which every world shares
+const PACK = { city: 37, elaris: 51, sky: 51, wilds: 51, vespera: 51, chronospire: 49 }; // the city's 37 include Counter and Sift, which every world shares
 for (const w of WORLD_ORDER) assert.equal(Object.keys(home).filter(id => home[id] === w).length, PACK[w], w + ' has ' + PACK[w] + ' pack cards of its own');
 // Round 892 (owner: "make sure we have the same number of cards in each world"): pack cards, counters and its bosses' cards, each counted in the first world that gives it
 const found = new Set(['counter', 'sift']), perWorld = {};
@@ -28,7 +28,7 @@ for (const w of WORLD_ORDER) {
   const fresh = [...packWorldPool(w), ...(COUNTER_CARDS[w] || []), ...bossCards].filter(id => defs[id] && !found.has(id));
   fresh.forEach(id => found.add(id)); perWorld[w] = new Set(fresh).size;
 }
-for (const w of WORLD_ORDER) assert.equal(perWorld[w], 56, w + ' holds 56 cards: ' + JSON.stringify(perWorld));
+for (const w of WORLD_ORDER) assert.equal(perWorld[w], 57, w + ' holds 57 cards: ' + JSON.stringify(perWorld)); // Round 901: one energy-next-turn card each
 // no card of the third wave plays like any other card at its cost
 const sig = id => { const t = (attackBoostBase[id] || defs[id].tiers)[0]; return defs[id].cost + ':' + Object.keys(t).filter(k => t[k] && k !== 'element').sort().join('+') + (defs[id].pierce ? '+pierce' : ''); };
 const every = Object.keys(defs).filter(id => defs[id].tiers && !defs[id].hidden);
@@ -76,4 +76,4 @@ return JSON.stringify(r);
 })()`);
 const ids = JSON.parse(run('JSON.stringify(expansionCardIds())'));
 for (const id of ids) { const p = path.join(__dirname, '..', 'assets/cards/level0', id + '.webp'); if (!fs.existsSync(p) || fs.statSync(p).size < 5000) throw new Error('missing stand-in art for ' + id); }
-console.log('PASS: 202 new cards, 56 cards in every world; rarities of the new cards', out);
+console.log('PASS: 208 new cards, 57 cards in every world; rarities of the new cards', out);
