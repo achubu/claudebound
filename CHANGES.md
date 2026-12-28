@@ -11953,6 +11953,25 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 901: new ways to start next turn with 4 energy
+
+Owner: "add new ways that allow you to get to 4 energy on your next turn if possible", then "maybe a side deck card can have
+that effect as well". Before this, only Surge cards (Aero Barrier, Overwind, Conduit, Jetstream, Lightning Harvest), the
+Capacitor talent and the Hourglass Belt took you past 3 energy.
+
+- **One new card per world, each with its own way to get the extra energy** (`EXPANSION_WAVE_4` in `assets/card-expansion.js`,
+  effects in the new `assets/energy-next.js`, which loads after `card-twists`):
+  - Neon Aftermath, **Power Bank** (0, Skill): 🔋 Reserve 1. Up to 1 energy left unspent carries over (2 at top level).
+  - Solaris, **Solar Cell** (1, Defense): Block, plus 🔆 Charged Guard. End the turn with 10+ Block for +1 energy.
+  - Sky Isles, **Updraft Rhythm** (1, Attack): damage, plus 🪶 Momentum. Played after 2 other cards this turn, +1 energy next turn.
+  - Elaris, **Dormant Seed** (1, Skill): Block and a draw if played, but 🌱 Dormant gives +1 energy next turn if it is still in your hand when the turn ends.
+  - Vespera, **Stormcell Overload** (0, Skill, Exhaust): ⚡ Surge 2 with ⚠ Recoil 4 (Recoil drops with levels).
+  - Chronospire, **Mainspring Coil** (2, Skill): Block, plus ⏱ Wind-up 2. +1 energy on each of your next 2 turns (3 at top level).
+- **Side deck: 🔋 Charge Cell** (`SIDE_CARDS.chargeCell`, Tempo, dropped from Solaris on): +1 energy and +1 card next turn.
+- Each world now holds 57 cards (`tests/card-expansion.test.cjs`). Stand-in art for the six comes from `tools/expansion_standins.py`, and Charge Cell's from an archived painting. Their power weights (`ENERGY_NEXT_POWER`) set their rarity.
+- `tests/energy-next.test.cjs` checks every effect and its limits: no carry with nothing unspent, too little Block, Momentum as the first card, Dormant played instead of held, and Wind-up ending on time.
+- `tests/ui-clarity.test.cjs` now skips the Round 896 music player's buttons when counting the top bar's six buttons. It had failed since that round.
+
 ## Round 900: "When the Pendulum Stops" for the Chronospire
 
 - The owner's sixth song, "When the Pendulum Stops" (MP3 at 192 kbps), is the Chronospire's exploring music
