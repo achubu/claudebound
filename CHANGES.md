@@ -11953,6 +11953,35 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 895: a material in every world, traded at the Cardsmith for booster packs
+
+- Owner: "each world also needs a special material that can be collected and traded in for booster packs at the card vendors in
+  each world", and "it should be scattered across maps but be on the outer edge of each room it's in".
+- `assets/world-materials.js`, loaded after `bounty-boards.js`. One material per world (`WORLD_MATERIALS`):
+  - Neon Filament 🔩 (Neon Aftermath)
+  - Sunglass 🔆 (Solaris)
+  - Skyglass Prism 🔷 (Sky Isles)
+  - Lumen Spore 🍄 (Elaris)
+  - Storm Pearl 🌀 (Vespera)
+  - Hour Cog ⚙ (Chronospire)
+- Ten pieces per world, one to a room, scattered: no two in neighbouring rooms while that is possible. Never in the first room,
+  a boss room or the route's reserved corridor and hub.
+- Each piece lies 36-70px in from the room's border, on walkable ground you can reach, clear of the HUD corners and the patrols,
+  at least 110px from any object in the room (`MAT_OBJECT_GAP`), and off the street where the room allows.
+  - Pieces are small glowing pickups, not objects: not solid and not in `roomObjects`. A world has only 8-13 empty rooms, too few
+    to keep them in rooms of their own.
+- Walking onto a piece picks it up. It grows back 15 minutes later (`MAT_REGROW_MS`). The HUD shows the world's count next to the
+  Shards.
+- The world's Cardsmith has a Trade section: 4 pieces (`MAT_PACK_COST`) buy a 3-card booster pack of that world, opened with the
+  usual animation.
+- Pieces are drawn as their emoji with a soft glow until each material has a picture.
+- Tests:
+  - New `tests/world-materials.test.cjs`: ten pieces per world, one to a room, near the edge, walkable, clear of objects, not in
+    the first or a boss room, scattered; pick-up, grow-back, the Cardsmith's offer, a trade for that world's pack, refusing a trade
+    without enough, kept by a save.
+  - Passing: booster-packs, cardsmith, city-cardsmith-art, exploration, world-objects, item-placement, bounty-boards,
+    npc-greetings, god-mode, ui-clarity, world-font and the save tests.
+
 ## Round 894: one contract per Wanted Board, beside its rogue, in every world
 
 - Owner: "i dont like how the bounty board has multiple contracts, please only one per bounty board and have the board be near
