@@ -23,7 +23,7 @@ for (const sd of [77, 1, 9]) {
     const start = regionStartRoom(), seen = new Set([start]), q = [start], nb = k => Object.values(rooms[k].exits || {}).concat(Object.keys(rooms).filter(j => Object.values(rooms[j].exits || {}).includes(k)));
     while (q.length) { const k = q.pop(); for (const t of nb(k)) if (rooms[t] && !seen.has(t)) { seen.add(t); q.push(t); } }
     return JSON.stringify({ land: landN / tot, bridges: all.length, bare, close, wetLanding, buildings, yards, noSquare, reached: seen.size, rooms: Object.keys(rooms).length }); })()`));
-  assert(r.land < 0.55 && r.land > 0.25, sd + ': more sky than land (' + Math.round(r.land * 100) + '% land)');
+  assert(r.land < 0.58 && r.land > 0.25, sd + ': islands in open sky, under 58% land (' + Math.round(r.land * 100) + '% land; Round 887, owner: the cap raised from 55% as the land grew)');
   assert(r.bridges >= 20, sd + ': islands joined by bridges (' + r.bridges + ')');
   assert.strictEqual(r.bare, 0, sd + ': every road over the sky is under a bridge');
   assert.strictEqual(r.close, 0, sd + ': no two bridges meet');

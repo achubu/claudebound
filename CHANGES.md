@@ -11953,6 +11953,29 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 887: Sky Isles land raised until buildings outnumber yards
+
+- Owner: "Keep increasing land gradually until it fits", and "you can slowly increase the cap as well".
+- `isleShare` was raised in steps, measured on seeds 77, 1 and 9:
+
+  | `isleShare` | land | buildings to yards |
+  |---|---|---|
+  | 0.24 | 47 / 48 / 50% | 56-38, 47-54, 58-50 |
+  | 0.27 | 49 / 48 / 53% | 62-35, 52-56, 68-57 |
+  | **0.30** | **51 / 51 / 55%** | **70-46, 58-50, 82-52** |
+  | 0.33 | 54 / 53 / 57% | 90-45, 59-58, 94-64 |
+
+- 0.30 is the first step where buildings outnumber yards on every seed, so `tests/sky-isles.test.cjs` passes whole again
+  (Round 581's rule). The test's land cap goes from 55% to 58%, the first raise, so the islands still float in open sky.
+- Checks:
+  - The sky-isles, gen world contract, gen theme contract and sky-art tests pass.
+  - The bridges pass on seeds 77, 1 and 9.
+  - A walk through every door and object passed on seeds 9 and 1.
+  - The seam check lists two stretches on seed 77 at the 7,0/7,1 seam. Rendered at full size they are a rooftop crane's arms
+    and an antenna crossing the seam unbroken. Thin diagonal lines differ just above and below the seam, which the checker's own
+    notes warn about. Nothing is cut.
+- Picture: `tools/art-refresh/sky-v2/review/r887-land.png`, replacing Round 886's.
+
 ## Round 886: the Sky Isles have a little more land, with gaps exposing the sky
 
 - Owner: "Increase sky isles land slightly with more gaps exposing the sky."
@@ -11963,7 +11986,7 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
   - The islands under the start and boss rooms never get a gap.
   - Each gap is edged by the islands' usual marble rim.
 - Land on seeds 77, 1 and 9 is 47%, 48% and 50%, up from 42%, 39% and 43%. Buildings go from 36, 25 and 41 to 56, 47 and 58.
-  Picture: `tools/art-refresh/sky-v2/review/r886-land-gaps.png`.
+  Picture: replaced by Round 887's.
 - Checks: the gen world and theme contracts pass on seeds 77 and 9, the bridges on seeds 77, 1 and 9, seams on seed 77, and
   `tests/sky-art.test.cjs`. A walk through every door and object passed on seeds 77 and 1, with no problems.
 - `tests/sky-isles.test.cjs` still fails on buildings against empty yards (Round 884, waiting for the owner). Seed 77 passes it
