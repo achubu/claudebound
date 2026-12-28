@@ -25,6 +25,7 @@ const r = JSON.parse(run(`(() => { const o = {};
   // effects: every one schedules sound and none throws
   o.sfx = Object.keys(AUDIO_SFX).filter(k => { log.osc = []; log.noise = 0; AUDIO_SFX[k](ctx, node(), 0); return log.osc.length + log.noise === 0; });
   o.sfxCount = Object.keys(AUDIO_SFX).length;
+  o.songs = Object.entries(AUDIO_SONGS).map(([k, v]) => [k, v.file, AUDIO_TRACKS[k.split(':')[0]][k.split(':')[1]] === v.file, !!v.title]);
   o.juice = ['hit', 'bigHit', 'hurt', 'block', 'heal', 'crash', 'phase', 'win', 'lose', 'level'].every(k => AUDIO_SFX[k]);
   // settings clamp and persist
   o.set = audioSetSettings({ music: 2, sfx: -1 }); o.get = audioSettings(); audioSetSettings({ music: .5, sfx: .8 });
@@ -44,4 +45,7 @@ assert.deepStrictEqual(r.sfx, [], 'every effect makes sound'); assert(r.sfxCount
 assert.deepStrictEqual([r.set.music, r.set.sfx, r.get.music, r.get.sfx], [1, 0, 1, 0], 'volumes clamp and are remembered');
 assert.deepStrictEqual(r.want, ['vespera:explore', 'vespera:battle', 'vespera:boss'], 'the track follows the world and the fight');
 assert(r.menu, 'the Menu has the volume sliders');
+const fs = require('fs');
+assert(r.songs.length >= 2, 'the owner\'s songs are listed');
+for (const [k, file, wired, titled] of r.songs) { assert(fs.existsSync(require('path').join(__dirname, '..', file)), k + ': ' + file + ' exists'); assert(wired && titled, k + ': plays as its track, with a title'); }
 console.log('audio ok');
