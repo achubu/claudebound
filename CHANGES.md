@@ -11953,6 +11953,39 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 890: Vanguards (cards like One Piece TCG's leaders), and Toxic Blossom
+
+- Owner: "Is there any way to add a card that works like the leader in one piece TCG?", then "Loose", then "Call it something
+  other than leader card": players see them as **Vanguards** (the code calls them leaders, `assets/leaders.js`).
+- A Vanguard never goes in your deck. You choose it on the Deck screen (a new panel at the top of the workshop).
+  - It plays a free opening as each fight starts.
+  - Its own world's cards get +2 damage on attacks and +2 Block on defences (the loose rule: any card can still go in your deck).
+  - Once a turn, for 1 energy, it acts from a gold strip above your hand.
+- You start with the Wayfarer, who has no world and no bonus; his ability is 5 Block. Each world's final boss gives its own
+  Vanguard on its first defeat:
+
+  | Vanguard | World | Opening | Once a turn |
+  |---|---|---|---|
+  | Vex, Ghost of the Grid | Neon Aftermath | Hack 2 | 4 damage, Hack 2 |
+  | Sera, Sunforged Warden | Solaris | Heat 2 | 5 damage, Burn 2 |
+  | Kael, Windcaller of the Isles | Sky Isles | draw 1 | 4 Block, draw 1 |
+  | Mira, Rootkeeper of Elaris | Elaris | 6 Block | Poison 4, heal 2 |
+  | Orin, Stormwarden of Vespera | Vespera | Stormcharge 3 | 3 damage, Stormcharge 3 |
+  | Ilse, Keeper of the Last Second | Chronospire | +1 energy | 5 Block, draw 1 next turn |
+
+- A new Vanguard waits until you choose it, so nothing changes mid-journey by itself. You can't switch during a fight. Old
+  saves get the Wayfarer.
+- How it works: an opening or ability is played as a short-lived hidden card through `playCard`, the way a suspended card
+  plays itself (`b.firingUid`), so every effect resolves as on a real card and Chain and Follow-through don't count it. The card
+  is gone from every pile and from `defs` right after.
+- Each Vanguard shows an emblem until its portrait is drawn (`LEADER_ART`). The numbers are a first pass, untuned (owner
+  playtests balance).
+- The first wave's duplicate Venom Bloom (`venomBloom`, the same name as the older `venom`) is now Toxic Blossom. Its id is
+  unchanged, so saves keep it.
+- Tests: the new `tests/leaders.test.cjs` covers the opening, the world bonus and only for its world, once a turn, energy, no
+  pile and no def left behind, every Vanguard acting, earning from each final boss, and old saves. All 220 tests pass.
+  Rebalance, save-stable and sprite-aspect timed out under eight-at-once load and pass alone.
+
 ## Round 889: 72 more cards, 36 pack cards per world
 
 - Owner: "we do need more cards though".

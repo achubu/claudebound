@@ -1,4 +1,4 @@
-// Round 890: Leaders, a card outside the deck that opens each fight, strengthens its own world's cards (the loose rule) and acts
+// Round 890: Leaders (shown to players as Vanguards), a card outside the deck that opens each fight, strengthens its own world's cards (the loose rule) and acts
 // once a turn for 1 energy; the Wayfarer from the start, each world's Leader from its final boss.
 const assert = require('node:assert');
 const { run } = require('./expansion.test.cjs');

@@ -1,7 +1,7 @@
 'use strict';
 // =====================================================================
 // Round 890 (owner: "Is there any way to add a card that works like the leader in one piece TCG?"; then "Loose"): LEADERS.
-// A Leader is a card that never goes in your deck. You choose one on the Deck screen and it sits face up beside every fight:
+// A Leader (shown to players as a VANGUARD, owner: "call it something other than leader card") is a card that never goes in your deck. You choose one on the Deck screen and it sits face up beside every fight:
 //   - a world bonus (the loose rule: any card may go in your deck, but your Leader's own world's cards are stronger):
 //     its world's attacks deal +LEADER_BONUS damage and its world's defences give +LEADER_BONUS Block (cardHomeWorld);
 //   - an opening, played for free as each fight starts;
@@ -71,7 +71,7 @@ function leaderPlay(b, effect, name, cost) {
   const id = '__leader_' + (b.leader || 'x'), kind = LEADER_KIND[Object.keys(effect).find(k => LEADER_KIND[k] && k !== 'name') || 'damage'] || 'Skill';
   const tier = {}; for (const [k, v] of Object.entries(effect)) if (k !== 'name') tier[k] = v;
   const had = defs[id];
-  defs[id] = { name, cost, kind, icon: (LEADERS[b.leader] || {}).icon || '👑', hidden: true, leader: true, tiers: [tier, tier, tier, tier] };
+  defs[id] = { name, cost, kind, icon: (LEADERS[b.leader] || {}).icon || '⚜', hidden: true, leader: true, tiers: [tier, tier, tier, tier] };
   const card = make(id); b.hand.push(card); const idx = b.hand.length - 1;
   b.firingUid = card.uid;
   try { playCard(idx); } finally { if (state.battle === b) b.firingUid = null; }
@@ -84,18 +84,18 @@ startBattle = function () {
   if (!b || b === before || b.phase !== 'fight' || b.leader) return out;
   const L = currentLeader(); if (!L) return out;
   b.leader = L.id; b.leaderTurn = null;
-  if (L.opening) { leaderPlay(b, L.opening, L.name + ': opening', 0); if (state.battle === b && b.logs) b.logs.push('👑 ' + L.name + ' opens the fight: ' + leaderEffectText(L.opening) + '.'); }
+  if (L.opening) { leaderPlay(b, L.opening, L.name + ': opening', 0); if (state.battle === b && b.logs) b.logs.push('⚜ ' + L.name + ' opens the fight: ' + leaderEffectText(L.opening) + '.'); }
   if (state.battle === b && b.phase === 'fight') { save(); renderBattle(); }
   return out;
 };
 function leaderReady(b = state && state.battle) { return !!(b && b.phase === 'fight' && b.leader && LEADERS[b.leader] && b.leaderTurn !== b.turn && b.energy >= LEADER_ABILITY_COST); }
 function useLeader() {
   const b = state && state.battle; if (!b || b.phase !== 'fight' || !b.leader) return false;
-  if (b.leaderTurn === b.turn) return toast('Your Leader has acted this turn.'), false;
-  if (b.energy < LEADER_ABILITY_COST) return toast('Your Leader\'s ability costs ' + LEADER_ABILITY_COST + ' energy.'), false;
+  if (b.leaderTurn === b.turn) return toast('Your Vanguard has acted this turn.'), false;
+  if (b.energy < LEADER_ABILITY_COST) return toast('Your Vanguard\'s ability costs ' + LEADER_ABILITY_COST + ' energy.'), false;
   const L = LEADERS[b.leader]; b.leaderTurn = b.turn;
   leaderPlay(b, L.ability, L.ability.name, LEADER_ABILITY_COST);
-  if (state.battle === b && b.logs) b.logs.push('👑 ' + L.name + ': ' + L.ability.name + ' (' + leaderEffectText(L.ability) + ').');
+  if (state.battle === b && b.logs) b.logs.push('⚜ ' + L.name + ': ' + L.ability.name + ' (' + leaderEffectText(L.ability) + ').');
   if (state.battle === b && b.phase === 'fight') { save(); renderBattle(); }
   return true;
 }
@@ -107,21 +107,21 @@ winBattle = function () {
   if (!b || b.leaderDone || !b.enemy || !b.enemy.boss || typeof WORLD_BOSS_ROOMS !== 'object') return out;
   b.leaderDone = true;
   for (const [w, room] of Object.entries(WORLD_BOSS_ROOMS)) if (room && room[1] === b.id && grantLeader(w)) {
-    const L = LEADERS[w]; (b.special = b.special || []).push('👑 New Leader: ' + L.name + ', ' + L.title + '. Choose your Leader on the Deck screen.');
+    const L = LEADERS[w]; (b.special = b.special || []).push('⚜ New Vanguard: ' + L.name + ', ' + L.title + '. Choose your Vanguard on the Deck screen.');
     save();
   }
   return out;
 };
 
-// --- The battle screen: the Leader strip above the hand ---
+// --- The battle screen: the Vanguard strip above the hand ---
 function leaderPanelHTML(b) {
   const L = LEADERS[b.leader]; if (!L) return '';
   const ready = leaderReady(b), used = b.leaderTurn === b.turn;
   return '<div class="leader-face">' + leaderEmblem(b.leader) + '<div><b>' + L.name + '</b> <span class="leader-title">' + L.title + '</span><div class="leader-bonus">' + leaderBonusText(L) + '</div></div></div>'
-    + '<button data-leader="1"' + (ready ? '' : ' disabled') + ' title="Once a turn, for ' + LEADER_ABILITY_COST + ' energy: ' + leaderEffectText(L.ability) + '">👑 ' + L.ability.name + ' · ' + LEADER_ABILITY_COST + '⚡'
+    + '<button data-leader="1"' + (ready ? '' : ' disabled') + ' title="Once a turn, for ' + LEADER_ABILITY_COST + ' energy: ' + leaderEffectText(L.ability) + '">⚜ ' + L.ability.name + ' · ' + LEADER_ABILITY_COST + '⚡'
     + '<small>' + (used ? 'used this turn' : leaderEffectText(L.ability)) + '</small></button>';
 }
-function leaderEmblem(id) { const L = LEADERS[id]; return LEADER_ART[id] ? '<img class="leader-art" src="' + LEADER_ART[id] + '" alt="">' : '<span class="leader-emblem">' + (L ? L.icon : '👑') + '</span>'; }
+function leaderEmblem(id) { const L = LEADERS[id]; return LEADER_ART[id] ? '<img class="leader-art" src="' + LEADER_ART[id] + '" alt="">' : '<span class="leader-emblem">' + (L ? L.icon : '⚜') + '</span>'; }
 if (typeof document !== 'undefined' && document.head && document.createElement) {
   const st = document.createElement('style');
   st.textContent = '#leaderPanel{grid-column:1/-1;flex:1 1 100%;width:100%;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;margin:6px 0;padding:6px 10px;border:1px solid #ffd98a88;border-radius:10px;background:linear-gradient(145deg,#2a210ee6,#1a1426e6);color:#fff3d6;font:12px/1.3 system-ui,sans-serif}'
@@ -155,9 +155,9 @@ showDeck = function () {
   const host = document.querySelector('#menuModal .workshop'); if (!host) return out;
   const panel = document.createElement('div'); panel.className = 'panel leader-workshop';
   const locked = Object.keys(LEADERS).filter(id => !state.leaders.includes(id));
-  panel.innerHTML = '<div class="eyebrow">LEADER</div><b>Your Leader</b><p class="muted">Your Leader never goes in your deck. It opens every fight, its own world\'s cards get +' + LEADER_BONUS
+  panel.innerHTML = '<div class="eyebrow">VANGUARD</div><b>Your Vanguard</b><p class="muted">Your Vanguard never goes in your deck. It opens every fight, its own world\'s cards get +' + LEADER_BONUS
     + ' damage or Block, and once a turn it can act for ' + LEADER_ABILITY_COST + ' energy. Any card can still go in your deck.'
-    + (locked.length ? ' Beat a world\'s final boss to earn its Leader (' + locked.length + ' still to find).' : '') + '</p><div class="leader-list"></div>';
+    + (locked.length ? ' Beat a world\'s final boss to earn its Vanguard (' + locked.length + ' still to find).' : '') + '</p><div class="leader-list"></div>';
   const list = panel.querySelector('.leader-list');
   for (const id of state.leaders) {
     const L = LEADERS[id]; if (!L) continue;
