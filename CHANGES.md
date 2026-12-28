@@ -11953,6 +11953,14 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 893: eight more card paintings from Canva
+
+- The Canva art run for the new cards (sheets 3 and 4 of `tools/art-refresh/new-cards-889/sheets.json`): Proxy Shield, Packet
+  Storm, Neon Baton, Kernel Panic, Firmware Patch, Spike Driver, Ghost Route and Chrome Breaker have their own paintings,
+  cut by `tools/cut_card_sheet.py` into `assets/cards/level0/`, listed in `refreshedCardArt` and `tests/card-art.test.cjs`.
+- 16 of the 202 new cards are painted; the rest keep their stand-ins until the run reaches them.
+- `card-art` and `card-expansion` tests pass.
+
 ## Round 892: the same number of cards in each world
 
 - Owner: "make sure we have the same number of cards in each world".
