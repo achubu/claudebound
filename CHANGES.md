@@ -11953,6 +11953,15 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 899: "The Unmarked Mile" for Solaris
+
+- The owner's fifth song, "The Unmarked Mile" (MP3 at 192 kbps), is Solaris's exploring music
+  (`assets/audio/music/elaris-explore.mp3`; `elaris` is Solaris in the code; `AUDIO_SONGS`). No world was named; a long unmarked
+  road fits the desert.
+- Five of the six worlds now explore to the owner's songs; the Chronospire keeps its made-up track. Battles and bosses
+  everywhere keep the made-up techno.
+- `tests/audio.test.cjs` passes and checks the new file is there and wired.
+
 ## Round 898: "Where the Reeds Bend" for Vespera
 
 - The owner's fourth song, "Where the Reeds Bend" (about 3 minutes, MP3 at 192 kbps), is Vespera's exploring music
