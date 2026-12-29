@@ -4,3 +4,6 @@
 3 done
 4 done
 5 repaint in pixel art (owner, Round 902: pixel art, not realistic; the realistic sheet 5 and 6 were dropped)
+# Round 903 (owner: "its very low quality pixel art though, can it match our style?"): every sheet is generated with
+# style-reference.png (four of our own cards: Warden Bloom, Bark Wall, Crown Ward, Sentinel Aegis) as the one image reference,
+# uploaded to Canva as media MAHfHWu8Xb4 (re-upload it if that id stops working). The plain pixel-art sheet 5 was dropped.
