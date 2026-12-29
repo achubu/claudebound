@@ -11953,6 +11953,15 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 903: new card art copies the game's own pixel-art style
+
+Owner, on Canva's first pixel-art sheet: "its very low quality pixel art though, can it match our style?". The game's card art
+is fine, high-resolution pixel art: small pixels, rich dithered shading, dark moody scenes with one glowing subject and neon
+accents. Asked only for "pixel art", Canva drew chunky, flat 16-bit art. Every sheet is now generated with
+`tools/art-refresh/new-cards-889/style-reference.png` (Warden Bloom, Bark Wall, Crown Ward and Sentinel Aegis on one sheet) as
+its one image reference. Each prompt in `sheets.json` says to copy only that style and quality, not the subjects. The chunky
+sheet 5 was dropped unused.
+
 ## Round 902: new card art is pixel art
 
 Owner, during the Canva card art run: "Try to keep the art from being in the pixel art style not realistic style", then
