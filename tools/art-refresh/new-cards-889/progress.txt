@@ -8,4 +8,4 @@
 # style-reference.png (four of our own cards: Warden Bloom, Bark Wall, Crown Ward, Sentinel Aegis) as the one image reference,
 # uploaded to Canva as media MAHfHWu8Xb4 (re-upload it if that id stops working). The plain pixel-art sheet 5 was dropped.
 Round 905: sheet 5 shipped; sheet 6 next (quota cooldown 15:10Z 2026-12-29).
-6 generated as media MAHfIYUAMNc (17:30Z 2026-12-29), not yet exported: create-design hit the quota cooldown. Next run: create-design from MAHfIYUAMNc, check it against the style reference at full size, export, cut.
+6 done (media MAHfIYUAMNc, design DAHfJHDRbSQ)
