@@ -10,6 +10,17 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 
 
 
+## Round 905: one helmet size across both sheets
+
+PR #767 brought the Voidsteel helmet's front view (`gen-1.png`, `gen-2.png`). It covers the hair, face and chin in every frame
+and matches the loot picture. But measured on the game's 256px frames, the helmets on `gen-2` (walk 6-8) are 54px tall and
+those on `gen-1` are 57-59px: the crown on sheet 2 sits lower. Walking, the helmet would grow and shrink every step (the owner
+reported exactly this on an earlier helmet, Round 791; the test allows 2px). The widths were fine (49-51px).
+How to avoid it: when the helmet is drawn on two sheets, put one frame from each side by side at the same scale before sending,
+and check the top of the crown and the bottom of the chin, not only the width. Height counts as much as width.
+(Not your fault: your pictures also redraw his neck and shirt collar a pixel off; Claude's tool now keeps only the helmet,
+`"_noWarm"` and `"_solid"` in `sheets.json`.)
+
 ## Round 879: say when you replace an accepted sheet
 
 PR #732 brought the gloves' sheets 3-5 and also a new sheet 6, though sheet 6 was already accepted in Round 873; the PR didn't

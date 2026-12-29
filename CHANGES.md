@@ -11953,6 +11953,24 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 905: the Voidsteel helmet's front view (waiting on one redraw), and card art sheet 5
+
+Owner: "check gpt". ChatGPT's PR #767 brought the helmet's front view (`tools/gear-sheets/voidsteel-helm/gen-1.png`, `gen-2.png`).
+- It covers the hair, face and chin in all nine frames and matches the loot picture and the reference.
+- It is not in the game yet. On sheet 2 (walk 6-8) the helmet is 54px tall on the game's 256px frames, against 57-59px on
+  sheet 1, so it would pulse while walking (`tests/helm-steady.test.cjs` allows 2px). ChatGPT's next task (`CHATGPT-TASK.md`)
+  is to redraw sheet 2 at sheet 1's size; the mistake is in `CHATGPT-NOTES.md`.
+- `tools/build_sheet_look.py` has two new `sheets.json` settings, since a helmet's generated frames carry his neck and shirt
+  collar redrawn a pixel off:
+  - `"_noWarm"` keeps no skin-coloured pixels in the piece (a closed helmet has none of its own);
+  - `"_solid": n` keeps only the piece's solid body, dropping lines up to 2n px thick that hang off it.
+  The helmet uses band 0-172 (the head only), `"_near": 3`, `"_noWarm"` and `"_solid": 6`. Built that way, its front view is
+  clean in every frame and `helm_hair_erase.py` hides the hair under it.
+
+Card art (scheduled run): sheet 5 (Signal Jam, Overcharged Shot, Null Route, Ember Dash) was painted with the game's own cards as
+the style reference (Round 903). It came out as fine, high-resolution pixel art in the game's style, and is in. Canva's quota
+stopped the run before sheet 6, and the run picks up again when the quota resets.
+
 ## Round 904: the Voidsteel leg armour in all 36 frames
 
 Owner: "Check gpt". ChatGPT's PR #765 brought the leg armour's side and back views (`tools/gear-sheets/voidsteel-pants/gen-3.png`

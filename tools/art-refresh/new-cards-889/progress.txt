@@ -7,4 +7,4 @@
 # Round 903 (owner: "its very low quality pixel art though, can it match our style?"): every sheet is generated with
 # style-reference.png (four of our own cards: Warden Bloom, Bark Wall, Crown Ward, Sentinel Aegis) as the one image reference,
 # uploaded to Canva as media MAHfHWu8Xb4 (re-upload it if that id stops working). The plain pixel-art sheet 5 was dropped.
-Round 904 note: sheet 6 next (quota cooldown hit at 15:10Z on 2026-12-29). Sheet 5's four cards are committed on the working branch, to ship with sheet 6's.
+Round 905: sheet 5 shipped; sheet 6 next (quota cooldown 15:10Z 2026-12-29).
