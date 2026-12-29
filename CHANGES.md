@@ -11953,6 +11953,20 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 904: the Voidsteel leg armour in all 36 frames
+
+Owner: "Check gpt". ChatGPT's PR #765 brought the leg armour's side and back views (`tools/gear-sheets/voidsteel-pants/gen-3.png`
+to `gen-6.png`, the generator's pictures as they came).
+- They are built with `tools/build_sheet_look.py voidsteel-pants`; `sheets.json` maps sheets 3-6 to rows 1 and 3, as for the
+  gauntlets. The look now has every row (look.json has no `rows` limit any more) and is stamped to the hero it was fitted to.
+- Checked by eye at full size: no khaki at the ankles or behind the knees, the far leg whole in every side frame, and the
+  shoes unchanged.
+- `tests/look-stamp.test.cjs` now lists `voidsteel-pants` among the leg pieces that a redraw of two frames' feet unfits,
+  since it covers those frames.
+- The set stays off (`VOIDSTEEL_LIVE`) until the helmet, chest, belt and boots are drawn. ChatGPT's next task
+  (`CHATGPT-TASK.md`) is the helmet's front view, as a trial like the gauntlets'. Its input sheets are in
+  `tools/gear-sheets/voidsteel-helm/` (copies of the hero frames, band 0-230).
+
 ## Round 903: new card art copies the game's own pixel-art style
 
 Owner, on Canva's first pixel-art sheet: "its very low quality pixel art though, can it match our style?". The game's card art

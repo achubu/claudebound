@@ -51,19 +51,35 @@ Cyber Gloves' wrist module did this, Round 848).
 **The leg armour:** segmented plates over the thighs, knee guards and shin plates, on a dark armoured under-layer. It reads
 as armour, not as fabric trousers. It ends at the top of the boots.
 
-### Now: the leg armour's side and back views (sheets 3 to 6)
+### Now: the helmet on the hero, sheets 1 and 2 (the front view, as a trial)
 
-Steps 1 and 2 below are done (the loot pictures, every gauntlet sheet and the leg armour's front). Next, draw the leg armour
-from your `voidsteel-pants.png` loot picture on the other four input sheets, as you did for the front:
-- https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/voidsteel-pants/in-3.png (left: standing, then walk 1-5)
-- https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/voidsteel-pants/in-4.png (left: walk 6-8)
-- https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/voidsteel-pants/in-5.png (back: standing, then walk 1-5)
-- https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/voidsteel-pants/in-6.png (back: walk 6-8)
+**Round 904: thank you, PR #765 is in the game.** The leg armour's side and back views fit cleanly in every frame: no khaki at
+the ankles or behind the knees, the far leg whole, the shoes unchanged. The leg armour is now drawn in all 36 frames.
 
-Hand each back as `tools/gear-sheets/voidsteel-pants/gen-<n>.png` (n = 3 to 6), the generated picture exactly as it is.
-Use the front's prompt with "both legs wear the plated leg armour from the second attached image" in place of the gauntlets,
-and check the same things: the whole of each leg covered down to the shoe in every frame, the far leg drawn whole where it
-shows, no khaki showing, the shoes unchanged. Then stop; the helmet, chest, belt and boots come after.
+Next is the helmet, from your `voidsteel-helm.png` loot picture, starting with the front view as the gauntlets did. Input sheets:
+- https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/voidsteel-helm/in-1.png (front: standing, then walk 1-5)
+- https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/voidsteel-helm/in-2.png (front: walk 6-8)
+
+Hand each back as `tools/gear-sheets/voidsteel-helm/gen-<n>.png`, the generated picture exactly as it is (never key, crop,
+resize, merge or lay it over the input).
+
+Prompt (complete on its own; attach the input sheet first, your helmet loot picture second and the reference picture third):
+
+> Edit the first attached image. It is a game sprite sheet of one young man on a flat magenta (#FF00FF) background. Keep
+> everything exactly as it is: the same poses, the same frame positions and sizes, the same body, T-shirt, trousers and shoes,
+> the same painted style with the same bold dark outline, the same light and shading, and the same flat magenta background.
+> The only change: in every frame he wears the closed armoured helmet from the second attached image, covering his whole head,
+> hair, ears, face and chin, down to the neck: near-black angular plates, a dark visor with a thin glowing blue line, and the
+> same shapes and details as the second image in every frame. No hair, skin or face shows anywhere around the helmet. The
+> helmet faces the same way as his head in that frame and sits on his neck at the same height, the same size in every frame.
+> Draw nothing else: no shadows, text, numbers, frame lines or stray pixels, and do not move, resize or redraw anything but
+> the head.
+
+Before sending: compare each result with its input side by side, without merging them. Check at full size that no hair, ear,
+face or chin shows in any frame, that the helmet is the same size in every frame, and that it matches the loot picture and the
+reference. Also look at game size (84px for a 256px frame): the visor line should still read as a thin blue glow.
+
+Then stop. Claude brings the helmet in, and the owner approves the look before the side and back views are drawn.
 
 ### Step 1: six loot pictures, one per piece
 

@@ -39,6 +39,6 @@ assert(/UNSTAMPED \[\]/.test(r.stdout), 'every worn look is fitted to today\'s h
 assert(/IN_REGISTRY False/.test(r.stdout), 'a look fitted to another hero sheet is not drawn');
 assert(/CHECK [1-9]\d* True/.test(r.stdout), 'and the check names it');
 const feet = JSON.parse(r.stdout.match(/FEET (.*)/)[1].replace(/'/g, '"'));
-assert.deepStrictEqual(feet, ['cyber-boots', 'cyber-pants', 'cyber-pants-booted'], 'redrawing two frames\' feet unfits only the leg pieces: ' + feet);
+assert.deepStrictEqual(feet, ['cyber-boots', 'cyber-pants', 'cyber-pants-booted', 'voidsteel-pants'] /* Round 904: the Voidsteel legs reach the side rows too */, 'redrawing two frames\' feet unfits only the leg pieces: ' + feet);
 const mv = r.stdout.match(/MOVED (\d+) (\d+)/); assert(mv && mv[1] === mv[2], 'a hero redrawn all over unfits every look (' + (mv && mv.slice(1)) + ')');
 console.log('look-stamp: ok (two frames\' feet redrawn: ' + feet.join(', ') + ' need refitting; ' + mv[1] + '/' + mv[2] + ' when the whole hero moves)');
