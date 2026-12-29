@@ -11953,6 +11953,13 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 902: new card art is pixel art
+
+Owner, during the Canva card art run: "Try to keep the art from being in the pixel art style not realistic style", then
+"Keep it pixel art". Sheets 5 and 6 had come out near-photographic, so both were dropped unused, and every prompt in
+`tools/art-refresh/new-cards-889/sheets.json` now asks for detailed pixel art (crisp visible pixels, 16-bit era game art,
+limited palette, dark pixel outlines, not realistic, not a painting). Sheet 5 is repainted first; `progress.txt` records it.
+
 ## Round 901: new ways to start next turn with 4 energy
 
 Owner: "add new ways that allow you to get to 4 energy on your next turn if possible", then "maybe a side deck card can have
