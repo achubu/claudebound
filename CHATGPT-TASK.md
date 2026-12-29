@@ -51,33 +51,36 @@ Cyber Gloves' wrist module did this, Round 848).
 **The leg armour:** segmented plates over the thighs, knee guards and shin plates, on a dark armoured under-layer. It reads
 as armour, not as fabric trousers. It ends at the top of the boots.
 
-### Now: the helmet on the hero, sheets 1 and 2 (the front view, as a trial)
+### Now: redraw the helmet's front walk 6-8 (`gen-2.png`) at the height of `gen-1.png`
 
-**Round 904: thank you, PR #765 is in the game.** The leg armour's side and back views fit cleanly in every frame: no khaki at
-the ankles or behind the knees, the far leg whole, the shoes unchanged. The leg armour is now drawn in all 36 frames.
+**Round 905: thank you for PR #767.** The helmet covers his hair, face and chin in every frame and matches the loot picture
+and the reference. One thing keeps it out of the game: on `gen-2.png` (walk 6-8) the helmet is shorter than on `gen-1.png`.
+Measured on the game's 256px frames it is 54px tall there and 57-59px on `gen-1` (the top of the crown sits lower); the widths
+match. Walking, it would grow and shrink every step. See `CHATGPT-NOTES.md`, Round 905.
 
-Next is the helmet, from your `voidsteel-helm.png` loot picture, starting with the front view as the gauntlets did. Input sheets:
-- https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/voidsteel-helm/in-1.png (front: standing, then walk 1-5)
+Redraw only sheet 2, from the same input:
 - https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/voidsteel-helm/in-2.png (front: walk 6-8)
+- your accepted `gen-1.png`, attached as well so the size can be matched:
+  https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/voidsteel-helm/gen-1.png
 
-Hand each back as `tools/gear-sheets/voidsteel-helm/gen-<n>.png`, the generated picture exactly as it is (never key, crop,
-resize, merge or lay it over the input).
+Hand it back as `tools/gear-sheets/voidsteel-helm/gen-2.png`, the generated picture exactly as it is.
 
-Prompt (complete on its own; attach the input sheet first, your helmet loot picture second and the reference picture third):
+Prompt (complete on its own; attach the input sheet first, your helmet loot picture second, the reference picture third and
+your `gen-1.png` fourth):
 
 > Edit the first attached image. It is a game sprite sheet of one young man on a flat magenta (#FF00FF) background. Keep
 > everything exactly as it is: the same poses, the same frame positions and sizes, the same body, T-shirt, trousers and shoes,
 > the same painted style with the same bold dark outline, the same light and shading, and the same flat magenta background.
 > The only change: in every frame he wears the closed armoured helmet from the second attached image, covering his whole head,
 > hair, ears, face and chin, down to the neck: near-black angular plates, a dark visor with a thin glowing blue line, and the
-> same shapes and details as the second image in every frame. No hair, skin or face shows anywhere around the helmet. The
-> helmet faces the same way as his head in that frame and sits on his neck at the same height, the same size in every frame.
-> Draw nothing else: no shadows, text, numbers, frame lines or stray pixels, and do not move, resize or redraw anything but
-> the head.
+> same shapes and details as the second image in every frame. The helmet must be exactly the same size as on the fourth
+> attached image, in height as well as width: the crown as high above the eyes and the chin guard as low, relative to the
+> shoulders. No hair, skin or face shows anywhere around the helmet. The helmet faces the same way as his head and sits on
+> his neck at the same height in every frame. Draw nothing else: no shadows, text, numbers, frame lines or stray pixels, and
+> do not move, resize or redraw anything but the head.
 
-Before sending: compare each result with its input side by side, without merging them. Check at full size that no hair, ear,
-face or chin shows in any frame, that the helmet is the same size in every frame, and that it matches the loot picture and the
-reference. Also look at game size (84px for a 256px frame): the visor line should still read as a thin blue glow.
+Before sending: put one frame of your new sheet beside one frame of `gen-1.png` at the same scale and compare the top of the
+crown, the bottom of the chin and the width. They should match to within a pixel at game size.
 
 Then stop. Claude brings the helmet in, and the owner approves the look before the side and back views are drawn.
 
