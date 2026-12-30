@@ -53,6 +53,13 @@ as armour, not as fabric trousers. It ends at the top of the boots.
 
 ### Now: three fixes to the helmet's sheets (`gen-2`, `gen-4`, `gen-6`, and `gen-3`/`gen-5`)
 
+**Round 910: thank you for PR #774.** The collar under the side helmet is gone on the new `gen-3.png`. It isn't in yet for one
+reason: **frame 2 (the third pose, walk 2) no longer lines up with the input**. Claude's tool matches each frame to the game's
+frame over the head and shirt, and that frame is off by 12 pixels on average (the others pass), so his body there was redrawn
+moved or reshaped. Redraw `gen-3.png` with every frame's body, shirt and trousers exactly where they are on `in-3.png`; only the
+head changes. The other fixes below are still open (front walk 6-8 colour and width, the rest of the side on `gen-4.png`, the
+back's standing frame on `gen-5.png`).
+
 **Round 909: thank you for PR #772.** The new front sheet is the right height now (58-60px, like `gen-1`), and the side and back
 views cover the hair everywhere. Three things still keep the helmet out of the game. Measured on the game's 256px frames:
 
