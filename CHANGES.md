@@ -11953,6 +11953,47 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 906: the Deck screen as a deck builder, and twelve more card paintings
+
+Owner: "Building a deck is tedious and there's a lot of scrolling, can you look into an improvement in the design".
+
+**What was wrong.** The workshop is a two-column grid with a 290px first column. Since Round 890 the Vanguard panel came first,
+so the whole collection landed in that narrow column: one card a row, with three tall buttons under each. With 76 cards the screen
+was about 30,000px tall (38 screens), and the right two-thirds of the window stood empty. Every add or remove also redrew the screen.
+
+**The new layout** (`assets/deck-builder.js`, `assets/deck-builder.css`, loaded after every other `showDeck` wrapper, so their rules
+still apply):
+- Two panes. On the left is the active deck, pinned while the collection scrolls. Each row has a − button, and a one-line summary
+  shows average cost and how many attacks, defences and others. The Vanguard and the side deck fold under it (each remembers
+  whether it is open).
+- The collection fills the rest of the width: four cards a row at 1280px, two on a phone.
+- A pinned toolbar above the collection holds:
+  - a search box (every word must match the name or rules);
+  - sorting: newest first, cost, name, type, or in deck first (new cards always lead);
+  - a Cards / List switch. List shows one row per card (art, cost, name, rules and buttons, two columns where there is room) and
+    is remembered between visits (`aethercede-deck-view`);
+  - the old filters.
+- Clicking a card adds a copy, through the + button's own rules and messages. The buttons under a card are one small row: +, −,
+  ⬆ Upgrade when one is ready, and 🗑 with its Shards. Each button's full wording is in its tooltip. An "In deck ×N" chip and a
+  blue glow mark cards that are in the deck.
+- Adding or removing keeps your place: the scroll position and the search box's focus survive the redraw.
+- The workshop's long explanation moved into an ⓘ tooltip on the heading.
+
+With 70 test cards the screen is now about 6,700px in Cards view and 3,100px in List view, down from about 30,000px.
+
+Tests:
+- `tests/deck-builder.test.cjs` (Node harness): in-deck counts, search, every sort and the summary.
+- `tests/deck-builder-browser.cjs` (real page): columns, page height, click to add without losing your place, −, search,
+  List view remembered, no errors.
+- `tests/ui-clarity.test.cjs`: the add button is now just "+".
+
+**Card art** (scheduled run): sheets 6-8 in the game's own pixel-art style, twelve paintings:
+- Mirage Ward, Solar Flare, Dune Strider, Sunforged Aegis;
+- Kiln Burst, Helios Lance, Glass Storm, Caravan Cache;
+- Scorch Mend, Sunspark, Sandshroud, Furnace Heart.
+
+32 of the 208 new cards now have their own art.
+
 ## Round 905: the Voidsteel helmet's front view (waiting on one redraw), and card art sheet 5
 
 Owner: "check gpt". ChatGPT's PR #767 brought the helmet's front view (`tools/gear-sheets/voidsteel-helm/gen-1.png`, `gen-2.png`).

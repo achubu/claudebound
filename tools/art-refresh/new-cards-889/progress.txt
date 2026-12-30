@@ -8,3 +8,6 @@
 # style-reference.png (four of our own cards: Warden Bloom, Bark Wall, Crown Ward, Sentinel Aegis) as the one image reference,
 # uploaded to Canva as media MAHfHWu8Xb4 (re-upload it if that id stops working). The plain pixel-art sheet 5 was dropped.
 Round 905: sheet 5 shipped; sheet 6 next (quota cooldown 15:10Z 2026-12-29).
+6 done (media MAHfIYUAMNc, design DAHfJHDRbSQ)
+7 done (media MAHfJw1wLFI, design DAHfKJeiZfk)
+8 done (media MAHfKd5zpuQ, design DAHfKXOVuQI)
