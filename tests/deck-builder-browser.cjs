@@ -35,6 +35,17 @@ const { chromium } = require('playwright');
   const l = await m();
   assert(l.h < a.h, 'List view is shorter than Cards view: ' + l.h + ' < ' + a.h);
   assert.strictEqual(await p.evaluate(() => localStorage.getItem('aethercede-deck-view')), 'list', 'the view is remembered');
+  // Round 907 (owner: shrink the art properly, fit the text to the row): the whole painting at 64px, the rules unclipped,
+  // and the buttons clear of the name
+  const lv = await p.evaluate(() => [...document.querySelectorAll('#poolCards .card-wrap')].slice(0, 30).map(w => {
+    const art = w.querySelector('.card .art'), img = art.querySelector('img'), rules = w.querySelector('.card .rules'),
+      name = w.querySelector('.card .card-name').getBoundingClientRect(), acts = w.querySelector('.actions').getBoundingClientRect();
+    const nameText = document.createRange(); nameText.selectNodeContents(w.querySelector('.card .card-name')); const nt = nameText.getBoundingClientRect();
+    return { art: art.offsetWidth === 64 && art.offsetHeight === 64, fit: getComputedStyle(img).objectFit === 'contain',
+      clip: rules.scrollHeight > rules.clientHeight + 1, overlap: nt.right > acts.left && nt.top < acts.bottom && nt.bottom > acts.top }; }));
+  assert(lv.every(x => x.art && x.fit), 'List view shows each whole painting in a 64px square');
+  assert(!lv.some(x => x.clip), 'List view never cuts off a card\'s rules');
+  assert(!lv.some(x => x.overlap), 'List view: the buttons never cover a card\'s name');
   await p.evaluate(() => { closeMenu(); showMap && showMap(); });
   assert(!(await p.evaluate(() => document.getElementById('menuModal').classList.contains('deck-builder'))), 'other screens drop the deck layout');
   assert.deepStrictEqual(errs, [], 'no page errors');

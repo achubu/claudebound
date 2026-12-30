@@ -114,18 +114,20 @@ function deckBuilderLayout() {
     const inDeck = deckStackInDeck(info && info.textContent);
     if (add) { add.title = add.textContent.trim(); add.textContent = '+'; add.setAttribute('aria-label', add.title); }
     if (rem) { rem.title = rem.textContent.trim(); rem.textContent = '−'; rem.setAttribute('aria-label', rem.title); }
-    if (up) { up.title = up.textContent.trim(); if (!up.disabled) up.textContent = '⬆ Upgrade'; }
+    if (up) { up.title = up.textContent.trim(); if (!up.disabled) up.innerHTML = '⬆<span class="db-word"> Upgrade</span>'; }
     if (destroy) { destroy.title = destroy.textContent.trim(); const m = destroy.title.match(/\+◇\s*\d+/); if (!destroy.disabled) destroy.textContent = '🗑' + (m ? ' ' + m[0] : ''); else destroy.classList.add('info-only'); }
     if (card) {
       card.title = add && !add.disabled ? 'Click to add a copy to your deck' : (add ? add.title : '');
       card.onclick = () => { if (add && !add.disabled) add.click(); };
     }
     wrap.classList.toggle('db-on', inDeck > 0);
-    if (inDeck > 0) { const chip = document.createElement('span'); chip.className = 'db-chip'; chip.textContent = 'In deck ×' + inDeck; wrap.append(chip); }
     if (info) info.classList.add('db-hidden-info');
     const name = wrap.querySelector('.card-name'), cost = wrap.querySelector('.cost'), type = wrap.querySelector('.type'), rules = wrap.querySelector('.rules');
-    return { wrap, i, inDeck, fresh: wrap.classList.contains('deck-new') ? 1 : 0, name: name ? name.textContent : '', cost: cost ? +cost.textContent || 0 : 0,
+    const row = { wrap, i, inDeck, fresh: wrap.classList.contains('deck-new') ? 1 : 0, name: name ? name.textContent : '', cost: cost ? +cost.textContent || 0 : 0,
       kind: type ? type.textContent : '', text: (name ? name.textContent : '') + ' ' + (rules ? rules.textContent : '') };
+    if (inDeck > 0) { const chip = document.createElement('span'); chip.className = 'db-chip'; chip.textContent = 'In deck ×' + inDeck; wrap.append(chip); }
+      const tl = type; if (inDeck > 0 && tl) { const t = document.createElement('span'); t.className = 'db-chip-inline'; t.textContent = 'In deck ×' + inDeck; tl.append(t); }
+    return row;
   });
   for (const r of deckSortRows(rows, deckBuilderSort)) pool.append(r.wrap);
   const empty = document.createElement('p'); empty.className = 'muted db-empty'; empty.textContent = 'No cards match your search.'; pool.after(empty);
@@ -133,6 +135,8 @@ function deckBuilderLayout() {
   search.oninput = () => { deckBuilderSearch = search.value; applySearch(); };
   sort.onchange = () => { deckBuilderSort = sort.value; showDeck(); };
   applySearch();
+  // List view: the name keeps clear of the buttons beside it, however many there are
+  if (deckBuilderView === 'list') for (const r of rows) { const a = r.wrap.querySelector('.actions'); if (a && a.offsetWidth) r.wrap.style.setProperty('--db-acts', (a.offsetWidth + 8) + 'px'); }
 }
 
 const showDeckBeforeBuilder = showDeck;

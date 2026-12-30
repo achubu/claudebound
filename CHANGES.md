@@ -11953,6 +11953,29 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 907: the Deck screen's List view, rows that fit
+
+Owner: "Can you do a better job shrinking the card art while adjusting the card text to fit better in the new horizontal format".
+
+Round 906's List view had several layout problems:
+- it cropped the painting to its middle and hid the cost behind it;
+- names ran into the picture;
+- rules were cut off after two lines;
+- the in-deck tag floated over the row;
+- three tall buttons stood in a column.
+
+Each row is now laid out on a grid (`assets/deck-builder.css`, List view block):
+- **The picture:** the whole painting, shrunk to a 64px square, with the cost on its corner and the stack count (×N) on its foot.
+- **The text:** the name, then the type with the "In deck ×N" tag beside it, then the full rules text, which wraps over the
+  row's whole width and is never cut off.
+- **The buttons:** one short row at the top right (+, −, ⬆, 🗑 with its Shards). The name keeps clear of them, measured row by
+  row (`--db-acts`).
+
+A short card's row is now about the height of its picture. `tests/deck-builder-browser.cjs` checks:
+- every picture is whole at 64px;
+- no rules are clipped;
+- no button covers a name.
+
 ## Round 906: the Deck screen as a deck builder, and twelve more card paintings
 
 Owner: "Building a deck is tedious and there's a lot of scrolling, can you look into an improvement in the design".
