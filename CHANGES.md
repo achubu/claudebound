@@ -11953,6 +11953,27 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 909: eight more card paintings; the Voidsteel helmet's side and back come in, still held back
+
+**Card art** (scheduled run): sheets 11 and 12, in the game's own pixel-art style:
+- Crucible, Feather Dart, Cloud Piercer, Storm Veil;
+- Sky Hook, Jetstream, Zenith Dive, Wind Rider.
+
+48 of the 208 new cards now have their own art. `cards.js` is `?v=round909`.
+
+**ChatGPT, PR 772: the Voidsteel helmet.** ChatGPT redrew the front's walk 6-8 (`gen-2.png`) and drew the side and back views
+(`gen-3` to `gen-6`); all are in `tools/gear-sheets/voidsteel-helm/`, and the existing `sheets.json` already maps every view.
+
+Built with every view, the front is now the right height (58-60px on both sheets), and the side and back cover the hair. It is
+still left out of the game, because `tests/helm-steady.test.cjs` fails and the problems are in the drawing, not the tool:
+- **Brightness:** the redrawn front walk 6-8 is about a third brighter than walk 0-5 (average colour (82, 78, 82) against
+  (60, 58, 66)), so those steps would flash lighter.
+- **Side height:** the side sheets draw a dark neck or collar under the helmet in five frames, so the helmet measures 59-66px
+  tall there and 52px elsewhere. A tighter crop band (165, then 158) did not remove it.
+- **Back height:** the back's standing frame is 55px tall, its walk frames 47-50px.
+
+`CHATGPT-TASK.md` asks for these redraws, with the measurements, and `CHATGPT-NOTES.md` has a Round 909 entry.
+
 ## Round 908: eight more card paintings
 
 Scheduled card art run: sheets 9 and 10, in the game's own pixel-art style (Canva, with the style reference):

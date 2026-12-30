@@ -10,6 +10,19 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 
 
 
+## Round 909: match brightness, and draw nothing below the helmet
+
+PR #772 fixed the front's height (58-60px now on both sheets). Three things still keep the helmet out:
+- the redrawn `gen-2` is about a third brighter than `gen-1`, so walk 6-8 would flash lighter;
+- the side sheets draw a dark neck or collar under the helmet in five frames, so it is 52px tall in some frames and 59-66px
+  in others;
+- the back's standing frame is 55px tall, its walk 47-50px.
+
+How to avoid it:
+- When a sheet must match another, compare brightness as well as size.
+- Draw the helmet only, ending at the chin guard. A neck or collar drawn under it becomes part of the helmet in the game.
+- Check every frame of a view, the standing frame included, side by side before sending.
+
 ## Round 905: one helmet size across both sheets
 
 PR #767 brought the Voidsteel helmet's front view (`gen-1.png`, `gen-2.png`). It covers the hair, face and chin in every frame
