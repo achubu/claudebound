@@ -11953,6 +11953,16 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 910: ChatGPT's side-helmet fix checked; card sheet 13 waiting on Canva
+
+ChatGPT's PR 774 redrew the Voidsteel helmet's first side sheet (`gen-3.png`) without the collar. `tools/build_sheet_look.py`
+refuses it, because frame 2's body no longer lines up with the input (error 12.2 over the head and shirt). The accepted `gen-3`
+stays, and `CHATGPT-TASK.md` and `CHATGPT-NOTES.md` ask for that frame again. The other Round 909 fixes are still pending from
+ChatGPT.
+
+Card art sheet 13 was generated (media `MAHfPK80Otc`), but Canva's quota cooldown stopped the export; `progress.txt` records it,
+so it is exported rather than regenerated next time.
+
 ## Round 909: eight more card paintings; the Voidsteel helmet's side and back come in, still held back
 
 **Card art** (scheduled run): sheets 11 and 12, in the game's own pixel-art style:

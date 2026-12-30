@@ -10,6 +10,12 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 
 
 
+## Round 910: keep the body exactly where it is
+
+PR #774's new side sheet removed the collar, but in one frame his body moved: Claude's tool lines every frame up with the game's
+frame over the head and shirt, and that frame was 12 pixels off. How to avoid it: only the head changes; before sending, lay
+each new frame over the input frame and check the shirt and trousers sit on the same pixels.
+
 ## Round 909: match brightness, and draw nothing below the helmet
 
 PR #772 fixed the front's height (58-60px now on both sheets). Three things still keep the helmet out:
