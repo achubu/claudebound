@@ -11953,6 +11953,14 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 908: eight more card paintings
+
+Scheduled card art run: sheets 9 and 10, in the game's own pixel-art style (Canva, with the style reference):
+- Obsidian Edge, Pyre Volley, Dawn Mend, Sirocco;
+- Searing Brand, Sunwell Bulwark, Meltdown, Mirage Step.
+
+40 of the 208 new cards now have their own art. `cards.js` is `?v=round908`.
+
 ## Round 907: the Deck screen's List view, rows that fit
 
 Owner: "Can you do a better job shrinking the card art while adjusting the card text to fit better in the new horizontal format".
