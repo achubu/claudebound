@@ -10,6 +10,12 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 
 
 
+## Round 912: match a piece across sheets
+
+PR #777 fixed the front and the side's collar. What's left came from two sheets of one view drawn separately: `gen-4`'s side
+helmet came out smaller and brighter than `gen-3`'s. How to avoid it: when a view is split across sheets, open the other sheet
+beside it and match the piece's size and colour before sending.
+
 ## Round 910: keep the body exactly where it is
 
 PR #774's new side sheet removed the collar, but in one frame his body moved: Claude's tool lines every frame up with the game's

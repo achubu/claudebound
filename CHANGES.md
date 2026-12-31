@@ -11953,6 +11953,18 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 912: ChatGPT's helmet redraws in; card art for four more cards
+
+ChatGPT's PR 777 redrew the Voidsteel helmet's sheets. The front (`gen-2`) is now one size in every frame (51-52 x 58-60px) and
+one colour; the side (`gen-3`, `gen-4`) lines up and has no dark collar. These three are in `tools/gear-sheets/voidsteel-helm/`;
+the new back sheet (`gen-5`) didn't line up in its first frame, so the older one stays. The helmet is still held out of the game:
+`tests/helm-steady.test.cjs` fails on the side row, whose last three frames are 2-3px smaller than the others, and the back's
+standing frame is taller than its walk. Drawn helmets are never resized (owner: ChatGPT's graphics go in unedited), so both go back
+to ChatGPT in `CHATGPT-TASK.md`.
+
+Card art sheet 15: Gale Force, Mist Guard, Hawk's Eye and High Altitude. 60 of the 208 new cards have their own art.
+`cards.js?v=round912`.
+
 ## Round 911: card art for eight more new cards
 
 Sheets 13 and 14 of the Canva card-art run, in the game's own fine pixel-art style (style reference as before): Arc Storm, Aero
