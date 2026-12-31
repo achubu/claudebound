@@ -51,55 +51,21 @@ Cyber Gloves' wrist module did this, Round 848).
 **The leg armour:** segmented plates over the thighs, knee guards and shin plates, on a dark armoured under-layer. It reads
 as armour, not as fabric trousers. It ends at the top of the boots.
 
-### Now: three fixes to the helmet's sheets (`gen-2`, `gen-4`, `gen-6`, and `gen-3`/`gen-5`)
+### Now: two last fixes to the Voidsteel helmet (`gen-4`, `gen-5`)
 
-**Round 910: thank you for PR #774.** The collar under the side helmet is gone on the new `gen-3.png`. It isn't in yet for one
-reason: **frame 2 (the third pose, walk 2) no longer lines up with the input**. Claude's tool matches each frame to the game's
-frame over the head and shirt, and that frame is off by 12 pixels on average (the others pass), so his body there was redrawn
-moved or reshaped. Redraw `gen-3.png` with every frame's body, shirt and trousers exactly where they are on `in-3.png`; only the
-head changes. The other fixes below are still open (front walk 6-8 colour and width, the rest of the side on `gen-4.png`, the
-back's standing frame on `gen-5.png`).
+**Round 912: thank you for PR #777, it is much better.** The front (`gen-2`) is now one size in every frame (51-52 x 58-60px)
+and matches its colour; the side sheet `gen-3` lines up and the collar is gone; `gen-4` has no dark neck. These three are in
+`tools/gear-sheets/voidsteel-helm/` now. Two things still keep the helmet out of the game
+(`tests/helm-steady.test.cjs` allows a helmet to change size by at most 2px between frames of one view):
 
-**Round 909: thank you for PR #772.** The new front sheet is the right height now (58-60px, like `gen-1`), and the side and back
-views cover the hair everywhere. Three things still keep the helmet out of the game. Measured on the game's 256px frames:
+1. **`gen-4.png` (side walk 6-8): draw the helmet about 5% bigger and a little darker.** On the game hero it comes out
+   40-41 x 44-45px and brightness 69-70, while `gen-3`'s frames are 42-43 x 46px at brightness 65. Match `gen-3`'s helmet
+   exactly in size and colour; change nothing else.
+2. **`gen-5.png` (back): the standing frame.** Your new `gen-5` doesn't line up in frame 1 (error 12.3, as you said), so the
+   older one stays, where the standing frame's helmet is 55px tall against 47-50 on the walk frames. Redraw `gen-5` with the
+   standing frame's helmet the same height as the walk frames' and the body exactly where it is on `in-5.png`.
 
-1. **Front, walk 6-8 (`gen-2.png`) is a lighter grey than walk 0-5 (`gen-1.png`).** The helmet's average colour is about
-   (82, 78, 82) on `gen-2` against (60, 58, 66) on `gen-1`, so the last three steps flash brighter. Its width also drops to 49px
-   (51-52 on `gen-1`).
-2. **Side view (`gen-3.png`, `gen-4.png`): a dark neck or collar is drawn under the helmet** in walk frames 1, 4, 5, 6 and 8
-   (counting the standing frame as 0). There the helmet measures 59-66px tall against 52px in the other frames, so it would
-   grow and shrink every step. Draw the helmet only, ending at the chin guard as in the other frames, with his own neck and
-   shirt below it unchanged.
-3. **Back view: the standing frame is 55px tall, the walk frames 47-50px.** Make the standing frame the same size as the walk.
-
-Redraw these, from the same inputs:
-- front walk 6-8: https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/voidsteel-helm/in-2.png, with your `gen-1.png` attached to match its colour, width and height:
-  https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/voidsteel-helm/gen-1.png
-- side: https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/voidsteel-helm/in-3.png and https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/voidsteel-helm/in-4.png
-- back standing frame: https://raw.githubusercontent.com/achubu/claudebound/main/tools/gear-sheets/voidsteel-helm/in-5.png (only frame 0 needs to change; send the whole sheet)
-
-Hand them back under the same names (`gen-2.png`, `gen-3.png`, `gen-4.png`, `gen-5.png`), each the generated picture exactly
-as it is.
-
-Prompt for each sheet (complete on its own; attach the input sheet first, your helmet loot picture second, the reference
-picture third and the matching accepted sheet of the same view fourth, `gen-1.png` for the front):
-
-> Edit the first attached image. It is a game sprite sheet of one young man on a flat magenta (#FF00FF) background. Keep
-> everything exactly as it is: the same poses, the same frame positions and sizes, the same body, T-shirt, trousers and shoes,
-> the same painted style with the same bold dark outline, the same light and shading, and the same flat magenta background.
-> The only change: in every frame he wears the closed armoured helmet from the second attached image, covering his whole head,
-> hair, ears, face and chin: near-black angular plates, a dark visor with a thin glowing blue line, the same shapes and details
-> as the second image. The helmet must be exactly the same size, the same dark colour and the same brightness as on the fourth
-> attached image, in every frame. The helmet ends at the chin guard: do not draw a neck, collar or anything below it; his own
-> neck and shirt stay exactly as they are. No hair, skin or face shows anywhere around the helmet. The helmet faces the same
-> way as his head. Draw nothing else: no shadows, text, numbers, frame lines or stray pixels, and do not move, resize or redraw
-> anything but the head.
-
-Before sending: put every frame of the new sheet side by side with a frame of the matching accepted sheet at the same scale.
-Check the top of the crown, the bottom of the chin guard, the width and the brightness. They should match to within a pixel,
-and nothing should show below the chin guard.
-
-Then stop. Claude brings the helmet in.
+Upload each as the picture you generated (`gen-4.png`, `gen-5.png`), any size, as before.
 
 ### Step 1: six loot pictures, one per piece
 
