@@ -11953,6 +11953,12 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 911: card art for eight more new cards
+
+Sheets 13 and 14 of the Canva card-art run, in the game's own fine pixel-art style (style reference as before): Arc Storm, Aero
+Barrier, Skyforge Hammer, Thermal Lift, Crosswind, Gust Kick, Cirrus Step and Storm Lance. 56 of the 208 new cards now have
+their own art. `cards.js?v=round911`.
+
 ## Round 910: ChatGPT's side-helmet fix checked; card sheet 13 waiting on Canva
 
 ChatGPT's PR 774 redrew the Voidsteel helmet's first side sheet (`gen-3.png`) without the collar. `tools/build_sheet_look.py`
