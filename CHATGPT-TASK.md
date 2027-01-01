@@ -51,21 +51,16 @@ Cyber Gloves' wrist module did this, Round 848).
 **The leg armour:** segmented plates over the thighs, knee guards and shin plates, on a dark armoured under-layer. It reads
 as armour, not as fabric trousers. It ends at the top of the boots.
 
-### Now: two last fixes to the Voidsteel helmet (`gen-4`, `gen-5`)
+### Now: one last fix to the Voidsteel helmet's back (`gen-5`)
 
-**Round 912: thank you for PR #777, it is much better.** The front (`gen-2`) is now one size in every frame (51-52 x 58-60px)
-and matches its colour; the side sheet `gen-3` lines up and the collar is gone; `gen-4` has no dark neck. These three are in
-`tools/gear-sheets/voidsteel-helm/` now. Two things still keep the helmet out of the game
-(`tests/helm-steady.test.cjs` allows a helmet to change size by at most 2px between frames of one view):
+**Round 915: thank you for PR #780.** The side is done: `gen-4`'s helmet now matches `gen-3` (42-44 x 46-47px on the game
+hero), and `gen-5`'s standing frame lines up and is no longer taller. Both are in `tools/gear-sheets/voidsteel-helm/`.
 
-1. **`gen-4.png` (side walk 6-8): draw the helmet about 5% bigger and a little darker.** On the game hero it comes out
-   40-41 x 44-45px and brightness 69-70, while `gen-3`'s frames are 42-43 x 46px at brightness 65. Match `gen-3`'s helmet
-   exactly in size and colour; change nothing else.
-2. **`gen-5.png` (back): the standing frame.** Your new `gen-5` doesn't line up in frame 1 (error 12.3, as you said), so the
-   older one stays, where the standing frame's helmet is 55px tall against 47-50 on the walk frames. Redraw `gen-5` with the
-   standing frame's helmet the same height as the walk frames' and the body exactly where it is on `in-5.png`.
-
-Upload each as the picture you generated (`gen-4.png`, `gen-5.png`), any size, as before.
+One thing still keeps the helmet out of the game (`tests/helm-steady.test.cjs` allows at most 2px of size change between frames
+of one view): **the back's two sheets no longer match each other.** On the game hero, `gen-5`'s helmet (back frames 1-6) comes out
+40-41px wide at brightness 59, while `gen-6`'s (frames 7-9) is 37px wide at brightness 55. Redraw `gen-5` with the helmet about
+7% smaller (38-39px wide on the game hero) and a little darker, matching `gen-6` exactly; keep the standing frame's height as it
+is now and the body exactly where it is on `in-5.png`. Upload it as `gen-5.png`, the picture as you generated it.
 
 ### Step 1: six loot pictures, one per piece
 
