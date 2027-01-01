@@ -11953,6 +11953,12 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 913: card art for eight more new cards
+
+Sheets 16 and 17 of the Canva card-art run, in the game's fine pixel-art style: Cyclone Fury, Sky Anchor, Breeze Mend, Sonic
+Boom, Feint Spiral, Canopy Crash, Spore Lance and Vine Snare. 68 of the 208 new cards now have their own art.
+`cards.js?v=round913`.
+
 ## Round 912: ChatGPT's helmet redraws in; card art for four more cards
 
 ChatGPT's PR 777 redrew the Voidsteel helmet's sheets. The front (`gen-2`) is now one size in every frame (51-52 x 58-60px) and
