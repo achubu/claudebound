@@ -11953,6 +11953,12 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 914: card art for eight more new cards
+
+Sheets 18 and 19 of the Canva card-art run, in the game's fine pixel-art style: Photosynthesis, Venom Bloom, World Tree's Wrath,
+Moss Dart, Taproot Guard, Thorn Volley, Sap Mend and Overgrowth Crush. 76 of the 208 new cards now have their own art.
+`cards.js?v=round914`.
+
 ## Round 913: card art for eight more new cards
 
 Sheets 16 and 17 of the Canva card-art run, in the game's fine pixel-art style: Cyclone Fury, Sky Anchor, Breeze Mend, Sonic
