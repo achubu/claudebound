@@ -10,6 +10,12 @@ asked for it (Round 538): ChatGPT/Codex fixes sprite animations and art; Claude 
 
 
 
+## Round 915: check every sheet of a view, not only the one you redrew
+
+PR #780 fixed the side and the back's standing frame, but the new `gen-5` drew the back helmet larger and brighter than `gen-6`,
+which wasn't redrawn. How to avoid it: after redrawing one sheet of a view, measure its piece against the view's other sheets
+(size and colour) before sending.
+
 ## Round 912: match a piece across sheets
 
 PR #777 fixed the front and the side's collar. What's left came from two sheets of one view drawn separately: `gen-4`'s side
