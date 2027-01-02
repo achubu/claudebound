@@ -11953,6 +11953,15 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 916: the Voidsteel helmet is built; card art sheets 20-21
+
+ChatGPT's PR 783 redrew the helmet's back (`gen-5`) to match `gen-6`: all nine back frames are now 35-37px wide at brightness
+54-57, so `tests/helm-steady.test.cjs` passes on every row. The look is built (`assets/characters/looks/voidsteel-helm/`,
+`tools/build_sheet_look.py`, `tools/helm_hair_erase.py`) and checked by eye on all 36 frames; it shows in the game once the
+Voidsteel set goes live (`VOIDSTEEL_LIVE`). Card art for Toxin Burst, Bramblehide, Seed Vault, Creeper Lash, Forked Path,
+Rot Fang, Grove Colossus and Ion Shell (Canva sheets 20-21): 84 of the 208 new cards have their own art.
+`hero-wear-looks.js?v=round916`, `cards.js?v=round916`.
+
 ## Round 915: ChatGPT's side and back helmet sheets in; back still differs between its two sheets
 
 ChatGPT's PR 780 redrew the Voidsteel helmet's `gen-4` (side, walk 6-8) and `gen-5` (back). The side now passes: all nine frames
