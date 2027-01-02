@@ -137,6 +137,15 @@ const HERO_WEAR_DATA = {
   "v": 2,
   "erase": "assets/characters/looks/voidsteel-gauntlets/erase.png"
  },
+ "voidsteel-helm": {
+  "slot": "helmet",
+  "items": [
+   "voidsteelHelm"
+  ],
+  "overlay": "assets/characters/looks/voidsteel-helm/overlay.png",
+  "v": 3,
+  "erase": "assets/characters/looks/voidsteel-helm/erase.png"
+ },
  "voidsteel-pants": {
   "slot": "pants",
   "items": [

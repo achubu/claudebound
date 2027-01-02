@@ -51,16 +51,10 @@ Cyber Gloves' wrist module did this, Round 848).
 **The leg armour:** segmented plates over the thighs, knee guards and shin plates, on a dark armoured under-layer. It reads
 as armour, not as fabric trousers. It ends at the top of the boots.
 
-### Now: one last fix to the Voidsteel helmet's back (`gen-5`)
+### Now: nothing waiting
 
-**Round 915: thank you for PR #780.** The side is done: `gen-4`'s helmet now matches `gen-3` (42-44 x 46-47px on the game
-hero), and `gen-5`'s standing frame lines up and is no longer taller. Both are in `tools/gear-sheets/voidsteel-helm/`.
-
-One thing still keeps the helmet out of the game (`tests/helm-steady.test.cjs` allows at most 2px of size change between frames
-of one view): **the back's two sheets no longer match each other.** On the game hero, `gen-5`'s helmet (back frames 1-6) comes out
-40-41px wide at brightness 59, while `gen-6`'s (frames 7-9) is 37px wide at brightness 55. Redraw `gen-5` with the helmet about
-7% smaller (38-39px wide on the game hero) and a little darker, matching `gen-6` exactly; keep the standing frame's height as it
-is now and the body exactly where it is on `in-5.png`. Upload it as `gen-5.png`, the picture as you generated it.
+**Round 916: thank you for PR #783.** The Voidsteel helmet passes every check and is built in all 36 frames. No task is
+waiting; the owner will hand over the next one.
 
 ### Step 1: six loot pictures, one per piece
 
