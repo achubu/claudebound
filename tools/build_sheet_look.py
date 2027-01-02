@@ -151,6 +151,8 @@ def build(look):
     solid = plan.pop('_solid', 0)
     no_warm = plan.pop('_noWarm', False)
     part_warm = plan.pop('_partWarm', 0.6)  # Round 879: the share of warm pixels above which a loose part is his redrawn hero (the gloves: 0.3)
+    erase_near = plan.pop('_eraseNear', 0)  # (Round 917: what he cleared counts only this close to the piece (512px); a helmet's
+    # sheet repaints the hero's shoulder outline, which erased strips of him the helmet doesn't cover)
     band = plan.pop('_band', None)  # (Round 786: rows of a 512px frame where the piece is; a lined-up frame's piece is taken only there)
     rband = band  # (no band: a lined-up frame is fitted on the head and shirt)
     band = band or [0, 512]
@@ -195,6 +197,8 @@ def build(look):
                 if near:  # (nothing below the band either, and no sliver of the hero's outline where his drawing is a pixel off)
                     gone[band[1]:] = False
                     gone = ndimage.binary_opening(gone, iterations=near)
+            if erase_near:
+                gone &= ndimage.binary_dilation(pm, iterations=erase_near)
             e = np.zeros((512, 512, 4), np.uint8); e[gone] = (0, 0, 0, 255)
             ecell = np.asarray(Image.fromarray(e).resize((CELL, CELL), Image.BOX))
             ecell = np.where(ecell[..., 3:] >= 64, np.array([0, 0, 0, 255], np.uint8), 0).astype(np.uint8)

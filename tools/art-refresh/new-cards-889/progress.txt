@@ -24,4 +24,4 @@ Round 905: sheet 5 shipped; sheet 6 next (quota cooldown 15:10Z 2026-12-29).
 19 done (media MAHfaLn3LJY, design DAHfaGVusAM)
 20 done (media MAHfaIIlUz8, design DAHfbGfM0mw)
 21 done (media MAHfbKFO-nk, design DAHfcc8A6Q4)
-22 generating (job AaLUJHHqNuzNCzuPZtfcLA)
+22 generated, not exported yet (media MAHfcl7h1j8)

@@ -11953,6 +11953,15 @@ Owner: "Other worlds show older versions when loading, maybe check them all when
 - New `tests/teleport-flash.cjs` (browser, needs the server): it teleports into every world in `GEN_REGIONS` and reads the ground
   canvas straight away. The canvas must show the room or the loading colour. It fails in all six worlds on the old code.
 
+## Round 917: the Voidsteel helmet no longer cuts the hero's shoulders
+
+Owner: "Looks like you cut some of the character off when adding the helmet." ChatGPT's helmet sheets repaint the hero's outline
+along his neck and shoulders, and `tools/build_sheet_look.py` counted those pixels as cleared, so `erase.png` removed strips of his
+shoulders (front walk 6-8), neck (side) and upper back (back) that the helmet doesn't cover. New sheet setting `"_eraseNear"`
+(512px): what ChatGPT cleared counts only that close to the piece; the Voidsteel helmet uses 4. Hair outside the helmet is still
+hidden by `tools/helm_hair_erase.py`. New `tests/helm-erase-body.test.cjs`: no helmet look may erase any of the hero below the
+helmet's bottom edge (it fails on the Round 916 mask). `hero-wear-looks.js?v=round917`.
+
 ## Round 916: the Voidsteel helmet is built; card art sheets 20-21
 
 ChatGPT's PR 783 redrew the helmet's back (`gen-5`) to match `gen-6`: all nine back frames are now 35-37px wide at brightness

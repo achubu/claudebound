@@ -143,7 +143,7 @@ const HERO_WEAR_DATA = {
    "voidsteelHelm"
   ],
   "overlay": "assets/characters/looks/voidsteel-helm/overlay.png",
-  "v": 3,
+  "v": 5,
   "erase": "assets/characters/looks/voidsteel-helm/erase.png"
  },
  "voidsteel-pants": {
